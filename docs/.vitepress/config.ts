@@ -37,6 +37,7 @@ const guide: DefaultTheme.SidebarItem[] = [
       { text: 'Getting started', link: '/guide/getting-started' },
       { text: 'How the packages fit', link: '/guide/packages' },
       { text: 'Contributing', link: '/guide/contributing' },
+      { text: 'Extending the format', link: '/guide/extending-the-format' },
       { text: 'Releasing', link: '/guide/releasing' }
     ]
   }
