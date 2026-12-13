@@ -1,6 +1,6 @@
 {
   "name": "@sfxcode/rpg-ai-generators",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "System-neutral generator engine for roleplaying tools: seeded randomness, dice, weighted draws, tables and generators that take their rules and data from a ruleset.",
   "author": {
     "name": "sfxcode",

@@ -1,0 +1,28 @@
+# @sfxcode/rpg-ai-generators
+
+## 0.6.0
+
+### Minor Changes
+
+- c7763a6: A stricter checker, findings that help a correction, and a conformance harness that collects everything.
+  
+  **Breaking, `story-format`**
+  
+  - `checkDraft` now checks the refs the format promises: `sessions[].adventure` and the `place` and `quest` of an npc's `conversations` must resolve (`unknownRef`), `@[…]` mentions in conversation texts are checked (`unknownMention`), and a `conversations` value that is not a list is `notAList`. A draft that passed before with such a dangling ref now has errors.
+  - The JSON schema holds an entry's `ref` to the checker's shape (lower-case key, no spaces).
+  
+  **Breaking, `generators`**
+  
+  - The conformance checks (`checkRulesetData`, `checkGenerators`, `checkEncounterRules`, `checkNpcRules`, `checkConformance`) take an options object `{ seeds, tolerance, nameSeeds }` as their last argument instead of a seeds list.
+  - `checkGenerators` reports every thrown error (one per message) and every bad value (`badValue`: `NaN`, an infinite number, `undefined` in a list) instead of stopping at the first; name styles are sampled with 32 seeds instead of 8. Rulesets that passed before may now report findings.
+  
+  **New**
+  
+  - `story-format`: `unknownRef` and `unknownMention` carry `nearest`, the closest ref of the draft, and the message asks "Did you mean …?" (English and German), so a correction prompt can fix a typo directly. New hint `severalObjects` when an answer holds more than one story object. `REF_KEYS` and `MENTION_KEYS` declare the ref and text keys once; the checker and the schema read them and a parity test keeps them and the spec text in step (it found that the spec text left out the conversation `quest`).
+  - `generators`: `validateRuleset(ruleset, generators, samples)` runs every check and returns `{ ok, findings }`; `pickHook` replaces two copies of the hook draw. Rerolling the role of an npc redraws traits and a secret the new role does not offer, and rerolling the lead of an encounter draws the followers again when the new lead cannot have them.
+  
+  **Fixes**
+  
+  - `story-format`: a workshop condition with `is` holds for a multi-choice setting when any chosen value is wanted; an empty translation falls back to English.
+  
+  `prompt-kit` has no changes of its own; it is bumped with the other two as one fixed group.
