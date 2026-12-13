@@ -36,6 +36,7 @@ const guide: DefaultTheme.SidebarItem[] = [
       { text: 'What is rpg-ai?', link: '/guide/' },
       { text: 'Getting started', link: '/guide/getting-started' },
       { text: 'How the packages fit', link: '/guide/packages' },
+      { text: 'The demo apps', link: '/guide/demos' },
       { text: 'Contributing', link: '/guide/contributing' },
       { text: 'Extending the format', link: '/guide/extending-the-format' },
       { text: 'Releasing', link: '/guide/releasing' }
