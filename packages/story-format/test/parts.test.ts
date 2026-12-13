@@ -60,3 +60,17 @@ describe('answers split into parts', () => {
     expect(codes('{"campaign": {"name": "A"}}\n{"note": 1}')).toEqual(['textAfterJson'])
   })
 })
+
+describe('absurd part counts', () => {
+  it('caps `parts` instead of allocating a list that size', () => {
+    const result = readDraft('{"part":1,"parts":4000000000,"campaign":{"name":"x"}} {"part":2}')
+    expect(result.data).toBeUndefined()
+    const missing = result.findings.find(f => f.code === 'missingParts')
+    expect(missing?.params?.total).toBe(100)
+  })
+
+  it('ignores a non-finite `parts`', () => {
+    const result = readDraft('{"part":1,"parts":1e999,"campaign":{"name":"x"}} {"part":2}')
+    expect(result.data).toBeDefined()
+  })
+})

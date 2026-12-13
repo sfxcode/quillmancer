@@ -85,10 +85,15 @@ export interface RangeOptions {
 
 // Rows over 1..size in proportion to the weights, each at least `minimum` wide: rounded first, then the rounding is
 // fixed one step at a time on the widest rows (never below the minimum), so the last row ends exactly at `size`.
-// No randomness; the weights must leave room (rows × minimum ≤ size).
-export function rangesByWeight(weights: readonly number[], options: RangeOptions = {}): TableRow[] {
+// No randomness. No rows give no rows; weights that are not positive and finite count as even; rows × minimum must not
+// exceed size (a RangeError otherwise, instead of a loop that never ends).
+export function rangesByWeight(rawWeights: readonly number[], options: RangeOptions = {}): TableRow[] {
   const size = options.size ?? 100
   const minimum = options.minimum ?? 1
+  if (!rawWeights.length) return []
+  if (rawWeights.length * minimum > size) throw new RangeError(`rangesByWeight: ${rawWeights.length} rows of at least ${minimum} do not fit into ${size}`)
+  const usable = rawWeights.every(w => Number.isFinite(w) && w >= 0) && rawWeights.some(w => w > 0)
+  const weights = usable ? rawWeights : rawWeights.map(() => 1)
   const total = weights.reduce((sum, w) => sum + w, 0)
   const widths = weights.map(w => Math.max(minimum, Math.round((w / total) * size)))
   let diff = size - widths.reduce((sum, n) => sum + n, 0)

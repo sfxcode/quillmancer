@@ -17,6 +17,22 @@ describe('rangesByWeight', () => {
   })
 })
 
+describe('rangesByWeight with unusable input', () => {
+  it('returns no rows for no weights', () => {
+    expect(rangesByWeight([])).toEqual([])
+  })
+
+  it('splits evenly when no weight is positive and finite', () => {
+    expect(rangesByWeight([0, 0], { size: 10 })).toEqual([{ from: 1, to: 5 }, { from: 6, to: 10 }])
+    expect(rangesByWeight([1, Number.NaN], { size: 10 })).toEqual([{ from: 1, to: 5 }, { from: 6, to: 10 }])
+  })
+
+  it('throws instead of looping when the rows do not fit', () => {
+    expect(() => rangesByWeight([1, 1, 1], { size: 2 })).toThrow(RangeError)
+    expect(() => rangesByWeight([1, 1], { size: 5, minimum: 3 })).toThrow(RangeError)
+  })
+})
+
 describe('drawWeightedDistinct', () => {
   it('draws different values, at most as many as there are', () => {
     const list = ['a', 'b', 'c'].map((value, i) => ({ value, weight: i + 1 }))

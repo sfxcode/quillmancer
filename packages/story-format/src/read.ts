@@ -137,6 +137,8 @@ function objects(text: string): Array<{ start: number, end: number }> {
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+// More parts than this are not an answer split on purpose; the number comes from the pasted text, so it is capped
+const MAX_PARTS = 100
 const LISTS = ['entries', 'encounters', 'sessions'] as const
 
 // An answer split on purpose: objects with `part` (1, 2, …) and `parts` (the total). The first part brings the
@@ -155,7 +157,7 @@ function mergeParts(text: string, findings: Findings): ReadResult | undefined {
     }
   }
   parsed.sort((a, b) => Number(a.part) - Number(b.part))
-  const total = Math.max(...parsed.map(p => (typeof p.parts === 'number' ? p.parts : 0)), parsed.length)
+  const total = Math.min(MAX_PARTS, Math.max(...parsed.map(p => (typeof p.parts === 'number' && Number.isFinite(p.parts) ? Math.floor(p.parts) : 0)), parsed.length))
   const have = new Set(parsed.map(p => p.part))
   const missing = Array.from({ length: total }, (_, i) => i + 1).filter(n => !have.has(n))
   if (missing.length) {
