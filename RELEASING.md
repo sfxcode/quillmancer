@@ -28,14 +28,15 @@ Trusted publishing can only be set up for a package that already exists on npm, 
 uses a token:
 
 1. Create an npm granular access token for the `@sfxcode` scope (read and write, two-factor bypass) and store it as the
-   repository secret `NPM_TOKEN`; add `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` to the `env` of the release step.
+   repository secret `NPM_TOKEN`; pass it to the release step of `release.yml` as the environment variable
+   `NODE_AUTH_TOKEN` (the value is the secret `NPM_TOKEN`, read through the `secrets` context).
 2. Merge `develop` into `main` and start the release workflow by hand. With no changeset pending it runs
    `pnpm release`, which publishes every package whose version is not on npm yet.
 3. On npmjs.com, add a trusted publisher (this repository, workflow `release.yml`) to the new package, then delete the
    token secret and the `NODE_AUTH_TOKEN` line again.
 
 Done so far: core 0.5.0 and `workshop-ui` 0.1.0 are published and use trusted publishing with provenance. The rulesets
-(`srd`, `oracles`) are `private: true` until their first release: remove the flag, then follow the steps above for them.
+(`srd`, `oracles`) are released next, with a token for their first publish.
 
 ## Checks before a release
 

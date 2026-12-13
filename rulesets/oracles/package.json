@@ -1,7 +1,6 @@
 {
   "name": "@sfxcode/rpg-ai-ruleset-oracles",
   "version": "0.1.0",
-  "private": true,
   "description": "Oracle ruleset for the rpg-ai packages, built from the oracle tables of Ironsworn (CC-BY-4.0, via Datasworn): chained tables for names, places, characters, actions and themes.",
   "author": {
     "name": "sfxcode",
