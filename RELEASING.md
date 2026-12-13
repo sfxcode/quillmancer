@@ -35,8 +35,8 @@ uses a token:
 3. On npmjs.com, add a trusted publisher (this repository, workflow `release.yml`) to the new package, then delete the
    token secret and the `NODE_AUTH_TOKEN` line again.
 
-Done so far: core 0.5.0 and `workshop-ui` 0.1.0 are published and use trusted publishing with provenance. The rulesets
-(`srd`, `oracles`) are released next, with a token for their first publish.
+Done so far: all six packages (core 0.5.0, `workshop-ui` 0.1.0, `ruleset-srd` and `ruleset-oracles` 0.1.0) are
+published and release through trusted publishing with provenance; the workflow carries no token.
 
 ## Checks before a release
 
