@@ -286,7 +286,8 @@ export function workshopExamples(rulesets: readonly WorkshopRuleset[], locale: L
 // A new idea from an example: checked and normalized for the installed systems, without the example's id
 export function ideaFromExample(example: { idea: Partial<StoryIdea> }, rulesets: readonly WorkshopRuleset[]): StoryIdea | undefined {
   const { id: _id, ...rest } = example.idea
-  return checkWorkshopIdea(structuredClone(rest), rulesets).idea
+  // A JSON round trip, not structuredClone: an example may come from Vue state, and structuredClone throws on reactive proxies
+  return checkWorkshopIdea(JSON.parse(JSON.stringify(rest)), rulesets).idea
 }
 
 // The blocks of all installed systems for the editor, the first definition of a key wins

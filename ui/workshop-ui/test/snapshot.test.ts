@@ -45,6 +45,13 @@ describe('newSnapshot and ideaFromSnapshot', () => {
     expect(ideaFromSnapshot({ idea: snap.idea }, 'i1')).toEqual(idea('Reeds', { tone: ['eerie'] }))
   })
 
+  it('copies an idea behind a proxy (Vue reactive state), which structuredClone refuses', () => {
+    const i = idea('Reeds', { tone: ['eerie'] })
+    expect(() => structuredClone(new Proxy(i, {}))).toThrow()
+    const snap = newSnapshot(new Proxy(i, {}), { name: 'Start' })
+    expect(snap.idea).toEqual(i)
+  })
+
   it('refuses an idea without id and restores onto the current id', () => {
     expect(() => newSnapshot(normalizeIdea({ title: 'x' }))).toThrow('Idea without id')
     expect(ideaFromSnapshot({ idea: idea('Old') }, 'other').id).toBe('other')
