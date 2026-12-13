@@ -8,7 +8,7 @@ shared layer `@sfxcode/rpg-ai-shell` and adds three pages of its own.
 
 ## Pages
 
-- **Workshop** (`/`) and **Export** (`/export`) from the shell layer, with `@sfxcode/rpg-ai-ruleset-oracles` registered.
+- **Workshop** (`/`, with the Export tab of every idea) from the shell layer, with `@sfxcode/rpg-ai-ruleset-oracles` registered.
 - **Tables** (`/tables`): the imported oracle tables, one at a time, with search; a row may name a follow-up table or say
   "roll twice".
 - **Generators** (`/generators`): spark, settlement, character, place and ask, with a seed (the same seed gives the same

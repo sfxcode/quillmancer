@@ -1,4 +1,5 @@
 import { SRD_ATTRIBUTION, SRD_EXTENSION } from '@sfxcode/rpg-ai-ruleset-srd'
+import { kestrelPassIdea } from './demoIdeas'
 
 export default defineAppConfig({
   shell: {
@@ -8,6 +9,7 @@ export default defineAppConfig({
     rulesetIds: ['neutral', SRD_EXTENSION],
     demoIdea: {
       id: 'srd',
+      story: () => import('./stories/saltmere.json').then(m => m.default),
       patch: {
         title: 'The Drowned Bell of Saltmere',
         premise: 'A fishing village hears a bell tolling under the harbour at low tide. Each night someone walks into the sea. The party must find the sunken chapel before the next tide.',
@@ -178,6 +180,7 @@ export default defineAppConfig({
           ].join('\n')
         }
       ]
-    }
+    },
+    demoIdeas: [{ ...kestrelPassIdea, story: () => import('./stories/kestrel.json').then(m => m.default) }]
   }
 })
