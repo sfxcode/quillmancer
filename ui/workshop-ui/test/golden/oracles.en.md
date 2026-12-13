@@ -26,8 +26,8 @@ The group follows the missing miller.
 
 ## Name styles (Ironsworn oracles)
 Give people of these peoples names in the style of the examples; invent new names in the same style.
-- Ironlanders: Hirsham, Adda, Yorath, Vigo, Avella, Mattick
-- Elves: Hullata, Ilsit, Uktannu, Anatu, Mitunu, Vidarna
+- Ironlanders: Verena, Valeri, Vigo, Setara, Parcell, Kormak
+- Elves: Kendalanu, Dorosi, Anatu, Cybela, Nessana, Vidarna
 
 ## Format
 One JSON object: `{ "format": "rpg-ai/story", "version": 1, "extensions": ["ironsworn-oracles"], "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.

@@ -69,15 +69,20 @@ export function runGenerator<I, O>(generator: Generator<I, O>, input: I, options
   const missing = missingCapabilities(generator, options.ruleset)
   if (missing.length) throw new MissingCapabilityError(generator.id, options.ruleset.id, missing)
   const rng = options.rng ?? createRng(options.seed ?? Math.floor(Math.random() * 2 ** 32))
+  // Ids follow the seed; with only an injected rng they follow that (one draw), so the run stays reproducible
+  const ids = options.ids
+    ?? (options.seed !== undefined
+      ? seededIds(createRng(`${options.seed}#ids`))
+      : options.rng ? seededIds(createRng(Math.floor(options.rng() * 2 ** 32))) : currentIds() ?? randomIds())
   const context: GeneratorContext = {
     rng,
-    ids: options.ids ?? (options.seed !== undefined ? seededIds(createRng(`${options.seed}#ids`)) : currentIds() ?? randomIds()),
+    ids,
     ruleset: options.ruleset,
     use: (name) => {
       if (!generator.needs.includes(name)) throw new Error(`Generator "${generator.id}" uses "${name}" without declaring it in needs.`)
       return options.ruleset.provides[name]
     }
   }
-  // Only a run with its own ids (given or seeded) scopes them; an unseeded run leaves `nextId()` as it is
-  return options.ids || options.seed !== undefined ? withIds(context.ids, () => generator.generate(input, context)) : generator.generate(input, context)
+  // Only a run with its own ids (given or derived from a seed or rng) scopes them; an unseeded run leaves `nextId()` as it is
+  return options.ids || options.seed !== undefined || options.rng ? withIds(context.ids, () => generator.generate(input, context)) : generator.generate(input, context)
 }

@@ -32,6 +32,7 @@ export const de = {
   unknownRole: (p: MessageParams) => `Unbekannte Rolle „${p.value}“; als freier Text übernommen.`,
   parentTypeMismatch: (p: MessageParams) => `Übergeordneter Eintrag „${p.ref}“ hat eine andere Art.`,
   parentSelf: () => 'Ein Eintrag kann nicht sein eigener übergeordneter Eintrag sein.',
+  parentCycle: (p: MessageParams) => `Ein Eintrag kann nicht sein eigener Vorfahre sein: die Kette der übergeordneten Einträge führt zurück zu "${p.ref}".`,
   fewClues: (p: MessageParams) => `Nur ${p.count} Hinweis${p.count === 1 ? '' : 'e'} (Links mit Rolle „clue“, Gerüchte mit dieser Quelle); ein Geheimnis braucht mindestens ${p.min}.`,
   invalidNumber: (p: MessageParams) => `"${p.key}" muss eine ganze Zahl von ${p.min}${p.max === undefined ? '' : ` bis ${p.max}`} sein, nicht "${p.value}".`,
   invalidSessionNumber: (p: MessageParams) => `Sitzungsnummer „${p.value}“ ist keine ganze Zahl ab 1.`,

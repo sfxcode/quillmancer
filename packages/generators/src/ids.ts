@@ -26,8 +26,8 @@ export function seededIds(rng: Rng, length = 8): IdSource {
 let current: IdSource | undefined
 
 export function nextId(): string {
-  // Outside a run: one draw per id, as hosts did before (keeps any recorded Math.random sequence unchanged)
-  return current ? current() : Math.random().toString(36).slice(2, 10)
+  // Outside a run: one draw per id, as hosts did before (keeps any recorded Math.random sequence unchanged); padded, as a short fraction gives fewer digits
+  return current ? current() : Math.random().toString(36).slice(2, 10).padEnd(8, '0')
 }
 
 export function currentIds(): IdSource | undefined {

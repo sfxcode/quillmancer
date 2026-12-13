@@ -250,6 +250,7 @@ Every finding has a code. The codes are the contract; the wording of a message i
 | `unknownRole` | hint | a link role is not a core role |
 | `parentTypeMismatch` | error | a parent has another type |
 | `parentSelf` | error | an entry is its own parent |
+| `parentCycle` | error | the chain of parents of an entry leads back to the entry |
 | `fewClues` | hint | a secret has fewer clues than the minimum |
 | `invalidNumber` | error | a number of a core key (clock `segments`, `filled`) is not a whole number in its range |
 | `invalidSessionNumber` | error | a session number is not a whole number from 1 |

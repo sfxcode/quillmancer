@@ -32,6 +32,7 @@ export const en = {
   unknownRole: (p: MessageParams) => `Unknown link role "${p.value}"; kept as free text.`,
   parentTypeMismatch: (p: MessageParams) => `Parent "${p.ref}" has a different type.`,
   parentSelf: () => 'An entry cannot be its own parent.',
+  parentCycle: (p: MessageParams) => `An entry cannot be its own ancestor: its chain of parents leads back to "${p.ref}".`,
   fewClues: (p: MessageParams) => `Only ${p.count} clue(s) (links with role "clue", rumors with this source); a secret should have at least ${p.min}.`,
   invalidNumber: (p: MessageParams) => `"${p.key}" must be a whole number from ${p.min}${p.max === undefined ? '' : ` to ${p.max}`}, not "${p.value}".`,
   invalidSessionNumber: (p: MessageParams) => `Session number "${p.value}" is not a whole number from 1.`,

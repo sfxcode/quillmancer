@@ -111,3 +111,21 @@ describe('checkDraft', () => {
     ])
   })
 })
+
+describe('parent cycles', () => {
+  const place = (ref: string, parent?: string) => ({ ref: `place:${ref}`, type: 'place', name: ref, ...(parent ? { parent: `place:${parent}` } : {}) })
+  const draft = (entries: unknown[]) => ({ campaign: { name: 'x' }, entries })
+
+  it('reports a chain of parents that leads back to itself, once', () => {
+    expect(errors(draft([place('a', 'b'), place('b', 'c'), place('c', 'a')]))).toEqual(['entries[0].parent parentCycle'])
+  })
+
+  it('reports a two-entry cycle and a tail that only leads into it', () => {
+    expect(errors(draft([place('a', 'b'), place('b', 'a'), place('t', 'a')]))).toEqual(['entries[0].parent parentCycle'])
+  })
+
+  it('accepts a plain hierarchy and keeps the self-parent finding', () => {
+    expect(errors(draft([place('a'), place('b', 'a'), place('c', 'b')]))).toEqual([])
+    expect(errors(draft([place('a', 'a')]))).toEqual(['entries[0].parent parentSelf'])
+  })
+})

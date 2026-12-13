@@ -218,5 +218,27 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
     }
   })
 
+  // A chain of parents that leads back to itself (a self-parent has its own finding)
+  const parentOf = new Map<string, string>()
+  draft.entries.forEach((entry) => {
+    if (isObject(entry) && typeof entry.ref === 'string' && typeof entry.parent === 'string' && entry.parent !== entry.ref && entryTypes.has(entry.parent)) {
+      parentOf.set(entry.ref, entry.parent)
+    }
+  })
+  const inCycle = new Set<string>()
+  draft.entries.forEach((entry, i) => {
+    if (!isObject(entry) || typeof entry.ref !== 'string' || inCycle.has(entry.ref)) return
+    const chain = [entry.ref]
+    for (let next = parentOf.get(entry.ref); next !== undefined; next = parentOf.get(next)) {
+      if (next === entry.ref) {
+        chain.forEach(ref => inCycle.add(ref))
+        findings.error(`entries[${i}].parent`, 'parentCycle', { ref: entry.ref })
+        break
+      }
+      if (chain.includes(next)) break
+      chain.push(next)
+    }
+  })
+
   return { draft, findings: findings.list }
 }

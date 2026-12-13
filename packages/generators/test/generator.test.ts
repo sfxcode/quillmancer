@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { defineGenerator, MissingCapabilityError, missingCapabilities, runGenerator, seededIds, createRng } from '../src'
+import { describe, expect, it, vi } from 'vitest'
+import { nextId, defineGenerator, MissingCapabilityError, missingCapabilities, runGenerator, seededIds, createRng } from '../src'
 import type { Ruleset } from '../src'
 
 // A tiny own-design ruleset: a few goods with prices and a price rule
@@ -32,6 +32,12 @@ describe('generators and rulesets', () => {
     expect(run().every(i => (i.name === 'rope' ? i.price === 3 : i.price === 15))).toBe(true)
   })
 
+  it('is reproducible with only an injected rng: ids follow it', () => {
+    const run = () => runGenerator(stall, { market: 'town', size: 4 }, { ruleset, rng: createRng('only-rng') })
+    expect(run()).toEqual(run())
+    expect(new Set(run().map(i => i.id)).size).toBe(4)
+  })
+
   it('refuses a ruleset that lacks a capability', () => {
     const thin: Ruleset = { id: 'thin', version: '1', provides: { 'catalog.items': [] } }
     expect(missingCapabilities(stall, thin)).toEqual(['price'])
@@ -42,5 +48,15 @@ describe('generators and rulesets', () => {
   it('refuses a capability the generator did not declare', () => {
     const sneaky = defineGenerator<null, unknown>({ id: 'sneaky', needs: [], generate: (_, { use }) => use('price') })
     expect(() => runGenerator(sneaky, null, { ruleset })).toThrow('without declaring it')
+  })
+})
+
+describe('nextId outside a run', () => {
+  it('is always 8 characters, even for a short random fraction', () => {
+    for (const value of [0, 0.5, 0.25, 0.123456789]) {
+      const spy = vi.spyOn(Math, 'random').mockReturnValue(value)
+      expect(nextId()).toHaveLength(8)
+      spy.mockRestore()
+    }
   })
 })
