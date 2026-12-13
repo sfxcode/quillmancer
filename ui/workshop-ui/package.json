@@ -45,7 +45,8 @@
     "build": "nuxt-module-build build && node scripts/build-lib.ts",
     "playground:prepare": "nuxt prepare playground",
     "typecheck:vue": "nuxt prepare playground && vue-tsc --noEmit -p playground/.nuxt/tsconfig.json",
-    "playground:build": "nuxt build playground"
+    "playground:build": "nuxt build playground",
+    "verify:pack": "node scripts/verify-pack.ts"
   },
   "engines": {
     "node": ">=22.22.0"

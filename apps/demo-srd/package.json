@@ -1,0 +1,29 @@
+{
+  "name": "@sfxcode/rpg-ai-demo-srd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo app: the campaign workshop with the SRD 5.2.1 ruleset, a reference browser and an export page.",
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "preview": "nuxt preview",
+    "nuxt:prepare": "nuxt prepare",
+    "typecheck:vue": "nuxt prepare && vue-tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "dependencies": {
+    "@pinia/colada": "^1.4.9",
+    "@sfxcode/rpg-ai-ruleset-srd": "workspace:*",
+    "@sfxcode/rpg-ai-shell": "workspace:*",
+    "@sfxcode/rpg-ai-story-format": "workspace:*",
+    "@sfxcode/rpg-ai-workshop-ui": "workspace:*",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@sfxcode/rpg-ai-generators": "workspace:*"
+  }
+}

@@ -4,8 +4,8 @@ import { join, relative } from 'node:path'
 
 export const ROOT = join(import.meta.dirname, '..', '..')
 
-// The four kinds of workspace package, by folder.
-export const KINDS = ['packages', 'rulesets', 'ui', 'pocs'] as const
+// The kinds of workspace package, by folder. Apps are private and never published.
+export const KINDS = ['packages', 'rulesets', 'ui', 'pocs', 'apps'] as const
 export type Kind = typeof KINDS[number]
 
 export interface WorkspacePackage {

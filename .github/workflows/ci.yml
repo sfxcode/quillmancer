@@ -37,8 +37,15 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm check:packages
+      - run: pnpm verify:pack
       - run: pnpm docs:build
       # every change to a published package needs a changeset (not on the release pull request itself)
       - name: Changeset present
         if: matrix.node == 24 && github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
         run: pnpm exec changeset status --since=origin/${{ github.base_ref }}
+      # a breaking release of a package (a minor below 1.0) needs a changeset for every package that peer-depends on it
+      - name: Dependants of a breaking release have a changeset
+        if: matrix.node == 24 && github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+        run: |
+          pnpm exec changeset status --since=origin/${{ github.base_ref }} --output="$RUNNER_TEMP/changeset-status.json"
+          node scripts/check-dependants.mjs "$RUNNER_TEMP/changeset-status.json"

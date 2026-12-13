@@ -21,7 +21,8 @@ const KINDS = [
   { dir: 'packages', key: 'core', title: 'Core' },
   { dir: 'rulesets', key: 'rulesets', title: 'Rulesets' },
   { dir: 'ui', key: 'ui', title: 'UI' },
-  { dir: 'pocs', key: 'pocs', title: 'Proofs of concept' }
+  { dir: 'pocs', key: 'pocs', title: 'Proofs of concept' },
+  { dir: 'apps', key: 'apps', title: 'Apps' }
 ]
 
 const packages = KINDS.flatMap(kind =>

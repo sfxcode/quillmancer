@@ -10,40 +10,51 @@ import { WORKSHOP_QUERY_PREFIX } from './storage'
 export const WORKSHOP_DATABASE = 'rpg-ai-workshop'
 export const WORKSHOP_CACHE_KEY = 'rpg-ai-workshop-cache'
 const STORE = 'kv'
-let connection: Promise<IDBPDatabase> | undefined
+// One connection per database name, opened on first use
+const connections = new Map<string, Promise<IDBPDatabase>>()
 
-function open(): Promise<IDBPDatabase> {
-  connection ??= openDB(WORKSHOP_DATABASE, 1, { upgrade: db => void db.createObjectStore(STORE) }).catch((error) => {
-    connection = undefined
-    throw error
-  })
+function open(database: string): Promise<IDBPDatabase> {
+  let connection = connections.get(database)
+  if (!connection) {
+    connection = openDB(database, 1, { upgrade: db => void db.createObjectStore(STORE) }).catch((error) => {
+      connections.delete(database)
+      throw error
+    })
+    connections.set(database, connection)
+  }
   return connection
 }
 
-// One key/value store in IndexedDB, opened on first use; without IndexedDB (server, blocked storage) it stores nothing
-export const workshopIdbStorage: PiniaColadaStorage = {
-  async getItem(key) {
-    if (typeof indexedDB === 'undefined') return null
-    return ((await (await open()).get(STORE, key)) as string | undefined) ?? null
-  },
-  async setItem(key, value) {
-    if (typeof indexedDB === 'undefined') return
-    await (await open()).put(STORE, value, key)
-  },
-  async removeItem(key) {
-    if (typeof indexedDB === 'undefined') return
-    await (await open()).delete(STORE, key)
+// One key/value store in an IndexedDB database (default: the workshop's own), opened on first use; without IndexedDB
+// (server, blocked storage) it stores nothing. Applications that share an origin give each its own database name.
+export function createWorkshopIdbStorage(database: string = WORKSHOP_DATABASE): PiniaColadaStorage {
+  return {
+    async getItem(key) {
+      if (typeof indexedDB === 'undefined') return null
+      return ((await (await open(database)).get(STORE, key)) as string | undefined) ?? null
+    },
+    async setItem(key, value) {
+      if (typeof indexedDB === 'undefined') return
+      await (await open(database)).put(STORE, value, key)
+    },
+    async removeItem(key) {
+      if (typeof indexedDB === 'undefined') return
+      await (await open(database)).delete(STORE, key)
+    }
   }
 }
 
-// Drops the stored workshop cache and its database
-export async function clearWorkshopCache(): Promise<void> {
+export const workshopIdbStorage: PiniaColadaStorage = createWorkshopIdbStorage()
+
+// Drops the stored workshop cache and its database (the default one, or the one given)
+export async function clearWorkshopCache(database: string = WORKSHOP_DATABASE): Promise<void> {
   if (typeof indexedDB === 'undefined') return
   try {
+    const connection = connections.get(database)
     if (connection) (await connection).close()
   } catch { /* already closed */ }
-  connection = undefined
-  await deleteDB(WORKSHOP_DATABASE)
+  connections.delete(database)
+  await deleteDB(database)
 }
 
 // For a filter of the application's own persister: true for a cache entry that belongs to the workshop
@@ -54,14 +65,17 @@ let installed = false
 // Whether a workshop persister is part of the Colada setup (the module then waits for the restore before it starts)
 export const workshopCachePersisterInstalled = (): boolean => installed
 
-export type WorkshopPersisterOptions = Pick<CachePersisterOptions, 'storage' | 'key' | 'debounce' | 'onStringifyError' | 'onParseError'>
+export type WorkshopPersisterOptions = Pick<CachePersisterOptions, 'storage' | 'key' | 'debounce' | 'onStringifyError' | 'onParseError'> & {
+  // The IndexedDB database of the default storage; give each application its own when they share an origin
+  database?: string
+}
 
 // Colada plugin: `plugins: [workshopCachePersister()]`. The default debounce is short because the cache is the store
 // of the default workshop storage, not just a copy.
-export function workshopCachePersister(options: WorkshopPersisterOptions = {}) {
+export function workshopCachePersister({ database, ...options }: WorkshopPersisterOptions = {}) {
   const persister = PiniaColadaCachePersister({
     key: WORKSHOP_CACHE_KEY,
-    storage: workshopIdbStorage,
+    storage: database ? createWorkshopIdbStorage(database) : workshopIdbStorage,
     debounce: 50,
     ...options,
     filter: { predicate: isWorkshopEntry }

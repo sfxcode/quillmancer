@@ -7,7 +7,7 @@ import { normalizeIdea } from '@sfxcode/rpg-ai-story-format'
 import { createApp } from 'vue'
 import { describe, expect, it } from 'vitest'
 import { createCacheIdeaStorage } from '../src/cacheStorage'
-import { clearWorkshopCache, isWorkshopEntry, WORKSHOP_CACHE_KEY, workshopCachePersister, workshopCachePersisterInstalled, workshopIdbStorage } from '../src/persist'
+import { clearWorkshopCache, createWorkshopIdbStorage, isWorkshopEntry, WORKSHOP_CACHE_KEY, workshopCachePersister, workshopCachePersisterInstalled, workshopIdbStorage } from '../src/persist'
 import { saveSnapshot } from '../src/snapshotActions'
 import { ideaKeys } from '../src/storage'
 
@@ -103,5 +103,20 @@ describe('workshopIdbStorage', () => {
     await workshopIdbStorage.setItem('k', 'v2')
     await clearWorkshopCache()
     expect(await workshopIdbStorage.getItem('k')).toBeNull()
+  })
+})
+
+describe('a database of its own', () => {
+  it('keeps the data of two applications apart', async () => {
+    const first = createWorkshopIdbStorage('app-one')
+    const second = createWorkshopIdbStorage('app-two')
+    await first.setItem('k', 'one')
+    await second.setItem('k', 'two')
+    expect(await first.getItem('k')).toBe('one')
+    expect(await second.getItem('k')).toBe('two')
+    await clearWorkshopCache('app-one')
+    expect(await first.getItem('k')).toBeNull()
+    expect(await second.getItem('k')).toBe('two')
+    await clearWorkshopCache('app-two')
   })
 })
