@@ -2,7 +2,8 @@
 // take a schema for structured output, and for editors. It describes the shape, not the rules across the draft (refs
 // that resolve, clues per secret); those stay with checkDraft. Lenient where the reader is lenient: unknown keys are
 // allowed, so a schema-valid draft is never refused for an extra key.
-import { CORE_FIELDS, CORE_SECTIONS, CORE_TYPES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, RUMOR_TRUTHS } from './format'
+import { CORE_FIELDS, CORE_SECTIONS, CORE_TYPES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, REF_KEYS, RUMOR_TRUTHS } from './format'
+import type { RefOwner } from './format'
 import type { SpecOptions } from './spec'
 
 export type Schema = Record<string, unknown>
@@ -10,6 +11,8 @@ export type Schema = Record<string, unknown>
 const text = { type: 'string' }
 // Entry refs are `type:key`; external ones (`creature:Name`) may hold spaces and capitals
 const ref = { type: 'string', pattern: '^[a-z][a-zA-Z0-9]*:.+$' }
+// The ref keys of an object, from the table the checker reads
+const refKeys = (owner: RefOwner): Record<string, Schema> => Object.fromEntries(REF_KEYS[owner].map(key => [key, ref]))
 const list = (items: Schema): Schema => ({ type: 'array', items })
 const object = (properties: Record<string, Schema>, required: string[] = []): Schema =>
   ({ type: 'object', properties, ...(required.length ? { required } : {}) })
@@ -47,13 +50,12 @@ export function storySchema(options: SpecOptions = {}): Schema {
       playerInfo: text,
       // The list of a table's rows (its other core fields are in `fields`, see CORE_FIELDS)
       rows: list(object({ roll: { type: ['string', 'integer'] }, text }, ['text'])),
-      rumors: list(object({ text, truth: { enum: [...RUMOR_TRUTHS] }, source: ref, carrier: ref }, ['text'])),
+      rumors: list(object({ text, truth: { enum: [...RUMOR_TRUTHS] }, ...refKeys('rumor') }, ['text'])),
       rooms: list(object({ key: text, name: text, readAloud: text, notes: text }, ['name'])),
       conversations: list(object({
         title: text,
         session: { type: 'integer', minimum: 1 },
-        place: ref,
-        quest: ref,
+        ...refKeys('conversation'),
         occasion: text,
         goal: text,
         opening: text,
@@ -68,7 +70,7 @@ export function storySchema(options: SpecOptions = {}): Schema {
   const encounter = object({
     ref: { type: 'string', pattern: `^${ENCOUNTER_PREFIX}:[a-z0-9][a-z0-9-]*$` },
     name: text,
-    place: ref,
+    ...refKeys('encounter'),
     participants: list(object({ target: ref, count: { type: 'integer', minimum: 1 }, name: text }, ['target'])),
     difficulty: { enum: ['easy', 'medium', 'hard', 'deadly'] },
     notes: text
@@ -77,7 +79,7 @@ export function storySchema(options: SpecOptions = {}): Schema {
   const session = object({
     number: { type: 'integer', minimum: 1 },
     title: text,
-    adventure: ref,
+    ...refKeys('session'),
     sections: object(Object.fromEntries(CORE_SECTIONS.map(s => [s, section])))
   }, ['number', 'title'])
 

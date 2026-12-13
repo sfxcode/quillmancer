@@ -28,6 +28,30 @@ export const CORE_SECTIONS = ['characters', 'opening', 'scenes', 'secrets', 'pla
 // A ref is `type:key`: lower-case letters, digits and dashes
 export const REF_PATTERN = /^([a-z][a-zA-Z0-9]*):([a-z0-9][a-z0-9-]*)$/
 
+// The keys that hold one ref, by the object they sit in. The checker and the JSON schema read this table, and
+// test/parity.test.ts keeps both, the spec text and the table in step: a ref key that is added here is checked, typed
+// in the schema and described, or a test fails. (Refs in `parent`, `links`, `participants` and the links of a session
+// section have their own rules and are checked by name.)
+export const REF_KEYS = {
+  rumor: ['source', 'carrier'],
+  conversation: ['place', 'quest'],
+  encounter: ['place'],
+  session: ['adventure']
+} as const satisfies Record<string, readonly string[]>
+
+// The keys of text that may mention `@[type:key]`, by the object they sit in
+export const MENTION_KEYS = {
+  entry: ['description', 'playerInfo'],
+  row: ['text'],
+  conversation: ['occasion', 'goal', 'opening', 'ending', 'playerText'],
+  topic: ['topic', 'answer', 'withholds'],
+  encounter: ['notes'],
+  section: ['text']
+} as const satisfies Record<string, readonly string[]>
+
+export type RefOwner = keyof typeof REF_KEYS
+export type MentionOwner = keyof typeof MENTION_KEYS
+
 // Shapes loose enough for AI output; every value may be missing or of the wrong kind until checkDraft has run
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Loose = Record<string, any>

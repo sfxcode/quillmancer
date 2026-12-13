@@ -61,7 +61,7 @@ export function describeFormat(options: SpecOptions = {}): string {
     lines.push(`- ${code(type)}${description ? ` – ${description}` : ''}${list ? `. Fields: ${list}` : ''}`)
   }
   lines.push('')
-  lines.push(`Extra keys: places may have ${code('rumors')} (${code('[{ "text", "truth", "source", "carrier" }]')}, ${code('truth')} one of ${RUMOR_TRUTHS.join(', ')}, ${code('source')} the ref of what the rumor is about, ${code('carrier')} the ref of who spreads it) and ${code('rooms')} (key rooms only: ${code('[{ "key", "name", "readAloud", "notes" }]')}); npcs may have ${code('conversations')} (${code('[{ "title", "session" (number), "place" (ref), "occasion", "goal", "opening", "topics": [{ "topic", "answer", "withholds" }], "ending", "playerText" }]')}).${coreFieldsText(options)}`)
+  lines.push(`Extra keys: places may have ${code('rumors')} (${code('[{ "text", "truth", "source", "carrier" }]')}, ${code('truth')} one of ${RUMOR_TRUTHS.join(', ')}, ${code('source')} the ref of what the rumor is about, ${code('carrier')} the ref of who spreads it) and ${code('rooms')} (key rooms only: ${code('[{ "key", "name", "readAloud", "notes" }]')}); npcs may have ${code('conversations')} (${code('[{ "title", "session" (number), "place" (ref), "quest" (ref), "occasion", "goal", "opening", "topics": [{ "topic", "answer", "withholds" }], "ending", "playerText" }]')}).${coreFieldsText(options)}`)
   lines.push('')
   lines.push('### links')
   lines.push(`${code('links: [{ "target": "type:key", "role": "..." }]')} – one direction is enough. Roles: ${roles.join(', ')}; other roles are kept as free text.`)
