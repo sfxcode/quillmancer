@@ -19,6 +19,8 @@ interface Scan {
   end: number
   // Text without comments and without commas before a closing bracket
   cleaned: string
+  // Index in the scanned text of every character of `cleaned`
+  origin: number[]
   comments: number
   commas: number
 }
@@ -30,12 +32,14 @@ function scan(text: string, start: number): Scan {
   let inString = false
   let escaped = false
   let cleaned = ''
+  const origin: number[] = []
   let comments = 0
   let commas = 0
   for (let i = start; i < text.length; i++) {
     const c = text[i]!
     if (inString) {
       cleaned += c
+      origin.push(i)
       if (escaped) escaped = false
       else if (c === '\\') escaped = true
       else if (c === '"') inString = false
@@ -44,6 +48,7 @@ function scan(text: string, start: number): Scan {
     if (c === '"') {
       inString = true
       cleaned += c
+      origin.push(i)
       continue
     }
     if (c === '/' && text[i + 1] === '/') {
@@ -62,17 +67,19 @@ function scan(text: string, start: number): Scan {
       const trimmed = cleaned.trimEnd()
       if (trimmed.endsWith(',')) {
         cleaned = trimmed.slice(0, -1)
+        origin.length = cleaned.length
         commas++
       }
     }
     cleaned += c
+    origin.push(i)
     if (c === '{' || c === '[') depth++
     else if (c === '}' || c === ']') {
       depth--
-      if (depth === 0) return { end: i, cleaned, comments, commas }
+      if (depth === 0) return { end: i, cleaned, origin, comments, commas }
     }
   }
-  return { end: -1, cleaned, comments, commas }
+  return { end: -1, cleaned, origin, comments, commas }
 }
 
 // Line and column (1-based) of a position in the text
@@ -224,7 +231,7 @@ function readOne(text: string): ReadResult {
   } catch (e) {
     const detail = (e as Error).message
     const at = /position (\d+)/.exec(detail)
-    findings.error('', 'invalidJson', { detail, ...(at ? position(result.cleaned, Number(at[1])) : {}) })
+    findings.error('', 'invalidJson', { detail, ...(at ? position(raw, (result.origin[Number(at[1])] ?? result.end) - start) : {}) })
     return { findings: findings.list, truncated: false }
   }
 }

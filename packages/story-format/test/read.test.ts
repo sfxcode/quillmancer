@@ -41,6 +41,11 @@ describe('readDraft', () => {
     expect(findingLine(result.findings[0]!)).toMatch(/^Not valid JSON \(line 3, column 3/)
   })
 
+  it('counts line and column in the answer as written, after comments and commas were dropped', () => {
+    const result = readDraft('{\n  // a long comment before the slip\n  "list": [1, 2,],\n  "a": 1\n  "b": 2\n}')
+    expect(findingLine(result.findings.find(f => f.code === 'invalidJson')!)).toMatch(/^Not valid JSON \(line 5, column 3/)
+  })
+
   it('rejects answers without an object', () => {
     expect(codes('Sorry, I cannot help with that.')).toEqual(['noJsonObject'])
   })

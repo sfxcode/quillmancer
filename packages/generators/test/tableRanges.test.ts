@@ -49,3 +49,22 @@ describe('drawWeightedDistinct', () => {
     expect(drawWeightedDistinct([{ value: 'x', weight: 0 }, { value: 'y', weight: 0 }], 1, () => 0.3)).toEqual(['y'])
   })
 })
+
+describe('checkRows overlap', () => {
+  it('finds a row inside a wide row and the rows after it', () => {
+    const rows = [{ from: 1, to: 10 }, { from: 2, to: 3 }, { from: 4, to: 5 }]
+    expect(checkRows(rows, undefined)).toEqual([
+      { code: 'overlap', row: 1, other: 2 },
+      { code: 'overlap', row: 1, other: 3 }
+    ])
+  })
+
+  it('reports nothing for rows that only touch', () => {
+    expect(checkRows([{ from: 1, to: 5 }, { from: 6, to: 9 }], undefined)).toEqual([])
+  })
+
+  it('does not let a negative weight skew drawWeightedDistinct', () => {
+    const list = [{ value: 'a', weight: -50 }, { value: 'b', weight: 1 }]
+    for (let seed = 0; seed < 20; seed++) expect(drawWeightedDistinct(list, 1, createRng(seed))).toEqual(['b'])
+  })
+})

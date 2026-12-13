@@ -129,3 +129,21 @@ describe('parent cycles', () => {
     expect(errors(draft([place('a', 'a')]))).toEqual(['entries[0].parent parentSelf'])
   })
 })
+
+describe('clue counting', () => {
+  const entry = (ref: string, type: string, extra: object = {}) => ({ ref: `${type}:${ref}`, type, name: ref, ...extra })
+  const secretDraft = (links: unknown[][]) => ({
+    campaign: { name: 'x' },
+    entries: [entry('s', 'secret'), ...links.map((l, i) => entry(`n${i}`, 'npc', { links: l }))]
+  })
+  const clueTo = { target: 'secret:s', role: 'clue' }
+  const hints = (d: Record<string, unknown>) => findings(d).filter(f => f.code === 'fewClues').map(f => f.params)
+
+  it('counts each source once, however often it links', () => {
+    expect(hints(secretDraft([[clueTo, clueTo, clueTo]]))).toEqual([{ count: 1, min: 3 }])
+  })
+
+  it('accepts clues from three different entries', () => {
+    expect(hints(secretDraft([[clueTo], [clueTo], [clueTo]]))).toEqual([])
+  })
+})

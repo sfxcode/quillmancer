@@ -42,10 +42,12 @@ export function checkRows(rows: readonly TableRow[], dice: Dice | undefined): Ta
     .map((row, index) => ({ ...row, nr: index + 1 }))
     .filter(row => Number.isInteger(row.from) && Number.isInteger(row.to) && row.from <= row.to)
     .sort((a, b) => a.from - b.from)
+  // Each row is compared with the row that reaches furthest so far, so a short row inside a wide one doesn't hide it
+  let reach = valid[0]
   for (let i = 1; i < valid.length; i++) {
-    const before = valid[i - 1]!
     const current = valid[i]!
-    if (current.from <= before.to) findings.push({ code: 'overlap', row: before.nr, other: current.nr })
+    if (current.from <= reach!.to) findings.push({ code: 'overlap', row: reach!.nr, other: current.nr })
+    if (current.to > reach!.to) reach = current
   }
   if (range && valid.length) {
     const gaps: Array<{ from: number, to: number }> = []

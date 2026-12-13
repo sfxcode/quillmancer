@@ -14,6 +14,6 @@ export function bullets(items: readonly Part[]): string {
 
 // A heading with its body (lines joined by line breaks); empty when the body is empty
 export function section(heading: string, body: string | readonly Part[], level = 2): string {
-  const text = typeof body === 'string' ? body : body.filter((l): l is string => typeof l === 'string' && l !== '').join('\n')
+  const text = typeof body === 'string' ? body : body.filter((l): l is string => typeof l === 'string' && l.trim() !== '').join('\n')
   return text.trim() ? `${'#'.repeat(level)} ${heading}\n${text}` : ''
 }

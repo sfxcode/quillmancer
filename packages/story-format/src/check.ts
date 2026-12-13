@@ -105,11 +105,11 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
     }
   }
   // Clues per secret: links with role `clue` pointing to it and rumors naming it as their source
-  const clues = new Map<string, number>()
-  const clue = (ref: unknown): void => {
-    if (typeof ref === 'string') clues.set(ref, (clues.get(ref) ?? 0) + 1)
+  const clues = new Map<string, Set<string>>()
+  const clue = (ref: unknown, from: string): void => {
+    if (typeof ref === 'string') clues.set(ref, (clues.get(ref) ?? new Set<string>()).add(from))
   }
-  const checkLinks = (path: string, links: unknown): void => {
+  const checkLinks = (path: string, links: unknown, owner: string): void => {
     if (links === undefined) return
     if (!Array.isArray(links)) return findings.error(path, 'notAList')
     links.forEach((link, j) => {
@@ -118,7 +118,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
       if (!isObject(link)) return findings.error(at, 'notAnObject')
       checkRef(`${at}.target`, link.target)
       const role = typeof link.role === 'string' ? link.role.toLowerCase() : link.role
-      if (role === 'clue') clue(link.target)
+      if (role === 'clue') clue(link.target, owner)
       if (role !== undefined && !roles.has(role)) findings.hint(`${at}.role`, 'unknownRole', { value: String(link.role) })
     })
   }
@@ -132,7 +132,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
       else if (entryTypes.get(entry.parent) !== entry.type) findings.error(`${path}.parent`, 'parentTypeMismatch', { ref: entry.parent })
       else if (entry.parent === entry.ref) findings.error(`${path}.parent`, 'parentSelf')
     }
-    checkLinks(`${path}.links`, entry.links)
+    checkLinks(`${path}.links`, entry.links, path)
     checkMentions(`${path}.description`, entry.description)
     checkMentions(`${path}.playerInfo`, entry.playerInfo)
     if (isObject(entry.fields)) {
@@ -152,7 +152,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
         }
         if (rumor.source !== undefined) {
           checkRef(`${at}.source`, rumor.source)
-          clue(rumor.source)
+          clue(rumor.source, at)
         }
         if (rumor.carrier !== undefined) checkRef(`${at}.carrier`, rumor.carrier)
       })
@@ -187,7 +187,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
   })
   draft.entries.forEach((entry, i) => {
     if (!isObject(entry) || entry.type !== 'secret') return
-    const count = clues.get(entry.ref) ?? 0
+    const count = clues.get(entry.ref)?.size ?? 0
     if (count < minClues) findings.hint(`entries[${i}]`, 'fewClues', { count, min: minClues })
   })
 
@@ -196,7 +196,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
     if (!isObject(enc)) return
     const path = `encounters[${i}]`
     if (enc.place !== undefined) checkRef(`${path}.place`, enc.place)
-    checkLinks(`${path}.participants`, enc.participants)
+    checkLinks(`${path}.participants`, enc.participants, path)
     checkMentions(`${path}.notes`, enc.notes)
   })
 

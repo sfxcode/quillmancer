@@ -35,6 +35,8 @@ describe('sections', () => {
     expect(bullets(['one', '', undefined, 'two'])).toBe('- one\n- two')
     expect(section('Task', ['- write', undefined, '- check'])).toBe('## Task\n- write\n- check')
     expect(section('Empty', [undefined, ''])).toBe('')
+    expect(section('Blank', ['  ', '\t'])).toBe('')
+    expect(section('Task', ['- write', '   ', '- check'])).toBe('## Task\n- write\n- check')
     expect(section('Deep', 'Text', 3)).toBe('### Deep\nText')
   })
 })

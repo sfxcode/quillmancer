@@ -55,3 +55,10 @@ describe('registry', () => {
     expect(() => registry.register(greet)).toThrow('twice')
   })
 })
+
+describe('invalid dice notation', () => {
+  it('throws instead of rolling a silent 1', () => {
+    const broken: Record<string, NamedChainTable<never>> = { a: { key: 'a', dice: 'two dice', rows: [{ from: 1, to: 1, text: 'x' }] } }
+    expect(() => chainRoller(broken, createRng(1)).rollNamed(broken.a!)).toThrow('"two dice" is not valid dice notation')
+  })
+})

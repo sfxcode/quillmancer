@@ -72,7 +72,11 @@ export function chainRoller<A>(tables: Readonly<Record<string, NamedChainTable<A
     const dice = parseDice(notation, options.dice)
     return dice ? rollDice(dice, rng) : undefined
   }
-  const roll = (dice: string) => nextFixed()?.result ?? rollNotation(dice) ?? 1
+  const roll = (dice: string) => {
+    const result = nextFixed()?.result ?? rollNotation(dice)
+    if (result === undefined) throw new Error(`Chain table: "${dice}" is not valid dice notation.`)
+    return result
+  }
 
   const rollTable = (table: ChainTable<A>, source: string, depth: number) => {
     if (depth > maxDepth) return

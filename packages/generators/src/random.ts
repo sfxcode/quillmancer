@@ -43,7 +43,7 @@ export function chance(p: number, rng: Rng): boolean {
 
 // One element, every element equally likely; undefined for an empty list
 export function pick<T>(list: readonly T[], rng: Rng): T | undefined {
-  return list.length ? list[Math.floor(rng() * list.length)] : undefined
+  return list.length ? list[Math.min(list.length - 1, Math.floor(rng() * list.length))] : undefined
 }
 
 // One element of a list that must not be empty
@@ -87,10 +87,10 @@ export function drawWeightedDistinct<T>(list: readonly WeightedValue<T>[], n: nu
   const rest = [...list]
   const drawn: T[] = []
   while (drawn.length < n && rest.length) {
-    const total = rest.reduce((sum, e) => sum + e.weight, 0)
+    const total = rest.reduce((sum, e) => sum + Math.max(0, e.weight), 0)
     let roll = rng() * total
     const i = rest.findIndex((e) => {
-      roll -= e.weight
+      roll -= Math.max(0, e.weight)
       return roll < 0
     })
     drawn.push(rest.splice(i < 0 ? rest.length - 1 : i, 1)[0]!.value)
