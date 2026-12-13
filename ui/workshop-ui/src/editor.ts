@@ -141,3 +141,6 @@ export function blockOutline(rows: ReturnType<typeof blockRows>): BlockOutline[]
   const item = (row: { key: string, title: string, text: string, tier?: 'minimum' | 'medium' }) => ({ key: row.key, title: row.title || row.key, filled: row.text.trim() !== '', ...(row.tier ? { tier: row.tier } : {}) })
   return rows.groups.map(group => ({ key: group.key, title: group.title, items: group.rows.map(item) }))
 }
+
+// The prompt of an idea and the file name it is saved under, next to the other pure helpers
+export { buildPrompt, promptFileName } from './prompt'
