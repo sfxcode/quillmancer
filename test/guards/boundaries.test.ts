@@ -45,7 +45,7 @@ describe('package boundaries', () => {
   it('finds all five kinds of package', () => {
     expect(new Set(packages.map(p => p.kind))).toEqual(new Set(['packages', 'rulesets', 'ui', 'pocs', 'apps']))
     expect(packages.map(p => p.manifest.name).sort()).toEqual([
-      '@sfxcode/rpg-ai-demo-oracles', '@sfxcode/rpg-ai-demo-srd', '@sfxcode/rpg-ai-foundry', '@sfxcode/rpg-ai-generators', '@sfxcode/rpg-ai-manuscript', '@sfxcode/rpg-ai-prompt-kit',
+      '@sfxcode/rpg-ai-demo-fantasy', '@sfxcode/rpg-ai-demo-oracles', '@sfxcode/rpg-ai-demo-srd', '@sfxcode/rpg-ai-foundry', '@sfxcode/rpg-ai-generators', '@sfxcode/rpg-ai-manuscript', '@sfxcode/rpg-ai-prompt-kit',
       '@sfxcode/rpg-ai-ruleset-oracles', '@sfxcode/rpg-ai-ruleset-srd', '@sfxcode/rpg-ai-shell', '@sfxcode/rpg-ai-story-format', '@sfxcode/rpg-ai-workshop-ui'
     ])
     expect(sources.length).toBeGreaterThan(0)
