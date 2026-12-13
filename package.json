@@ -15,6 +15,7 @@
     "build": "pnpm -r --filter './packages/*' --filter './rulesets/*' --filter './ui/*' run build",
     "check:packages": "node scripts/check-packages.mjs",
     "typecheck": "tsc --noEmit",
+    "typecheck:vue": "pnpm --filter @sfxcode/rpg-ai-workshop-ui run typecheck:vue",
     "lint": "eslint .",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm install --lockfile-only",
