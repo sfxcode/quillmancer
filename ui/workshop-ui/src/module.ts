@@ -31,6 +31,7 @@ const workshopModule: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions
       { name: 'useWorkshop', from: resolve('./runtime/composables/useWorkshop') },
       { name: 'useIdeas', from: resolve('./runtime/composables/useIdeas') },
       { name: 'useIdeaMutations', from: resolve('./runtime/composables/useIdeas') },
+      { name: 'useWorkshopDraft', from: resolve('./runtime/composables/useWorkshopDraft') },
       { name: 'useSnapshots', from: resolve('./runtime/composables/useSnapshots') }
     ])
   }

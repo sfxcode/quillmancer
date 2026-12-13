@@ -18,7 +18,7 @@ export default defineNuxtPlugin(() => { useWorkshop().register(myRuleset) })
 
 `WorkshopRulesetPicker`, `WorkshopIdeaList` (with examples and a `row-meta` slot), `WorkshopIdeaEditor` (settings, blocks
 in groups, a `block-editor` slot for the host's own text editor, `current()` and `replace()` for the host to change the
-draft), `WorkshopPromptPanel` (the prompt, an optional `runner`, a checked `draft` event) and `WorkshopSnapshotPanel`
+draft), `WorkshopPromptPanel` (the prompt, an optional `runner`, a checked `draft` event, keeps a valid story for the draft panel), `WorkshopStoryViewer` (every item of the checked story: list with search, detail with texts, rooms, rumours, conversations and clickable links), `WorkshopDraftPanel` (the checked story: save it with its idea, copy, download; slots `actions` and `empty`, any page of the application) and `WorkshopSnapshotPanel`
 (versions). The pure helpers are in `@sfxcode/rpg-ai-workshop-ui/editor` (`blankIdea`, `buildPrompt`, …).
 
 How a game system joins: [docs/building-a-ruleset.md](docs/building-a-ruleset.md).

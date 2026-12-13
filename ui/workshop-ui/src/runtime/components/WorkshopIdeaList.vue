@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import type { Locale, StoryIdea } from '@sfxcode/rpg-ai-story-format'
+import type { Locale, StoryDraft, StoryIdea } from '@sfxcode/rpg-ai-story-format'
 import { workshopExamples } from '@sfxcode/rpg-ai-story-format'
 import { computed, ref } from 'vue'
 import { workshopText } from '../../locales'
 import type { WorkshopTextKey } from '../../locales'
 import type { IdeaRecord } from '../../storage'
 import { useIdeaMutations, useIdeas } from '../composables/useIdeas'
+import { useWorkshopDraft } from '../composables/useWorkshopDraft'
 import { useWorkshop } from '../composables/useWorkshop'
 
 // The saved ideas, newest change first: open one, create a new one, delete one after a confirmation
 const props = withDefaults(defineProps<{ locale?: Locale }>(), { locale: 'en' })
-// `example` is sent with the chosen example of an installed system; the application makes a new idea from it
-const emit = defineEmits<{ open: [record: IdeaRecord], create: [], example: [example: { id: string, title: string, idea: Partial<StoryIdea> }] }>()
+// `draft` is sent when the story saved with an idea is opened; it is also kept for `WorkshopDraftPanel`, so the
+// application only has to show that panel. `example` is sent with the chosen example of an installed system; the application makes a new idea from it
+const emit = defineEmits<{ open: [record: IdeaRecord], create: [], draft: [record: IdeaRecord], example: [example: { id: string, title: string, idea: Partial<StoryIdea> }] }>()
 const { rulesets } = useWorkshop()
 const examples = computed(() => workshopExamples(rulesets.value, props.locale))
 const { data: records, isLoading } = useIdeas()
@@ -19,6 +21,16 @@ const { remove } = useIdeaMutations()
 const t = (key: WorkshopTextKey, params?: Record<string, string | number>) => workshopText(key, props.locale, params)
 const date = (time: number) => new Intl.DateTimeFormat(props.locale, { dateStyle: 'medium', timeStyle: 'short' }).format(time)
 
+const shared = useWorkshopDraft()
+function savedDraft(record: IdeaRecord) {
+  return record.meta?.draft as StoryDraft | undefined
+}
+function openDraft(record: IdeaRecord) {
+  const draft = savedDraft(record)
+  if (!draft) return
+  shared.value = { draft, hints: 0, ideaId: record.id }
+  emit('draft', record)
+}
 const pending = ref<IdeaRecord>()
 const confirming = computed({
   get: () => !!pending.value,
@@ -76,13 +88,22 @@ function confirmRemove() {
               </span>
             </button>
             <WorkshopCompleteness
-              class="hidden w-28 shrink-0 sm:block"
+              class="hidden w-52 shrink-0 sm:block"
               :idea="record.idea"
               :rulesets="rulesets"
               :locale="locale"
             />
             <!-- Host data of the row, e.g. a status badge -->
             <slot name="row-meta" :record="record" />
+            <UButton
+              v-if="savedDraft(record)"
+              icon="i-lucide-scroll-text"
+              variant="soft"
+              size="sm"
+              :label="t('list.draft')"
+              :aria-label="t('list.draftOpen')"
+              @click="openDraft(record)"
+            />
             <div class="flex shrink-0 gap-1">
               <UButton
                 icon="i-lucide-pencil"
