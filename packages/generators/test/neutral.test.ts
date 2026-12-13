@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkConformance, checkEncounterRules, checkGenerators, checkRulesetData, createRegistry, createRng, innGenerator, NEUTRAL_NAMES, NEUTRAL, NEUTRAL_DATA, personNameGenerator, PLACE_GENERATORS, runGenerator, settlementGenerator, shopGenerator } from '../src'
+import { checkConformance, checkEncounterRules, checkGenerators, checkRulesetData, createRegistry, createRng, innGenerator, NEUTRAL_NAMES, NEUTRAL, NEUTRAL_DATA, personNameGenerator, PLACE_GENERATORS, runGenerator, settlementGenerator, shopGenerator, validateRuleset } from '../src'
 import type { NameRules, Ruleset } from '../src'
 
 const SAMPLES = {
@@ -92,5 +92,15 @@ describe('conformance options and reports', () => {
   it('runs the encounter check with the tolerance and seeds it is given', () => {
     const inputs = [{ level: 3, danger: 'moderate' as const, partySize: 4 }]
     expect(checkEncounterRules(NEUTRAL, inputs, { tolerance: 0.5, seeds: [1, 2, 3, 4, 5, 6] })).toEqual([])
+  })
+})
+
+describe('validateRuleset', () => {
+  it('gives a verdict with the findings of every check', () => {
+    expect(validateRuleset(NEUTRAL, GENERATORS, SAMPLES)).toEqual({ ok: true, findings: [] })
+    const thin = { id: 'thin', needs: ['dragons'], generate: () => 1 }
+    const report = validateRuleset({ id: 'x', version: '1', provides: {} }, [thin], { thin: [{}] })
+    expect(report.ok).toBe(false)
+    expect(report.findings.map(f => f.code)).toEqual(['missingCapability'])
   })
 })

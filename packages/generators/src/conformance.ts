@@ -206,3 +206,15 @@ export function checkNpcRules(ruleset: Ruleset, inputs: readonly NpcInput[], opt
 export function checkConformance(ruleset: Ruleset, generators: ReadonlyArray<Generator<any, any>>, samples: Readonly<Record<string, readonly unknown[]>>, options: ConformanceOptions = {}): ConformanceFinding[] {
   return [...checkRulesetData(ruleset, options), ...checkGenerators(ruleset, generators, samples, options), ...checkEncounterRules(ruleset, (samples['encounter.roll'] ?? []) as EncounterInput[], options), ...checkNpcRules(ruleset, (samples['npc.roll'] ?? []) as NpcInput[], options)]
 }
+
+export interface RulesetReport {
+  // True when there is no finding
+  ok: boolean
+  findings: ConformanceFinding[]
+}
+
+// Every check in one call, with a verdict: what a ruleset's test (or a host that loads a ruleset) asks for
+export function validateRuleset(ruleset: Ruleset, generators: ReadonlyArray<Generator<any, any>>, samples: Readonly<Record<string, readonly unknown[]>>, options: ConformanceOptions = {}): RulesetReport {
+  const findings = checkConformance(ruleset, generators, samples, options)
+  return { ok: findings.length === 0, findings }
+}

@@ -3,7 +3,7 @@
 // a lead creature by weight, its count, followers for what is left of a budget, an optional hook. Rerolls change one
 // part and keep the rest. Results are plain data.
 import { defineGenerator } from './generator.ts'
-import { drawToBudget } from './composition.ts'
+import { drawToBudget, pickHook } from './composition.ts'
 import type { Rng } from './random.ts'
 import { weightedBy } from './random.ts'
 
@@ -169,9 +169,7 @@ class Context<C> {
 
   // One draw even without hooks: a ruleset without hooks keeps the stream of the others
   hook(): string | undefined {
-    const u = this.rng()
-    const hooks = this.rules.hooks ?? []
-    return hooks.length ? hooks[Math.min(hooks.length - 1, Math.floor(u * hooks.length))] : undefined
+    return pickHook(this.rules.hooks, this.rng)
   }
 
   build(id: string, picks: readonly Chosen<C>[], hook: string | undefined, extra: string[] = []): Encounter {
@@ -225,7 +223,11 @@ export function rerollEncounterPart<C>(encounter: Encounter, part: EncounterPart
   const options2 = x.affordable(all, room).filter(c => !taken.has(x.idOf(c)))
   if (!options2.length) return encounter
   const c = weightedBy(options2, x.weightOf, rng)
-  return x.build(encounter.id, [{ c, n: x.countFor(c, room) }, ...rest], encounter.hook)
+  // The followers were chosen for the old lead: they stay when the new lead takes them too, else they are drawn again
+  const allowed = new Set(x.followersOf(c, all).map(x.idOf))
+  if (rest.every(p => allowed.has(x.idOf(p.c)))) return x.build(encounter.id, [{ c, n: x.countFor(c, room) }, ...rest], encounter.hook)
+  const lead2: Chosen<C> = { c, n: x.countFor(c, x.budget) }
+  return x.build(encounter.id, [lead2, ...x.follow(lead2, x.followersOf(c, all), new Set([x.idOf(c)]))], encounter.hook)
 }
 
 // The generator over a ruleset that provides `encounter.rules`

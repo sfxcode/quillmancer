@@ -2,7 +2,7 @@
 // contradict each other, a want, sometimes a secret, an opaque reference to a stat block and a hook. The pipeline and
 // the order of its draws are fixed (part of the seed contract); what the roles, traits and wants are comes from the
 // ruleset. Entries carry an id and the text a person reads, so the ruleset may word them per language.
-import { retryWhile } from './composition.ts'
+import { pickHook, retryWhile } from './composition.ts'
 import { defineGenerator } from './generator.ts'
 import type { Gender, NameRules, PersonName, SocialRank } from './names.ts'
 import { personName } from './names.ts'
@@ -187,9 +187,7 @@ class Context {
 
   // One draw also without hooks: a ruleset without hooks keeps the stream of the others
   hook(): string | undefined {
-    const u = this.rng()
-    const hooks = this.rules.hooks ?? []
-    return hooks.length ? hooks[Math.min(hooks.length - 1, Math.floor(u * hooks.length))] : undefined
+    return pickHook(this.rules.hooks, this.rng)
   }
 
   traitCount(): number {
@@ -247,8 +245,18 @@ export function rerollNpcPart(npc: Npc, part: NpcPart, input: NpcInput, rules: N
     const others = x.roleList().filter(e => e.id !== current.id)
     if (!others.length) return npc
     const role = weightedBy(others, weightOf, rng)
+    // The person stays the same where the new role allows it: traits and a secret stay when the role offers them too,
+    // else they are drawn again from what the new role offers (a ruleset may tie them to the role)
     next.role = ref(role)
+    const offered = (list: readonly NpcEntry[]) => new Set(list.map(e => e.id))
+    const traitPool = offered(rules.traits(role, input))
+    if (!npc.traits.every(t => traitPool.has(t.id))) next.traits = x.traits(role, Math.max(1, npc.traits.length)).map(ref)
     next.want = ref(x.want(role))
+    if (npc.secret && !offered(rules.secrets?.(role, input) ?? []).has(npc.secret.id)) {
+      const secret = x.secretFor(role)
+      if (secret) next.secret = ref(secret)
+      else delete next.secret
+    }
     const statBlock = rules.statBlock?.(role, input, rng)
     if (statBlock === undefined) delete next.statBlock
     else next.statBlock = statBlock

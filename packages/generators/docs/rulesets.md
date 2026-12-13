@@ -132,6 +132,8 @@ expect(findings).toEqual([])
 
 Generators without samples are skipped, so pass samples for everything you register.
 
+`validateRuleset(ruleset, generators, samples)` runs all of them and returns `{ ok, findings }`.
+
 **Options.** Every check takes an options object as its last argument (`checkConformance` passes it on):
 `seeds` (default `1`, `2`, `'conformance'`), `tolerance` (how far an encounter may go over its budget, default 0.15) and
 `nameSeeds` (how many seeds look for name styles, default 32, so a ruleset with several styles has each one checked).

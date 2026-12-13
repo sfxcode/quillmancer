@@ -91,6 +91,13 @@ export function drawToBudget<D>(sources: readonly BudgetSource<D>[], options: Bu
   return taken
 }
 
+// One of the hooks, or undefined for none. One draw even without hooks, so a ruleset without hooks keeps the stream of
+// the others.
+export function pickHook(hooks: readonly string[] | undefined, rng: Rng): string | undefined {
+  const u = rng()
+  return hooks?.length ? hooks[Math.min(hooks.length - 1, Math.floor(u * hooks.length))] : undefined
+}
+
 // A value tried again while it is taken (a name already used at the place), at most `attempts` times
 export function retryWhile<T>(value: T, taken: (value: T) => boolean, again: (value: T) => T, attempts: number): T {
   let current = value
