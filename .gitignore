@@ -28,9 +28,10 @@ brain/
 .work
 .docs-run
 
-# local tool files: MCP server config (holds absolute paths) and the code graph index
+# local tool files: Claude Code folder, MCP server config (holds absolute paths) and the code graph index
 /.mcp.json
 /mcp.json
+.claude/
 .codegraph/
 
 # generated documentation inputs (copied from the packages and built at docs time)
