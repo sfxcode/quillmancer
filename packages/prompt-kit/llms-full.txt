@@ -1,0 +1,227 @@
+# @sfxcode/rpg-ai-prompt-kit: full reference
+
+The README and the docs of the package in one file, for pasting into a chat.
+
+---
+
+# @sfxcode/rpg-ai-prompt-kit
+
+Small, system-neutral building blocks for tools that work with chat AIs: assemble a prompt from optional parts,
+take the AI's answer back into a text or editor field, and ask the AI to correct or continue an answer.
+
+It suits the "copy the prompt, paste the answer" workflow: the user talks to any chat AI they like, and the
+application only builds prompts and reads answers – no API keys, no model calls.
+
+> **Status:** version `0.5.0`, part of the core packages of `sfxcode/rpg-ai`. ES module with bundled type declarations.
+> Licence: MIT (see `LICENSE`).
+
+## What it does
+
+| Area | Functions |
+|---|---|
+| Build a prompt | `section`, `bullets`, `joinBlocks` – empty parts drop out by themselves |
+| Text helpers | `slugify` (file names), `shortenAtWord` (one context line), `promptSize` (characters, words) |
+| Take an answer back | `cleanAnswer`, `markdownToHtml`, `markdownToText`, `htmlWithAnswer`, `textWithAnswer` |
+| Correct an answer | `correctionPrompt` – errors with JSON paths, unknown names with candidates, or "continue" |
+| Texts | `CORRECTION_TEXTS` in English and German, or your own `CorrectionTexts` |
+
+## Quick start
+
+```ts
+import { bullets, joinBlocks, promptSize, section } from '@sfxcode/rpg-ai-prompt-kit'
+
+const prompt = joinBlocks([
+  section('Task', 'Write a short village description.'),
+  section('Wishes', [bullets(['gloomy', wish, 'a mill'])]),   // an empty `wish` drops out
+  extraContext                                                  // '' or undefined drops out too
+])
+promptSize(prompt) // { characters, words } – show it before the user copies a long prompt
+```
+
+The user pastes the AI's answer back:
+
+```ts
+import { cleanAnswer, htmlWithAnswer, markdownToHtml } from '@sfxcode/rpg-ai-prompt-kit'
+
+const html = markdownToHtml(cleanAnswer(pasted))   // "**Mara** keeps the mill." → <p><strong>Mara</strong> keeps the mill.</p>
+field.value = htmlWithAnswer(field.value, html, 'append')
+```
+
+When a JSON answer has errors (found by your checker, e.g. `@sfxcode/rpg-ai-story-format`):
+
+```ts
+import { correctionPrompt } from '@sfxcode/rpg-ai-prompt-kit'
+
+correctionPrompt({
+  errors: [{ path: 'entries[0].links[0].target', text: 'place:mill does not exist' }],
+  names: [{ path: 'encounters[0].creatures[0]', input: 'Giant Ratt', label: 'creature', candidates: ['Giant Rat'] }]
+})
+```
+
+```
+Your JSON answer for the campaign import has errors. Correct only these places and then output the complete JSON
+again – only the JSON, without explanation.
+
+- `entries[0].links[0].target`: place:mill does not exist
+
+These names do not exist in the catalogue. Use exactly one of the names given or leave the place out:
+- `encounters[0].creatures[0]`: "Giant Ratt" (creature) – possible: Giant Rat
+```
+
+`correctionPrompt({ truncated: true, errors: [] })` asks the AI to continue where it stopped instead.
+
+## Documentation
+
+- [docs/architecture.md](docs/architecture.md) – the modules and the rules they follow.
+- [docs/recipes.md](docs/recipes.md) – complete flows: a field prompt, a JSON import with a correction loop.
+- [../../rulesets/srd/docs/walkthrough.md](../../rulesets/srd/docs/walkthrough.md) – prompt, answer and correction loop with all four packages.
+
+## For language models
+[`llms.txt`](llms.txt) is the index; [`llms-full.txt`](llms-full.txt) holds this README and all docs in one file to paste
+into a chat. It is generated: `pnpm exec jiti packages/prompt-kit/scripts/llms.ts` (a test fails when it is stale).
+
+## Design rules
+
+- System-neutral and own design: no game-system rules, names or data.
+- No imports from outside the package and no dependencies; a boundary test in the host enforces this.
+- Code, comments, tests and docs in English; German only in `src/locales/de.ts`.
+- Answers are treated as text: AI-written HTML is never passed into an editor, links are reduced to their text.
+
+## Development
+
+Tests live in `test/` and run with Vitest (`pnpm vitest run packages/prompt-kit`).
+
+---
+
+# Architecture
+
+Four small modules, all pure functions of strings. Nothing here knows a game system, a model or an API: the
+application decides what to ask, and the user carries prompts and answers between the application and the AI.
+
+## Building prompts (`sections.ts`, `text.ts`)
+
+A prompt builder usually has many optional parts (wishes the user may leave empty, context that may be missing).
+Instead of `if` around every part, the helpers drop empty parts themselves:
+
+| Function | Behaviour |
+|---|---|
+| `joinBlocks(parts)` | the parts that have text, separated by one blank line |
+| `bullets(items)` | a Markdown list; empty items drop out; empty when nothing is left |
+| `section(heading, body, level = 2)` | `## heading` and its body (a list of parts is joined by line breaks); empty when the body is empty |
+| `shortenAtWord(text, max, minRatio = 0.6)` | one context line: whitespace collapsed, cut at the last space before `max` (not before `minRatio × max`), ` …` when cut |
+| `slugify(text, { replacements, fallback })` | lower case, the caller's transliterations, accents dropped, other characters as dashes; `fallback` (`prompt`) when nothing is left |
+| `promptSize(prompt)` | `{ characters, words }` to show before the user copies a long prompt |
+
+Language-specific behaviour comes from the caller: `slugify` takes `replacements` (e.g. a language's own letters
+spelled out) applied after lower-casing and before accents are dropped.
+
+## Taking an answer back (`answer.ts`)
+
+Chat AIs answer in light Markdown; editor fields take HTML, plain-text fields take text.
+
+1. `cleanAnswer(answer)` – normalises line endings, removes a surrounding code fence, turns an HTML answer into
+   plain text (with entities decoded) and trims outer blank lines. AI-written HTML never reaches the editor.
+2. `markdownToHtml(markdown)` – paragraphs, single line breaks as `<br>`, headings as `<h3>`, bullet and numbered
+   lists, quotes, bold and italics. Inline code becomes plain text, links become their text (no links from an AI
+   into the application). Everything else is escaped.
+3. `markdownToText(markdown)` – the same answer for a plain-text field: marks and heading signs removed, list
+   markers kept as `- `, paragraphs kept.
+4. `htmlWithAnswer(existing, html, mode)` / `textWithAnswer(existing, text, mode)` – `replace` the field or
+   `append` the answer (after a blank line for text).
+
+## Correcting an answer (`correction.ts`, `locales/`)
+
+`correctionPrompt(input, locale = 'en')` turns a checker's results into the next prompt:
+
+```ts
+interface CorrectionInput {
+  truncated?: boolean                          // the answer was cut off: ask to continue, nothing else
+  errors: { path: string, text: string }[]     // JSON path and the worded problem
+  names?: { path: string, input: string, label: string, candidates: string[] }[]
+}
+```
+
+- A cut-off answer gets only the request to continue exactly where it ended, without repeating anything.
+- Otherwise: the intro, one line per error (`` `path`: text ``), and a block of unknown names with the catalogue
+  candidates to choose from. The AI is asked to output the complete JSON again, only the JSON.
+- Empty input gives an empty string.
+
+Texts come from `CORRECTION_TEXTS.en` / `.de`, or the caller passes its own `CorrectionTexts` object (`truncated`,
+`intro`, `names`, `possible`, `quote`). The checker supplies the error texts in the same language.
+
+## Why this split
+
+The package holds what every AI feature of a roleplaying tool repeats; the prompts themselves (what to ask for a
+village, a campaign, a character) stay in the application, because they carry its game system.
+
+---
+
+# Recipes
+
+## A prompt for one field
+
+The user wants a description for a place; the application builds the prompt, the user asks any chat AI and pastes
+the answer back.
+
+```ts
+import { bullets, cleanAnswer, htmlWithAnswer, joinBlocks, markdownToHtml, section, shortenAtWord } from '@sfxcode/rpg-ai-prompt-kit'
+
+function placePrompt(place: { name: string, notes?: string }, wishes: string[]): string {
+  return joinBlocks([
+    section('Task', `Describe the place "${place.name}" in two short paragraphs for the game master.`),
+    section('What we know', place.notes ? shortenAtWord(place.notes, 300) : ''),
+    section('Wishes', [bullets(wishes)]),
+    'Answer in plain text or light Markdown, without a heading.'
+  ])
+}
+
+function takeAnswer(existingHtml: string, pasted: string, mode: 'replace' | 'append'): string {
+  return htmlWithAnswer(existingHtml, markdownToHtml(cleanAnswer(pasted)), mode)
+}
+```
+
+## A JSON import with a correction loop
+
+Together with `@sfxcode/rpg-ai-story-format`: read, check, and send the AI exactly what to fix.
+
+```ts
+import { checkDraft, createMatcher, findingText, joinContinuation, readDraft } from '@sfxcode/rpg-ai-story-format'
+import { correctionPrompt } from '@sfxcode/rpg-ai-prompt-kit'
+
+function review(answer: string, creatureNames: string[]) {
+  const read = readDraft(answer)
+  if (read.truncated) return { next: correctionPrompt({ truncated: true, errors: [] }) }
+  if (!read.data) return { next: correctionPrompt({ errors: read.findings.map(f => ({ path: f.path, text: findingText(f) })) }) }
+
+  const { draft, findings } = checkDraft(read.data, { externalPrefixes: ['creature'] })
+  const errors = [...read.findings, ...findings].filter(f => f.level === 'error')
+    .map(f => ({ path: f.path, text: findingText(f) }))
+
+  const matcher = createMatcher(creatureNames)
+  const names = (draft?.encounters ?? []).flatMap((enc, i) => (enc.participants ?? []).flatMap((p: { target?: string }, j: number) => {
+    const name = p.target?.startsWith('creature:') ? p.target.slice('creature:'.length) : undefined
+    const result = name ? matcher.match(name) : undefined
+    return result && result.kind === 'none'
+      ? [{ path: `encounters[${i}].participants[${j}].target`, input: name!, label: 'creature', candidates: result.candidates.map(c => c.name) }]
+      : []
+  }))
+
+  if (errors.length || names.length) return { next: correctionPrompt({ errors, names }) }
+  return { draft }
+}
+
+// The AI stopped early and the user pasted the continuation separately:
+const whole = joinContinuation(firstAnswer, continuation)
+```
+
+The user copies `next` into the same chat; the AI answers with the corrected JSON, and the loop runs again until
+`draft` comes back.
+
+## German texts
+
+```ts
+correctionPrompt(input, 'de')          // the package's German texts
+correctionPrompt(input, myTexts)       // your own CorrectionTexts for another language
+```
+
+Word the error texts in the same language (`findingText(f, 'de')` in `@sfxcode/rpg-ai-story-format`).

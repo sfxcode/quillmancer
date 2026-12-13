@@ -1,0 +1,677 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A short adventure for characters of level 2 to 3, played in two sessions. The watermill of the marsh village of Reedmere has stopped turning, and without flour the village is going hungry. The miller, Oswin Thatch, says the wheel is broken. That is a lie. Oswin leads the Children of the Still Water, a small cult that worships Mother Mire, a green hag of the Blackfen. The cult has shut the sluice and turned the millrace into the flooded cellar, where it fills a ritual pool. Through that pool Mother Mire can see and whisper into Reedmere. At the next new moon the cult plans to drown Pip, the missing miller's apprentice, in the pool. That would give the hag a lasting foothold in the village. The heroes find out why the mill is silent, find Pip, break the cult in the cellar and get the wheel turning again. They may also go after the hag in her fen pool.",
+    "playerDescription": "Reedmere is a village of reed roofs and plank walkways at the edge of the Blackfen. For three generations its watermill has ground grain for the whole marsh. Two weeks ago the wheel stopped. The miller says it is broken, the bread is running out, and the miller's apprentice has not been seen for days. The village elder is looking for capable people to find out what is wrong and get the mill going again."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "investigation", "dungeon"],
+      "description": "Two-session adventure for level 2 to 3. Session 1: arriving in @[place:reedmere], investigating the @[place:mill] and talking to the villagers. Session 2: going down into the @[place:mill-cellar], rescuing @[npc:pip-rushford] and confronting @[npc:oswin-thatch]. There is an optional ending at @[place:mires-pool].",
+      "links": [
+        { "target": "place:reedmere", "role": "seat" },
+        { "target": "quest:restart-the-mill", "role": "hook" },
+        { "target": "quest:find-pip", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "place:reedmere",
+      "type": "place",
+      "name": "Reedmere",
+      "fields": { "size": "village" },
+      "tags": ["marsh", "village"],
+      "description": "About 150 people live in Reedmere, on low mounds joined by plank walkways and causeways. They live from eels, reed cutting and a little barley grown on the drier ground. The watermill on the millstream is the only one for a day's travel, so its silence is a real crisis. Flour is rationed, and tempers are short. @[npc:elder-bran-cobb] leads the village.",
+      "playerInfo": "A damp but friendly village of reed-thatched houses on stilts and mounds. Everyone is talking about the mill, and everyone is worried about bread.",
+      "links": [
+        { "target": "npc:elder-bran-cobb", "role": "leader" },
+        { "target": "place:blackfen", "role": "borders" }
+      ],
+      "rumors": [
+        {
+          "text": "Oswin has not let anyone into the mill since the wheel stopped. Not even to help him fix it.",
+          "truth": "half",
+          "source": "secret:miller-leads-cult",
+          "carrier": "npc:marta-hale"
+        },
+        {
+          "text": "The millstream isn't low at all. The water just goes somewhere else before it reaches the wheel.",
+          "truth": "true",
+          "source": "secret:diverted-race",
+          "carrier": "npc:hob-fenwick"
+        },
+        {
+          "text": "Out in the Blackfen there's a pool where an old woman talks to the fish. Leave her a loaf and she'll leave your nets full.",
+          "truth": "half",
+          "source": "secret:mother-mire",
+          "carrier": "npc:hob-fenwick"
+        },
+        {
+          "text": "On still nights you can hear someone crying under the mill. Young Pip, maybe, or his ghost.",
+          "truth": "true",
+          "source": "secret:pip-alive",
+          "carrier": "npc:marta-hale"
+        },
+        {
+          "text": "Pip ran off to the city. He always said he hated flour dust.",
+          "truth": "false",
+          "source": "npc:pip-rushford",
+          "carrier": "npc:oswin-thatch"
+        },
+        {
+          "text": "The wheel shaft is cracked and new oak has to come from upriver. It could be months.",
+          "truth": "false",
+          "source": "place:mill",
+          "carrier": "npc:oswin-thatch"
+        }
+      ]
+    },
+    {
+      "ref": "place:wet-heron",
+      "type": "place",
+      "name": "The Wet Heron",
+      "parent": "place:reedmere",
+      "tags": ["tavern", "inn"],
+      "description": "Reedmere's only tavern: smoky, low-ceilinged, smelling of eel stew and peat fire. It has three rooms to rent. The beer is thin because there is no grain for brewing. @[npc:marta-hale] runs it, and she hears everything.",
+      "playerInfo": "A cosy tavern with eel stew, thin beer and plenty of gossip.",
+      "links": [
+        { "target": "npc:marta-hale", "role": "host" }
+      ]
+    },
+    {
+      "ref": "place:mill",
+      "type": "place",
+      "name": "Reedmere Mill",
+      "parent": "place:reedmere",
+      "tags": ["mill", "investigation"],
+      "description": "A three-storey timber mill on a stone base, with an undershot wheel on the millstream. The wheel has not been damaged. The cult has lowered the sluice gate upstream and opened an old flood channel that drains the race into the cellar. Anyone who looks closely sees that the wheel channel is nearly dry while the stream above runs full. Rats driven up from the flooded cellar infest the lower floor.",
+      "playerInfo": "The great wheel stands still and dripping. The mill door is locked, and the miller is reluctant to let anyone in.",
+      "links": [
+        { "target": "npc:oswin-thatch", "role": "owner" },
+        { "target": "secret:diverted-race", "role": "clue" }
+      ],
+      "rooms": [
+        {
+          "key": "m1",
+          "name": "Millrace and Wheel",
+          "readAloud": "The huge wheel hangs motionless over a channel of black mud and a trickle of water. A few steps upstream, the millstream runs full and fast, then turns aside through a gap in the bank you would not have noticed at first.",
+          "notes": "DC 12 Wisdom (Perception) or Intelligence (Investigation): the wheel and shaft are intact. The water is being diverted through a reed-hidden flood channel that runs under the mill's stone base. The sluice gate is chained shut, and the padlock is new."
+        },
+        {
+          "key": "m2",
+          "name": "Grinding Floor",
+          "readAloud": "Flour dust lies thick on the millstones, criss-crossed by small tracks. Something squeals in the dark behind the grain sacks, then dozens of somethings.",
+          "notes": "Encounter @[enc:mill-rats]. Behind the sacks is a trapdoor to the cellar, bolted from below. Scratched into the floor near it is a wavy-line sigil, the sign of @[faction:children-of-the-still-water]."
+        },
+        {
+          "key": "m3",
+          "name": "Miller's Loft",
+          "readAloud": "A narrow room under the eaves: a bed, a chest, a shelf of ledgers. It smells of pond water, which is odd for a room this high up.",
+          "notes": "In the chest under spare clothes is @[item:reed-idol]. In the ledgers, grain deliveries stop two weeks ago, but candle and rope purchases go up. Pip's cot is in the corner. Under the mattress is @[item:pips-diary]."
+        }
+      ]
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "The Flooded Cellar",
+      "parent": "place:mill",
+      "tags": ["dungeon", "cult", "water"],
+      "description": "The old grain cellar and the stone vaults below it. They date from an older mill that stood on this spot. The diverted race pours in through a broken culvert and fills a round ritual pool in the lowest vault. The cult meets here. Water stands knee-deep in most rooms, which counts as difficult terrain.",
+      "playerInfo": "Cold, wet stone vaults under the mill, loud with rushing water.",
+      "links": [
+        { "target": "faction:children-of-the-still-water", "role": "seat" },
+        { "target": "secret:pip-alive", "role": "clue" }
+      ],
+      "rooms": [
+        {
+          "key": "c1",
+          "name": "Stair Landing",
+          "readAloud": "Wooden steps drop into darkness and black water. Candles in clay dishes float on the surface and drift slowly toward an archway.",
+          "notes": "The floating candles show the current and lead toward the pool. A cultist keeps watch here. Unless the heroes come in quietly, they have one round before he raises the alarm."
+        },
+        {
+          "key": "c2",
+          "name": "Robing Room",
+          "readAloud": "Wet green robes hang from pegs. There is a table with bread, actual bread, and a barrel of good flour.",
+          "notes": "The cult has been hoarding the last flour. Here the heroes find the cult amulets (@[item:still-water-amulet]) and @[item:sluice-key]. Encounter @[enc:cellar-cultists] if the alarm has been raised."
+        },
+        {
+          "key": "c3",
+          "name": "The Cage",
+          "readAloud": "A grain bin with iron bars has been turned into a cell. A thin boy with flour-white hair clings to the bars, up to his chest in water.",
+          "notes": "@[npc:pip-rushford], weak but alive. The water rises a little every hour. The lock opens with DC 12 thieves' tools, and the bars bend with DC 15 Strength."
+        },
+        {
+          "key": "c4",
+          "name": "The Pool of the Still Water",
+          "readAloud": "The vault opens into a round chamber. In its centre the water lies perfectly still, even though the culvert roars into it. A woman's face looks up from beneath the surface and smiles at you.",
+          "notes": "Final encounter @[enc:pool-ritual]. As long as the pool is fed, @[npc:mother-mire] can watch through it and speak once per round, granting one cultist advantage on an attack. Closing the culvert (with @[item:sluice-key] at the sluice above, or a DC 15 Strength check here to jam it) stills the pool and cuts her off."
+        }
+      ]
+    },
+    {
+      "ref": "place:blackfen",
+      "type": "place",
+      "name": "The Blackfen",
+      "tags": ["marsh", "wilderness"],
+      "description": "A vast marsh of black water, peat islands and reed beds taller than a man. Paths shift with the seasons. Locals like @[npc:hob-fenwick] know the safe ways. Everyone else gets lost or worse.",
+      "playerInfo": "An endless, misty marsh that starts just beyond the village.",
+      "links": [
+        { "target": "table:fen-encounters", "role": "encounters" }
+      ]
+    },
+    {
+      "ref": "place:mires-pool",
+      "type": "place",
+      "name": "Mire's Pool",
+      "parent": "place:blackfen",
+      "tags": ["lair", "optional"],
+      "description": "A ring of dead willows around a deep pool, half a day into the fen. A crooked hut stands on stilts beside it. This is the lair of @[npc:mother-mire]. Offerings of bread and small bones hang from the branches.",
+      "playerInfo": "A circle of dead willows around dark, still water.",
+      "links": [
+        { "target": "npc:mother-mire", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "npc:oswin-thatch",
+      "type": "npc",
+      "name": "Oswin Thatch",
+      "fields": { "statBlock": "creature:Cultist Fanatic" },
+      "tags": ["miller", "villain", "cult-leader"],
+      "description": "The miller, fifty years old, a widower and a broad-shouldered, soft-spoken man. Three years ago his wife and daughter drowned in the fen. Mother Mire found him grieving at the water's edge and promised that the drowned are not gone, only waiting under the still water. Now he believes that each offering brings his family closer. He is not cruel by nature, but he is desperate and has stopped thinking clearly. If confronted with proof, he may break down. If cornered in the cellar, he fights to the death unless someone convinces him that the hag lied (DC 15 Charisma (Persuasion), with advantage if the heroes have @[item:pips-diary] or have seen the face in the pool).",
+      "playerInfo": "The village miller, polite and tired. He says the wheel shaft is cracked.",
+      "links": [
+        { "target": "place:mill", "role": "lives" },
+        { "target": "faction:children-of-the-still-water", "role": "leader" },
+        { "target": "npc:mother-mire", "role": "serves" }
+      ],
+      "conversations": [
+        {
+          "title": "The Miller at His Door",
+          "session": 1,
+          "place": "place:mill",
+          "occasion": "The heroes come to the mill to look at the wheel.",
+          "goal": "Oswin wants to keep them out of the mill and send them away for oak timber from upriver.",
+          "opening": "\"Ah. The elder sent you, didn't he? Kind of him, but there's nothing to be done. The shaft's split clean through. I need seasoned oak, and none grows in this swamp.\"",
+          "topics": [
+            {
+              "topic": "The broken wheel",
+              "answer": "He says the shaft cracked in a frost, and repairs need oak from the sawmill at Hollin, three days upriver.",
+              "withholds": "The wheel is intact. He chained the sluice himself."
+            },
+            {
+              "topic": "Pip, the apprentice",
+              "answer": "\"Ran off. Said he was sick of flour dust and wanted to see the city. Boys do that.\"",
+              "withholds": "Pip is locked in the cellar, waiting to be drowned at the new moon."
+            },
+            {
+              "topic": "Going inside",
+              "answer": "He refuses: rotten floorboards, rats, he doesn't want anyone hurt. If pushed hard, he lets them see the grinding floor only.",
+              "withholds": "The trapdoor to the cellar and the idol in his loft."
+            },
+            {
+              "topic": "His family",
+              "answer": "His face goes blank. \"They're with the water now. Excuse me.\"",
+              "withholds": "He believes the hag will give them back."
+            }
+          ],
+          "ending": "He shuts the door politely but firmly. That night he warns the cult, which moves the @[clock:new-moon-ritual] forward one segment.",
+          "playerText": "The miller says the shaft is broken and suggests fetching oak from Hollin, three days upriver. He would rather not have visitors in the mill."
+        }
+      ]
+    },
+    {
+      "ref": "npc:marta-hale",
+      "type": "npc",
+      "name": "Marta Hale",
+      "fields": { "statBlock": "creature:Commoner" },
+      "tags": ["innkeeper", "informant"],
+      "description": "Owner of @[place:wet-heron], loud, red-cheeked and nosy. She was a friend of Oswin's late wife and is worried about him. Her back room is close to the mill, and twice she has heard crying from under the ground at night.",
+      "playerInfo": "The friendly, talkative innkeeper of the Wet Heron.",
+      "links": [
+        { "target": "place:wet-heron", "role": "host" },
+        { "target": "secret:pip-alive", "role": "clue" }
+      ],
+      "conversations": [
+        {
+          "title": "Gossip over Eel Stew",
+          "session": 1,
+          "place": "place:wet-heron",
+          "occasion": "The heroes take a room or a meal at the Wet Heron.",
+          "goal": "Marta wants someone to look in on Oswin, and she wants to know whether what she heard at night was real.",
+          "opening": "\"Strangers! Sit, sit. You'll be here about the mill, then. Everyone's here about the mill, or rather nobody is, because there's no bread to come for.\"",
+          "topics": [
+            {
+              "topic": "Oswin",
+              "answer": "He has been odd since his wife and girl drowned three years ago. Lately he's out at night, and he lets no one into the mill.",
+              "withholds": "Nothing. She just doesn't know more."
+            },
+            {
+              "topic": "Pip",
+              "answer": "\"That boy would never run off. He's sweet on the fisher's girl, and he was saving for a ring.\"",
+              "withholds": "Nothing."
+            },
+            {
+              "topic": "Strange things",
+              "answer": "She lowers her voice: twice she has heard crying under the ground by the mill, late at night. And people walking the plank paths with candles, toward the mill.",
+              "withholds": "She thinks she saw @[npc:ada-wennick] among them but won't say so without a reason. She is afraid of getting a neighbour into trouble."
+            }
+          ],
+          "ending": "She asks them to promise to look in on Oswin \"gently, he's had enough grief\".",
+          "playerText": "Marta believes Pip would never have run away. She has heard crying under the ground near the mill and seen candlelit figures at night."
+        }
+      ]
+    },
+    {
+      "ref": "npc:elder-bran-cobb",
+      "type": "npc",
+      "name": "Elder Bran Cobb",
+      "fields": { "statBlock": "creature:Commoner" },
+      "tags": ["elder", "quest-giver"],
+      "description": "Reedmere's old headman, cautious and proud. He is ashamed that his village needs outside help. He can pay 50 gp from the village chest, plus free lodging, for getting the mill working. He trusts Oswin and will not believe accusations without proof.",
+      "playerInfo": "The village elder, who has asked for help with the mill.",
+      "links": [
+        { "target": "place:reedmere", "role": "lives" },
+        { "target": "quest:restart-the-mill", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "npc:pip-rushford",
+      "type": "npc",
+      "name": "Pip Rushford",
+      "fields": { "statBlock": "creature:Commoner" },
+      "tags": ["apprentice", "captive"],
+      "description": "The miller's apprentice, sixteen, cheerful and curious. He followed Oswin to a cult meeting, was caught, and has been held in the cellar cage since. He knows the cult's members, the ritual planned for the new moon, and the way the culvert works.",
+      "playerInfo": "The missing miller's apprentice.",
+      "links": [
+        { "target": "place:mill", "role": "works" },
+        { "target": "quest:find-pip", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "npc:sister-ysolde",
+      "type": "npc",
+      "name": "Sister Ysolde",
+      "fields": { "statBlock": "creature:Priest Acolyte" },
+      "tags": ["priest", "ally"],
+      "description": "A wandering priestess of a sun deity. She arrived in Reedmere a week ago to bless the eel harvest and stayed because something felt wrong. She knows fen lore: a green hag is said to have haunted the Blackfen since her grandmother's day, and hags can see through still water. She can identify @[item:reed-idol] and @[item:still-water-amulet] as hag-work, and she will heal the heroes once per day.",
+      "playerInfo": "A travelling priestess who is staying in the village chapel.",
+      "links": [
+        { "target": "place:reedmere", "role": "lives" },
+        { "target": "secret:mother-mire", "role": "clue" },
+        { "target": "secret:miller-leads-cult", "role": "clue" },
+        { "target": "faction:children-of-the-still-water", "role": "enemy" }
+      ],
+      "conversations": [
+        {
+          "title": "The Priestess at the Chapel",
+          "session": 1,
+          "place": "place:reedmere",
+          "occasion": "The heroes visit the small reed chapel or bring her a strange object.",
+          "goal": "Ysolde wants to know what darkness she senses, and she wants allies who will act.",
+          "opening": "\"You have the look of people who ask questions. Good. Nobody here does any more.\"",
+          "topics": [
+            {
+              "topic": "What feels wrong",
+              "answer": "Offerings of bread have disappeared from the chapel, and she has found bread left at the fen's edge instead.",
+              "withholds": "Nothing."
+            },
+            {
+              "topic": "Fen lore",
+              "answer": "The old tales speak of Mother Mire, a hag who trades in the drowned and watches through still water. \"Still water, mark that. Never running water.\"",
+              "withholds": "Nothing."
+            },
+            {
+              "topic": "The idol or amulet",
+              "answer": "\"This is hag-work. Reed and hair and drowned-man's bone. Whoever keeps this has made a bargain.\"",
+              "withholds": "Nothing."
+            }
+          ],
+          "ending": "She offers to come with them into the cellar if they need a healer. She will not fight on the front line.",
+          "playerText": "Sister Ysolde tells the old tale of Mother Mire, the hag of the fen, who watches through still water."
+        }
+      ]
+    },
+    {
+      "ref": "npc:hob-fenwick",
+      "type": "npc",
+      "name": "Hob Fenwick",
+      "fields": { "statBlock": "creature:Commoner" },
+      "tags": ["fisher", "guide"],
+      "description": "A wiry old eel fisher who knows the Blackfen better than anyone. He has noticed that the millstream is running full but the race is dry. He leaves bread for \"the old woman of the pool\" because his father did, and he has never seen her face. His granddaughter is the girl Pip is sweet on, so he wants Pip found.",
+      "playerInfo": "An old eel fisher who knows the fen paths.",
+      "links": [
+        { "target": "place:reedmere", "role": "lives" },
+        { "target": "secret:diverted-race", "role": "clue" },
+        { "target": "place:blackfen", "role": "guide" }
+      ]
+    },
+    {
+      "ref": "npc:ada-wennick",
+      "type": "npc",
+      "name": "Ada Wennick",
+      "fields": { "statBlock": "creature:Cultist" },
+      "tags": ["cultist", "reed-cutter"],
+      "description": "A reed cutter whose son drowned last spring. She is Oswin's most devoted follower and carries the chain key to the sluice. If captured, she can be persuaded to talk (DC 13 Charisma (Persuasion) or Intimidation) and gives the cellar layout and the ritual's timing.",
+      "playerInfo": "A quiet reed cutter with a cough.",
+      "links": [
+        { "target": "faction:children-of-the-still-water", "role": "member" },
+        { "target": "item:sluice-key", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "npc:mother-mire",
+      "type": "npc",
+      "name": "Mother Mire",
+      "fields": { "statBlock": "creature:Green Hag" },
+      "tags": ["hag", "patron", "villain"],
+      "description": "A green hag who has haunted the Blackfen for generations. She feeds on grief and trades false hope to the bereaved. Through the ritual pool she wants a permanent window into Reedmere. Each drowning there binds the village closer to her. She never fights fair. If the pool ritual fails she retreats to @[place:mires-pool] and may hold a grudge for a later adventure. Facing her in her lair is a deadly fight for level 2 heroes and a hard one for level 3.",
+      "playerInfo": "An old woman of the fen whom some fishers leave bread for.",
+      "links": [
+        { "target": "place:mires-pool", "role": "lives" },
+        { "target": "faction:children-of-the-still-water", "role": "patron" }
+      ]
+    },
+    {
+      "ref": "faction:children-of-the-still-water",
+      "type": "faction",
+      "name": "The Children of the Still Water",
+      "tags": ["cult"],
+      "description": "Six villagers, all of whom have lost someone to the fen, led by @[npc:oswin-thatch]. Mother Mire has promised them that the drowned will return once the pool in the cellar has been fed enough. They wear green robes and carry @[item:still-water-amulet] charms. Their sign is three wavy lines. Most are ordinary, grieving people. Without Oswin and the pool, the cult falls apart.",
+      "playerInfo": "Nothing at the start.",
+      "links": [
+        { "target": "npc:mother-mire", "role": "ally" },
+        { "target": "place:mill-cellar", "role": "seat" }
+      ]
+    },
+    {
+      "ref": "quest:restart-the-mill",
+      "type": "quest",
+      "name": "Get the Wheel Turning",
+      "tags": ["main"],
+      "description": "@[npc:elder-bran-cobb] offers 50 gp and free lodging if the mill is grinding again. The heroes have to work out that the wheel is fine, find the diverted race, and open the sluice with @[item:sluice-key] or by breaking the chain (DC 15 Strength).",
+      "playerInfo": "The elder will pay 50 gp if the mill grinds again.",
+      "links": [
+        { "target": "place:mill", "role": "goal" },
+        { "target": "secret:diverted-race", "role": "goal" }
+      ]
+    },
+    {
+      "ref": "quest:find-pip",
+      "type": "quest",
+      "name": "Where Is Pip?",
+      "tags": ["main", "rescue"],
+      "description": "@[npc:hob-fenwick] and @[npc:marta-hale] both refuse to believe Pip ran off. If the heroes ask around, either one will beg them to look for him. Pip is in the cellar cage and has to be freed before the @[clock:new-moon-ritual] fills.",
+      "playerInfo": "The miller's apprentice is missing. Some say he ran away. His friends do not believe it.",
+      "links": [
+        { "target": "npc:pip-rushford", "role": "goal" },
+        { "target": "secret:pip-alive", "role": "goal" }
+      ]
+    },
+    {
+      "ref": "secret:miller-leads-cult",
+      "type": "secret",
+      "name": "The Miller Leads the Cult",
+      "description": "Oswin Thatch stopped the mill himself and leads the Children of the Still Water."
+    },
+    {
+      "ref": "secret:diverted-race",
+      "type": "secret",
+      "name": "The Water Is Diverted",
+      "description": "The wheel is not broken. The sluice gate is chained shut, and the race runs through an old flood channel into the cellar to fill the ritual pool."
+    },
+    {
+      "ref": "secret:mother-mire",
+      "type": "secret",
+      "name": "A Hag Behind the Cult",
+      "description": "The cult serves Mother Mire, a green hag of the Blackfen, who watches and whispers through the still water of the cellar pool."
+    },
+    {
+      "ref": "secret:pip-alive",
+      "type": "secret",
+      "name": "Pip Is Alive Under the Mill",
+      "description": "Pip did not run away. He is held in a cage in the flooded cellar, to be drowned in the pool at the new moon."
+    },
+    {
+      "ref": "item:reed-idol",
+      "type": "item",
+      "name": "Reed Idol",
+      "tags": ["evidence"],
+      "description": "A small figure of a hunched woman, woven from reeds and human hair, with a sliver of bone for a spine. Found in Oswin's chest in the mill loft. It is always damp. Anyone who holds it near still water sees ripples spreading toward them.",
+      "playerInfo": "A damp little figure of a hunched woman, made of reeds and hair.",
+      "links": [
+        { "target": "secret:mother-mire", "role": "clue" },
+        { "target": "secret:miller-leads-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:pips-diary",
+      "type": "item",
+      "name": "Pip's Diary",
+      "tags": ["evidence"],
+      "description": "A cheap, flour-dusted notebook under Pip's mattress. The last entries read: \"Master went out again at midnight with a candle. Followed him to the fen edge. He knelt and talked to the water, and the water talked back. A woman's voice.\" and \"Going to follow him down the trapdoor tonight. If I'm wrong I'll feel a fool.\"",
+      "playerInfo": "Pip's notebook, with entries about the miller's night walks.",
+      "links": [
+        { "target": "secret:miller-leads-cult", "role": "clue" },
+        { "target": "secret:mother-mire", "role": "clue" },
+        { "target": "secret:pip-alive", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:still-water-amulet",
+      "type": "item",
+      "name": "Still-Water Amulet",
+      "tags": ["cult", "evidence"],
+      "description": "A disc of black fen-oak carved with three wavy lines, worn by every cultist. Mundane in itself, but Sister Ysolde recognises the sign. One is found snagged on the sluice chain, and a careful search there finds it (DC 12 Wisdom (Perception)).",
+      "playerInfo": "A wooden disc carved with three wavy lines.",
+      "links": [
+        { "target": "secret:miller-leads-cult", "role": "clue" },
+        { "target": "secret:diverted-race", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:sluice-key",
+      "type": "item",
+      "name": "Sluice Key",
+      "tags": ["key"],
+      "description": "A new iron key for the padlock on the sluice chain. Ada Wennick carries it, and a spare hangs in the robing room of the cellar. Opening the sluice restarts the wheel and stills the ritual pool.",
+      "playerInfo": "A shiny new iron key.",
+      "links": [
+        { "target": "secret:diverted-race", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:mirewater-charm",
+      "type": "item",
+      "name": "Charm of the Running Stream",
+      "fields": { "rarity": "uncommon" },
+      "tags": ["reward", "magic"],
+      "description": "A string of river-polished pebbles that Sister Ysolde blesses in the restarted millrace as thanks. While wearing it, the bearer has advantage on saving throws against being charmed and can breathe water for 1 minute once per long rest.",
+      "playerInfo": "A string of smooth pebbles, blessed in running water."
+    },
+    {
+      "ref": "clock:new-moon-ritual",
+      "type": "clock",
+      "name": "The New Moon",
+      "description": "4 segments. One segment fills each day that passes, each time the cult is warned (for example, after the heroes confront Oswin openly), and each time the heroes return to the village without action. When the clock is full, the cult drowns Pip in the pool and Mother Mire gains her window. After that, every still pool and puddle in Reedmere becomes her eye, and grief-struck villagers start joining the cult.",
+      "links": [
+        { "target": "faction:children-of-the-still-water", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "event:night-procession",
+      "type": "event",
+      "name": "The Candle Procession",
+      "description": "On the first or second night, the heroes (if they are watching or awake) see a few hooded figures with candles crossing the plank walk to the mill. They slip in by the side door. If followed carefully (DC 13 Dexterity (Stealth)), they lead to the trapdoor, and faint crying can be heard from below.",
+      "playerInfo": "Late at night, hooded figures with candles walk to the mill.",
+      "links": [
+        { "target": "secret:pip-alive", "role": "clue" },
+        { "target": "secret:miller-leads-cult", "role": "clue" },
+        { "target": "place:mill", "role": "place" }
+      ]
+    },
+    {
+      "ref": "event:bread-quarrel",
+      "type": "event",
+      "name": "Quarrel at the Bread Line",
+      "description": "On the first morning, villagers waiting for flour rations argue outside the elder's house. Someone shouts that Oswin is hoarding flour. This gives the heroes an easy entry into the village's troubles and a chance to win trust by calming things down.",
+      "links": [
+        { "target": "place:reedmere", "role": "place" },
+        { "target": "npc:elder-bran-cobb", "role": "involved" }
+      ]
+    },
+    {
+      "ref": "table:fen-encounters",
+      "type": "table",
+      "name": "Blackfen Encounters (d6)",
+      "description": "Roll when the heroes travel through the fen.\n\n1. A Giant Frog lurking in the reeds (see @[enc:fen-frogs]).\n2. A Swarm of Insects rising from stagnant water.\n3. A will-o'-the-wisp light that seems to lead toward @[place:mires-pool] but is only marsh gas.\n4. @[npc:hob-fenwick] checking his eel traps, glad of company.\n5. A bundle of bread hung in a willow: an offering to Mother Mire.\n6. A stretch of sucking mud: DC 12 Strength (Athletics) or lose half a day."
+    },
+    {
+      "ref": "note:running-the-mill",
+      "type": "note",
+      "name": "Running the Adventure",
+      "description": "- The mystery is simple. Make it fair: every secret has several clues, so the heroes do not need to find them all.\n- Oswin is tragic rather than evil. Give the players the chance to talk him down at the end.\n- Use the @[clock:new-moon-ritual] to add pressure if the heroes spend too long investigating.\n- Mother Mire is a background threat. Leave her alive unless the group insists on going after her, and then make it clear that she is dangerous.\n- For a level 3 group, add one Cultist to each cellar encounter."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:mill-rats",
+      "name": "Rats on the Grinding Floor",
+      "place": "place:mill",
+      "participants": [
+        { "target": "creature:Swarm of Rats", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "The rats were driven up from the flooded cellar. They scatter if the heroes use fire or loud noise."
+    },
+    {
+      "ref": "enc:fen-frogs",
+      "name": "Frogs in the Reeds",
+      "place": "place:blackfen",
+      "participants": [
+        { "target": "creature:Giant Frog", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "The frogs try to swallow a small hero and drag them into the water. They flee once badly hurt."
+    },
+    {
+      "ref": "enc:cellar-cultists",
+      "name": "The Robing Room",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Cultist", "count": 3 },
+        { "target": "npc:ada-wennick" }
+      ],
+      "difficulty": "medium",
+      "notes": "Knee-deep water counts as difficult terrain. The cultists are grieving villagers, so each one surrenders when reduced to half hit points if offered mercy. Ada fights on until Oswin falls."
+    },
+    {
+      "ref": "enc:pool-ritual",
+      "name": "At the Still Water",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:oswin-thatch" },
+        { "target": "creature:Cultist", "count": 2 },
+        { "target": "creature:Zombie", "count": 2, "name": "Drowned Villagers" }
+      ],
+      "difficulty": "hard",
+      "notes": "The zombies rise from the pool. They are the drowned dead, and Oswin will think one of them is his wife. Once per round, while the culvert still feeds the pool, Mother Mire's face whispers and grants one cultist advantage on an attack. Jamming the culvert (DC 15 Strength, action) or opening the sluice above stills the pool. When that happens the zombies collapse at the end of the round and Oswin's resolve breaks."
+    },
+    {
+      "ref": "enc:mires-pool",
+      "name": "Mother Mire",
+      "place": "place:mires-pool",
+      "participants": [
+        { "target": "npc:mother-mire" }
+      ],
+      "difficulty": "deadly",
+      "notes": "Optional. She uses illusions and invisibility and tries to drown a lone hero. She will bargain rather than die."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Wheel Stands Still",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The heroes are travelling through the marsh country, or the elder has sent word to the nearest town for help. A personal hook: one hero has a relative who used to buy flour from Reedmere.",
+          "links": []
+        },
+        "opening": {
+          "text": "The heroes arrive in Reedmere on a grey morning and walk straight into @[event:bread-quarrel]. @[npc:elder-bran-cobb] calms the crowd, notices the strangers and asks them to look at the mill.",
+          "links": ["event:bread-quarrel", "npc:elder-bran-cobb", "quest:restart-the-mill"]
+        },
+        "scenes": {
+          "text": "- Talk to the elder and accept the job.\n- Meet @[npc:oswin-thatch] at the mill door.\n- Gossip with @[npc:marta-hale] at the Wet Heron and learn about Pip.\n- Examine the millrace and the chained sluice, perhaps guided by @[npc:hob-fenwick].\n- Visit @[npc:sister-ysolde] at the chapel.\n- Sneak into or force entry to the mill: rats, the trapdoor, the loft with the idol and the diary.\n- At night: @[event:night-procession].",
+          "links": ["npc:oswin-thatch", "npc:marta-hale", "npc:hob-fenwick", "npc:sister-ysolde", "event:night-procession", "place:mill"]
+        },
+        "secrets": {
+          "text": "Reveal these as the heroes earn them: the water is diverted, Pip did not run away, Oswin is hiding something in the mill, and the old fen tale of Mother Mire.",
+          "links": ["secret:diverted-race", "secret:pip-alive", "secret:miller-leads-cult", "secret:mother-mire"]
+        },
+        "places": {
+          "text": "Reedmere, the Wet Heron, the mill and the edge of the Blackfen.",
+          "links": ["place:reedmere", "place:wet-heron", "place:mill", "place:blackfen"]
+        },
+        "npcs": {
+          "text": "Elder Bran, Oswin, Marta, Hob, Sister Ysolde and, if seen in the procession, Ada.",
+          "links": ["npc:elder-bran-cobb", "npc:oswin-thatch", "npc:marta-hale", "npc:hob-fenwick", "npc:sister-ysolde", "npc:ada-wennick"]
+        },
+        "encounters": {
+          "text": "Rats on the grinding floor. Frogs if the heroes go into the fen.",
+          "links": ["enc:mill-rats", "enc:fen-frogs"]
+        },
+        "rewards": {
+          "text": "Clues: @[item:reed-idol], @[item:pips-diary] and @[item:still-water-amulet]. The trust of Marta and Hob.",
+          "links": ["item:reed-idol", "item:pips-diary", "item:still-water-amulet"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Under the Still Water",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The heroes know or suspect that the cult is under the mill. Check how full @[clock:new-moon-ritual] is.",
+          "links": ["clock:new-moon-ritual"]
+        },
+        "opening": {
+          "text": "The heroes open the trapdoor and go down the stairs into black water and floating candles.",
+          "links": ["place:mill-cellar"]
+        },
+        "scenes": {
+          "text": "- Deal with the lookout on the stair landing.\n- Fight or talk down the cultists in the robing room, and find the hoarded flour and the sluice key.\n- Free @[npc:pip-rushford] from the cage.\n- Confront Oswin at the pool while Mother Mire's face watches from below.\n- Open the sluice. The wheel groans, then turns, and the village cheers.\n- Optional: follow the hag to @[place:mires-pool].",
+          "links": ["npc:pip-rushford", "npc:oswin-thatch", "npc:mother-mire", "item:sluice-key", "place:mires-pool"]
+        },
+        "secrets": {
+          "text": "Oswin leads the cult. Mother Mire stands behind it. Pip is alive in the cage.",
+          "links": ["secret:miller-leads-cult", "secret:mother-mire", "secret:pip-alive"]
+        },
+        "places": {
+          "text": "The flooded cellar, the sluice and perhaps Mire's Pool.",
+          "links": ["place:mill-cellar", "place:mill", "place:mires-pool"]
+        },
+        "npcs": {
+          "text": "Oswin, Ada, Pip, Mother Mire (through the pool) and Sister Ysolde as an optional companion.",
+          "links": ["npc:oswin-thatch", "npc:ada-wennick", "npc:pip-rushford", "npc:mother-mire", "npc:sister-ysolde"]
+        },
+        "encounters": {
+          "text": "The robing room, the pool ritual and, optionally, the hag's lair.",
+          "links": ["enc:cellar-cultists", "enc:pool-ritual", "enc:mires-pool"]
+        },
+        "rewards": {
+          "text": "50 gp from the elder, free bread and lodging in Reedmere for life, @[item:mirewater-charm] from Sister Ysolde, and 2d10 gp worth of offerings found in the cellar. The village's lasting gratitude, and a hag who remembers their faces.",
+          "links": ["item:mirewater-charm", "npc:elder-bran-cobb", "npc:sister-ysolde"]
+        }
+      }
+    }
+  ]
+}

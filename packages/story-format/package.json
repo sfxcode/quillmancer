@@ -1,0 +1,81 @@
+{
+  "name": "@sfxcode/rpg-ai-story-format",
+  "version": "0.5.0",
+  "description": "System-neutral story format for AI-written roleplaying campaigns: tolerant reader, reference and link checks, findings with JSON paths.",
+  "author": {
+    "name": "sfxcode",
+    "url": "https://github.com/sfxcode"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/sfxcode/rpg-ai/tree/main/packages/story-format#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sfxcode/rpg-ai.git",
+    "directory": "packages/story-format"
+  },
+  "bugs": {
+    "url": "https://github.com/sfxcode/rpg-ai/issues"
+  },
+  "keywords": [
+    "rpg",
+    "ai",
+    "roleplaying",
+    "tabletop",
+    "story-format",
+    "campaign",
+    "schema",
+    "validation"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./workshop": "./src/workshopEntry.ts",
+    "./story.schema.json": "./story.schema.json"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "llms.txt",
+    "llms-full.txt",
+    "story.schema.json"
+  ],
+  "scripts": {
+    "build": "tsdown"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./workshop": {
+        "types": "./dist/workshop.d.ts",
+        "default": "./dist/workshop.js"
+      },
+      "./story.schema.json": "./story.schema.json"
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
+  "typedocOptions": {
+    "entryPoints": [
+      "src/index.ts",
+      "src/workshopEntry.ts"
+    ],
+    "tsconfig": "../../tsconfig.json",
+    "readme": "none",
+    "disableGit": true,
+    "basePath": "../..",
+    "sourceLinkTemplate": "https://github.com/sfxcode/rpg-ai/blob/main/{path}#L{line}",
+    "intentionallyNotExported": [
+      "en"
+    ]
+  }
+}

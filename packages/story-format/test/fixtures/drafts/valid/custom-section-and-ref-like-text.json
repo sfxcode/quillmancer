@@ -1,0 +1,32 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "campaign": {
+    "name": "Clocks"
+  },
+  "entries": [
+    {
+      "ref": "npc:oswin",
+      "type": "npc",
+      "name": "Oswin",
+      "fields": {
+        "note": "ref: see the rulebook"
+      }
+    }
+  ],
+  "encounters": [],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "Start",
+      "sections": {
+        "weather": {
+          "text": "Rain over @[npc:oswin].",
+          "links": [
+            "npc:oswin"
+          ]
+        }
+      }
+    }
+  ]
+}

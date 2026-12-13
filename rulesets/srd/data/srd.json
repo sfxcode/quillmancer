@@ -1,0 +1,11152 @@
+{
+ "creatures": [
+  {
+   "id": "aboleth",
+   "size": [
+    "large"
+   ],
+   "type": "aberration",
+   "alignment": "lawful evil",
+   "ac": 17,
+   "hp": 150,
+   "hpDice": "20d10+40",
+   "cr": "10",
+   "xp": 5900,
+   "scores": {
+    "str": 21,
+    "dex": 9,
+    "con": 15,
+    "int": 18,
+    "wis": 15,
+    "cha": 18
+   }
+  },
+  {
+   "id": "adult-black-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 19,
+   "hp": 195,
+   "hpDice": "17d12+85",
+   "cr": "14",
+   "xp": 11500,
+   "scores": {
+    "str": 23,
+    "dex": 14,
+    "con": 21,
+    "int": 14,
+    "wis": 13,
+    "cha": 19
+   }
+  },
+  {
+   "id": "adult-blue-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "lawful evil",
+   "ac": 19,
+   "hp": 212,
+   "hpDice": "17d12+102",
+   "cr": "16",
+   "xp": 15000,
+   "scores": {
+    "str": 25,
+    "dex": 10,
+    "con": 23,
+    "int": 16,
+    "wis": 15,
+    "cha": 20
+   }
+  },
+  {
+   "id": "adult-brass-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "chaotic good",
+   "ac": 18,
+   "hp": 172,
+   "hpDice": "15d12+75",
+   "cr": "13",
+   "xp": 10000,
+   "scores": {
+    "str": 23,
+    "dex": 10,
+    "con": 21,
+    "int": 14,
+    "wis": 13,
+    "cha": 17
+   }
+  },
+  {
+   "id": "adult-bronze-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 18,
+   "hp": 212,
+   "hpDice": "17d12+102",
+   "cr": "15",
+   "xp": 13000,
+   "scores": {
+    "str": 25,
+    "dex": 10,
+    "con": 23,
+    "int": 16,
+    "wis": 15,
+    "cha": 20
+   }
+  },
+  {
+   "id": "adult-copper-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "chaotic good",
+   "ac": 18,
+   "hp": 184,
+   "hpDice": "16d12+80",
+   "cr": "14",
+   "xp": 11500,
+   "scores": {
+    "str": 23,
+    "dex": 12,
+    "con": 21,
+    "int": 18,
+    "wis": 15,
+    "cha": 18
+   }
+  },
+  {
+   "id": "adult-gold-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 19,
+   "hp": 243,
+   "hpDice": "18d12+126",
+   "cr": "17",
+   "xp": 18000,
+   "scores": {
+    "str": 27,
+    "dex": 14,
+    "con": 25,
+    "int": 16,
+    "wis": 15,
+    "cha": 24
+   }
+  },
+  {
+   "id": "adult-green-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "lawful evil",
+   "ac": 19,
+   "hp": 207,
+   "hpDice": "18d12+90",
+   "cr": "15",
+   "xp": 13000,
+   "scores": {
+    "str": 23,
+    "dex": 12,
+    "con": 21,
+    "int": 18,
+    "wis": 15,
+    "cha": 18
+   }
+  },
+  {
+   "id": "adult-red-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 19,
+   "hp": 256,
+   "hpDice": "19d12+133",
+   "cr": "17",
+   "xp": 18000,
+   "scores": {
+    "str": 27,
+    "dex": 10,
+    "con": 25,
+    "int": 16,
+    "wis": 13,
+    "cha": 23
+   }
+  },
+  {
+   "id": "adult-silver-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 19,
+   "hp": 216,
+   "hpDice": "16d12+112",
+   "cr": "16",
+   "xp": 15000,
+   "scores": {
+    "str": 27,
+    "dex": 10,
+    "con": 25,
+    "int": 16,
+    "wis": 13,
+    "cha": 22
+   }
+  },
+  {
+   "id": "adult-white-dragon",
+   "size": [
+    "huge"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 18,
+   "hp": 200,
+   "hpDice": "16d12+96",
+   "cr": "13",
+   "xp": 10000,
+   "scores": {
+    "str": 22,
+    "dex": 10,
+    "con": 22,
+    "int": 8,
+    "wis": 12,
+    "cha": 12
+   }
+  },
+  {
+   "id": "air-elemental",
+   "size": [
+    "large"
+   ],
+   "type": "elemental",
+   "alignment": "neutral",
+   "ac": 15,
+   "hp": 90,
+   "hpDice": "12d10+24",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 14,
+    "dex": 20,
+    "con": 14,
+    "int": 6,
+    "wis": 10,
+    "cha": 6
+   }
+  },
+  {
+   "id": "allosaurus",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "tags": [
+    "dinosaur"
+   ],
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 51,
+   "hpDice": "6d10+18",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 19,
+    "dex": 13,
+    "con": 17,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   }
+  },
+  {
+   "id": "ancient-black-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 22,
+   "hp": 367,
+   "hpDice": "21d20+147",
+   "cr": "21",
+   "xp": 33000,
+   "scores": {
+    "str": 27,
+    "dex": 14,
+    "con": 25,
+    "int": 16,
+    "wis": 15,
+    "cha": 22
+   }
+  },
+  {
+   "id": "ancient-blue-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "lawful evil",
+   "ac": 22,
+   "hp": 481,
+   "hpDice": "26d20+208",
+   "cr": "23",
+   "xp": 50000,
+   "scores": {
+    "str": 29,
+    "dex": 10,
+    "con": 27,
+    "int": 18,
+    "wis": 17,
+    "cha": 25
+   }
+  },
+  {
+   "id": "ancient-brass-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "chaotic good",
+   "ac": 20,
+   "hp": 332,
+   "hpDice": "19d20+133",
+   "cr": "20",
+   "xp": 25000,
+   "scores": {
+    "str": 27,
+    "dex": 10,
+    "con": 25,
+    "int": 16,
+    "wis": 15,
+    "cha": 22
+   }
+  },
+  {
+   "id": "ancient-bronze-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 22,
+   "hp": 444,
+   "hpDice": "24d20+192",
+   "cr": "22",
+   "xp": 41000,
+   "scores": {
+    "str": 29,
+    "dex": 10,
+    "con": 27,
+    "int": 18,
+    "wis": 17,
+    "cha": 25
+   }
+  },
+  {
+   "id": "ancient-copper-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "chaotic good",
+   "ac": 21,
+   "hp": 367,
+   "hpDice": "21d20+147",
+   "cr": "21",
+   "xp": 33000,
+   "scores": {
+    "str": 27,
+    "dex": 12,
+    "con": 25,
+    "int": 20,
+    "wis": 17,
+    "cha": 22
+   }
+  },
+  {
+   "id": "ancient-gold-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 22,
+   "hp": 546,
+   "hpDice": "28d20+252",
+   "cr": "24",
+   "xp": 62000,
+   "scores": {
+    "str": 30,
+    "dex": 14,
+    "con": 29,
+    "int": 18,
+    "wis": 17,
+    "cha": 28
+   }
+  },
+  {
+   "id": "ancient-green-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "lawful evil",
+   "ac": 21,
+   "hp": 402,
+   "hpDice": "23d20+161",
+   "cr": "22",
+   "xp": 41000,
+   "scores": {
+    "str": 27,
+    "dex": 12,
+    "con": 25,
+    "int": 20,
+    "wis": 17,
+    "cha": 22
+   }
+  },
+  {
+   "id": "ancient-red-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 22,
+   "hp": 507,
+   "hpDice": "26d20+234",
+   "cr": "24",
+   "xp": 62000,
+   "scores": {
+    "str": 30,
+    "dex": 10,
+    "con": 29,
+    "int": 18,
+    "wis": 15,
+    "cha": 27
+   }
+  },
+  {
+   "id": "ancient-silver-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 22,
+   "hp": 468,
+   "hpDice": "24d20+216",
+   "cr": "23",
+   "xp": 50000,
+   "scores": {
+    "str": 30,
+    "dex": 10,
+    "con": 29,
+    "int": 18,
+    "wis": 15,
+    "cha": 26
+   }
+  },
+  {
+   "id": "ancient-white-dragon",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 20,
+   "hp": 333,
+   "hpDice": "18d20+144",
+   "cr": "20",
+   "xp": 25000,
+   "scores": {
+    "str": 26,
+    "dex": 10,
+    "con": 26,
+    "int": 10,
+    "wis": 13,
+    "cha": 18
+   }
+  },
+  {
+   "id": "animated-armor",
+   "size": [
+    "medium"
+   ],
+   "type": "construct",
+   "alignment": "unaligned",
+   "ac": 18,
+   "hp": 33,
+   "hpDice": "6d8+6",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 14,
+    "dex": 11,
+    "con": 13,
+    "int": 1,
+    "wis": 3,
+    "cha": 1
+   }
+  },
+  {
+   "id": "animated-flying-sword",
+   "size": [
+    "small"
+   ],
+   "type": "construct",
+   "alignment": "unaligned",
+   "ac": 17,
+   "hp": 14,
+   "hpDice": "4d6",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 12,
+    "dex": 15,
+    "con": 11,
+    "int": 1,
+    "wis": 5,
+    "cha": 1
+   }
+  },
+  {
+   "id": "animated-rug-of-smothering",
+   "size": [
+    "large"
+   ],
+   "type": "construct",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 27,
+   "hpDice": "5d10",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 17,
+    "dex": 14,
+    "con": 10,
+    "int": 1,
+    "wis": 3,
+    "cha": 1
+   }
+  },
+  {
+   "id": "ankheg",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 45,
+   "hpDice": "6d10+12",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 17,
+    "dex": 11,
+    "con": 14,
+    "int": 1,
+    "wis": 13,
+    "cha": 6
+   }
+  },
+  {
+   "id": "ankylosaurus",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "tags": [
+    "dinosaur"
+   ],
+   "alignment": "unaligned",
+   "ac": 15,
+   "hp": 68,
+   "hpDice": "8d12+16",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 19,
+    "dex": 11,
+    "con": 15,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   }
+  },
+  {
+   "id": "ape",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 19,
+   "hpDice": "3d8+6",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 16,
+    "dex": 14,
+    "con": 14,
+    "int": 6,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "archelon",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "tags": [
+    "dinosaur"
+   ],
+   "alignment": "unaligned",
+   "ac": 17,
+   "hp": 90,
+   "hpDice": "12d12+12",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 18,
+    "dex": 16,
+    "con": 13,
+    "int": 4,
+    "wis": 14,
+    "cha": 6
+   }
+  },
+  {
+   "id": "archmage",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "tags": [
+    "wizard"
+   ],
+   "alignment": "neutral",
+   "ac": 17,
+   "hp": 170,
+   "hpDice": "31d8+31",
+   "cr": "12",
+   "xp": 8000,
+   "scores": {
+    "str": 10,
+    "dex": 14,
+    "con": 12,
+    "int": 20,
+    "wis": 15,
+    "cha": 16
+   }
+  },
+  {
+   "id": "assassin",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 16,
+   "hp": 97,
+   "hpDice": "15d8+30",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 11,
+    "dex": 18,
+    "con": 14,
+    "int": 16,
+    "wis": 11,
+    "cha": 10
+   }
+  },
+  {
+   "id": "awakened-shrub",
+   "size": [
+    "small"
+   ],
+   "type": "plant",
+   "alignment": "neutral",
+   "ac": 9,
+   "hp": 10,
+   "hpDice": "3d6",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 3,
+    "dex": 8,
+    "con": 11,
+    "int": 10,
+    "wis": 10,
+    "cha": 6
+   }
+  },
+  {
+   "id": "awakened-tree",
+   "size": [
+    "huge"
+   ],
+   "type": "plant",
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 59,
+   "hpDice": "7d12+14",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 19,
+    "dex": 6,
+    "con": 15,
+    "int": 10,
+    "wis": 10,
+    "cha": 7
+   }
+  },
+  {
+   "id": "axe-beak",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 19,
+   "hpDice": "3d10+3",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 14,
+    "dex": 12,
+    "con": 12,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "azer-sentinel",
+   "size": [
+    "medium"
+   ],
+   "type": "elemental",
+   "alignment": "lawful neutral",
+   "ac": 17,
+   "hp": 39,
+   "hpDice": "6d8+12",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 17,
+    "dex": 12,
+    "con": 15,
+    "int": 12,
+    "wis": 13,
+    "cha": 10
+   }
+  },
+  {
+   "id": "baboon",
+   "size": [
+    "small"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 3,
+   "hpDice": "1d6",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 8,
+    "dex": 14,
+    "con": 11,
+    "int": 4,
+    "wis": 12,
+    "cha": 6
+   }
+  },
+  {
+   "id": "badger",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 5,
+   "hpDice": "1d4+3",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 10,
+    "dex": 11,
+    "con": 16,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   }
+  },
+  {
+   "id": "balor",
+   "size": [
+    "huge"
+   ],
+   "type": "fiend",
+   "tags": [
+    "demon"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 19,
+   "hp": 287,
+   "hpDice": "23d12+138",
+   "cr": "19",
+   "xp": 22000,
+   "scores": {
+    "str": 26,
+    "dex": 15,
+    "con": 22,
+    "int": 20,
+    "wis": 16,
+    "cha": 22
+   }
+  },
+  {
+   "id": "bandit",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 12,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 11,
+    "dex": 12,
+    "con": 12,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   }
+  },
+  {
+   "id": "bandit-captain",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 15,
+   "hp": 52,
+   "hpDice": "8d8+16",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 15,
+    "dex": 16,
+    "con": 14,
+    "int": 14,
+    "wis": 11,
+    "cha": 14
+   }
+  },
+  {
+   "id": "barbed-devil",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 15,
+   "hp": 110,
+   "hpDice": "13d8+52",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 16,
+    "dex": 17,
+    "con": 18,
+    "int": 12,
+    "wis": 14,
+    "cha": 14
+   }
+  },
+  {
+   "id": "basilisk",
+   "size": [
+    "medium"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 15,
+   "hp": 52,
+   "hpDice": "8d8+16",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 16,
+    "dex": 8,
+    "con": 15,
+    "int": 2,
+    "wis": 8,
+    "cha": 7
+   }
+  },
+  {
+   "id": "bat",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 2,
+    "dex": 15,
+    "con": 8,
+    "int": 2,
+    "wis": 12,
+    "cha": 4
+   }
+  },
+  {
+   "id": "bearded-devil",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 13,
+   "hp": 58,
+   "hpDice": "9d8+18",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 16,
+    "dex": 15,
+    "con": 15,
+    "int": 9,
+    "wis": 11,
+    "cha": 14
+   }
+  },
+  {
+   "id": "behir",
+   "size": [
+    "huge"
+   ],
+   "type": "monstrosity",
+   "alignment": "neutral evil",
+   "ac": 17,
+   "hp": 168,
+   "hpDice": "16d12+64",
+   "cr": "11",
+   "xp": 7200,
+   "scores": {
+    "str": 23,
+    "dex": 16,
+    "con": 18,
+    "int": 7,
+    "wis": 14,
+    "cha": 12
+   }
+  },
+  {
+   "id": "berserker",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 67,
+   "hpDice": "9d8+27",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 16,
+    "dex": 12,
+    "con": 17,
+    "int": 9,
+    "wis": 11,
+    "cha": 9
+   }
+  },
+  {
+   "id": "black-bear",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 19,
+   "hpDice": "3d8+6",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 15,
+    "dex": 12,
+    "con": 14,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "black-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 17,
+   "hp": 33,
+   "hpDice": "6d8+6",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 15,
+    "dex": 14,
+    "con": 13,
+    "int": 10,
+    "wis": 11,
+    "cha": 13
+   }
+  },
+  {
+   "id": "black-pudding",
+   "size": [
+    "large"
+   ],
+   "type": "ooze",
+   "alignment": "unaligned",
+   "ac": 7,
+   "hp": 68,
+   "hpDice": "8d10+24",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 16,
+    "dex": 5,
+    "con": 16,
+    "int": 1,
+    "wis": 6,
+    "cha": 1
+   }
+  },
+  {
+   "id": "blink-dog",
+   "size": [
+    "medium"
+   ],
+   "type": "fey",
+   "alignment": "lawful good",
+   "ac": 13,
+   "hp": 22,
+   "hpDice": "4d8+4",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 12,
+    "dex": 17,
+    "con": 12,
+    "int": 10,
+    "wis": 13,
+    "cha": 11
+   }
+  },
+  {
+   "id": "blood-hawk",
+   "size": [
+    "small"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 7,
+   "hpDice": "2d6",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 6,
+    "dex": 14,
+    "con": 10,
+    "int": 3,
+    "wis": 14,
+    "cha": 5
+   }
+  },
+  {
+   "id": "blue-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "lawful evil",
+   "ac": 17,
+   "hp": 65,
+   "hpDice": "10d8+20",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 17,
+    "dex": 10,
+    "con": 15,
+    "int": 12,
+    "wis": 11,
+    "cha": 15
+   }
+  },
+  {
+   "id": "boar",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 13,
+   "hpDice": "2d8+4",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 13,
+    "dex": 11,
+    "con": 14,
+    "int": 2,
+    "wis": 9,
+    "cha": 5
+   }
+  },
+  {
+   "id": "bone-devil",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 16,
+   "hp": 161,
+   "hpDice": "17d10+68",
+   "cr": "9",
+   "xp": 5000,
+   "scores": {
+    "str": 18,
+    "dex": 16,
+    "con": 18,
+    "int": 13,
+    "wis": 14,
+    "cha": 16
+   }
+  },
+  {
+   "id": "brass-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "chaotic good",
+   "ac": 15,
+   "hp": 22,
+   "hpDice": "4d8+4",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 15,
+    "dex": 10,
+    "con": 13,
+    "int": 10,
+    "wis": 11,
+    "cha": 13
+   }
+  },
+  {
+   "id": "bronze-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 15,
+   "hp": 39,
+   "hpDice": "6d8+12",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 17,
+    "dex": 10,
+    "con": 15,
+    "int": 12,
+    "wis": 11,
+    "cha": 15
+   }
+  },
+  {
+   "id": "brown-bear",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 22,
+   "hpDice": "3d10+6",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 17,
+    "dex": 12,
+    "con": 15,
+    "int": 2,
+    "wis": 13,
+    "cha": 7
+   }
+  },
+  {
+   "id": "bugbear-stalker",
+   "size": [
+    "medium"
+   ],
+   "type": "fey",
+   "tags": [
+    "goblinoid"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 15,
+   "hp": 65,
+   "hpDice": "10d8+20",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 17,
+    "dex": 14,
+    "con": 14,
+    "int": 11,
+    "wis": 12,
+    "cha": 11
+   }
+  },
+  {
+   "id": "bugbear-warrior",
+   "size": [
+    "medium"
+   ],
+   "type": "fey",
+   "tags": [
+    "goblinoid"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 14,
+   "hp": 33,
+   "hpDice": "6d8+6",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 15,
+    "dex": 14,
+    "con": 13,
+    "int": 8,
+    "wis": 11,
+    "cha": 9
+   }
+  },
+  {
+   "id": "bulette",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 17,
+   "hp": 94,
+   "hpDice": "9d10+45",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 19,
+    "dex": 11,
+    "con": 21,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "camel",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 17,
+   "hpDice": "2d10+6",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 15,
+    "dex": 8,
+    "con": 17,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   }
+  },
+  {
+   "id": "cat",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 2,
+   "hpDice": "1d4",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 3,
+    "dex": 15,
+    "con": 10,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "centaur-trooper",
+   "size": [
+    "large"
+   ],
+   "type": "fey",
+   "alignment": "neutral good",
+   "ac": 16,
+   "hp": 45,
+   "hpDice": "6d10+12",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 18,
+    "dex": 14,
+    "con": 14,
+    "int": 9,
+    "wis": 13,
+    "cha": 11
+   }
+  },
+  {
+   "id": "chain-devil",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 15,
+   "hp": 85,
+   "hpDice": "10d8+40",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 18,
+    "dex": 15,
+    "con": 18,
+    "int": 11,
+    "wis": 12,
+    "cha": 14
+   }
+  },
+  {
+   "id": "chimera",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "chaotic evil",
+   "ac": 14,
+   "hp": 114,
+   "hpDice": "12d10+48",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 19,
+    "dex": 11,
+    "con": 19,
+    "int": 3,
+    "wis": 14,
+    "cha": 10
+   }
+  },
+  {
+   "id": "chuul",
+   "size": [
+    "large"
+   ],
+   "type": "aberration",
+   "alignment": "chaotic evil",
+   "ac": 16,
+   "hp": 76,
+   "hpDice": "9d10+27",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 19,
+    "dex": 10,
+    "con": 16,
+    "int": 5,
+    "wis": 11,
+    "cha": 5
+   }
+  },
+  {
+   "id": "clay-golem",
+   "size": [
+    "large"
+   ],
+   "type": "construct",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 123,
+   "hpDice": "13d10+52",
+   "cr": "9",
+   "xp": 5000,
+   "scores": {
+    "str": 20,
+    "dex": 9,
+    "con": 18,
+    "int": 3,
+    "wis": 8,
+    "cha": 1
+   }
+  },
+  {
+   "id": "cloaker",
+   "size": [
+    "large"
+   ],
+   "type": "aberration",
+   "alignment": "chaotic neutral",
+   "ac": 14,
+   "hp": 91,
+   "hpDice": "14d10+14",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 17,
+    "dex": 15,
+    "con": 12,
+    "int": 13,
+    "wis": 14,
+    "cha": 7
+   }
+  },
+  {
+   "id": "cloud-giant",
+   "size": [
+    "huge"
+   ],
+   "type": "giant",
+   "alignment": "neutral",
+   "ac": 14,
+   "hp": 200,
+   "hpDice": "16d12+96",
+   "cr": "9",
+   "xp": 5000,
+   "scores": {
+    "str": 27,
+    "dex": 10,
+    "con": 22,
+    "int": 12,
+    "wis": 16,
+    "cha": 16
+   }
+  },
+  {
+   "id": "cockatrice",
+   "size": [
+    "small"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 22,
+   "hpDice": "5d6+5",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 6,
+    "dex": 12,
+    "con": 12,
+    "int": 2,
+    "wis": 13,
+    "cha": 5
+   }
+  },
+  {
+   "id": "commoner",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 10,
+   "hp": 4,
+   "hpDice": "1d8",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   }
+  },
+  {
+   "id": "constrictor-snake",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 13,
+   "hpDice": "2d10+2",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 15,
+    "dex": 14,
+    "con": 12,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "copper-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "chaotic good",
+   "ac": 16,
+   "hp": 22,
+   "hpDice": "4d8+4",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 15,
+    "dex": 12,
+    "con": 13,
+    "int": 14,
+    "wis": 11,
+    "cha": 13
+   }
+  },
+  {
+   "id": "couatl",
+   "size": [
+    "medium"
+   ],
+   "type": "celestial",
+   "alignment": "lawful good",
+   "ac": 19,
+   "hp": 60,
+   "hpDice": "8d8+24",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 16,
+    "dex": 20,
+    "con": 17,
+    "int": 18,
+    "wis": 20,
+    "cha": 18
+   }
+  },
+  {
+   "id": "crab",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 3,
+   "hpDice": "1d4+1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 6,
+    "dex": 11,
+    "con": 12,
+    "int": 1,
+    "wis": 8,
+    "cha": 2
+   }
+  },
+  {
+   "id": "crocodile",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 13,
+   "hpDice": "2d10+2",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 15,
+    "dex": 10,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "cultist",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 12,
+   "hp": 9,
+   "hpDice": "2d8",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 11,
+    "dex": 12,
+    "con": 10,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+   }
+  },
+  {
+   "id": "cultist-fanatic",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 44,
+   "hpDice": "8d8+8",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 11,
+    "dex": 14,
+    "con": 12,
+    "int": 10,
+    "wis": 14,
+    "cha": 13
+   }
+  },
+  {
+   "id": "darkmantle",
+   "size": [
+    "small"
+   ],
+   "type": "aberration",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 22,
+   "hpDice": "5d6+5",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 16,
+    "dex": 12,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "death-dog",
+   "size": [
+    "medium"
+   ],
+   "type": "monstrosity",
+   "alignment": "neutral evil",
+   "ac": 12,
+   "hp": 39,
+   "hpDice": "6d8+12",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+   }
+  },
+  {
+   "id": "deer",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 4,
+   "hpDice": "1d8",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 11,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 14,
+    "cha": 5
+   }
+  },
+  {
+   "id": "deva",
+   "size": [
+    "medium"
+   ],
+   "type": "celestial",
+   "tags": [
+    "angel"
+   ],
+   "alignment": "lawful good",
+   "ac": 17,
+   "hp": 229,
+   "hpDice": "27d8+108",
+   "cr": "10",
+   "xp": 5900,
+   "scores": {
+    "str": 18,
+    "dex": 18,
+    "con": 18,
+    "int": 17,
+    "wis": 20,
+    "cha": 20
+   }
+  },
+  {
+   "id": "dire-wolf",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 22,
+   "hpDice": "3d10+6",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 17,
+    "dex": 15,
+    "con": 15,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "djinni",
+   "size": [
+    "large"
+   ],
+   "type": "elemental",
+   "tags": [
+    "genie"
+   ],
+   "alignment": "neutral",
+   "ac": 17,
+   "hp": 218,
+   "hpDice": "19d10+114",
+   "cr": "11",
+   "xp": 7200,
+   "scores": {
+    "str": 21,
+    "dex": 15,
+    "con": 22,
+    "int": 15,
+    "wis": 16,
+    "cha": 20
+   }
+  },
+  {
+   "id": "doppelganger",
+   "size": [
+    "medium"
+   ],
+   "type": "monstrosity",
+   "alignment": "neutral",
+   "ac": 14,
+   "hp": 52,
+   "hpDice": "8d8+16",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 11,
+    "dex": 18,
+    "con": 14,
+    "int": 11,
+    "wis": 12,
+    "cha": 14
+   }
+  },
+  {
+   "id": "draft-horse",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 15,
+   "hpDice": "2d10+4",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 18,
+    "dex": 10,
+    "con": 15,
+    "int": 2,
+    "wis": 11,
+    "cha": 7
+   }
+  },
+  {
+   "id": "dragon-turtle",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "dragon",
+   "alignment": "neutral",
+   "ac": 20,
+   "hp": 356,
+   "hpDice": "23d20+115",
+   "cr": "17",
+   "xp": 18000,
+   "scores": {
+    "str": 25,
+    "dex": 10,
+    "con": 20,
+    "int": 10,
+    "wis": 12,
+    "cha": 12
+   }
+  },
+  {
+   "id": "dretch",
+   "size": [
+    "small"
+   ],
+   "type": "fiend",
+   "tags": [
+    "demon"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 11,
+   "hp": 18,
+   "hpDice": "4d6+4",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 12,
+    "dex": 11,
+    "con": 12,
+    "int": 5,
+    "wis": 8,
+    "cha": 3
+   }
+  },
+  {
+   "id": "drider",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "chaotic evil",
+   "ac": 19,
+   "hp": 123,
+   "hpDice": "13d10+52",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 16,
+    "dex": 19,
+    "con": 18,
+    "int": 13,
+    "wis": 16,
+    "cha": 12
+   }
+  },
+  {
+   "id": "druid",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "tags": [
+    "druid"
+   ],
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 44,
+   "hpDice": "8d8+8",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 10,
+    "dex": 12,
+    "con": 13,
+    "int": 12,
+    "wis": 16,
+    "cha": 11
+   }
+  },
+  {
+   "id": "dryad",
+   "size": [
+    "medium"
+   ],
+   "type": "fey",
+   "alignment": "neutral",
+   "ac": 16,
+   "hp": 22,
+   "hpDice": "5d8",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 10,
+    "dex": 12,
+    "con": 11,
+    "int": 14,
+    "wis": 15,
+    "cha": 18
+   }
+  },
+  {
+   "id": "dust-mephit",
+   "size": [
+    "small"
+   ],
+   "type": "elemental",
+   "alignment": "neutral evil",
+   "ac": 12,
+   "hp": 17,
+   "hpDice": "5d6",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 5,
+    "dex": 14,
+    "con": 10,
+    "int": 9,
+    "wis": 11,
+    "cha": 10
+   }
+  },
+  {
+   "id": "eagle",
+   "size": [
+    "small"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 4,
+   "hpDice": "1d6+1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 6,
+    "dex": 15,
+    "con": 12,
+    "int": 2,
+    "wis": 14,
+    "cha": 7
+   }
+  },
+  {
+   "id": "earth-elemental",
+   "size": [
+    "large"
+   ],
+   "type": "elemental",
+   "alignment": "neutral",
+   "ac": 17,
+   "hp": 147,
+   "hpDice": "14d10+70",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 20,
+    "dex": 8,
+    "con": 20,
+    "int": 5,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "efreeti",
+   "size": [
+    "large"
+   ],
+   "type": "elemental",
+   "tags": [
+    "genie"
+   ],
+   "alignment": "neutral",
+   "ac": 17,
+   "hp": 212,
+   "hpDice": "17d10+119",
+   "cr": "11",
+   "xp": 7200,
+   "scores": {
+    "str": 22,
+    "dex": 12,
+    "con": 24,
+    "int": 16,
+    "wis": 15,
+    "cha": 19
+   }
+  },
+  {
+   "id": "elephant",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 76,
+   "hpDice": "8d12+24",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 22,
+    "dex": 9,
+    "con": 17,
+    "int": 3,
+    "wis": 11,
+    "cha": 6
+   }
+  },
+  {
+   "id": "elk",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 11,
+   "hpDice": "2d10",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 16,
+    "dex": 10,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 6
+   }
+  },
+  {
+   "id": "erinyes",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 18,
+   "hp": 178,
+   "hpDice": "21d8+84",
+   "cr": "12",
+   "xp": 8400,
+   "scores": {
+    "str": 18,
+    "dex": 16,
+    "con": 18,
+    "int": 14,
+    "wis": 14,
+    "cha": 18
+   }
+  },
+  {
+   "id": "ettercap",
+   "size": [
+    "medium"
+   ],
+   "type": "monstrosity",
+   "alignment": "neutral evil",
+   "ac": 13,
+   "hp": 44,
+   "hpDice": "8d8+8",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 14,
+    "dex": 15,
+    "con": 13,
+    "int": 7,
+    "wis": 12,
+    "cha": 8
+   }
+  },
+  {
+   "id": "ettin",
+   "size": [
+    "large"
+   ],
+   "type": "giant",
+   "alignment": "chaotic evil",
+   "ac": 12,
+   "hp": 85,
+   "hpDice": "10d10+30",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 21,
+    "dex": 8,
+    "con": 17,
+    "int": 6,
+    "wis": 10,
+    "cha": 8
+   }
+  },
+  {
+   "id": "fire-elemental",
+   "size": [
+    "large"
+   ],
+   "type": "elemental",
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 93,
+   "hpDice": "11d10+33",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 10,
+    "dex": 17,
+    "con": 16,
+    "int": 6,
+    "wis": 10,
+    "cha": 7
+   }
+  },
+  {
+   "id": "fire-giant",
+   "size": [
+    "huge"
+   ],
+   "type": "giant",
+   "alignment": "lawful evil",
+   "ac": 18,
+   "hp": 162,
+   "hpDice": "13d12+78",
+   "cr": "9",
+   "xp": 5000,
+   "scores": {
+    "str": 25,
+    "dex": 9,
+    "con": 23,
+    "int": 10,
+    "wis": 14,
+    "cha": 13
+   }
+  },
+  {
+   "id": "flesh-golem",
+   "size": [
+    "medium"
+   ],
+   "type": "construct",
+   "alignment": "neutral",
+   "ac": 9,
+   "hp": 127,
+   "hpDice": "15d8+60",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 19,
+    "dex": 9,
+    "con": 18,
+    "int": 6,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "flying-snake",
+   "size": [
+    "tiny"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 5,
+   "hpDice": "2d4",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 4,
+    "dex": 15,
+    "con": 11,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   }
+  },
+  {
+   "id": "frog",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 1,
+    "dex": 13,
+    "con": 8,
+    "int": 1,
+    "wis": 8,
+    "cha": 3
+   }
+  },
+  {
+   "id": "frost-giant",
+   "size": [
+    "huge"
+   ],
+   "type": "giant",
+   "alignment": "neutral evil",
+   "ac": 15,
+   "hp": 149,
+   "hpDice": "13d12+65",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 23,
+    "dex": 9,
+    "con": 21,
+    "int": 9,
+    "wis": 10,
+    "cha": 12
+   }
+  },
+  {
+   "id": "gargoyle",
+   "size": [
+    "medium"
+   ],
+   "type": "elemental",
+   "alignment": "chaotic evil",
+   "ac": 15,
+   "hp": 67,
+   "hpDice": "9d8+27",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 15,
+    "dex": 11,
+    "con": 16,
+    "int": 6,
+    "wis": 11,
+    "cha": 7
+   }
+  },
+  {
+   "id": "gelatinous-cube",
+   "size": [
+    "large"
+   ],
+   "type": "ooze",
+   "alignment": "unaligned",
+   "ac": 6,
+   "hp": 63,
+   "hpDice": "6d10+30",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 14,
+    "dex": 3,
+    "con": 20,
+    "int": 1,
+    "wis": 6,
+    "cha": 1
+   }
+  },
+  {
+   "id": "ghast",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "ac": 13,
+   "hp": 36,
+   "hpDice": "8d8",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 16,
+    "dex": 17,
+    "con": 10,
+    "int": 11,
+    "wis": 10,
+    "cha": 8
+   }
+  },
+  {
+   "id": "ghost",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "alignment": "neutral",
+   "ac": 11,
+   "hp": 45,
+   "hpDice": "10d8",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 7,
+    "dex": 13,
+    "con": 10,
+    "int": 10,
+    "wis": 12,
+    "cha": 17
+   }
+  },
+  {
+   "id": "ghoul",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "ac": 12,
+   "hp": 22,
+   "hpDice": "5d8",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 13,
+    "dex": 15,
+    "con": 10,
+    "int": 7,
+    "wis": 10,
+    "cha": 6
+   }
+  },
+  {
+   "id": "giant-ape",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 168,
+   "hpDice": "16d12+64",
+   "cr": "7",
+   "xp": 2900,
+   "scores": {
+    "str": 23,
+    "dex": 14,
+    "con": 18,
+    "int": 5,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "giant-badger",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 15,
+   "hpDice": "2d8+6",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 13,
+    "dex": 10,
+    "con": 17,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   }
+  },
+  {
+   "id": "giant-bat",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 22,
+   "hpDice": "4d10",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 15,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 12,
+    "cha": 6
+   }
+  },
+  {
+   "id": "giant-boar",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 42,
+   "hpDice": "5d10+15",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 17,
+    "dex": 10,
+    "con": 16,
+    "int": 2,
+    "wis": 7,
+    "cha": 5
+   }
+  },
+  {
+   "id": "giant-centipede",
+   "size": [
+    "small"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 9,
+   "hpDice": "2d6+2",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 5,
+    "dex": 14,
+    "con": 12,
+    "int": 1,
+    "wis": 7,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-constrictor-snake",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 60,
+   "hpDice": "8d12+8",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 19,
+    "dex": 14,
+    "con": 12,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-crab",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 15,
+   "hp": 13,
+   "hpDice": "3d8",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 13,
+    "dex": 13,
+    "con": 11,
+    "int": 1,
+    "wis": 9,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-crocodile",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 85,
+   "hpDice": "9d12+27",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 21,
+    "dex": 9,
+    "con": 17,
+    "int": 2,
+    "wis": 10,
+    "cha": 7
+   }
+  },
+  {
+   "id": "giant-eagle",
+   "size": [
+    "large"
+   ],
+   "type": "celestial",
+   "alignment": "neutral good",
+   "ac": 13,
+   "hp": 26,
+   "hpDice": "4d10+4",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 16,
+    "dex": 17,
+    "con": 13,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   }
+  },
+  {
+   "id": "giant-elk",
+   "size": [
+    "huge"
+   ],
+   "type": "celestial",
+   "alignment": "neutral good",
+   "ac": 14,
+   "hp": 42,
+   "hpDice": "5d12+10",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 19,
+    "dex": 18,
+    "con": 14,
+    "int": 7,
+    "wis": 14,
+    "cha": 10
+   }
+  },
+  {
+   "id": "giant-fire-beetle",
+   "size": [
+    "small"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 4,
+   "hpDice": "1d6+1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 8,
+    "dex": 10,
+    "con": 12,
+    "int": 1,
+    "wis": 7,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-fly",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 19,
+   "hpDice": "3d10+3",
+   "cr": "0",
+   "xp": 0,
+   "scores": {
+    "str": 14,
+    "dex": 13,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-frog",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 18,
+   "hpDice": "4d8",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 12,
+    "dex": 13,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-goat",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 19,
+   "hpDice": "3d10+3",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 17,
+    "dex": 13,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 6
+   }
+  },
+  {
+   "id": "giant-hyena",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 45,
+   "hpDice": "6d10+12",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 16,
+    "dex": 14,
+    "con": 14,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "giant-lizard",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 19,
+   "hpDice": "3d10+3",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 15,
+    "dex": 12,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "giant-octopus",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 45,
+   "hpDice": "7d10+7",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 17,
+    "dex": 13,
+    "con": 13,
+    "int": 5,
+    "wis": 10,
+    "cha": 4
+   }
+  },
+  {
+   "id": "giant-owl",
+   "size": [
+    "large"
+   ],
+   "type": "celestial",
+   "alignment": "neutral",
+   "ac": 12,
+   "hp": 19,
+   "hpDice": "3d10+3",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 13,
+    "dex": 15,
+    "con": 12,
+    "int": 10,
+    "wis": 14,
+    "cha": 10
+   }
+  },
+  {
+   "id": "giant-rat",
+   "size": [
+    "small"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 7,
+   "hpDice": "2d6",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 7,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   }
+  },
+  {
+   "id": "giant-scorpion",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 15,
+   "hp": 52,
+   "hpDice": "7d10+14",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 16,
+    "dex": 13,
+    "con": 15,
+    "int": 1,
+    "wis": 9,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-seahorse",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 16,
+   "hpDice": "3d10",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 15,
+    "dex": 12,
+    "con": 11,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   }
+  },
+  {
+   "id": "giant-shark",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 92,
+   "hpDice": "8d12+40",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 23,
+    "dex": 11,
+    "con": 21,
+    "int": 1,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "giant-spider",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 26,
+   "hpDice": "4d10+4",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 14,
+    "dex": 16,
+    "con": 12,
+    "int": 2,
+    "wis": 11,
+    "cha": 4
+   }
+  },
+  {
+   "id": "giant-toad",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 39,
+   "hpDice": "6d10+6",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 15,
+    "dex": 13,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-venomous-snake",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 10,
+    "dex": 18,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-vulture",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "neutral evil",
+   "ac": 10,
+   "hp": 25,
+   "hpDice": "3d10+9",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 15,
+    "dex": 10,
+    "con": 16,
+    "int": 6,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "giant-wasp",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 22,
+   "hpDice": "5d8",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 10,
+    "dex": 14,
+    "con": 10,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "giant-weasel",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 9,
+   "hpDice": "2d8",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 11,
+    "dex": 17,
+    "con": 10,
+    "int": 4,
+    "wis": 12,
+    "cha": 5
+   }
+  },
+  {
+   "id": "giant-wolf-spider",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 12,
+    "dex": 16,
+    "con": 13,
+    "int": 3,
+    "wis": 12,
+    "cha": 4
+   }
+  },
+  {
+   "id": "gibbering-mouther",
+   "size": [
+    "medium"
+   ],
+   "type": "aberration",
+   "alignment": "chaotic neutral",
+   "ac": 9,
+   "hp": 52,
+   "hpDice": "7d8+21",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 10,
+    "dex": 8,
+    "con": 16,
+    "int": 3,
+    "wis": 10,
+    "cha": 6
+   }
+  },
+  {
+   "id": "glabrezu",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "tags": [
+    "demon"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 17,
+   "hp": 189,
+   "hpDice": "18d10+90",
+   "cr": "9",
+   "xp": 5000,
+   "scores": {
+    "str": 20,
+    "dex": 15,
+    "con": 21,
+    "int": 19,
+    "wis": 17,
+    "cha": 16
+   }
+  },
+  {
+   "id": "gladiator",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 16,
+   "hp": 112,
+   "hpDice": "15d8+45",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 10,
+    "wis": 12,
+    "cha": 15
+   }
+  },
+  {
+   "id": "gnoll-warrior",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "ac": 15,
+   "hp": 27,
+   "hpDice": "6d8",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 14,
+    "dex": 12,
+    "con": 11,
+    "int": 6,
+    "wis": 10,
+    "cha": 7
+   }
+  },
+  {
+   "id": "goat",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 4,
+   "hpDice": "1d8",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 11,
+    "dex": 10,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "goblin-boss",
+   "size": [
+    "small"
+   ],
+   "type": "fey",
+   "tags": [
+    "goblinoid"
+   ],
+   "alignment": "chaotic neutral",
+   "ac": 17,
+   "hp": 21,
+   "hpDice": "6d6",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 10,
+    "dex": 15,
+    "con": 10,
+    "int": 10,
+    "wis": 8,
+    "cha": 10
+   }
+  },
+  {
+   "id": "goblin-minion",
+   "size": [
+    "small"
+   ],
+   "type": "fey",
+   "tags": [
+    "goblinoid"
+   ],
+   "alignment": "chaotic neutral",
+   "ac": 12,
+   "hp": 7,
+   "hpDice": "2d6",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 8,
+    "dex": 15,
+    "con": 10,
+    "int": 10,
+    "wis": 8,
+    "cha": 8
+   }
+  },
+  {
+   "id": "goblin-warrior",
+   "size": [
+    "small"
+   ],
+   "type": "fey",
+   "tags": [
+    "goblinoid"
+   ],
+   "alignment": "chaotic neutral",
+   "ac": 15,
+   "hp": 10,
+   "hpDice": "3d6",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 8,
+    "dex": 15,
+    "con": 10,
+    "int": 10,
+    "wis": 8,
+    "cha": 8
+   }
+  },
+  {
+   "id": "gold-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 17,
+   "hp": 60,
+   "hpDice": "8d8+24",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 19,
+    "dex": 14,
+    "con": 17,
+    "int": 14,
+    "wis": 11,
+    "cha": 16
+   }
+  },
+  {
+   "id": "gorgon",
+   "size": [
+    "large"
+   ],
+   "type": "construct",
+   "alignment": "unaligned",
+   "ac": 19,
+   "hp": 114,
+   "hpDice": "12d10+48",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 20,
+    "dex": 11,
+    "con": 18,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "gray-ooze",
+   "size": [
+    "medium"
+   ],
+   "type": "ooze",
+   "alignment": "unaligned",
+   "ac": 9,
+   "hp": 22,
+   "hpDice": "3d8+9",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 12,
+    "dex": 6,
+    "con": 16,
+    "int": 1,
+    "wis": 6,
+    "cha": 2
+   }
+  },
+  {
+   "id": "green-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "lawful evil",
+   "ac": 17,
+   "hp": 38,
+   "hpDice": "7d8+7",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 15,
+    "dex": 12,
+    "con": 13,
+    "int": 14,
+    "wis": 11,
+    "cha": 13
+   }
+  },
+  {
+   "id": "green-hag",
+   "size": [
+    "medium"
+   ],
+   "type": "fey",
+   "alignment": "neutral evil",
+   "ac": 17,
+   "hp": 82,
+   "hpDice": "11d8+33",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 18,
+    "dex": 12,
+    "con": 16,
+    "int": 13,
+    "wis": 14,
+    "cha": 14
+   }
+  },
+  {
+   "id": "grick",
+   "size": [
+    "medium"
+   ],
+   "type": "aberration",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 54,
+   "hpDice": "12d8",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 14,
+    "dex": 14,
+    "con": 11,
+    "int": 3,
+    "wis": 14,
+    "cha": 5
+   }
+  },
+  {
+   "id": "griffon",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 59,
+   "hpDice": "7d10+21",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 2,
+    "wis": 13,
+    "cha": 8
+   }
+  },
+  {
+   "id": "grimlock",
+   "size": [
+    "medium"
+   ],
+   "type": "aberration",
+   "alignment": "neutral evil",
+   "ac": 11,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 9,
+    "wis": 8,
+    "cha": 6
+   }
+  },
+  {
+   "id": "guard",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 16,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 13,
+    "dex": 12,
+    "con": 12,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+   }
+  },
+  {
+   "id": "guard-captain",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 18,
+   "hp": 75,
+   "hpDice": "10d8+30",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 18,
+    "dex": 14,
+    "con": 16,
+    "int": 12,
+    "wis": 14,
+    "cha": 13
+   }
+  },
+  {
+   "id": "guardian-naga",
+   "size": [
+    "large"
+   ],
+   "type": "celestial",
+   "alignment": "lawful good",
+   "ac": 18,
+   "hp": 136,
+   "hpDice": "16d10+48",
+   "cr": "10",
+   "xp": 5900,
+   "scores": {
+    "str": 19,
+    "dex": 18,
+    "con": 16,
+    "int": 16,
+    "wis": 19,
+    "cha": 18
+   }
+  },
+  {
+   "id": "half-dragon",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "alignment": "neutral",
+   "ac": 18,
+   "hp": 105,
+   "hpDice": "14d8+42",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 19,
+    "dex": 14,
+    "con": 16,
+    "int": 10,
+    "wis": 15,
+    "cha": 14
+   }
+  },
+  {
+   "id": "harpy",
+   "size": [
+    "medium"
+   ],
+   "type": "monstrosity",
+   "alignment": "chaotic evil",
+   "ac": 11,
+   "hp": 38,
+   "hpDice": "7d8+7",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 12,
+    "dex": 13,
+    "con": 12,
+    "int": 7,
+    "wis": 10,
+    "cha": 13
+   }
+  },
+  {
+   "id": "hawk",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 5,
+    "dex": 16,
+    "con": 8,
+    "int": 2,
+    "wis": 14,
+    "cha": 6
+   }
+  },
+  {
+   "id": "hell-hound",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "ac": 15,
+   "hp": 58,
+   "hpDice": "9d8+18",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 17,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 13,
+    "cha": 6
+   }
+  },
+  {
+   "id": "hezrou",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "tags": [
+    "demon"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 18,
+   "hp": 157,
+   "hpDice": "15d10+75",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 19,
+    "dex": 17,
+    "con": 20,
+    "int": 5,
+    "wis": 12,
+    "cha": 13
+   }
+  },
+  {
+   "id": "hill-giant",
+   "size": [
+    "huge"
+   ],
+   "type": "giant",
+   "alignment": "chaotic evil",
+   "ac": 13,
+   "hp": 105,
+   "hpDice": "10d12+40",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 21,
+    "dex": 8,
+    "con": 19,
+    "int": 5,
+    "wis": 9,
+    "cha": 6
+   }
+  },
+  {
+   "id": "hippogriff",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 26,
+   "hpDice": "4d10+4",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 17,
+    "dex": 13,
+    "con": 13,
+    "int": 2,
+    "wis": 12,
+    "cha": 8
+   }
+  },
+  {
+   "id": "hippopotamus",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 82,
+   "hpDice": "11d10+22",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 21,
+    "dex": 7,
+    "con": 15,
+    "int": 2,
+    "wis": 12,
+    "cha": 4
+   }
+  },
+  {
+   "id": "hobgoblin-captain",
+   "size": [
+    "medium"
+   ],
+   "type": "fey",
+   "tags": [
+    "goblinoid"
+   ],
+   "alignment": "lawful evil",
+   "ac": 17,
+   "hp": 58,
+   "hpDice": "9d8+18",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 12,
+    "wis": 10,
+    "cha": 13
+   }
+  },
+  {
+   "id": "hobgoblin-warrior",
+   "size": [
+    "medium"
+   ],
+   "type": "fey",
+   "tags": [
+    "goblinoid"
+   ],
+   "alignment": "lawful evil",
+   "ac": 18,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 13,
+    "dex": 12,
+    "con": 12,
+    "int": 10,
+    "wis": 10,
+    "cha": 9
+   }
+  },
+  {
+   "id": "homunculus",
+   "size": [
+    "tiny"
+   ],
+   "type": "construct",
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 4,
+   "hpDice": "1d4+2",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 4,
+    "dex": 15,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 7
+   }
+  },
+  {
+   "id": "horned-devil",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 18,
+   "hp": 199,
+   "hpDice": "19d10+95",
+   "cr": "11",
+   "xp": 7200,
+   "scores": {
+    "str": 22,
+    "dex": 17,
+    "con": 21,
+    "int": 12,
+    "wis": 16,
+    "cha": 18
+   }
+  },
+  {
+   "id": "hunter-shark",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 45,
+   "hpDice": "6d10+12",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 18,
+    "dex": 14,
+    "con": 15,
+    "int": 1,
+    "wis": 10,
+    "cha": 4
+   }
+  },
+  {
+   "id": "hydra",
+   "size": [
+    "huge"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 15,
+   "hp": 184,
+   "hpDice": "16d12+80",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 20,
+    "dex": 12,
+    "con": 20,
+    "int": 2,
+    "wis": 10,
+    "cha": 7
+   }
+  },
+  {
+   "id": "hyena",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 5,
+   "hpDice": "1d8+1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 11,
+    "dex": 13,
+    "con": 12,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   }
+  },
+  {
+   "id": "ice-devil",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 18,
+   "hp": 228,
+   "hpDice": "24d10+96",
+   "cr": "14",
+   "xp": 11500,
+   "scores": {
+    "str": 21,
+    "dex": 14,
+    "con": 18,
+    "int": 18,
+    "wis": 15,
+    "cha": 18
+   }
+  },
+  {
+   "id": "ice-mephit",
+   "size": [
+    "small"
+   ],
+   "type": "elemental",
+   "alignment": "neutral evil",
+   "ac": 11,
+   "hp": 21,
+   "hpDice": "6d6",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 7,
+    "dex": 13,
+    "con": 10,
+    "int": 9,
+    "wis": 11,
+    "cha": 12
+   }
+  },
+  {
+   "id": "imp",
+   "size": [
+    "tiny"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 13,
+   "hp": 21,
+   "hpDice": "6d4+6",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 6,
+    "dex": 17,
+    "con": 13,
+    "int": 11,
+    "wis": 12,
+    "cha": 14
+   }
+  },
+  {
+   "id": "incubus",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "alignment": "neutral evil",
+   "ac": 15,
+   "hp": 66,
+   "hpDice": "12d8+12",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 8,
+    "dex": 17,
+    "con": 13,
+    "int": 15,
+    "wis": 12,
+    "cha": 20
+   }
+  },
+  {
+   "id": "invisible-stalker",
+   "size": [
+    "large"
+   ],
+   "type": "elemental",
+   "alignment": "neutral",
+   "ac": 14,
+   "hp": 97,
+   "hpDice": "13d10+26",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 16,
+    "dex": 19,
+    "con": 14,
+    "int": 10,
+    "wis": 15,
+    "cha": 11
+   }
+  },
+  {
+   "id": "iron-golem",
+   "size": [
+    "large"
+   ],
+   "type": "construct",
+   "alignment": "unaligned",
+   "ac": 20,
+   "hp": 252,
+   "hpDice": "24d10+120",
+   "cr": "16",
+   "xp": 15000,
+   "scores": {
+    "str": 24,
+    "dex": 9,
+    "con": 20,
+    "int": 3,
+    "wis": 11,
+    "cha": 1
+   }
+  },
+  {
+   "id": "jackal",
+   "size": [
+    "small"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 3,
+   "hpDice": "1d6",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 8,
+    "dex": 15,
+    "con": 11,
+    "int": 3,
+    "wis": 12,
+    "cha": 6
+   }
+  },
+  {
+   "id": "killer-whale",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 90,
+   "hpDice": "12d12+12",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 19,
+    "dex": 14,
+    "con": 13,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "knight",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 18,
+   "hp": 52,
+   "hpDice": "8d8+16",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 16,
+    "dex": 11,
+    "con": 14,
+    "int": 11,
+    "wis": 11,
+    "cha": 15
+   }
+  },
+  {
+   "id": "kobold-warrior",
+   "size": [
+    "small"
+   ],
+   "type": "dragon",
+   "alignment": "neutral",
+   "ac": 14,
+   "hp": 7,
+   "hpDice": "3d6-3",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 7,
+    "dex": 15,
+    "con": 9,
+    "int": 8,
+    "wis": 7,
+    "cha": 8
+   }
+  },
+  {
+   "id": "kraken",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "monstrosity",
+   "tags": [
+    "titan"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 18,
+   "hp": 481,
+   "hpDice": "26d20+208",
+   "cr": "23",
+   "xp": 50000,
+   "scores": {
+    "str": 30,
+    "dex": 11,
+    "con": 26,
+    "int": 22,
+    "wis": 18,
+    "cha": 20
+   }
+  },
+  {
+   "id": "lamia",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "ac": 13,
+   "hp": 97,
+   "hpDice": "13d10+26",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 16,
+    "dex": 13,
+    "con": 15,
+    "int": 14,
+    "wis": 15,
+    "cha": 16
+   }
+  },
+  {
+   "id": "lemure",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 9,
+   "hp": 9,
+   "hpDice": "2d8",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 10,
+    "dex": 5,
+    "con": 11,
+    "int": 1,
+    "wis": 11,
+    "cha": 3
+   }
+  },
+  {
+   "id": "lich",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "tags": [
+    "wizard"
+   ],
+   "alignment": "neutral evil",
+   "ac": 20,
+   "hp": 315,
+   "hpDice": "42d8+126",
+   "cr": "21",
+   "xp": 33000,
+   "scores": {
+    "str": 11,
+    "dex": 16,
+    "con": 16,
+    "int": 21,
+    "wis": 14,
+    "cha": 16
+   }
+  },
+  {
+   "id": "lion",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 22,
+   "hpDice": "4d10",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 17,
+    "dex": 15,
+    "con": 11,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   }
+  },
+  {
+   "id": "lizard",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 2,
+   "hpDice": "1d4",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 2,
+    "dex": 11,
+    "con": 10,
+    "int": 1,
+    "wis": 8,
+    "cha": 3
+   }
+  },
+  {
+   "id": "mage",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "tags": [
+    "wizard"
+   ],
+   "alignment": "neutral",
+   "ac": 15,
+   "hp": 81,
+   "hpDice": "18d8",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 9,
+    "dex": 14,
+    "con": 11,
+    "int": 17,
+    "wis": 12,
+    "cha": 11
+   }
+  },
+  {
+   "id": "magma-mephit",
+   "size": [
+    "small"
+   ],
+   "type": "elemental",
+   "alignment": "neutral evil",
+   "ac": 11,
+   "hp": 18,
+   "hpDice": "4d6+4",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 8,
+    "dex": 12,
+    "con": 12,
+    "int": 7,
+    "wis": 10,
+    "cha": 10
+   }
+  },
+  {
+   "id": "magmin",
+   "size": [
+    "small"
+   ],
+   "type": "elemental",
+   "alignment": "chaotic neutral",
+   "ac": 14,
+   "hp": 13,
+   "hpDice": "3d6+3",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 7,
+    "dex": 15,
+    "con": 12,
+    "int": 8,
+    "wis": 11,
+    "cha": 10
+   }
+  },
+  {
+   "id": "mammoth",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 126,
+   "hpDice": "11d12+55",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 24,
+    "dex": 9,
+    "con": 21,
+    "int": 3,
+    "wis": 11,
+    "cha": 6
+   }
+  },
+  {
+   "id": "manticore",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "lawful evil",
+   "ac": 14,
+   "hp": 68,
+   "hpDice": "8d10+24",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 17,
+    "dex": 16,
+    "con": 17,
+    "int": 7,
+    "wis": 12,
+    "cha": 8
+   }
+  },
+  {
+   "id": "marilith",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "tags": [
+    "demon"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 16,
+   "hp": 220,
+   "hpDice": "21d10+105",
+   "cr": "16",
+   "xp": 15000,
+   "scores": {
+    "str": 18,
+    "dex": 20,
+    "con": 20,
+    "int": 18,
+    "wis": 16,
+    "cha": 20
+   }
+  },
+  {
+   "id": "mastiff",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 5,
+   "hpDice": "1d8+1",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 13,
+    "dex": 14,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "medusa",
+   "size": [
+    "medium"
+   ],
+   "type": "monstrosity",
+   "alignment": "lawful evil",
+   "ac": 15,
+   "hp": 127,
+   "hpDice": "17d8+51",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 10,
+    "dex": 17,
+    "con": 16,
+    "int": 12,
+    "wis": 13,
+    "cha": 15
+   }
+  },
+  {
+   "id": "merfolk-skirmisher",
+   "size": [
+    "medium"
+   ],
+   "type": "elemental",
+   "alignment": "neutral",
+   "ac": 11,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 10,
+    "dex": 13,
+    "con": 12,
+    "int": 11,
+    "wis": 14,
+    "cha": 12
+   }
+  },
+  {
+   "id": "merrow",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "chaotic evil",
+   "ac": 13,
+   "hp": 45,
+   "hpDice": "6d10+12",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 18,
+    "dex": 15,
+    "con": 15,
+    "int": 8,
+    "wis": 10,
+    "cha": 9
+   }
+  },
+  {
+   "id": "mimic",
+   "size": [
+    "medium"
+   ],
+   "type": "monstrosity",
+   "alignment": "neutral",
+   "ac": 12,
+   "hp": 58,
+   "hpDice": "9d8+18",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 17,
+    "dex": 12,
+    "con": 15,
+    "int": 5,
+    "wis": 13,
+    "cha": 8
+   }
+  },
+  {
+   "id": "minotaur-of-baphomet",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "chaotic evil",
+   "ac": 14,
+   "hp": 85,
+   "hpDice": "10d10+30",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 18,
+    "dex": 11,
+    "con": 16,
+    "int": 6,
+    "wis": 16,
+    "cha": 9
+   }
+  },
+  {
+   "id": "minotaur-skeleton",
+   "size": [
+    "large"
+   ],
+   "type": "undead",
+   "alignment": "lawful evil",
+   "ac": 12,
+   "hp": 45,
+   "hpDice": "6d10+12",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 18,
+    "dex": 11,
+    "con": 15,
+    "int": 6,
+    "wis": 8,
+    "cha": 5
+   }
+  },
+  {
+   "id": "mule",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 14,
+    "dex": 10,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "mummy",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "undead",
+   "alignment": "lawful evil",
+   "ac": 11,
+   "hp": 58,
+   "hpDice": "9d8+18",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 16,
+    "dex": 8,
+    "con": 15,
+    "int": 6,
+    "wis": 12,
+    "cha": 12
+   }
+  },
+  {
+   "id": "mummy-lord",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "undead",
+   "tags": [
+    "cleric"
+   ],
+   "alignment": "lawful evil",
+   "ac": 17,
+   "hp": 187,
+   "hpDice": "25d8+75",
+   "cr": "15",
+   "xp": 13000,
+   "scores": {
+    "str": 18,
+    "dex": 10,
+    "con": 17,
+    "int": 11,
+    "wis": 19,
+    "cha": 16
+   }
+  },
+  {
+   "id": "nalfeshnee",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "tags": [
+    "demon"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 18,
+   "hp": 184,
+   "hpDice": "16d10+96",
+   "cr": "13",
+   "xp": 10000,
+   "scores": {
+    "str": 21,
+    "dex": 10,
+    "con": 22,
+    "int": 19,
+    "wis": 12,
+    "cha": 15
+   }
+  },
+  {
+   "id": "night-hag",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "alignment": "neutral evil",
+   "ac": 17,
+   "hp": 112,
+   "hpDice": "15d8+45",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 16,
+    "wis": 14,
+    "cha": 16
+   }
+  },
+  {
+   "id": "nightmare",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "alignment": "neutral evil",
+   "ac": 13,
+   "hp": 68,
+   "hpDice": "8d10+24",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 10,
+    "wis": 13,
+    "cha": 15
+   }
+  },
+  {
+   "id": "noble",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 15,
+   "hp": 9,
+   "hpDice": "2d8",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 11,
+    "dex": 12,
+    "con": 11,
+    "int": 12,
+    "wis": 14,
+    "cha": 16
+   }
+  },
+  {
+   "id": "ochre-jelly",
+   "size": [
+    "large"
+   ],
+   "type": "ooze",
+   "alignment": "unaligned",
+   "ac": 8,
+   "hp": 52,
+   "hpDice": "7d10+14",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 15,
+    "dex": 6,
+    "con": 14,
+    "int": 2,
+    "wis": 6,
+    "cha": 1
+   }
+  },
+  {
+   "id": "octopus",
+   "size": [
+    "small"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 3,
+   "hpDice": "1d6",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 4,
+    "dex": 15,
+    "con": 11,
+    "int": 3,
+    "wis": 10,
+    "cha": 4
+   }
+  },
+  {
+   "id": "ogre",
+   "size": [
+    "large"
+   ],
+   "type": "giant",
+   "alignment": "chaotic evil",
+   "ac": 11,
+   "hp": 68,
+   "hpDice": "8d10+24",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 19,
+    "dex": 8,
+    "con": 16,
+    "int": 5,
+    "wis": 7,
+    "cha": 7
+   }
+  },
+  {
+   "id": "ogre-zombie",
+   "size": [
+    "large"
+   ],
+   "type": "undead",
+   "alignment": "neutral evil",
+   "ac": 8,
+   "hp": 85,
+   "hpDice": "9d10+36",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 19,
+    "dex": 6,
+    "con": 18,
+    "int": 3,
+    "wis": 6,
+    "cha": 5
+   }
+  },
+  {
+   "id": "oni",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "ac": 17,
+   "hp": 119,
+   "hpDice": "14d10+42",
+   "cr": "7",
+   "xp": 2900,
+   "scores": {
+    "str": 19,
+    "dex": 11,
+    "con": 16,
+    "int": 14,
+    "wis": 12,
+    "cha": 15
+   }
+  },
+  {
+   "id": "otyugh",
+   "size": [
+    "large"
+   ],
+   "type": "aberration",
+   "alignment": "neutral",
+   "ac": 14,
+   "hp": 104,
+   "hpDice": "11d10+44",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 16,
+    "dex": 11,
+    "con": 19,
+    "int": 6,
+    "wis": 13,
+    "cha": 6
+   }
+  },
+  {
+   "id": "owl",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 3,
+    "dex": 13,
+    "con": 8,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "owlbear",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 59,
+   "hpDice": "7d10+21",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "panther",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 13,
+   "hpDice": "3d8",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 14,
+    "dex": 16,
+    "con": 10,
+    "int": 3,
+    "wis": 14,
+    "cha": 7
+   }
+  },
+  {
+   "id": "pegasus",
+   "size": [
+    "large"
+   ],
+   "type": "celestial",
+   "alignment": "chaotic good",
+   "ac": 12,
+   "hp": 59,
+   "hpDice": "7d10+21",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 10,
+    "wis": 15,
+    "cha": 13
+   }
+  },
+  {
+   "id": "phase-spider",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 45,
+   "hpDice": "7d10+7",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 15,
+    "dex": 16,
+    "con": 12,
+    "int": 6,
+    "wis": 10,
+    "cha": 6
+   }
+  },
+  {
+   "id": "piranha",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 2,
+    "dex": 16,
+    "con": 9,
+    "int": 1,
+    "wis": 7,
+    "cha": 2
+   }
+  },
+  {
+   "id": "pirate",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 14,
+   "hp": 33,
+   "hpDice": "6d8+6",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 8,
+    "wis": 12,
+    "cha": 14
+   }
+  },
+  {
+   "id": "pirate-captain",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 17,
+   "hp": 84,
+   "hpDice": "13d8+26",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 10,
+    "dex": 18,
+    "con": 14,
+    "int": 10,
+    "wis": 14,
+    "cha": 17
+   }
+  },
+  {
+   "id": "pit-fiend",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "tags": [
+    "devil"
+   ],
+   "alignment": "lawful evil",
+   "ac": 21,
+   "hp": 337,
+   "hpDice": "27d10+189",
+   "cr": "20",
+   "xp": 25000,
+   "scores": {
+    "str": 26,
+    "dex": 14,
+    "con": 24,
+    "int": 22,
+    "wis": 18,
+    "cha": 24
+   }
+  },
+  {
+   "id": "planetar",
+   "size": [
+    "large"
+   ],
+   "type": "celestial",
+   "tags": [
+    "angel"
+   ],
+   "alignment": "lawful good",
+   "ac": 19,
+   "hp": 262,
+   "hpDice": "21d10+147",
+   "cr": "16",
+   "xp": 15000,
+   "scores": {
+    "str": 24,
+    "dex": 20,
+    "con": 24,
+    "int": 19,
+    "wis": 22,
+    "cha": 25
+   }
+  },
+  {
+   "id": "plesiosaurus",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "tags": [
+    "dinosaur"
+   ],
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 68,
+   "hpDice": "8d10+24",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   }
+  },
+  {
+   "id": "polar-bear",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 42,
+   "hpDice": "5d10+15",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 20,
+    "dex": 14,
+    "con": 16,
+    "int": 2,
+    "wis": 13,
+    "cha": 7
+   }
+  },
+  {
+   "id": "pony",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 15,
+    "dex": 10,
+    "con": 13,
+    "int": 2,
+    "wis": 11,
+    "cha": 7
+   }
+  },
+  {
+   "id": "priest",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "tags": [
+    "cleric"
+   ],
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 38,
+   "hpDice": "7d8+7",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 16,
+    "dex": 10,
+    "con": 12,
+    "int": 13,
+    "wis": 16,
+    "cha": 13
+   }
+  },
+  {
+   "id": "priest-acolyte",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "tags": [
+    "cleric"
+   ],
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 14,
+    "dex": 10,
+    "con": 12,
+    "int": 10,
+    "wis": 14,
+    "cha": 11
+   }
+  },
+  {
+   "id": "pseudodragon",
+   "size": [
+    "tiny"
+   ],
+   "type": "dragon",
+   "alignment": "neutral good",
+   "ac": 14,
+   "hp": 10,
+   "hpDice": "3d4+3",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 6,
+    "dex": 15,
+    "con": 13,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   }
+  },
+  {
+   "id": "pteranodon",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "tags": [
+    "dinosaur"
+   ],
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 13,
+   "hpDice": "3d8",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 12,
+    "dex": 15,
+    "con": 10,
+    "int": 2,
+    "wis": 9,
+    "cha": 5
+   }
+  },
+  {
+   "id": "purple-worm",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 18,
+   "hp": 247,
+   "hpDice": "15d20+90",
+   "cr": "15",
+   "xp": 13000,
+   "scores": {
+    "str": 28,
+    "dex": 7,
+    "con": 22,
+    "int": 1,
+    "wis": 8,
+    "cha": 4
+   }
+  },
+  {
+   "id": "quasit",
+   "size": [
+    "tiny"
+   ],
+   "type": "fiend",
+   "tags": [
+    "demon"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 13,
+   "hp": 25,
+   "hpDice": "10d4",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 5,
+    "dex": 17,
+    "con": 10,
+    "int": 7,
+    "wis": 10,
+    "cha": 10
+   }
+  },
+  {
+   "id": "rakshasa",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "ac": 17,
+   "hp": 221,
+   "hpDice": "26d8+104",
+   "cr": "13",
+   "xp": 10000,
+   "scores": {
+    "str": 14,
+    "dex": 17,
+    "con": 18,
+    "int": 13,
+    "wis": 16,
+    "cha": 20
+   }
+  },
+  {
+   "id": "rat",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 2,
+    "dex": 11,
+    "con": 9,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   }
+  },
+  {
+   "id": "raven",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 2,
+   "hpDice": "1d4",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 2,
+    "dex": 14,
+    "con": 10,
+    "int": 5,
+    "wis": 13,
+    "cha": 6
+   }
+  },
+  {
+   "id": "red-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 17,
+   "hp": 75,
+   "hpDice": "10d8+30",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 19,
+    "dex": 10,
+    "con": 17,
+    "int": 12,
+    "wis": 11,
+    "cha": 15
+   }
+  },
+  {
+   "id": "reef-shark",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 22,
+   "hpDice": "4d8+4",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 14,
+    "dex": 15,
+    "con": 13,
+    "int": 1,
+    "wis": 10,
+    "cha": 4
+   }
+  },
+  {
+   "id": "remorhaz",
+   "size": [
+    "huge"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 17,
+   "hp": 195,
+   "hpDice": "17d12+85",
+   "cr": "11",
+   "xp": 7200,
+   "scores": {
+    "str": 24,
+    "dex": 13,
+    "con": 21,
+    "int": 4,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "rhinoceros",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 45,
+   "hpDice": "6d10+12",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 21,
+    "dex": 8,
+    "con": 15,
+    "int": 2,
+    "wis": 12,
+    "cha": 6
+   }
+  },
+  {
+   "id": "riding-horse",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 13,
+   "hpDice": "2d10+2",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 16,
+    "dex": 13,
+    "con": 12,
+    "int": 2,
+    "wis": 11,
+    "cha": 7
+   }
+  },
+  {
+   "id": "roc",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 15,
+   "hp": 248,
+   "hpDice": "16d20+80",
+   "cr": "11",
+   "xp": 7200,
+   "scores": {
+    "str": 28,
+    "dex": 10,
+    "con": 20,
+    "int": 3,
+    "wis": 10,
+    "cha": 9
+   }
+  },
+  {
+   "id": "roper",
+   "size": [
+    "large"
+   ],
+   "type": "aberration",
+   "alignment": "neutral evil",
+   "ac": 20,
+   "hp": 93,
+   "hpDice": "11d10+33",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 18,
+    "dex": 8,
+    "con": 17,
+    "int": 7,
+    "wis": 16,
+    "cha": 6
+   }
+  },
+  {
+   "id": "rust-monster",
+   "size": [
+    "medium"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 33,
+   "hpDice": "6d8+6",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 13,
+    "dex": 12,
+    "con": 13,
+    "int": 2,
+    "wis": 13,
+    "cha": 6
+   }
+  },
+  {
+   "id": "saber-toothed-tiger",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 52,
+   "hpDice": "7d10+14",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 18,
+    "dex": 17,
+    "con": 15,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   }
+  },
+  {
+   "id": "sahuagin-warrior",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "ac": 12,
+   "hp": 22,
+   "hpDice": "4d8+4",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 13,
+    "dex": 11,
+    "con": 12,
+    "int": 12,
+    "wis": 13,
+    "cha": 9
+   }
+  },
+  {
+   "id": "salamander",
+   "size": [
+    "large"
+   ],
+   "type": "elemental",
+   "alignment": "neutral evil",
+   "ac": 15,
+   "hp": 90,
+   "hpDice": "12d10+24",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 18,
+    "dex": 14,
+    "con": 15,
+    "int": 11,
+    "wis": 10,
+    "cha": 12
+   }
+  },
+  {
+   "id": "satyr",
+   "size": [
+    "medium"
+   ],
+   "type": "fey",
+   "alignment": "chaotic neutral",
+   "ac": 13,
+   "hp": 31,
+   "hpDice": "7d8",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 12,
+    "dex": 16,
+    "con": 11,
+    "int": 12,
+    "wis": 10,
+    "cha": 14
+   }
+  },
+  {
+   "id": "scorpion",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 2,
+    "dex": 11,
+    "con": 8,
+    "int": 1,
+    "wis": 8,
+    "cha": 2
+   }
+  },
+  {
+   "id": "scout",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 16,
+   "hpDice": "3d8+3",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 11,
+    "dex": 14,
+    "con": 12,
+    "int": 11,
+    "wis": 13,
+    "cha": 11
+   }
+  },
+  {
+   "id": "sea-hag",
+   "size": [
+    "medium"
+   ],
+   "type": "fey",
+   "alignment": "chaotic evil",
+   "ac": 14,
+   "hp": 52,
+   "hpDice": "7d8+21",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 16,
+    "dex": 13,
+    "con": 16,
+    "int": 12,
+    "wis": 12,
+    "cha": 13
+   }
+  },
+  {
+   "id": "seahorse",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 0,
+   "scores": {
+    "str": 1,
+    "dex": 12,
+    "con": 8,
+    "int": 1,
+    "wis": 10,
+    "cha": 2
+   }
+  },
+  {
+   "id": "shadow",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "ac": 12,
+   "hp": 27,
+   "hpDice": "5d8+5",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 6,
+    "dex": 14,
+    "con": 13,
+    "int": 6,
+    "wis": 10,
+    "cha": 8
+   }
+  },
+  {
+   "id": "shambling-mound",
+   "size": [
+    "large"
+   ],
+   "type": "plant",
+   "alignment": "unaligned",
+   "ac": 15,
+   "hp": 110,
+   "hpDice": "13d10+39",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 18,
+    "dex": 8,
+    "con": 16,
+    "int": 5,
+    "wis": 10,
+    "cha": 5
+   }
+  },
+  {
+   "id": "shield-guardian",
+   "size": [
+    "large"
+   ],
+   "type": "construct",
+   "alignment": "unaligned",
+   "ac": 17,
+   "hp": 142,
+   "hpDice": "15d10+60",
+   "cr": "7",
+   "xp": 2900,
+   "scores": {
+    "str": 18,
+    "dex": 8,
+    "con": 18,
+    "int": 7,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "shrieker-fungus",
+   "size": [
+    "medium"
+   ],
+   "type": "plant",
+   "alignment": "unaligned",
+   "ac": 5,
+   "hp": 13,
+   "hpDice": "3d8",
+   "cr": "0",
+   "xp": 0,
+   "scores": {
+    "str": 1,
+    "dex": 1,
+    "con": 10,
+    "int": 1,
+    "wis": 3,
+    "cha": 1
+   }
+  },
+  {
+   "id": "silver-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 17,
+   "hp": 45,
+   "hpDice": "6d8+18",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 19,
+    "dex": 10,
+    "con": 17,
+    "int": 12,
+    "wis": 11,
+    "cha": 15
+   }
+  },
+  {
+   "id": "skeleton",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "alignment": "lawful evil",
+   "ac": 14,
+   "hp": 13,
+   "hpDice": "2d8+4",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 10,
+    "dex": 16,
+    "con": 15,
+    "int": 6,
+    "wis": 8,
+    "cha": 5
+   }
+  },
+  {
+   "id": "solar",
+   "size": [
+    "large"
+   ],
+   "type": "celestial",
+   "tags": [
+    "angel"
+   ],
+   "alignment": "lawful good",
+   "ac": 21,
+   "hp": 297,
+   "hpDice": "22d10+176",
+   "cr": "21",
+   "xp": 33000,
+   "scores": {
+    "str": 26,
+    "dex": 22,
+    "con": 26,
+    "int": 25,
+    "wis": 25,
+    "cha": 30
+   }
+  },
+  {
+   "id": "specter",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "ac": 12,
+   "hp": 22,
+   "hpDice": "5d8",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 1,
+    "dex": 14,
+    "con": 11,
+    "int": 10,
+    "wis": 10,
+    "cha": 11
+   }
+  },
+  {
+   "id": "sphinx-of-lore",
+   "size": [
+    "large"
+   ],
+   "type": "celestial",
+   "alignment": "lawful neutral",
+   "ac": 17,
+   "hp": 170,
+   "hpDice": "20d10+60",
+   "cr": "11",
+   "xp": 7200,
+   "scores": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 18,
+    "wis": 18,
+    "cha": 18
+   }
+  },
+  {
+   "id": "sphinx-of-valor",
+   "size": [
+    "large"
+   ],
+   "type": "celestial",
+   "alignment": "lawful neutral",
+   "ac": 17,
+   "hp": 199,
+   "hpDice": "19d10+95",
+   "cr": "17",
+   "xp": 18000,
+   "scores": {
+    "str": 22,
+    "dex": 10,
+    "con": 20,
+    "int": 16,
+    "wis": 23,
+    "cha": 18
+   }
+  },
+  {
+   "id": "sphinx-of-wonder",
+   "size": [
+    "tiny"
+   ],
+   "type": "celestial",
+   "alignment": "lawful good",
+   "ac": 13,
+   "hp": 24,
+   "hpDice": "7d4+7",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 6,
+    "dex": 17,
+    "con": 13,
+    "int": 15,
+    "wis": 12,
+    "cha": 11
+   }
+  },
+  {
+   "id": "spider",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 2,
+    "dex": 14,
+    "con": 8,
+    "int": 1,
+    "wis": 10,
+    "cha": 2
+   }
+  },
+  {
+   "id": "spirit-naga",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "ac": 17,
+   "hp": 135,
+   "hpDice": "18d10+36",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 18,
+    "dex": 17,
+    "con": 14,
+    "int": 16,
+    "wis": 15,
+    "cha": 16
+   }
+  },
+  {
+   "id": "sprite",
+   "size": [
+    "tiny"
+   ],
+   "type": "fey",
+   "alignment": "neutral good",
+   "ac": 15,
+   "hp": 10,
+   "hpDice": "4d4",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 3,
+    "dex": 18,
+    "con": 10,
+    "int": 14,
+    "wis": 13,
+    "cha": 11
+   }
+  },
+  {
+   "id": "spy",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 12,
+   "hp": 27,
+   "hpDice": "6d8",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 10,
+    "dex": 15,
+    "con": 10,
+    "int": 12,
+    "wis": 14,
+    "cha": 16
+   }
+  },
+  {
+   "id": "steam-mephit",
+   "size": [
+    "small"
+   ],
+   "type": "elemental",
+   "alignment": "neutral evil",
+   "ac": 10,
+   "hp": 17,
+   "hpDice": "5d6",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 5,
+    "dex": 11,
+    "con": 10,
+    "int": 11,
+    "wis": 10,
+    "cha": 12
+   }
+  },
+  {
+   "id": "stirge",
+   "size": [
+    "tiny"
+   ],
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 5,
+   "hpDice": "2d4",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 4,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 8,
+    "cha": 6
+   }
+  },
+  {
+   "id": "stone-giant",
+   "size": [
+    "huge"
+   ],
+   "type": "giant",
+   "alignment": "neutral",
+   "ac": 17,
+   "hp": 126,
+   "hpDice": "11d12+55",
+   "cr": "7",
+   "xp": 2900,
+   "scores": {
+    "str": 23,
+    "dex": 15,
+    "con": 20,
+    "int": 10,
+    "wis": 12,
+    "cha": 9
+   }
+  },
+  {
+   "id": "stone-golem",
+   "size": [
+    "large"
+   ],
+   "type": "construct",
+   "alignment": "unaligned",
+   "ac": 18,
+   "hp": 220,
+   "hpDice": "21d10+105",
+   "cr": "10",
+   "xp": 5900,
+   "scores": {
+    "str": 22,
+    "dex": 9,
+    "con": 20,
+    "int": 3,
+    "wis": 11,
+    "cha": 1
+   }
+  },
+  {
+   "id": "storm-giant",
+   "size": [
+    "huge"
+   ],
+   "type": "giant",
+   "alignment": "chaotic good",
+   "ac": 16,
+   "hp": 230,
+   "hpDice": "20d12+100",
+   "cr": "13",
+   "xp": 10000,
+   "scores": {
+    "str": 29,
+    "dex": 14,
+    "con": 20,
+    "int": 16,
+    "wis": 20,
+    "cha": 18
+   }
+  },
+  {
+   "id": "succubus",
+   "size": [
+    "medium"
+   ],
+   "type": "fiend",
+   "alignment": "neutral evil",
+   "ac": 15,
+   "hp": 71,
+   "hpDice": "13d8+13",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 8,
+    "dex": 17,
+    "con": 13,
+    "int": 15,
+    "wis": 12,
+    "cha": 20
+   }
+  },
+  {
+   "id": "swarm-of-bats",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "swarmOf": "tiny",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 11,
+   "hpDice": "2d10",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 5,
+    "dex": 15,
+    "con": 10,
+    "int": 2,
+    "wis": 12,
+    "cha": 4
+   }
+  },
+  {
+   "id": "swarm-of-crawling-claws",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "swarmOf": "tiny",
+   "alignment": "neutral evil",
+   "ac": 12,
+   "hp": 49,
+   "hpDice": "11d8",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 14,
+    "dex": 14,
+    "con": 11,
+    "int": 5,
+    "wis": 10,
+    "cha": 4
+   }
+  },
+  {
+   "id": "swarm-of-insects",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "swarmOf": "tiny",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 19,
+   "hpDice": "3d8+6",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 3,
+    "dex": 13,
+    "con": 14,
+    "int": 1,
+    "wis": 7,
+    "cha": 1
+   }
+  },
+  {
+   "id": "swarm-of-piranhas",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "swarmOf": "tiny",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 28,
+   "hpDice": "8d8-8",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 13,
+    "dex": 16,
+    "con": 9,
+    "int": 1,
+    "wis": 7,
+    "cha": 2
+   }
+  },
+  {
+   "id": "swarm-of-rats",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "swarmOf": "tiny",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 14,
+   "hpDice": "4d8-4",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 9,
+    "dex": 11,
+    "con": 9,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "swarm-of-ravens",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "swarmOf": "tiny",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 6,
+    "dex": 14,
+    "con": 12,
+    "int": 5,
+    "wis": 12,
+    "cha": 6
+   }
+  },
+  {
+   "id": "swarm-of-venomous-snakes",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "swarmOf": "tiny",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 36,
+   "hpDice": "8d8",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 8,
+    "dex": 18,
+    "con": 11,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "tarrasque",
+   "size": [
+    "gargantuan"
+   ],
+   "type": "monstrosity",
+   "tags": [
+    "titan"
+   ],
+   "alignment": "unaligned",
+   "ac": 25,
+   "hp": 697,
+   "hpDice": "34d20+340",
+   "cr": "30",
+   "xp": 155000,
+   "scores": {
+    "str": 30,
+    "dex": 11,
+    "con": 30,
+    "int": 3,
+    "wis": 11,
+    "cha": 11
+   }
+  },
+  {
+   "id": "tiger",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 30,
+   "hpDice": "4d10+8",
+   "cr": "1",
+   "xp": 200,
+   "scores": {
+    "str": 17,
+    "dex": 16,
+    "con": 14,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   }
+  },
+  {
+   "id": "tough",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 12,
+   "hp": 32,
+   "hpDice": "5d8+10",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 15,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 11
+   }
+  },
+  {
+   "id": "tough-boss",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 16,
+   "hp": 82,
+   "hpDice": "11d8+33",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 17,
+    "dex": 14,
+    "con": 16,
+    "int": 11,
+    "wis": 10,
+    "cha": 11
+   }
+  },
+  {
+   "id": "treant",
+   "size": [
+    "huge"
+   ],
+   "type": "plant",
+   "alignment": "chaotic good",
+   "ac": 16,
+   "hp": 138,
+   "hpDice": "12d12+60",
+   "cr": "9",
+   "xp": 5000,
+   "scores": {
+    "str": 23,
+    "dex": 8,
+    "con": 21,
+    "int": 12,
+    "wis": 16,
+    "cha": 12
+   }
+  },
+  {
+   "id": "triceratops",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "tags": [
+    "dinosaur"
+   ],
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 114,
+   "hpDice": "12d12+36",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 22,
+    "dex": 9,
+    "con": 17,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   }
+  },
+  {
+   "id": "troll",
+   "size": [
+    "large"
+   ],
+   "type": "giant",
+   "alignment": "chaotic evil",
+   "ac": 15,
+   "hp": 94,
+   "hpDice": "9d10+45",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 18,
+    "dex": 13,
+    "con": 20,
+    "int": 7,
+    "wis": 9,
+    "cha": 7
+   }
+  },
+  {
+   "id": "troll-limb",
+   "size": [
+    "small"
+   ],
+   "type": "giant",
+   "alignment": "chaotic evil",
+   "ac": 13,
+   "hp": 14,
+   "hpDice": "4d6",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 18,
+    "dex": 12,
+    "con": 10,
+    "int": 1,
+    "wis": 9,
+    "cha": 1
+   }
+  },
+  {
+   "id": "tyrannosaurus-rex",
+   "size": [
+    "huge"
+   ],
+   "type": "beast",
+   "tags": [
+    "dinosaur"
+   ],
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 136,
+   "hpDice": "13d12+52",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 25,
+    "dex": 10,
+    "con": 19,
+    "int": 2,
+    "wis": 12,
+    "cha": 9
+   }
+  },
+  {
+   "id": "unicorn",
+   "size": [
+    "large"
+   ],
+   "type": "celestial",
+   "alignment": "lawful good",
+   "ac": 12,
+   "hp": 97,
+   "hpDice": "13d10+26",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 18,
+    "dex": 14,
+    "con": 15,
+    "int": 11,
+    "wis": 17,
+    "cha": 16
+   }
+  },
+  {
+   "id": "vampire",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "undead",
+   "alignment": "lawful evil",
+   "ac": 16,
+   "hp": 195,
+   "hpDice": "23d8+92",
+   "cr": "13",
+   "xp": 10000,
+   "scores": {
+    "str": 18,
+    "dex": 18,
+    "con": 18,
+    "int": 17,
+    "wis": 15,
+    "cha": 18
+   }
+  },
+  {
+   "id": "vampire-familiar",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral evil",
+   "ac": 15,
+   "hp": 65,
+   "hpDice": "10d8+20",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 17,
+    "dex": 16,
+    "con": 15,
+    "int": 10,
+    "wis": 10,
+    "cha": 14
+   }
+  },
+  {
+   "id": "vampire-spawn",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "undead",
+   "alignment": "neutral evil",
+   "ac": 16,
+   "hp": 90,
+   "hpDice": "12d8+36",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 16,
+    "dex": 16,
+    "con": 16,
+    "int": 11,
+    "wis": 10,
+    "cha": 12
+   }
+  },
+  {
+   "id": "venomous-snake",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 5,
+   "hpDice": "2d4",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 2,
+    "dex": 15,
+    "con": 11,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   }
+  },
+  {
+   "id": "violet-fungus",
+   "size": [
+    "medium"
+   ],
+   "type": "plant",
+   "alignment": "unaligned",
+   "ac": 5,
+   "hp": 18,
+   "hpDice": "4d8",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 3,
+    "dex": 1,
+    "con": 10,
+    "int": 1,
+    "wis": 3,
+    "cha": 1
+   }
+  },
+  {
+   "id": "vrock",
+   "size": [
+    "large"
+   ],
+   "type": "fiend",
+   "tags": [
+    "demon"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 15,
+   "hp": 152,
+   "hpDice": "16d10+64",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 17,
+    "dex": 15,
+    "con": 18,
+    "int": 8,
+    "wis": 13,
+    "cha": 8
+   }
+  },
+  {
+   "id": "vulture",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 10,
+   "hp": 5,
+   "hpDice": "1d8+1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 7,
+    "dex": 10,
+    "con": 13,
+    "int": 2,
+    "wis": 12,
+    "cha": 4
+   }
+  },
+  {
+   "id": "warhorse",
+   "size": [
+    "large"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 11,
+   "hp": 19,
+   "hpDice": "3d10+3",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 18,
+    "dex": 12,
+    "con": 13,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   }
+  },
+  {
+   "id": "warhorse-skeleton",
+   "size": [
+    "large"
+   ],
+   "type": "undead",
+   "alignment": "lawful evil",
+   "ac": 13,
+   "hp": 22,
+   "hpDice": "3d10+6",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 18,
+    "dex": 12,
+    "con": 15,
+    "int": 2,
+    "wis": 8,
+    "cha": 5
+   }
+  },
+  {
+   "id": "warrior-infantry",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 13,
+   "hp": 9,
+   "hpDice": "2d8",
+   "cr": "1/8",
+   "xp": 25,
+   "scores": {
+    "str": 13,
+    "dex": 11,
+    "con": 11,
+    "int": 8,
+    "wis": 11,
+    "cha": 8
+   }
+  },
+  {
+   "id": "warrior-veteran",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "humanoid",
+   "alignment": "neutral",
+   "ac": 17,
+   "hp": 65,
+   "hpDice": "10d8+20",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 16,
+    "dex": 13,
+    "con": 14,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+   }
+  },
+  {
+   "id": "water-elemental",
+   "size": [
+    "large"
+   ],
+   "type": "elemental",
+   "alignment": "neutral",
+   "ac": 14,
+   "hp": 114,
+   "hpDice": "12d10+48",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 18,
+    "dex": 14,
+    "con": 18,
+    "int": 5,
+    "wis": 10,
+    "cha": 8
+   }
+  },
+  {
+   "id": "weasel",
+   "size": [
+    "tiny"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 13,
+   "hp": 1,
+   "hpDice": "1d4-1",
+   "cr": "0",
+   "xp": 10,
+   "scores": {
+    "str": 3,
+    "dex": 16,
+    "con": 8,
+    "int": 2,
+    "wis": 12,
+    "cha": 3
+   }
+  },
+  {
+   "id": "werebear",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "monstrosity",
+   "tags": [
+    "lycanthrope"
+   ],
+   "alignment": "neutral good",
+   "ac": 15,
+   "hp": 135,
+   "hpDice": "18d8+54",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 19,
+    "dex": 10,
+    "con": 17,
+    "int": 11,
+    "wis": 12,
+    "cha": 12
+   }
+  },
+  {
+   "id": "wereboar",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "monstrosity",
+   "tags": [
+    "lycanthrope"
+   ],
+   "alignment": "neutral evil",
+   "ac": 15,
+   "hp": 97,
+   "hpDice": "15d8+30",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 17,
+    "dex": 10,
+    "con": 15,
+    "int": 10,
+    "wis": 11,
+    "cha": 8
+   }
+  },
+  {
+   "id": "wererat",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "monstrosity",
+   "tags": [
+    "lycanthrope"
+   ],
+   "alignment": "lawful evil",
+   "ac": 13,
+   "hp": 60,
+   "hpDice": "11d8+11",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 11,
+    "wis": 10,
+    "cha": 8
+   }
+  },
+  {
+   "id": "weretiger",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "monstrosity",
+   "tags": [
+    "lycanthrope"
+   ],
+   "alignment": "neutral",
+   "ac": 12,
+   "hp": 120,
+   "hpDice": "16d8+48",
+   "cr": "4",
+   "xp": 1100,
+   "scores": {
+    "str": 17,
+    "dex": 15,
+    "con": 16,
+    "int": 10,
+    "wis": 13,
+    "cha": 11
+   }
+  },
+  {
+   "id": "werewolf",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "monstrosity",
+   "tags": [
+    "lycanthrope"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 15,
+   "hp": 71,
+   "hpDice": "11d8+22",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 16,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+   }
+  },
+  {
+   "id": "white-dragon-wyrmling",
+   "size": [
+    "medium"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 16,
+   "hp": 32,
+   "hpDice": "5d8+10",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 14,
+    "dex": 10,
+    "con": 14,
+    "int": 5,
+    "wis": 10,
+    "cha": 11
+   }
+  },
+  {
+   "id": "wight",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "alignment": "neutral evil",
+   "ac": 14,
+   "hp": 82,
+   "hpDice": "11d8+33",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 15,
+    "dex": 14,
+    "con": 16,
+    "int": 10,
+    "wis": 13,
+    "cha": 15
+   }
+  },
+  {
+   "id": "will-o-wisp",
+   "size": [
+    "tiny"
+   ],
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "ac": 19,
+   "hp": 27,
+   "hpDice": "11d4",
+   "cr": "2",
+   "xp": 450,
+   "scores": {
+    "str": 1,
+    "dex": 28,
+    "con": 10,
+    "int": 13,
+    "wis": 14,
+    "cha": 11
+   }
+  },
+  {
+   "id": "winter-wolf",
+   "size": [
+    "large"
+   ],
+   "type": "monstrosity",
+   "alignment": "neutral evil",
+   "ac": 13,
+   "hp": 75,
+   "hpDice": "10d10+20",
+   "cr": "3",
+   "xp": 700,
+   "scores": {
+    "str": 18,
+    "dex": 13,
+    "con": 14,
+    "int": 7,
+    "wis": 12,
+    "cha": 8
+   }
+  },
+  {
+   "id": "wolf",
+   "size": [
+    "medium"
+   ],
+   "type": "beast",
+   "alignment": "unaligned",
+   "ac": 12,
+   "hp": 11,
+   "hpDice": "2d8+2",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 14,
+    "dex": 15,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 6
+   }
+  },
+  {
+   "id": "worg",
+   "size": [
+    "large"
+   ],
+   "type": "fey",
+   "alignment": "neutral evil",
+   "ac": 13,
+   "hp": 26,
+   "hpDice": "4d10+4",
+   "cr": "1/2",
+   "xp": 100,
+   "scores": {
+    "str": 16,
+    "dex": 13,
+    "con": 13,
+    "int": 7,
+    "wis": 11,
+    "cha": 8
+   }
+  },
+  {
+   "id": "wraith",
+   "size": [
+    "medium",
+    "small"
+   ],
+   "type": "undead",
+   "alignment": "neutral evil",
+   "ac": 13,
+   "hp": 67,
+   "hpDice": "9d8+27",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 6,
+    "dex": 16,
+    "con": 16,
+    "int": 12,
+    "wis": 14,
+    "cha": 15
+   }
+  },
+  {
+   "id": "wyvern",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "alignment": "unaligned",
+   "ac": 14,
+   "hp": 127,
+   "hpDice": "15d10+45",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 19,
+    "dex": 10,
+    "con": 16,
+    "int": 5,
+    "wis": 12,
+    "cha": 6
+   }
+  },
+  {
+   "id": "xorn",
+   "size": [
+    "medium"
+   ],
+   "type": "elemental",
+   "alignment": "neutral",
+   "ac": 19,
+   "hp": 84,
+   "hpDice": "8d8+48",
+   "cr": "5",
+   "xp": 1800,
+   "scores": {
+    "str": 17,
+    "dex": 10,
+    "con": 22,
+    "int": 11,
+    "wis": 10,
+    "cha": 11
+   }
+  },
+  {
+   "id": "young-black-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 18,
+   "hp": 127,
+   "hpDice": "15d10+45",
+   "cr": "7",
+   "xp": 2900,
+   "scores": {
+    "str": 19,
+    "dex": 14,
+    "con": 17,
+    "int": 12,
+    "wis": 11,
+    "cha": 15
+   }
+  },
+  {
+   "id": "young-blue-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "lawful evil",
+   "ac": 18,
+   "hp": 152,
+   "hpDice": "16d10+64",
+   "cr": "9",
+   "xp": 5000,
+   "scores": {
+    "str": 21,
+    "dex": 10,
+    "con": 19,
+    "int": 14,
+    "wis": 13,
+    "cha": 17
+   }
+  },
+  {
+   "id": "young-brass-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "chaotic good",
+   "ac": 17,
+   "hp": 110,
+   "hpDice": "13d10+39",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 19,
+    "dex": 10,
+    "con": 17,
+    "int": 12,
+    "wis": 11,
+    "cha": 15
+   }
+  },
+  {
+   "id": "young-bronze-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 17,
+   "hp": 142,
+   "hpDice": "15d10+60",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 21,
+    "dex": 10,
+    "con": 19,
+    "int": 14,
+    "wis": 13,
+    "cha": 17
+   }
+  },
+  {
+   "id": "young-copper-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "chaotic good",
+   "ac": 17,
+   "hp": 119,
+   "hpDice": "14d10+42",
+   "cr": "7",
+   "xp": 2900,
+   "scores": {
+    "str": 19,
+    "dex": 12,
+    "con": 17,
+    "int": 16,
+    "wis": 13,
+    "cha": 15
+   }
+  },
+  {
+   "id": "young-gold-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 18,
+   "hp": 178,
+   "hpDice": "17d10+85",
+   "cr": "10",
+   "xp": 5900,
+   "scores": {
+    "str": 23,
+    "dex": 14,
+    "con": 21,
+    "int": 16,
+    "wis": 13,
+    "cha": 20
+   }
+  },
+  {
+   "id": "young-green-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "lawful evil",
+   "ac": 18,
+   "hp": 136,
+   "hpDice": "16d10+48",
+   "cr": "8",
+   "xp": 3900,
+   "scores": {
+    "str": 19,
+    "dex": 12,
+    "con": 17,
+    "int": 16,
+    "wis": 13,
+    "cha": 15
+   }
+  },
+  {
+   "id": "young-red-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 18,
+   "hp": 178,
+   "hpDice": "17d10+85",
+   "cr": "10",
+   "xp": 5900,
+   "scores": {
+    "str": 23,
+    "dex": 10,
+    "con": 21,
+    "int": 14,
+    "wis": 11,
+    "cha": 19
+   }
+  },
+  {
+   "id": "young-silver-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "metallic"
+   ],
+   "alignment": "lawful good",
+   "ac": 18,
+   "hp": 168,
+   "hpDice": "16d10+80",
+   "cr": "9",
+   "xp": 5000,
+   "scores": {
+    "str": 23,
+    "dex": 10,
+    "con": 21,
+    "int": 14,
+    "wis": 11,
+    "cha": 19
+   }
+  },
+  {
+   "id": "young-white-dragon",
+   "size": [
+    "large"
+   ],
+   "type": "dragon",
+   "tags": [
+    "chromatic"
+   ],
+   "alignment": "chaotic evil",
+   "ac": 17,
+   "hp": 123,
+   "hpDice": "13d10+52",
+   "cr": "6",
+   "xp": 2300,
+   "scores": {
+    "str": 18,
+    "dex": 10,
+    "con": 18,
+    "int": 6,
+    "wis": 11,
+    "cha": 12
+   }
+  },
+  {
+   "id": "zombie",
+   "size": [
+    "medium"
+   ],
+   "type": "undead",
+   "alignment": "neutral evil",
+   "ac": 8,
+   "hp": 15,
+   "hpDice": "2d8+6",
+   "cr": "1/4",
+   "xp": 50,
+   "scores": {
+    "str": 13,
+    "dex": 6,
+    "con": 16,
+    "int": 3,
+    "wis": 6,
+    "cha": 5
+   }
+  }
+ ],
+ "weapons": [
+  {
+   "id": "battleaxe",
+   "category": "martial-melee",
+   "dice": "1d8",
+   "damageType": "slashing",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "topple",
+   "weightKg": 2,
+   "priceCp": 1000
+  },
+  {
+   "id": "blowgun",
+   "category": "martial-ranged",
+   "dice": "1",
+   "damageType": "piercing",
+   "properties": [
+    "Ammunition (Range 25/100; Needle)",
+    "Loading"
+   ],
+   "mastery": "vex",
+   "weightKg": 0.5,
+   "priceCp": 1000
+  },
+  {
+   "id": "club",
+   "category": "simple-melee",
+   "dice": "1d4",
+   "damageType": "bludgeoning",
+   "properties": [
+    "Light"
+   ],
+   "mastery": "slow",
+   "weightKg": 1,
+   "priceCp": 10
+  },
+  {
+   "id": "dagger",
+   "category": "simple-melee",
+   "dice": "1d4",
+   "damageType": "piercing",
+   "properties": [
+    "Finesse",
+    "Light",
+    "Thrown (Range 20/60)"
+   ],
+   "mastery": "nick",
+   "weightKg": 0.5,
+   "priceCp": 200
+  },
+  {
+   "id": "dart",
+   "category": "simple-ranged",
+   "dice": "1d4",
+   "damageType": "piercing",
+   "properties": [
+    "Finesse",
+    "Thrown (Range 20/60)"
+   ],
+   "mastery": "vex",
+   "weightKg": 0.125,
+   "priceCp": 5
+  },
+  {
+   "id": "flail",
+   "category": "martial-melee",
+   "dice": "1d8",
+   "damageType": "bludgeoning",
+   "properties": [],
+   "mastery": "sap",
+   "weightKg": 1,
+   "priceCp": 1000
+  },
+  {
+   "id": "glaive",
+   "category": "martial-melee",
+   "dice": "1d10",
+   "damageType": "slashing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "graze",
+   "weightKg": 3,
+   "priceCp": 2000
+  },
+  {
+   "id": "greataxe",
+   "category": "martial-melee",
+   "dice": "1d12",
+   "damageType": "slashing",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "cleave",
+   "weightKg": 3.5,
+   "priceCp": 3000
+  },
+  {
+   "id": "greatclub",
+   "category": "simple-melee",
+   "dice": "1d8",
+   "damageType": "bludgeoning",
+   "properties": [
+    "Two-Handed"
+   ],
+   "mastery": "push",
+   "weightKg": 5,
+   "priceCp": 20
+  },
+  {
+   "id": "greatsword",
+   "category": "martial-melee",
+   "dice": "2d6",
+   "damageType": "slashing",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "graze",
+   "weightKg": 3,
+   "priceCp": 5000
+  },
+  {
+   "id": "halberd",
+   "category": "martial-melee",
+   "dice": "1d10",
+   "damageType": "slashing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "cleave",
+   "weightKg": 3,
+   "priceCp": 2000
+  },
+  {
+   "id": "hand-crossbow",
+   "category": "martial-ranged",
+   "dice": "1d6",
+   "damageType": "piercing",
+   "properties": [
+    "Ammunition (Range 30/120; Bolt)",
+    "Light",
+    "Loading"
+   ],
+   "mastery": "vex",
+   "weightKg": 1.5,
+   "priceCp": 7500
+  },
+  {
+   "id": "handaxe",
+   "category": "simple-melee",
+   "dice": "1d6",
+   "damageType": "slashing",
+   "properties": [
+    "Light",
+    "Thrown (Range 20/60)"
+   ],
+   "mastery": "vex",
+   "weightKg": 1,
+   "priceCp": 500
+  },
+  {
+   "id": "heavy-crossbow",
+   "category": "martial-ranged",
+   "dice": "1d10",
+   "damageType": "piercing",
+   "properties": [
+    "Ammunition (Range 100/400; Bolt)",
+    "Heavy",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "push",
+   "weightKg": 9,
+   "priceCp": 5000
+  },
+  {
+   "id": "javelin",
+   "category": "simple-melee",
+   "dice": "1d6",
+   "damageType": "piercing",
+   "properties": [
+    "Thrown (Range 30/120)"
+   ],
+   "mastery": "slow",
+   "weightKg": 1,
+   "priceCp": 50
+  },
+  {
+   "id": "lance",
+   "category": "martial-melee",
+   "dice": "1d10",
+   "damageType": "piercing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed (unless mounted)"
+   ],
+   "mastery": "topple",
+   "weightKg": 3,
+   "priceCp": 1000
+  },
+  {
+   "id": "light-crossbow",
+   "category": "simple-ranged",
+   "dice": "1d8",
+   "damageType": "piercing",
+   "properties": [
+    "Ammunition (Range 80/320; Bolt)",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "slow",
+   "weightKg": 2.5,
+   "priceCp": 2500
+  },
+  {
+   "id": "light-hammer",
+   "category": "simple-melee",
+   "dice": "1d4",
+   "damageType": "bludgeoning",
+   "properties": [
+    "Light",
+    "Thrown (Range 20/60)"
+   ],
+   "mastery": "nick",
+   "weightKg": 1,
+   "priceCp": 200
+  },
+  {
+   "id": "longbow",
+   "category": "martial-ranged",
+   "dice": "1d8",
+   "damageType": "piercing",
+   "properties": [
+    "Ammunition (Range 150/600; Arrow)",
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "slow",
+   "weightKg": 1,
+   "priceCp": 5000
+  },
+  {
+   "id": "longsword",
+   "category": "martial-melee",
+   "dice": "1d8",
+   "damageType": "slashing",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "sap",
+   "weightKg": 1.5,
+   "priceCp": 1500
+  },
+  {
+   "id": "mace",
+   "category": "simple-melee",
+   "dice": "1d6",
+   "damageType": "bludgeoning",
+   "properties": [],
+   "mastery": "sap",
+   "weightKg": 2,
+   "priceCp": 500
+  },
+  {
+   "id": "maul",
+   "category": "martial-melee",
+   "dice": "2d6",
+   "damageType": "bludgeoning",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "topple",
+   "weightKg": 5,
+   "priceCp": 1000
+  },
+  {
+   "id": "morningstar",
+   "category": "martial-melee",
+   "dice": "1d8",
+   "damageType": "piercing",
+   "properties": [],
+   "mastery": "sap",
+   "weightKg": 2,
+   "priceCp": 1500
+  },
+  {
+   "id": "musket",
+   "category": "martial-ranged",
+   "dice": "1d12",
+   "damageType": "piercing",
+   "properties": [
+    "Ammunition (Range 40/120; Bullet)",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "slow",
+   "weightKg": 5,
+   "priceCp": 50000
+  },
+  {
+   "id": "pike",
+   "category": "martial-melee",
+   "dice": "1d10",
+   "damageType": "piercing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "push",
+   "weightKg": 9,
+   "priceCp": 500
+  },
+  {
+   "id": "pistol",
+   "category": "martial-ranged",
+   "dice": "1d10",
+   "damageType": "piercing",
+   "properties": [
+    "Ammunition (Range 30/90; Bullet)",
+    "Loading"
+   ],
+   "mastery": "vex",
+   "weightKg": 1.5,
+   "priceCp": 25000
+  },
+  {
+   "id": "quarterstaff",
+   "category": "simple-melee",
+   "dice": "1d6",
+   "damageType": "bludgeoning",
+   "properties": [
+    "Versatile (1d8)"
+   ],
+   "mastery": "topple",
+   "weightKg": 2,
+   "priceCp": 20
+  },
+  {
+   "id": "rapier",
+   "category": "martial-melee",
+   "dice": "1d8",
+   "damageType": "piercing",
+   "properties": [
+    "Finesse"
+   ],
+   "mastery": "vex",
+   "weightKg": 1,
+   "priceCp": 2500
+  },
+  {
+   "id": "scimitar",
+   "category": "martial-melee",
+   "dice": "1d6",
+   "damageType": "slashing",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "mastery": "nick",
+   "weightKg": 1.5,
+   "priceCp": 2500
+  },
+  {
+   "id": "shortbow",
+   "category": "simple-ranged",
+   "dice": "1d6",
+   "damageType": "piercing",
+   "properties": [
+    "Ammunition (Range 80/320; Arrow)",
+    "Two-Handed"
+   ],
+   "mastery": "vex",
+   "weightKg": 1,
+   "priceCp": 2500
+  },
+  {
+   "id": "shortsword",
+   "category": "martial-melee",
+   "dice": "1d6",
+   "damageType": "piercing",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "mastery": "vex",
+   "weightKg": 1,
+   "priceCp": 1000
+  },
+  {
+   "id": "sickle",
+   "category": "simple-melee",
+   "dice": "1d4",
+   "damageType": "slashing",
+   "properties": [
+    "Light"
+   ],
+   "mastery": "nick",
+   "weightKg": 1,
+   "priceCp": 100
+  },
+  {
+   "id": "sling",
+   "category": "simple-ranged",
+   "dice": "1d4",
+   "damageType": "bludgeoning",
+   "properties": [
+    "Ammunition (Range 30/120; Bullet)"
+   ],
+   "mastery": "slow",
+   "weightKg": null,
+   "priceCp": 10
+  },
+  {
+   "id": "spear",
+   "category": "simple-melee",
+   "dice": "1d6",
+   "damageType": "piercing",
+   "properties": [
+    "Thrown (Range 20/60)",
+    "Versatile (1d8)"
+   ],
+   "mastery": "sap",
+   "weightKg": 1.5,
+   "priceCp": 100
+  },
+  {
+   "id": "trident",
+   "category": "martial-melee",
+   "dice": "1d8",
+   "damageType": "piercing",
+   "properties": [
+    "Thrown (Range 20/60)",
+    "Versatile (1d10)"
+   ],
+   "mastery": "topple",
+   "weightKg": 2,
+   "priceCp": 500
+  },
+  {
+   "id": "war-pick",
+   "category": "martial-melee",
+   "dice": "1d8",
+   "damageType": "piercing",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "sap",
+   "weightKg": 1,
+   "priceCp": 500
+  },
+  {
+   "id": "warhammer",
+   "category": "martial-melee",
+   "dice": "1d8",
+   "damageType": "bludgeoning",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "push",
+   "weightKg": 2.5,
+   "priceCp": 1500
+  },
+  {
+   "id": "whip",
+   "category": "martial-melee",
+   "dice": "1d4",
+   "damageType": "slashing",
+   "properties": [
+    "Finesse",
+    "Reach"
+   ],
+   "mastery": "slow",
+   "weightKg": 1.5,
+   "priceCp": 200
+  }
+ ],
+ "armor": [
+  {
+   "id": "breastplate",
+   "category": "medium",
+   "ac": 14,
+   "dexMax": 2,
+   "stealthDisadvantage": false,
+   "weightKg": 10,
+   "priceCp": 40000
+  },
+  {
+   "id": "chain-mail",
+   "category": "heavy",
+   "ac": 16,
+   "strength": 13,
+   "stealthDisadvantage": true,
+   "weightKg": 27.5,
+   "priceCp": 7500
+  },
+  {
+   "id": "chain-shirt",
+   "category": "medium",
+   "ac": 13,
+   "dexMax": 2,
+   "stealthDisadvantage": false,
+   "weightKg": 10,
+   "priceCp": 5000
+  },
+  {
+   "id": "half-plate-armor",
+   "category": "medium",
+   "ac": 15,
+   "dexMax": 2,
+   "stealthDisadvantage": true,
+   "weightKg": 20,
+   "priceCp": 75000
+  },
+  {
+   "id": "hide-armor",
+   "category": "medium",
+   "ac": 12,
+   "dexMax": 2,
+   "stealthDisadvantage": false,
+   "weightKg": 6,
+   "priceCp": 1000
+  },
+  {
+   "id": "leather-armor",
+   "category": "light",
+   "ac": 11,
+   "stealthDisadvantage": false,
+   "weightKg": 5,
+   "priceCp": 1000
+  },
+  {
+   "id": "padded-armor",
+   "category": "light",
+   "ac": 11,
+   "stealthDisadvantage": true,
+   "weightKg": 4,
+   "priceCp": 500
+  },
+  {
+   "id": "plate-armor",
+   "category": "heavy",
+   "ac": 18,
+   "strength": 15,
+   "stealthDisadvantage": true,
+   "weightKg": 32.5,
+   "priceCp": 150000
+  },
+  {
+   "id": "ring-mail",
+   "category": "heavy",
+   "ac": 14,
+   "stealthDisadvantage": true,
+   "weightKg": 20,
+   "priceCp": 3000
+  },
+  {
+   "id": "scale-mail",
+   "category": "medium",
+   "ac": 14,
+   "dexMax": 2,
+   "stealthDisadvantage": true,
+   "weightKg": 22.5,
+   "priceCp": 5000
+  },
+  {
+   "id": "shield",
+   "category": "shield",
+   "ac": 2,
+   "stealthDisadvantage": false,
+   "weightKg": 3,
+   "priceCp": 1000
+  },
+  {
+   "id": "splint-armor",
+   "category": "heavy",
+   "ac": 17,
+   "strength": 15,
+   "stealthDisadvantage": true,
+   "weightKg": 30,
+   "priceCp": 20000
+  },
+  {
+   "id": "studded-leather-armor",
+   "category": "light",
+   "ac": 12,
+   "stealthDisadvantage": false,
+   "weightKg": 6.5,
+   "priceCp": 4500
+  }
+ ],
+ "magicItems": [
+  {
+   "id": "adamantine-armor",
+   "kind": "armor",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "ammunition-of-slaying",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "ammunition-1-2-or-3",
+   "kind": "weapon",
+   "rarities": [
+    "uncommon",
+    "rare",
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "amulet-of-health",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "amulet-of-proof-against-detection-and-location",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "amulet-of-the-planes",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "animated-shield",
+   "kind": "armor",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "apparatus-of-the-crab",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "armor-of-invulnerability",
+   "kind": "armor",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "armor-of-resistance",
+   "kind": "armor",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "armor-of-vulnerability",
+   "kind": "armor",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "armor-1-2-or-3",
+   "kind": "armor",
+   "rarities": [
+    "rare",
+    "very-rare",
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "arrow-catching-shield",
+   "kind": "armor",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "bag-of-beans",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "bag-of-devouring",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "bag-of-holding",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "bag-of-tricks",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "bead-of-force",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "bead-of-nourishment",
+   "kind": "wondrous",
+   "rarities": [
+    "common"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "belt-of-dwarvenkind",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "belt-of-giant-strength",
+   "kind": "wondrous",
+   "rarities": [
+    "varies"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "berserker-axe",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "boots-of-elvenkind",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "boots-of-levitation",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "boots-of-speed",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "boots-of-striding-and-springing",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "boots-of-the-winterlands",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "bowl-of-commanding-water-elementals",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "bracers-of-archery",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "bracers-of-defense",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "brazier-of-commanding-fire-elementals",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "brooch-of-shielding",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "broom-of-flying",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "candle-of-invocation",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "cape-of-the-mountebank",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "carpet-of-flying",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "censer-of-controlling-air-elementals",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "chime-of-opening",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "circlet-of-blasting",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "cloak-of-arachnida",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "cloak-of-displacement",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "cloak-of-elvenkind",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "cloak-of-invisibility",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "cloak-of-protection",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "cloak-of-the-bat",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "cloak-of-the-manta-ray",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "crystal-ball",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "crystal-ball-of-mind-reading",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "crystal-ball-of-telepathy",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "crystal-ball-of-true-seeing",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "cube-of-force",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "cubic-gate",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "dagger-of-venom",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "dancing-sword",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "decanter-of-endless-water",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "deck-of-illusions",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "defender",
+   "kind": "weapon",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "demon-armor",
+   "kind": "armor",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "dimensional-shackles",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "dragon-orb",
+   "kind": "wondrous",
+   "rarities": [
+    "artifact"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "dragon-scale-mail",
+   "kind": "armor",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "dragon-slayer",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "dust-of-disappearance",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "dust-of-dryness",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "dust-of-sneezing-and-choking",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "dwarven-plate",
+   "kind": "armor",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "dwarven-thrower",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "efficient-quiver",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "efreeti-bottle",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "elemental-gem",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "elixir-of-health",
+   "kind": "potion",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "elven-chain",
+   "kind": "armor",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "energy-bow",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "eversmoking-bottle",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "eyes-of-charming",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "eyes-of-minute-seeing",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "eyes-of-the-eagle",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "feather-token",
+   "kind": "wondrous",
+   "rarities": [
+    "varies"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "figurine-of-wondrous-power",
+   "kind": "wondrous",
+   "rarities": [
+    "varies"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "flame-tongue",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "folding-boat",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "frost-brand",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "gauntlets-of-ogre-power",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "gem-of-brightness",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "gem-of-seeing",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "giant-slayer",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "glamoured-studded-leather",
+   "kind": "armor",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "gloves-of-missile-snaring",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "gloves-of-swimming-and-climbing",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "gloves-of-thievery",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "goggles-of-night",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "hammer-of-thunderbolts",
+   "kind": "weapon",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "handy-haversack",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "hat-of-disguise",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "hat-of-many-spells",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "headband-of-intellect",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "helm-of-brilliance",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "helm-of-comprehending-languages",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "helm-of-telepathy",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "helm-of-teleportation",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "holy-avenger",
+   "kind": "weapon",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "horn-of-blasting",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "horn-of-valhalla",
+   "kind": "wondrous",
+   "rarities": [
+    "rare",
+    "very-rare",
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "horseshoes-of-a-zephyr",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "horseshoes-of-speed",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "immovable-rod",
+   "kind": "rod",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "instant-fortress",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ioun-stone",
+   "kind": "wondrous",
+   "rarities": [
+    "varies"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "iron-bands",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "iron-flask",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "javelin-of-lightning",
+   "kind": "weapon",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "lantern-of-revealing",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "luck-blade",
+   "kind": "weapon",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "mace-of-disruption",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "mace-of-smiting",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "mace-of-terror",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "mantle-of-spell-resistance",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "manual-of-bodily-health",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "manual-of-gainful-exercise",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "manual-of-golems",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "manual-of-quickness-of-action",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "marvelous-pigments",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "medallion-of-thoughts",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "mirror-of-life-trapping",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "mithral-armor",
+   "kind": "armor",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "mysterious-deck",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "necklace-of-adaptation",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "necklace-of-fireballs",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "necklace-of-prayer-beads",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "nine-lives-stealer",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "oathbow",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "oil-of-etherealness",
+   "kind": "potion",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "oil-of-sharpness",
+   "kind": "potion",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "oil-of-slipperiness",
+   "kind": "potion",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "pearl-of-power",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "periapt-of-health",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "periapt-of-proof-against-poison",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "periapt-of-wound-closure",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "philter-of-love",
+   "kind": "potion",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "pipes-of-haunting",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "pipes-of-the-sewers",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "plate-armor-of-etherealness",
+   "kind": "armor",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "portable-hole",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-animal-friendship",
+   "kind": "potion",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-clairvoyance",
+   "kind": "potion",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-climbing",
+   "kind": "potion",
+   "rarities": [
+    "common"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-diminution",
+   "kind": "potion",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-flying",
+   "kind": "potion",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-gaseous-form",
+   "kind": "potion",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-giant-strength",
+   "kind": "potion",
+   "rarities": [
+    "varies"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-growth",
+   "kind": "potion",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-heroism",
+   "kind": "potion",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-invisibility",
+   "kind": "potion",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-invulnerability",
+   "kind": "potion",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-longevity",
+   "kind": "potion",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-mind-reading",
+   "kind": "potion",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-poison",
+   "kind": "potion",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-resistance",
+   "kind": "potion",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-speed",
+   "kind": "potion",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-vitality",
+   "kind": "potion",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potion-of-water-breathing",
+   "kind": "potion",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "potions-of-healing",
+   "kind": "potion",
+   "rarities": [
+    "varies"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "quarterstaff-of-the-acrobat",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-animal-influence",
+   "kind": "ring",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "ring-of-djinni-summoning",
+   "kind": "ring",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-elemental-command",
+   "kind": "ring",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-evasion",
+   "kind": "ring",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-feather-falling",
+   "kind": "ring",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-free-action",
+   "kind": "ring",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-invisibility",
+   "kind": "ring",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-jumping",
+   "kind": "ring",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-mind-shielding",
+   "kind": "ring",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-protection",
+   "kind": "ring",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-regeneration",
+   "kind": "ring",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-resistance",
+   "kind": "ring",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "ring-of-shooting-stars",
+   "kind": "ring",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-spell-storing",
+   "kind": "ring",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-spell-turning",
+   "kind": "ring",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-swimming",
+   "kind": "ring",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "ring-of-telekinesis",
+   "kind": "ring",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-the-ram",
+   "kind": "ring",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-three-wishes",
+   "kind": "ring",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "ring-of-warmth",
+   "kind": "ring",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "ring-of-water-walking",
+   "kind": "ring",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "ring-of-x-ray-vision",
+   "kind": "ring",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "robe-of-eyes",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "robe-of-scintillating-colors",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "robe-of-stars",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "robe-of-the-archmagi",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "robe-of-useful-items",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "rod-of-absorption",
+   "kind": "rod",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "rod-of-alertness",
+   "kind": "rod",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "rod-of-lordly-might",
+   "kind": "rod",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "rod-of-resurrection",
+   "kind": "rod",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "rod-of-rulership",
+   "kind": "rod",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "rod-of-security",
+   "kind": "rod",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "rope-of-climbing",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "rope-of-entanglement",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "scarab-of-protection",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "scimitar-of-speed",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "sending-stones",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "sentinel-shield",
+   "kind": "armor",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "shield-of-missile-attraction",
+   "kind": "armor",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "shield-of-the-cavalier",
+   "kind": "armor",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "shield-1-2-or-3",
+   "kind": "armor",
+   "rarities": [
+    "uncommon",
+    "rare",
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "slippers-of-spider-climbing",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "sovereign-glue",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "spell-scroll",
+   "kind": "scroll",
+   "rarities": [
+    "varies"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "spellguard-shield",
+   "kind": "armor",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "sphere-of-annihilation",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "staff-of-charming",
+   "kind": "staff",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-fire",
+   "kind": "staff",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-frost",
+   "kind": "staff",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-healing",
+   "kind": "staff",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-power",
+   "kind": "staff",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-striking",
+   "kind": "staff",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-swarming-insects",
+   "kind": "staff",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-the-magi",
+   "kind": "staff",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-the-python",
+   "kind": "staff",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-the-woodlands",
+   "kind": "staff",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-thunder-and-lightning",
+   "kind": "staff",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "staff-of-withering",
+   "kind": "staff",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "stone-of-controlling-earth-elementals",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "stone-of-good-luck-luckstone",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "sun-blade",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "sword-of-life-stealing",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "sword-of-sharpness",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "sword-of-wounding",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "talisman-of-pure-good",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "talisman-of-the-sphere",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "talisman-of-ultimate-evil",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "thunderous-greatclub",
+   "kind": "weapon",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "tome-of-clear-thought",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "tome-of-leadership-and-influence",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "tome-of-understanding",
+   "kind": "wondrous",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "trident-of-fish-command",
+   "kind": "weapon",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "universal-solvent",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "vicious-weapon",
+   "kind": "weapon",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "vorpal-sword",
+   "kind": "weapon",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-binding",
+   "kind": "wand",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-enemy-detection",
+   "kind": "wand",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-fear",
+   "kind": "wand",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-fireballs",
+   "kind": "wand",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-lightning-bolts",
+   "kind": "wand",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-magic-detection",
+   "kind": "wand",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "wand-of-magic-missiles",
+   "kind": "wand",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "wand-of-paralysis",
+   "kind": "wand",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-polymorph",
+   "kind": "wand",
+   "rarities": [
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-secrets",
+   "kind": "wand",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "wand-of-the-war-mage-1-2-or-3",
+   "kind": "wand",
+   "rarities": [
+    "uncommon",
+    "rare",
+    "very-rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-web",
+   "kind": "wand",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wand-of-wonder",
+   "kind": "wand",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "weapon-of-warning",
+   "kind": "weapon",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "weapon-1-2-or-3",
+   "kind": "weapon",
+   "rarities": [
+    "uncommon",
+    "rare",
+    "very-rare"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "well-of-many-worlds",
+   "kind": "wondrous",
+   "rarities": [
+    "legendary"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "wind-fan",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": false
+  },
+  {
+   "id": "winged-boots",
+   "kind": "wondrous",
+   "rarities": [
+    "uncommon"
+   ],
+   "attunement": true
+  },
+  {
+   "id": "wings-of-flying",
+   "kind": "wondrous",
+   "rarities": [
+    "rare"
+   ],
+   "attunement": true
+  }
+ ],
+ "coins": [
+  {
+   "id": "copper-piece",
+   "abbreviation": "cp",
+   "valueCp": 1
+  },
+  {
+   "id": "electrum-piece",
+   "abbreviation": "ep",
+   "valueCp": 50
+  },
+  {
+   "id": "gold-piece",
+   "abbreviation": "gp",
+   "valueCp": 100
+  },
+  {
+   "id": "platinum-piece",
+   "abbreviation": "pp",
+   "valueCp": 1000
+  },
+  {
+   "id": "silver-piece",
+   "abbreviation": "sp",
+   "valueCp": 10
+  }
+ ],
+ "gear": [
+  {
+   "id": "acid",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 2500
+  },
+  {
+   "id": "airship",
+   "kind": "ship",
+   "weightKg": null,
+   "priceCp": 4000000,
+   "crew": 10,
+   "passengers": 20,
+   "ac": 13,
+   "hp": 300,
+   "damageThreshold": null
+  },
+  {
+   "id": "alchemists-fire",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 5000
+  },
+  {
+   "id": "alchemists-supplies",
+   "kind": "tool",
+   "weightKg": 4,
+   "priceCp": 5000,
+   "ability": "int"
+  },
+  {
+   "id": "ale-mug",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 4
+  },
+  {
+   "id": "amulet-worn-or-held",
+   "kind": "holy-symbol",
+   "weightKg": 0.5,
+   "priceCp": 500
+  },
+  {
+   "id": "antitoxin",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 5000
+  },
+  {
+   "id": "arrows",
+   "kind": "ammunition",
+   "weightKg": 0.5,
+   "priceCp": 100,
+   "amount": 20
+  },
+  {
+   "id": "backpack",
+   "kind": "gear",
+   "weightKg": 2.5,
+   "priceCp": 200
+  },
+  {
+   "id": "bagpipes",
+   "kind": "tool-variant",
+   "weightKg": 3,
+   "priceCp": 3000,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "ball-bearings",
+   "kind": "gear",
+   "weightKg": 1,
+   "priceCp": 100
+  },
+  {
+   "id": "barrel",
+   "kind": "gear",
+   "weightKg": 35,
+   "priceCp": 200
+  },
+  {
+   "id": "basket",
+   "kind": "gear",
+   "weightKg": 1,
+   "priceCp": 40
+  },
+  {
+   "id": "bedroll",
+   "kind": "gear",
+   "weightKg": 3.5,
+   "priceCp": 100
+  },
+  {
+   "id": "bell",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 100
+  },
+  {
+   "id": "blanket",
+   "kind": "gear",
+   "weightKg": 1.5,
+   "priceCp": 50
+  },
+  {
+   "id": "block-and-tackle",
+   "kind": "gear",
+   "weightKg": 2.5,
+   "priceCp": 100
+  },
+  {
+   "id": "bolts",
+   "kind": "ammunition",
+   "weightKg": 0.75,
+   "priceCp": 100,
+   "amount": 20
+  },
+  {
+   "id": "book",
+   "kind": "gear",
+   "weightKg": 2.5,
+   "priceCp": 2500
+  },
+  {
+   "id": "bottle-glass",
+   "kind": "gear",
+   "weightKg": 1,
+   "priceCp": 200
+  },
+  {
+   "id": "bread-loaf",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 2
+  },
+  {
+   "id": "brewers-supplies",
+   "kind": "tool",
+   "weightKg": 4.5,
+   "priceCp": 2000,
+   "ability": "int"
+  },
+  {
+   "id": "bucket",
+   "kind": "gear",
+   "weightKg": 1,
+   "priceCp": 5
+  },
+  {
+   "id": "bullets-firearm",
+   "kind": "ammunition",
+   "weightKg": 1,
+   "priceCp": 300,
+   "amount": 10
+  },
+  {
+   "id": "bullets-sling",
+   "kind": "ammunition",
+   "weightKg": 0.75,
+   "priceCp": 4,
+   "amount": 20
+  },
+  {
+   "id": "burglars-pack",
+   "kind": "gear",
+   "weightKg": 21,
+   "priceCp": 1600
+  },
+  {
+   "id": "calligraphers-supplies",
+   "kind": "tool",
+   "weightKg": 2.5,
+   "priceCp": 1000,
+   "ability": "dex"
+  },
+  {
+   "id": "caltrops",
+   "kind": "gear",
+   "weightKg": 1,
+   "priceCp": 100
+  },
+  {
+   "id": "camel",
+   "kind": "mount",
+   "weightKg": null,
+   "priceCp": 5000,
+   "capacityKg": 225
+  },
+  {
+   "id": "candle",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 1
+  },
+  {
+   "id": "carpenters-tools",
+   "kind": "tool",
+   "weightKg": 3,
+   "priceCp": 800,
+   "ability": "str"
+  },
+  {
+   "id": "carriage",
+   "kind": "tack",
+   "weightKg": 300,
+   "priceCp": 10000
+  },
+  {
+   "id": "cart",
+   "kind": "tack",
+   "weightKg": 100,
+   "priceCp": 1500
+  },
+  {
+   "id": "cartographers-tools",
+   "kind": "tool",
+   "weightKg": 3,
+   "priceCp": 1500,
+   "ability": "wis"
+  },
+  {
+   "id": "case-crossbow-bolt",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 100
+  },
+  {
+   "id": "case-map-or-scroll",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 100
+  },
+  {
+   "id": "chain",
+   "kind": "gear",
+   "weightKg": 5,
+   "priceCp": 500
+  },
+  {
+   "id": "chariot",
+   "kind": "tack",
+   "weightKg": 50,
+   "priceCp": 25000
+  },
+  {
+   "id": "cheese-wedge",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 10
+  },
+  {
+   "id": "chest",
+   "kind": "gear",
+   "weightKg": 12.5,
+   "priceCp": 500
+  },
+  {
+   "id": "climbers-kit",
+   "kind": "gear",
+   "weightKg": 6,
+   "priceCp": 2500
+  },
+  {
+   "id": "clothes-fine",
+   "kind": "gear",
+   "weightKg": 3,
+   "priceCp": 1500
+  },
+  {
+   "id": "clothes-travelers",
+   "kind": "gear",
+   "weightKg": 2,
+   "priceCp": 200
+  },
+  {
+   "id": "cobblers-tools",
+   "kind": "tool",
+   "weightKg": 2.5,
+   "priceCp": 500,
+   "ability": "dex"
+  },
+  {
+   "id": "component-pouch",
+   "kind": "gear",
+   "weightKg": 1,
+   "priceCp": 2500
+  },
+  {
+   "id": "cooks-utensils",
+   "kind": "tool",
+   "weightKg": 4,
+   "priceCp": 100,
+   "ability": "wis"
+  },
+  {
+   "id": "costume",
+   "kind": "gear",
+   "weightKg": 2,
+   "priceCp": 500
+  },
+  {
+   "id": "crowbar",
+   "kind": "gear",
+   "weightKg": 2.5,
+   "priceCp": 200
+  },
+  {
+   "id": "crystal",
+   "kind": "arcane-focus",
+   "weightKg": 0.5,
+   "priceCp": 1000
+  },
+  {
+   "id": "dice",
+   "kind": "tool-variant",
+   "weightKg": null,
+   "priceCp": 10,
+   "ability": "wis",
+   "variantOf": "gaming-set"
+  },
+  {
+   "id": "diplomats-pack",
+   "kind": "gear",
+   "weightKg": 19.5,
+   "priceCp": 3900
+  },
+  {
+   "id": "disguise-kit",
+   "kind": "tool",
+   "weightKg": 1.5,
+   "priceCp": 2500,
+   "ability": "cha"
+  },
+  {
+   "id": "dragonchess",
+   "kind": "tool-variant",
+   "weightKg": null,
+   "priceCp": 100,
+   "ability": "wis",
+   "variantOf": "gaming-set"
+  },
+  {
+   "id": "drum",
+   "kind": "tool-variant",
+   "weightKg": 1.5,
+   "priceCp": 600,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "dulcimer",
+   "kind": "tool-variant",
+   "weightKg": 5,
+   "priceCp": 2500,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "dungeoneers-pack",
+   "kind": "gear",
+   "weightKg": 27.5,
+   "priceCp": 1200
+  },
+  {
+   "id": "elephant",
+   "kind": "mount",
+   "weightKg": null,
+   "priceCp": 20000,
+   "capacityKg": 660
+  },
+  {
+   "id": "emblem-borne-on-fabric-or-a-shield",
+   "kind": "holy-symbol",
+   "weightKg": null,
+   "priceCp": 500
+  },
+  {
+   "id": "entertainers-pack",
+   "kind": "gear",
+   "weightKg": 29.25,
+   "priceCp": 4000
+  },
+  {
+   "id": "explorers-pack",
+   "kind": "gear",
+   "weightKg": 27.5,
+   "priceCp": 1000
+  },
+  {
+   "id": "feed-per-day",
+   "kind": "tack",
+   "weightKg": 5,
+   "priceCp": 5
+  },
+  {
+   "id": "flask",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 2
+  },
+  {
+   "id": "flute",
+   "kind": "tool-variant",
+   "weightKg": 0.5,
+   "priceCp": 200,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "forgery-kit",
+   "kind": "tool",
+   "weightKg": 2.5,
+   "priceCp": 1500,
+   "ability": "dex"
+  },
+  {
+   "id": "galley",
+   "kind": "ship",
+   "weightKg": null,
+   "priceCp": 3000000,
+   "crew": 80,
+   "passengers": null,
+   "ac": 15,
+   "hp": 500,
+   "damageThreshold": 20
+  },
+  {
+   "id": "gaming-set",
+   "kind": "tool",
+   "weightKg": null,
+   "priceCp": null,
+   "ability": "wis"
+  },
+  {
+   "id": "glassblowers-tools",
+   "kind": "tool",
+   "weightKg": 2.5,
+   "priceCp": 3000,
+   "ability": "int"
+  },
+  {
+   "id": "grappling-hook",
+   "kind": "gear",
+   "weightKg": 2,
+   "priceCp": 200
+  },
+  {
+   "id": "healers-kit",
+   "kind": "gear",
+   "weightKg": 1.5,
+   "priceCp": 500
+  },
+  {
+   "id": "herbalism-kit",
+   "kind": "tool",
+   "weightKg": 1.5,
+   "priceCp": 500,
+   "ability": "int"
+  },
+  {
+   "id": "holy-water",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 2500
+  },
+  {
+   "id": "horn",
+   "kind": "tool-variant",
+   "weightKg": 1,
+   "priceCp": 300,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "horse-draft",
+   "kind": "mount",
+   "weightKg": null,
+   "priceCp": 5000,
+   "capacityKg": 270
+  },
+  {
+   "id": "horse-riding",
+   "kind": "mount",
+   "weightKg": null,
+   "priceCp": 7500,
+   "capacityKg": 240
+  },
+  {
+   "id": "hunting-trap",
+   "kind": "gear",
+   "weightKg": 12.5,
+   "priceCp": 500
+  },
+  {
+   "id": "ink",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 1000
+  },
+  {
+   "id": "ink-pen",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 2
+  },
+  {
+   "id": "inn-stay-per-day-aristocratic",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 400,
+   "group": "inn-stay-per-day"
+  },
+  {
+   "id": "inn-stay-per-day-comfortable",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 80,
+   "group": "inn-stay-per-day"
+  },
+  {
+   "id": "inn-stay-per-day-modest",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 50,
+   "group": "inn-stay-per-day"
+  },
+  {
+   "id": "inn-stay-per-day-poor",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 10,
+   "group": "inn-stay-per-day"
+  },
+  {
+   "id": "inn-stay-per-day-squalid",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 7,
+   "group": "inn-stay-per-day"
+  },
+  {
+   "id": "inn-stay-per-day-wealthy",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 200,
+   "group": "inn-stay-per-day"
+  },
+  {
+   "id": "jewelers-tools",
+   "kind": "tool",
+   "weightKg": 1,
+   "priceCp": 2500,
+   "ability": "int"
+  },
+  {
+   "id": "jug",
+   "kind": "gear",
+   "weightKg": 2,
+   "priceCp": 2
+  },
+  {
+   "id": "keelboat",
+   "kind": "ship",
+   "weightKg": null,
+   "priceCp": 300000,
+   "crew": 1,
+   "passengers": 6,
+   "ac": 15,
+   "hp": 100,
+   "damageThreshold": 10
+  },
+  {
+   "id": "ladder",
+   "kind": "gear",
+   "weightKg": 12.5,
+   "priceCp": 10
+  },
+  {
+   "id": "lamp",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 50
+  },
+  {
+   "id": "lantern-bullseye",
+   "kind": "gear",
+   "weightKg": 1,
+   "priceCp": 1000
+  },
+  {
+   "id": "lantern-hooded",
+   "kind": "gear",
+   "weightKg": 1,
+   "priceCp": 500
+  },
+  {
+   "id": "leatherworkers-tools",
+   "kind": "tool",
+   "weightKg": 2.5,
+   "priceCp": 500,
+   "ability": "dex"
+  },
+  {
+   "id": "lock",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 1000
+  },
+  {
+   "id": "longship",
+   "kind": "ship",
+   "weightKg": null,
+   "priceCp": 1000000,
+   "crew": 40,
+   "passengers": 150,
+   "ac": 15,
+   "hp": 300,
+   "damageThreshold": 15
+  },
+  {
+   "id": "lute",
+   "kind": "tool-variant",
+   "weightKg": 1,
+   "priceCp": 3500,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "lyre",
+   "kind": "tool-variant",
+   "weightKg": 1,
+   "priceCp": 3000,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "magnifying-glass",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 10000
+  },
+  {
+   "id": "manacles",
+   "kind": "gear",
+   "weightKg": 3,
+   "priceCp": 200
+  },
+  {
+   "id": "map",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 100
+  },
+  {
+   "id": "masons-tools",
+   "kind": "tool",
+   "weightKg": 4,
+   "priceCp": 1000,
+   "ability": "str"
+  },
+  {
+   "id": "mastiff",
+   "kind": "mount",
+   "weightKg": null,
+   "priceCp": 2500,
+   "capacityKg": 97.5
+  },
+  {
+   "id": "meal-aristocratic",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 60,
+   "group": "meal"
+  },
+  {
+   "id": "meal-comfortable",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 20,
+   "group": "meal"
+  },
+  {
+   "id": "meal-modest",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 10,
+   "group": "meal"
+  },
+  {
+   "id": "meal-poor",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 2,
+   "group": "meal"
+  },
+  {
+   "id": "meal-squalid",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 1,
+   "group": "meal"
+  },
+  {
+   "id": "meal-wealthy",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 30,
+   "group": "meal"
+  },
+  {
+   "id": "mirror",
+   "kind": "gear",
+   "weightKg": 0.25,
+   "priceCp": 500
+  },
+  {
+   "id": "mule",
+   "kind": "mount",
+   "weightKg": null,
+   "priceCp": 800,
+   "capacityKg": 210
+  },
+  {
+   "id": "musical-instrument",
+   "kind": "tool",
+   "weightKg": null,
+   "priceCp": null,
+   "ability": "cha"
+  },
+  {
+   "id": "navigators-tools",
+   "kind": "tool",
+   "weightKg": 1,
+   "priceCp": 2500,
+   "ability": "wis"
+  },
+  {
+   "id": "needles",
+   "kind": "ammunition",
+   "weightKg": 0.5,
+   "priceCp": 100,
+   "amount": 50
+  },
+  {
+   "id": "net",
+   "kind": "gear",
+   "weightKg": 1.5,
+   "priceCp": 100
+  },
+  {
+   "id": "oil",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 10
+  },
+  {
+   "id": "orb",
+   "kind": "arcane-focus",
+   "weightKg": 1.5,
+   "priceCp": 2000
+  },
+  {
+   "id": "painters-supplies",
+   "kind": "tool",
+   "weightKg": 2.5,
+   "priceCp": 1000,
+   "ability": "wis"
+  },
+  {
+   "id": "pan-flute",
+   "kind": "tool-variant",
+   "weightKg": 1,
+   "priceCp": 1200,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "paper",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 20
+  },
+  {
+   "id": "parchment",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 10
+  },
+  {
+   "id": "perfume",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 500
+  },
+  {
+   "id": "playing-cards",
+   "kind": "tool-variant",
+   "weightKg": null,
+   "priceCp": 50,
+   "ability": "wis",
+   "variantOf": "gaming-set"
+  },
+  {
+   "id": "poison-basic",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 10000
+  },
+  {
+   "id": "poisoners-kit",
+   "kind": "tool",
+   "weightKg": 1,
+   "priceCp": 5000,
+   "ability": "int"
+  },
+  {
+   "id": "pole",
+   "kind": "gear",
+   "weightKg": 3.5,
+   "priceCp": 5
+  },
+  {
+   "id": "pony",
+   "kind": "mount",
+   "weightKg": null,
+   "priceCp": 3000,
+   "capacityKg": 112.5
+  },
+  {
+   "id": "pot-iron",
+   "kind": "gear",
+   "weightKg": 5,
+   "priceCp": 200
+  },
+  {
+   "id": "potion-of-healing",
+   "kind": "gear",
+   "weightKg": 0.25,
+   "priceCp": 5000
+  },
+  {
+   "id": "potters-tools",
+   "kind": "tool",
+   "weightKg": 1.5,
+   "priceCp": 1000,
+   "ability": "int"
+  },
+  {
+   "id": "pouch",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 50
+  },
+  {
+   "id": "priests-pack",
+   "kind": "gear",
+   "weightKg": 14.5,
+   "priceCp": 3300
+  },
+  {
+   "id": "quiver",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 100
+  },
+  {
+   "id": "ram-portable",
+   "kind": "gear",
+   "weightKg": 17.5,
+   "priceCp": 400
+  },
+  {
+   "id": "rations",
+   "kind": "gear",
+   "weightKg": 1,
+   "priceCp": 50
+  },
+  {
+   "id": "reliquary-held",
+   "kind": "holy-symbol",
+   "weightKg": 1,
+   "priceCp": 500
+  },
+  {
+   "id": "robe",
+   "kind": "gear",
+   "weightKg": 2,
+   "priceCp": 100
+  },
+  {
+   "id": "rod",
+   "kind": "arcane-focus",
+   "weightKg": 1,
+   "priceCp": 1000
+  },
+  {
+   "id": "rope",
+   "kind": "gear",
+   "weightKg": 2.5,
+   "priceCp": 100
+  },
+  {
+   "id": "rowboat",
+   "kind": "ship",
+   "weightKg": null,
+   "priceCp": 5000,
+   "crew": 1,
+   "passengers": 3,
+   "ac": 11,
+   "hp": 50,
+   "damageThreshold": null
+  },
+  {
+   "id": "sack",
+   "kind": "gear",
+   "weightKg": 0.25,
+   "priceCp": 1
+  },
+  {
+   "id": "saddle-exotic",
+   "kind": "tack",
+   "weightKg": 20,
+   "priceCp": 6000
+  },
+  {
+   "id": "saddle-military",
+   "kind": "tack",
+   "weightKg": 15,
+   "priceCp": 2000
+  },
+  {
+   "id": "saddle-riding",
+   "kind": "tack",
+   "weightKg": 12.5,
+   "priceCp": 1000
+  },
+  {
+   "id": "sailing-ship",
+   "kind": "ship",
+   "weightKg": null,
+   "priceCp": 1000000,
+   "crew": 20,
+   "passengers": 20,
+   "ac": 15,
+   "hp": 300,
+   "damageThreshold": 15
+  },
+  {
+   "id": "scholars-pack",
+   "kind": "gear",
+   "weightKg": 11,
+   "priceCp": 4000
+  },
+  {
+   "id": "shawm",
+   "kind": "tool-variant",
+   "weightKg": 0.5,
+   "priceCp": 200,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "shovel",
+   "kind": "gear",
+   "weightKg": 2.5,
+   "priceCp": 200
+  },
+  {
+   "id": "signal-whistle",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 5
+  },
+  {
+   "id": "sled",
+   "kind": "tack",
+   "weightKg": 150,
+   "priceCp": 2000
+  },
+  {
+   "id": "smiths-tools",
+   "kind": "tool",
+   "weightKg": 4,
+   "priceCp": 2000,
+   "ability": "str"
+  },
+  {
+   "id": "spell-scroll-cantrip",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 3000
+  },
+  {
+   "id": "spell-scroll-level-1",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 5000
+  },
+  {
+   "id": "spikes-iron",
+   "kind": "gear",
+   "weightKg": 2.5,
+   "priceCp": 100
+  },
+  {
+   "id": "sprig-of-mistletoe",
+   "kind": "druidic-focus",
+   "weightKg": null,
+   "priceCp": 100
+  },
+  {
+   "id": "spyglass",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 100000
+  },
+  {
+   "id": "stabling-per-day",
+   "kind": "tack",
+   "weightKg": null,
+   "priceCp": 50
+  },
+  {
+   "id": "staff-also-a-quarterstaff",
+   "kind": "arcane-focus",
+   "weightKg": 2,
+   "priceCp": 500
+  },
+  {
+   "id": "string",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 10
+  },
+  {
+   "id": "tent",
+   "kind": "gear",
+   "weightKg": 10,
+   "priceCp": 200
+  },
+  {
+   "id": "thieves-tools",
+   "kind": "tool",
+   "weightKg": 0.5,
+   "priceCp": 2500,
+   "ability": "dex"
+  },
+  {
+   "id": "three-dragon-ante",
+   "kind": "tool-variant",
+   "weightKg": null,
+   "priceCp": 100,
+   "ability": "wis",
+   "variantOf": "gaming-set"
+  },
+  {
+   "id": "tinderbox",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 50
+  },
+  {
+   "id": "tinkers-tools",
+   "kind": "tool",
+   "weightKg": 5,
+   "priceCp": 5000,
+   "ability": "dex"
+  },
+  {
+   "id": "torch",
+   "kind": "gear",
+   "weightKg": 0.5,
+   "priceCp": 1
+  },
+  {
+   "id": "vial",
+   "kind": "gear",
+   "weightKg": null,
+   "priceCp": 100
+  },
+  {
+   "id": "viol",
+   "kind": "tool-variant",
+   "weightKg": 0.5,
+   "priceCp": 3000,
+   "ability": "cha",
+   "variantOf": "musical-instrument"
+  },
+  {
+   "id": "wagon",
+   "kind": "tack",
+   "weightKg": 200,
+   "priceCp": 3500
+  },
+  {
+   "id": "wand",
+   "kind": "arcane-focus",
+   "weightKg": 0.5,
+   "priceCp": 1000
+  },
+  {
+   "id": "warhorse",
+   "kind": "mount",
+   "weightKg": null,
+   "priceCp": 40000,
+   "capacityKg": 270
+  },
+  {
+   "id": "warship",
+   "kind": "ship",
+   "weightKg": null,
+   "priceCp": 2500000,
+   "crew": 60,
+   "passengers": 60,
+   "ac": 15,
+   "hp": 500,
+   "damageThreshold": 20
+  },
+  {
+   "id": "waterskin",
+   "kind": "gear",
+   "weightKg": 2.5,
+   "priceCp": 20
+  },
+  {
+   "id": "weavers-tools",
+   "kind": "tool",
+   "weightKg": 2.5,
+   "priceCp": 100,
+   "ability": "dex"
+  },
+  {
+   "id": "wine-bottle-common",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 20,
+   "group": "wine-bottle"
+  },
+  {
+   "id": "wine-bottle-fine",
+   "kind": "food",
+   "weightKg": null,
+   "priceCp": 1000,
+   "group": "wine-bottle"
+  },
+  {
+   "id": "woodcarvers-tools",
+   "kind": "tool",
+   "weightKg": 2.5,
+   "priceCp": 100,
+   "ability": "dex"
+  },
+  {
+   "id": "wooden-staff-also-a-quarterstaff",
+   "kind": "druidic-focus",
+   "weightKg": 2,
+   "priceCp": 500
+  },
+  {
+   "id": "yew-wand",
+   "kind": "druidic-focus",
+   "weightKg": 0.5,
+   "priceCp": 1000
+  }
+ ],
+ "magicItemValues": {
+  "common": 10000,
+  "very-rare": 4000000,
+  "uncommon": 40000,
+  "legendary": 20000000,
+  "rare": 400000,
+  "artifact": null
+ }
+}

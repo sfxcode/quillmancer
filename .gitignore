@@ -1,0 +1,41 @@
+# dependencies and build output
+node_modules
+dist
+.nuxt
+.output
+.data
+.cache
+coverage
+*.log
+.env
+.env.*
+
+# IDE and editor files (IntelliJ IDEA / WebStorm, VS Code, Fleet)
+.idea/
+.idea_modules/
+*.iml
+*.ipr
+*.iws
+out/
+.fleet/
+.vscode/
+*.swp
+.DS_Store
+
+# local working folders: notes and throwaway files, never committed
+scratch/
+brain/
+.work
+.docs-run
+
+# local tool files: MCP server config (holds absolute paths) and the code graph index
+/.mcp.json
+/mcp.json
+.codegraph/
+
+# generated documentation inputs (copied from the packages and built at docs time)
+docs/packages/*/
+docs/api
+docs/.vitepress/generated.json
+docs/.vitepress/cache
+docs/.vitepress/dist

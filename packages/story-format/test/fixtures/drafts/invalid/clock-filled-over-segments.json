@@ -1,0 +1,20 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "campaign": {
+    "name": "Clocks"
+  },
+  "entries": [
+    {
+      "ref": "clock:doom",
+      "type": "clock",
+      "name": "Doom",
+      "fields": {
+        "segments": 4,
+        "filled": 5
+      }
+    }
+  ],
+  "encounters": [],
+  "sessions": []
+}

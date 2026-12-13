@@ -1,0 +1,30 @@
+{
+  "game": "Ironsworn",
+  "author": "Shawn Tomkin",
+  "licence": "CC-BY-4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "licencePage": "https://tomkinpress.com/pages/licensing",
+  "retrieved": "2026-12-11",
+  "attribution": "ATTRIBUTION.md",
+  "package": {
+    "name": "@datasworn/ironsworn-classic",
+    "version": "0.0.10",
+    "published": "2024-05-17",
+    "file": "ironsworn-classic-0.0.10.tgz",
+    "url": "https://registry.npmjs.org/@datasworn/ironsworn-classic/-/ironsworn-classic-0.0.10.tgz",
+    "bytes": 79463,
+    "sha256": "5db2e33afa03863aa3c980f45c9801ea8ea81fae63a24d813c83f5c7bf01d786",
+    "integrity": "sha512-yNoeKcL2qL6I3JH9XfCjMX1u7k83FXnyRzIxQLd32lO9If2Su4Oq6xe4FigQWHsZtkyuYWyj7/B3fMNW24H1xg==",
+    "data": "package/json/classic.json",
+    "repository": "https://github.com/rsek/datasworn"
+  },
+  "use": {
+    "include": ["oracles"],
+    "exclude": {
+      "atlas": "CC-BY-NC-SA-4.0 in the data (setting text)",
+      "npcs": "CC-BY-NC-SA-4.0 in the data (setting text)",
+      "truths": "CC-BY-NC-SA-4.0 in the data (setting text)",
+      "moves, assets, rules, delve sites": "not needed by the generators"
+    }
+  }
+}

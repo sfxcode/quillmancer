@@ -1,0 +1,244 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "Level 2 to 3 marsh mystery. The mill of Kessenmoor has stopped turning. The miller Ruprecht has been held in the cellar by the Cult of the Still Wheel, which plans to use the cursed millstone to draw the marsh water into a sunken shrine and flood the village. Brother Osric, who seems to be a helpful monk, is the cult's recruiter. The elder Hilde suspects the cult but has no proof.",
+    "playerDescription": "The mill of the marsh village Kessenmoor has stopped turning. Nobody has seen the miller for a week, and villagers whisper about lights in the cellar at night. The village council asks the adventurers to find out what is happening."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "level-2-3"],
+      "description": "The players investigate the stopped mill, find the cult in its cellar, and stop the ritual before the marsh floods the village.",
+      "playerInfo": "A village mill has stopped, and something unpleasant lives beneath it."
+    },
+    {
+      "ref": "place:kessenmoor",
+      "type": "place",
+      "name": "Kessenmoor",
+      "fields": { "size": "village" },
+      "tags": ["marsh"],
+      "description": "A village of stilt houses at the edge of a reed marsh. The mill grinds grain for three farms.",
+      "playerInfo": "A quiet village of about two hundred people at the edge of a reed marsh."
+    },
+    {
+      "ref": "place:silent-mill",
+      "type": "place",
+      "name": "The Silent Mill",
+      "parent": "place:kessenmoor",
+      "tags": ["mill"],
+      "description": "A two-storey wooden mill on a stone base. The wheel is jammed, and dried reeds block the millrace. Fresh boot prints lead to the cellar door. The cult hides its ritual below the mill. @[secret:cult-in-cellar] is visible to anyone who looks closely at the tracks and the wheel.",
+      "playerInfo": "The mill's wheel is jammed. Old boot prints lead toward a hatch in the yard.",
+      "links": [
+        { "target": "npc:ruprecht", "role": "works" },
+        { "target": "secret:cult-in-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "Mill Cellar",
+      "parent": "place:silent-mill",
+      "tags": ["cellar", "cult"],
+      "description": "The cellar under the mill, used by the cult as a hidden shrine. The millstone was moved here and rests over a ring of black stones.",
+      "playerInfo": "A damp cellar under the mill, with the smell of incense.",
+      "rooms": [
+        {
+          "key": "stairs",
+          "name": "Stairs",
+          "readAloud": "A damp stone stairway leads down. The air smells of wet flour and incense.",
+          "notes": "Two cultists keep watch at the bottom."
+        },
+        {
+          "key": "shrine",
+          "name": "Sunken Shrine",
+          "readAloud": "The millstone rests on a ring of black stones, and water seeps between its cracks.",
+          "notes": "The ritual site. Varenka performs the rite here. Ruprecht is chained to the wall."
+        }
+      ]
+    },
+    {
+      "ref": "npc:ruprecht",
+      "type": "npc",
+      "name": "Ruprecht",
+      "fields": { "statBlock": "creature:Commoner" },
+      "tags": ["miller", "missing"],
+      "description": "The miller of Kessenmoor. He refused to let the cult use the mill and is now held in the cellar.",
+      "playerInfo": "The miller has not been seen for a week.",
+      "links": [
+        { "target": "place:silent-mill", "role": "works" }
+      ]
+    },
+    {
+      "ref": "npc:elder-hilde",
+      "type": "npc",
+      "name": "Elder Hilde",
+      "fields": { "statBlock": "creature:Commoner" },
+      "tags": ["elder", "council"],
+      "description": "The village elder. She suspects the cult but has no proof. She hires the players.",
+      "playerInfo": "The village elder wants the mill working again.",
+      "links": [
+        { "target": "faction:village-council", "role": "member" },
+        { "target": "quest:restart-the-mill", "role": "hook" },
+        { "target": "place:kessenmoor", "role": "lives" }
+      ]
+    },
+    {
+      "ref": "npc:brother-osric",
+      "type": "npc",
+      "name": "Brother Osric",
+      "fields": { "statBlock": "creature:Cultist" },
+      "tags": ["cult", "recruiter"],
+      "description": "Posing as a traveling monk who blesses the mill. In fact he recruits villagers for the cult. Under pressure he reveals the cellar.",
+      "playerInfo": "A traveling monk who offers blessings and advice.",
+      "links": [
+        { "target": "faction:cult-of-the-still-wheel", "role": "member" },
+        { "target": "secret:cult-in-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:varenka",
+      "type": "npc",
+      "name": "Varenka",
+      "fields": { "statBlock": "creature:Cultist Fanatic" },
+      "tags": ["cult", "leader"],
+      "description": "The leader of the Cult of the Still Wheel. She believes the marsh must be drained into the shrine to end a drought of the spirit.",
+      "playerInfo": "A calm woman who speaks of the still wheel as a holy sign.",
+      "links": [
+        { "target": "faction:cult-of-the-still-wheel", "role": "leader" }
+      ]
+    },
+    {
+      "ref": "faction:village-council",
+      "type": "faction",
+      "name": "Village Council",
+      "description": "The five farmers and the elder who run Kessenmoor.",
+      "playerInfo": "The village council governs Kessenmoor."
+    },
+    {
+      "ref": "faction:cult-of-the-still-wheel",
+      "type": "faction",
+      "name": "Cult of the Still Wheel",
+      "tags": ["cult"],
+      "description": "A secret cult that worships the stopped wheel as a sign that the marsh must be drained into the old shrine.",
+      "playerInfo": "A secret group that recruits quietly in the village."
+    },
+    {
+      "ref": "quest:restart-the-mill",
+      "type": "quest",
+      "name": "Restart the Mill",
+      "description": "Elder Hilde asks the players to find out why the mill stopped and get it running again. Success means finding Ruprecht and stopping the ritual.",
+      "playerInfo": "Elder Hilde asks you to find out why the mill stopped and get it turning again.",
+      "links": [
+        { "target": "adventure:silent-mill", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "secret:cult-in-cellar",
+      "type": "secret",
+      "name": "The Cult in the Cellar",
+      "description": "The Cult of the Still Wheel has taken over the mill cellar, holding Ruprecht prisoner and preparing a ritual that drains the marsh water into the sunken shrine. Osric is the recruiter."
+    },
+    {
+      "ref": "item:millstone-shard",
+      "type": "item",
+      "name": "Millstone Shard",
+      "fields": { "rarity": "uncommon" },
+      "tags": ["relic"],
+      "description": "A chip of grey stone with a spiral carved into its face. It hums faintly when held near running water. It is a piece of the mill's stone that the cult uses in its ritual.",
+      "playerInfo": "A chip of grey stone with a spiral carved into it. It hums when held near water.",
+      "links": [
+        { "target": "secret:cult-in-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "clock:ritual-flood",
+      "type": "clock",
+      "name": "The Ritual Flood",
+      "description": "Ticks each day the cult is left alone. At 4 segments the marsh water starts to flow into the shrine, and the village floods."
+    },
+    {
+      "ref": "event:mill-stops",
+      "type": "event",
+      "name": "The Mill Stops",
+      "description": "The cult jams the mill wheel with reeds one night and takes Ruprecht. The village notices the next morning."
+    },
+    {
+      "ref": "note:marsh-paths",
+      "type": "note",
+      "name": "Marsh Paths",
+      "description": "Only two paths lead through the reeds to Kessenmoor. The cult uses the northern one, which is hidden by a fog that rises each evening."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:mill-yard",
+      "name": "Mill Yard",
+      "place": "place:silent-mill",
+      "participants": [
+        { "target": "creature:Cultist", "count": 3, "name": "Cult watchers" },
+        { "target": "npc:brother-osric" }
+      ],
+      "difficulty": "medium",
+      "notes": "Osric talks if he is losing. The watchers fight to the end."
+    },
+    {
+      "ref": "enc:cellar-stairs",
+      "name": "Cellar Stairs",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Cultist", "count": 2 },
+        { "target": "creature:Giant Rat", "count": 2, "name": "Cellar rats" }
+      ],
+      "difficulty": "medium",
+      "notes": "A quiet fight at the stairs. The noise can alert the shrine."
+    },
+    {
+      "ref": "enc:ritual",
+      "name": "The Ritual",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:varenka" },
+        { "target": "creature:Cultist", "count": 2 }
+      ],
+      "difficulty": "hard",
+      "notes": "Varenka tries to finish the rite before she fights. If the rite finishes, the clock jumps to 4."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Stopped Wheel",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": { "text": "Level 2 to 3 characters with a reason to be in the marsh village.", "links": [] },
+        "opening": { "text": "Elder Hilde meets the players at the stopped mill and explains the missing miller.", "links": ["place:kessenmoor", "npc:elder-hilde", "quest:restart-the-mill"] },
+        "scenes": { "text": "The players inspect the wheel and the boot prints, then meet Brother Osric in the village.", "links": ["place:silent-mill", "npc:brother-osric"] },
+        "secrets": { "text": "The players may find the clues that point to the cellar.", "links": ["secret:cult-in-cellar"] },
+        "places": { "text": "The mill yard and the village.", "links": ["place:silent-mill", "place:kessenmoor"] },
+        "npcs": { "text": "Hilde, Osric and Ruprecht.", "links": ["npc:elder-hilde", "npc:brother-osric", "npc:ruprecht"] },
+        "encounters": { "text": "The yard fight with the cult watchers.", "links": ["enc:mill-yard"] },
+        "rewards": { "text": "Gold from Hilde and the village's thanks if Ruprecht is saved.", "links": [] }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Beneath the Mill",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": { "text": "The same characters, now inside the cellar.", "links": [] },
+        "opening": { "text": "The players find the cellar hatch and the millstone shard.", "links": ["place:mill-cellar", "item:millstone-shard"] },
+        "scenes": { "text": "The players fight through the stairs and reach the shrine. Varenka starts the ritual.", "links": ["place:mill-cellar", "clock:ritual-flood"] },
+        "secrets": { "text": "The full story of the cult is revealed in the shrine.", "links": ["secret:cult-in-cellar"] },
+        "places": { "text": "The cellar and the sunken shrine.", "links": ["place:mill-cellar"] },
+        "npcs": { "text": "Varenka and Ruprecht.", "links": ["npc:varenka", "npc:ruprecht"] },
+        "encounters": { "text": "The cellar stairs and the ritual.", "links": ["enc:cellar-stairs", "enc:ritual"] },
+        "rewards": { "text": "The millstone shard, if the players keep it, and the village's gratitude.", "links": ["item:millstone-shard"] }
+      }
+    }
+  ]
+}

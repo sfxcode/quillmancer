@@ -1,0 +1,30 @@
+{
+  "srdVersion": "5.2.1",
+  "licence": "CC-BY-4.0",
+  "retrieved": "2026-12-11",
+  "page": "https://www.dndbeyond.com/srd",
+  "editions": [
+    {
+      "language": "en",
+      "file": "SRD_CC_v5.2.1.pdf",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+      "published": "2025-05-01",
+      "pages": 364,
+      "bytes": 6031375,
+      "sha256": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "attribution": "ATTRIBUTION.md"
+    },
+    {
+      "language": "de",
+      "file": "DE_SRD_CC_v5.2.1.pdf",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/DE_SRD_CC_v5.2.1.pdf",
+      "published": "2025-12-08",
+      "pages": 412,
+      "bytes": 5690371,
+      "sha256": "f06989dcdf98c8e93b52ba5ea9db52d5e1b054d6d87a148ff295138bafe8a65b",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/legalcode.de",
+      "attribution": "ATTRIBUTION.de.md"
+    }
+  ]
+}

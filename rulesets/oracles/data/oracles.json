@@ -1,0 +1,5634 @@
+{
+ "source": {
+  "name": "@datasworn/ironsworn-classic",
+  "version": "0.0.10"
+ },
+ "tables": {
+  "action-and-theme-action": {
+   "title": "Action",
+   "group": "action-and-theme",
+   "dice": "1d100",
+   "page": 174,
+   "rows": [
+    {
+     "from": 1,
+     "to": 1,
+     "text": "Scheme"
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "text": "Clash"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "text": "Weaken"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "text": "Initiate"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "text": "Create"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "text": "Swear"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "text": "Avenge"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "text": "Guard"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "text": "Defeat"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "text": "Control"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "text": "Break"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "text": "Risk"
+    },
+    {
+     "from": 13,
+     "to": 13,
+     "text": "Surrender"
+    },
+    {
+     "from": 14,
+     "to": 14,
+     "text": "Inspect"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "text": "Raid"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "text": "Evade"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "text": "Assault"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "text": "Deflect"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "text": "Threaten"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "text": "Attack"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "text": "Leave"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "text": "Preserve"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "text": "Manipulate"
+    },
+    {
+     "from": 24,
+     "to": 24,
+     "text": "Remove"
+    },
+    {
+     "from": 25,
+     "to": 25,
+     "text": "Eliminate"
+    },
+    {
+     "from": 26,
+     "to": 26,
+     "text": "Withdraw"
+    },
+    {
+     "from": 27,
+     "to": 27,
+     "text": "Abandon"
+    },
+    {
+     "from": 28,
+     "to": 28,
+     "text": "Investigate"
+    },
+    {
+     "from": 29,
+     "to": 29,
+     "text": "Hold"
+    },
+    {
+     "from": 30,
+     "to": 30,
+     "text": "Focus"
+    },
+    {
+     "from": 31,
+     "to": 31,
+     "text": "Uncover"
+    },
+    {
+     "from": 32,
+     "to": 32,
+     "text": "Breach"
+    },
+    {
+     "from": 33,
+     "to": 33,
+     "text": "Aid"
+    },
+    {
+     "from": 34,
+     "to": 34,
+     "text": "Uphold"
+    },
+    {
+     "from": 35,
+     "to": 35,
+     "text": "Falter"
+    },
+    {
+     "from": 36,
+     "to": 36,
+     "text": "Suppress"
+    },
+    {
+     "from": 37,
+     "to": 37,
+     "text": "Hunt"
+    },
+    {
+     "from": 38,
+     "to": 38,
+     "text": "Share"
+    },
+    {
+     "from": 39,
+     "to": 39,
+     "text": "Destroy"
+    },
+    {
+     "from": 40,
+     "to": 40,
+     "text": "Avoid"
+    },
+    {
+     "from": 41,
+     "to": 41,
+     "text": "Reject"
+    },
+    {
+     "from": 42,
+     "to": 42,
+     "text": "Demand"
+    },
+    {
+     "from": 43,
+     "to": 43,
+     "text": "Explore"
+    },
+    {
+     "from": 44,
+     "to": 44,
+     "text": "Bolster"
+    },
+    {
+     "from": 45,
+     "to": 45,
+     "text": "Seize"
+    },
+    {
+     "from": 46,
+     "to": 46,
+     "text": "Mourn"
+    },
+    {
+     "from": 47,
+     "to": 47,
+     "text": "Reveal"
+    },
+    {
+     "from": 48,
+     "to": 48,
+     "text": "Gather"
+    },
+    {
+     "from": 49,
+     "to": 49,
+     "text": "Defy"
+    },
+    {
+     "from": 50,
+     "to": 50,
+     "text": "Transform"
+    },
+    {
+     "from": 51,
+     "to": 51,
+     "text": "Persevere"
+    },
+    {
+     "from": 52,
+     "to": 52,
+     "text": "Serve"
+    },
+    {
+     "from": 53,
+     "to": 53,
+     "text": "Begin"
+    },
+    {
+     "from": 54,
+     "to": 54,
+     "text": "Move"
+    },
+    {
+     "from": 55,
+     "to": 55,
+     "text": "Coordinate"
+    },
+    {
+     "from": 56,
+     "to": 56,
+     "text": "Resist"
+    },
+    {
+     "from": 57,
+     "to": 57,
+     "text": "Await"
+    },
+    {
+     "from": 58,
+     "to": 58,
+     "text": "Impress"
+    },
+    {
+     "from": 59,
+     "to": 59,
+     "text": "Take"
+    },
+    {
+     "from": 60,
+     "to": 60,
+     "text": "Oppose"
+    },
+    {
+     "from": 61,
+     "to": 61,
+     "text": "Capture"
+    },
+    {
+     "from": 62,
+     "to": 62,
+     "text": "Overwhelm"
+    },
+    {
+     "from": 63,
+     "to": 63,
+     "text": "Challenge"
+    },
+    {
+     "from": 64,
+     "to": 64,
+     "text": "Acquire"
+    },
+    {
+     "from": 65,
+     "to": 65,
+     "text": "Protect"
+    },
+    {
+     "from": 66,
+     "to": 66,
+     "text": "Finish"
+    },
+    {
+     "from": 67,
+     "to": 67,
+     "text": "Strengthen"
+    },
+    {
+     "from": 68,
+     "to": 68,
+     "text": "Restore"
+    },
+    {
+     "from": 69,
+     "to": 69,
+     "text": "Advance"
+    },
+    {
+     "from": 70,
+     "to": 70,
+     "text": "Command"
+    },
+    {
+     "from": 71,
+     "to": 71,
+     "text": "Refuse"
+    },
+    {
+     "from": 72,
+     "to": 72,
+     "text": "Find"
+    },
+    {
+     "from": 73,
+     "to": 73,
+     "text": "Deliver"
+    },
+    {
+     "from": 74,
+     "to": 74,
+     "text": "Hide"
+    },
+    {
+     "from": 75,
+     "to": 75,
+     "text": "Fortify"
+    },
+    {
+     "from": 76,
+     "to": 76,
+     "text": "Betray"
+    },
+    {
+     "from": 77,
+     "to": 77,
+     "text": "Secure"
+    },
+    {
+     "from": 78,
+     "to": 78,
+     "text": "Arrive"
+    },
+    {
+     "from": 79,
+     "to": 79,
+     "text": "Affect"
+    },
+    {
+     "from": 80,
+     "to": 80,
+     "text": "Change"
+    },
+    {
+     "from": 81,
+     "to": 81,
+     "text": "Defend"
+    },
+    {
+     "from": 82,
+     "to": 82,
+     "text": "Debate"
+    },
+    {
+     "from": 83,
+     "to": 83,
+     "text": "Support"
+    },
+    {
+     "from": 84,
+     "to": 84,
+     "text": "Follow"
+    },
+    {
+     "from": 85,
+     "to": 85,
+     "text": "Construct"
+    },
+    {
+     "from": 86,
+     "to": 86,
+     "text": "Locate"
+    },
+    {
+     "from": 87,
+     "to": 87,
+     "text": "Endure"
+    },
+    {
+     "from": 88,
+     "to": 88,
+     "text": "Release"
+    },
+    {
+     "from": 89,
+     "to": 89,
+     "text": "Lose"
+    },
+    {
+     "from": 90,
+     "to": 90,
+     "text": "Reduce"
+    },
+    {
+     "from": 91,
+     "to": 91,
+     "text": "Escalate"
+    },
+    {
+     "from": 92,
+     "to": 92,
+     "text": "Distract"
+    },
+    {
+     "from": 93,
+     "to": 93,
+     "text": "Journey"
+    },
+    {
+     "from": 94,
+     "to": 94,
+     "text": "Escort"
+    },
+    {
+     "from": 95,
+     "to": 95,
+     "text": "Learn"
+    },
+    {
+     "from": 96,
+     "to": 96,
+     "text": "Communicate"
+    },
+    {
+     "from": 97,
+     "to": 97,
+     "text": "Depart"
+    },
+    {
+     "from": 98,
+     "to": 98,
+     "text": "Search"
+    },
+    {
+     "from": 99,
+     "to": 99,
+     "text": "Charge"
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Summon"
+    }
+   ]
+  },
+  "action-and-theme-theme": {
+   "title": "Theme",
+   "group": "action-and-theme",
+   "dice": "1d100",
+   "page": 175,
+   "rows": [
+    {
+     "from": 1,
+     "to": 1,
+     "text": "Risk"
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "text": "Ability"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "text": "Price"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "text": "Ally"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "text": "Battle"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "text": "Safety"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "text": "Survival"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "text": "Weapon"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "text": "Wound"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "text": "Shelter"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "text": "Leader"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "text": "Fear"
+    },
+    {
+     "from": 13,
+     "to": 13,
+     "text": "Time"
+    },
+    {
+     "from": 14,
+     "to": 14,
+     "text": "Duty"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "text": "Secret"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "text": "Innocence"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "text": "Renown"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "text": "Direction"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "text": "Death"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "text": "Honor"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "text": "Labor"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "text": "Solution"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "text": "Tool"
+    },
+    {
+     "from": 24,
+     "to": 24,
+     "text": "Balance"
+    },
+    {
+     "from": 25,
+     "to": 25,
+     "text": "Love"
+    },
+    {
+     "from": 26,
+     "to": 26,
+     "text": "Barrier"
+    },
+    {
+     "from": 27,
+     "to": 27,
+     "text": "Creation"
+    },
+    {
+     "from": 28,
+     "to": 28,
+     "text": "Decay"
+    },
+    {
+     "from": 29,
+     "to": 29,
+     "text": "Trade"
+    },
+    {
+     "from": 30,
+     "to": 30,
+     "text": "Bond"
+    },
+    {
+     "from": 31,
+     "to": 31,
+     "text": "Hope"
+    },
+    {
+     "from": 32,
+     "to": 32,
+     "text": "Superstition"
+    },
+    {
+     "from": 33,
+     "to": 33,
+     "text": "Peace"
+    },
+    {
+     "from": 34,
+     "to": 34,
+     "text": "Deception"
+    },
+    {
+     "from": 35,
+     "to": 35,
+     "text": "History"
+    },
+    {
+     "from": 36,
+     "to": 36,
+     "text": "World"
+    },
+    {
+     "from": 37,
+     "to": 37,
+     "text": "Vow"
+    },
+    {
+     "from": 38,
+     "to": 38,
+     "text": "Protection"
+    },
+    {
+     "from": 39,
+     "to": 39,
+     "text": "Nature"
+    },
+    {
+     "from": 40,
+     "to": 40,
+     "text": "Opinion"
+    },
+    {
+     "from": 41,
+     "to": 41,
+     "text": "Burden"
+    },
+    {
+     "from": 42,
+     "to": 42,
+     "text": "Vengeance"
+    },
+    {
+     "from": 43,
+     "to": 43,
+     "text": "Opportunity"
+    },
+    {
+     "from": 44,
+     "to": 44,
+     "text": "Faction"
+    },
+    {
+     "from": 45,
+     "to": 45,
+     "text": "Danger"
+    },
+    {
+     "from": 46,
+     "to": 46,
+     "text": "Corruption"
+    },
+    {
+     "from": 47,
+     "to": 47,
+     "text": "Freedom"
+    },
+    {
+     "from": 48,
+     "to": 48,
+     "text": "Debt"
+    },
+    {
+     "from": 49,
+     "to": 49,
+     "text": "Hate"
+    },
+    {
+     "from": 50,
+     "to": 50,
+     "text": "Possession"
+    },
+    {
+     "from": 51,
+     "to": 51,
+     "text": "Stranger"
+    },
+    {
+     "from": 52,
+     "to": 52,
+     "text": "Passage"
+    },
+    {
+     "from": 53,
+     "to": 53,
+     "text": "Land"
+    },
+    {
+     "from": 54,
+     "to": 54,
+     "text": "Creature"
+    },
+    {
+     "from": 55,
+     "to": 55,
+     "text": "Disease"
+    },
+    {
+     "from": 56,
+     "to": 56,
+     "text": "Advantage"
+    },
+    {
+     "from": 57,
+     "to": 57,
+     "text": "Blood"
+    },
+    {
+     "from": 58,
+     "to": 58,
+     "text": "Language"
+    },
+    {
+     "from": 59,
+     "to": 59,
+     "text": "Rumor"
+    },
+    {
+     "from": 60,
+     "to": 60,
+     "text": "Weakness"
+    },
+    {
+     "from": 61,
+     "to": 61,
+     "text": "Greed"
+    },
+    {
+     "from": 62,
+     "to": 62,
+     "text": "Family"
+    },
+    {
+     "from": 63,
+     "to": 63,
+     "text": "Resource"
+    },
+    {
+     "from": 64,
+     "to": 64,
+     "text": "Structure"
+    },
+    {
+     "from": 65,
+     "to": 65,
+     "text": "Dream"
+    },
+    {
+     "from": 66,
+     "to": 66,
+     "text": "Community"
+    },
+    {
+     "from": 67,
+     "to": 67,
+     "text": "War"
+    },
+    {
+     "from": 68,
+     "to": 68,
+     "text": "Portent"
+    },
+    {
+     "from": 69,
+     "to": 69,
+     "text": "Prize"
+    },
+    {
+     "from": 70,
+     "to": 70,
+     "text": "Destiny"
+    },
+    {
+     "from": 71,
+     "to": 71,
+     "text": "Momentum"
+    },
+    {
+     "from": 72,
+     "to": 72,
+     "text": "Power"
+    },
+    {
+     "from": 73,
+     "to": 73,
+     "text": "Memory"
+    },
+    {
+     "from": 74,
+     "to": 74,
+     "text": "Ruin"
+    },
+    {
+     "from": 75,
+     "to": 75,
+     "text": "Mysticism"
+    },
+    {
+     "from": 76,
+     "to": 76,
+     "text": "Rival"
+    },
+    {
+     "from": 77,
+     "to": 77,
+     "text": "Problem"
+    },
+    {
+     "from": 78,
+     "to": 78,
+     "text": "Idea"
+    },
+    {
+     "from": 79,
+     "to": 79,
+     "text": "Revenge"
+    },
+    {
+     "from": 80,
+     "to": 80,
+     "text": "Health"
+    },
+    {
+     "from": 81,
+     "to": 81,
+     "text": "Fellowship"
+    },
+    {
+     "from": 82,
+     "to": 82,
+     "text": "Enemy"
+    },
+    {
+     "from": 83,
+     "to": 83,
+     "text": "Religion"
+    },
+    {
+     "from": 84,
+     "to": 84,
+     "text": "Spirit"
+    },
+    {
+     "from": 85,
+     "to": 85,
+     "text": "Fame"
+    },
+    {
+     "from": 86,
+     "to": 86,
+     "text": "Desolation"
+    },
+    {
+     "from": 87,
+     "to": 87,
+     "text": "Strength"
+    },
+    {
+     "from": 88,
+     "to": 88,
+     "text": "Knowledge"
+    },
+    {
+     "from": 89,
+     "to": 89,
+     "text": "Truth"
+    },
+    {
+     "from": 90,
+     "to": 90,
+     "text": "Quest"
+    },
+    {
+     "from": 91,
+     "to": 91,
+     "text": "Pride"
+    },
+    {
+     "from": 92,
+     "to": 92,
+     "text": "Loss"
+    },
+    {
+     "from": 93,
+     "to": 93,
+     "text": "Law"
+    },
+    {
+     "from": 94,
+     "to": 94,
+     "text": "Path"
+    },
+    {
+     "from": 95,
+     "to": 95,
+     "text": "Warning"
+    },
+    {
+     "from": 96,
+     "to": 96,
+     "text": "Relationship"
+    },
+    {
+     "from": 97,
+     "to": 97,
+     "text": "Wealth"
+    },
+    {
+     "from": 98,
+     "to": 98,
+     "text": "Home"
+    },
+    {
+     "from": 99,
+     "to": 99,
+     "text": "Strategy"
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Supply"
+    }
+   ]
+  },
+  "character-role": {
+   "title": "Character Role",
+   "group": "character",
+   "dice": "1d100",
+   "page": 182,
+   "rows": [
+    {
+     "from": 1,
+     "to": 2,
+     "text": "Criminal"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "text": "Healer"
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "text": "Bandit"
+    },
+    {
+     "from": 7,
+     "to": 9,
+     "text": "Guide"
+    },
+    {
+     "from": 10,
+     "to": 12,
+     "text": "Performer"
+    },
+    {
+     "from": 13,
+     "to": 15,
+     "text": "Miner"
+    },
+    {
+     "from": 16,
+     "to": 18,
+     "text": "Mercenary"
+    },
+    {
+     "from": 19,
+     "to": 21,
+     "text": "Outcast"
+    },
+    {
+     "from": 22,
+     "to": 24,
+     "text": "Vagrant"
+    },
+    {
+     "from": 25,
+     "to": 27,
+     "text": "Forester"
+    },
+    {
+     "from": 28,
+     "to": 30,
+     "text": "Traveler"
+    },
+    {
+     "from": 31,
+     "to": 33,
+     "text": "Mystic"
+    },
+    {
+     "from": 34,
+     "to": 36,
+     "text": "Priest"
+    },
+    {
+     "from": 37,
+     "to": 39,
+     "text": "Sailor"
+    },
+    {
+     "from": 40,
+     "to": 42,
+     "text": "Pilgrim"
+    },
+    {
+     "from": 43,
+     "to": 45,
+     "text": "Thief"
+    },
+    {
+     "from": 46,
+     "to": 48,
+     "text": "Adventurer"
+    },
+    {
+     "from": 49,
+     "to": 51,
+     "text": "Forager"
+    },
+    {
+     "from": 52,
+     "to": 54,
+     "text": "Leader"
+    },
+    {
+     "from": 55,
+     "to": 58,
+     "text": "Guard"
+    },
+    {
+     "from": 59,
+     "to": 62,
+     "text": "Artisan"
+    },
+    {
+     "from": 63,
+     "to": 66,
+     "text": "Scout"
+    },
+    {
+     "from": 67,
+     "to": 70,
+     "text": "Herder"
+    },
+    {
+     "from": 71,
+     "to": 74,
+     "text": "Fisher"
+    },
+    {
+     "from": 75,
+     "to": 79,
+     "text": "Warrior"
+    },
+    {
+     "from": 80,
+     "to": 84,
+     "text": "Hunter"
+    },
+    {
+     "from": 85,
+     "to": 89,
+     "text": "Raider"
+    },
+    {
+     "from": 90,
+     "to": 94,
+     "text": "Trader"
+    },
+    {
+     "from": 95,
+     "to": 99,
+     "text": "Farmer"
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Unusual role"
+    }
+   ]
+  },
+  "character-goal": {
+   "title": "Character Goal",
+   "group": "character",
+   "dice": "1d100",
+   "page": 182,
+   "rows": [
+    {
+     "from": 1,
+     "to": 3,
+     "text": "Obtain an object"
+    },
+    {
+     "from": 4,
+     "to": 6,
+     "text": "Make an agreement"
+    },
+    {
+     "from": 7,
+     "to": 9,
+     "text": "Build a relationship"
+    },
+    {
+     "from": 10,
+     "to": 12,
+     "text": "Undermine a relationship"
+    },
+    {
+     "from": 13,
+     "to": 15,
+     "text": "Seek a truth"
+    },
+    {
+     "from": 16,
+     "to": 18,
+     "text": "Pay a debt"
+    },
+    {
+     "from": 19,
+     "to": 21,
+     "text": "Refute a falsehood"
+    },
+    {
+     "from": 22,
+     "to": 24,
+     "text": "Harm a rival"
+    },
+    {
+     "from": 25,
+     "to": 27,
+     "text": "Cure an ill"
+    },
+    {
+     "from": 28,
+     "to": 30,
+     "text": "Find a person"
+    },
+    {
+     "from": 31,
+     "to": 33,
+     "text": "Find a home"
+    },
+    {
+     "from": 34,
+     "to": 36,
+     "text": "Seize power"
+    },
+    {
+     "from": 37,
+     "to": 39,
+     "text": "Restore a relationship"
+    },
+    {
+     "from": 40,
+     "to": 42,
+     "text": "Create an item"
+    },
+    {
+     "from": 43,
+     "to": 45,
+     "text": "Travel to a place"
+    },
+    {
+     "from": 46,
+     "to": 48,
+     "text": "Secure provisions"
+    },
+    {
+     "from": 49,
+     "to": 51,
+     "text": "Rebel against power"
+    },
+    {
+     "from": 52,
+     "to": 54,
+     "text": "Collect a debt"
+    },
+    {
+     "from": 55,
+     "to": 57,
+     "text": "Protect a secret"
+    },
+    {
+     "from": 58,
+     "to": 60,
+     "text": "Spread faith"
+    },
+    {
+     "from": 61,
+     "to": 63,
+     "text": "Enrich themselves"
+    },
+    {
+     "from": 64,
+     "to": 66,
+     "text": "Protect a person"
+    },
+    {
+     "from": 67,
+     "to": 69,
+     "text": "Protect the status quo"
+    },
+    {
+     "from": 70,
+     "to": 72,
+     "text": "Advance status"
+    },
+    {
+     "from": 73,
+     "to": 75,
+     "text": "Defend a place"
+    },
+    {
+     "from": 76,
+     "to": 78,
+     "text": "Avenge a wrong"
+    },
+    {
+     "from": 79,
+     "to": 81,
+     "text": "Fulfill a duty"
+    },
+    {
+     "from": 82,
+     "to": 84,
+     "text": "Gain knowledge"
+    },
+    {
+     "from": 85,
+     "to": 87,
+     "text": "Prove worthiness"
+    },
+    {
+     "from": 88,
+     "to": 90,
+     "text": "Find redemption"
+    },
+    {
+     "from": 91,
+     "to": 92,
+     "text": "Escape from something"
+    },
+    {
+     "from": 93,
+     "to": 95,
+     "text": "Resolve a dispute"
+    },
+    {
+     "from": 96,
+     "to": 100,
+     "text": "Roll twice",
+     "twice": true
+    }
+   ]
+  },
+  "character-descriptor": {
+   "title": "Character Descriptor",
+   "group": "character",
+   "dice": "1d100",
+   "page": 183,
+   "rows": [
+    {
+     "from": 1,
+     "to": 1,
+     "text": "Stoic"
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "text": "Attractive"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "text": "Passive"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "text": "Aloof"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "text": "Affectionate"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "text": "Generous"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "text": "Smug"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "text": "Armed"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "text": "Clever"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "text": "Brave"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "text": "Ugly"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "text": "Sociable"
+    },
+    {
+     "from": 13,
+     "to": 13,
+     "text": "Doomed"
+    },
+    {
+     "from": 14,
+     "to": 14,
+     "text": "Connected"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "text": "Bold"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "text": "Jealous"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "text": "Angry"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "text": "Active"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "text": "Suspicious"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "text": "Hostile"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "text": "Hardhearted"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "text": "Successful"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "text": "Talented"
+    },
+    {
+     "from": 24,
+     "to": 24,
+     "text": "Experienced"
+    },
+    {
+     "from": 25,
+     "to": 25,
+     "text": "Deceitful"
+    },
+    {
+     "from": 26,
+     "to": 26,
+     "text": "Ambitious"
+    },
+    {
+     "from": 27,
+     "to": 27,
+     "text": "Aggressive"
+    },
+    {
+     "from": 28,
+     "to": 28,
+     "text": "Conceited"
+    },
+    {
+     "from": 29,
+     "to": 29,
+     "text": "Proud"
+    },
+    {
+     "from": 30,
+     "to": 30,
+     "text": "Stern"
+    },
+    {
+     "from": 31,
+     "to": 31,
+     "text": "Dependent"
+    },
+    {
+     "from": 32,
+     "to": 32,
+     "text": "Wary"
+    },
+    {
+     "from": 33,
+     "to": 33,
+     "text": "Strong"
+    },
+    {
+     "from": 34,
+     "to": 34,
+     "text": "Insightful"
+    },
+    {
+     "from": 35,
+     "to": 35,
+     "text": "Dangerous"
+    },
+    {
+     "from": 36,
+     "to": 36,
+     "text": "Quirky"
+    },
+    {
+     "from": 37,
+     "to": 37,
+     "text": "Cheery"
+    },
+    {
+     "from": 38,
+     "to": 38,
+     "text": "Disfigured"
+    },
+    {
+     "from": 39,
+     "to": 39,
+     "text": "Intolerant"
+    },
+    {
+     "from": 40,
+     "to": 40,
+     "text": "Skilled"
+    },
+    {
+     "from": 41,
+     "to": 41,
+     "text": "Stingy"
+    },
+    {
+     "from": 42,
+     "to": 42,
+     "text": "Timid"
+    },
+    {
+     "from": 43,
+     "to": 43,
+     "text": "Insensitive"
+    },
+    {
+     "from": 44,
+     "to": 44,
+     "text": "Wild"
+    },
+    {
+     "from": 45,
+     "to": 45,
+     "text": "Bitter"
+    },
+    {
+     "from": 46,
+     "to": 46,
+     "text": "Cunning"
+    },
+    {
+     "from": 47,
+     "to": 47,
+     "text": "Remorseful"
+    },
+    {
+     "from": 48,
+     "to": 48,
+     "text": "Kind"
+    },
+    {
+     "from": 49,
+     "to": 49,
+     "text": "Charming"
+    },
+    {
+     "from": 50,
+     "to": 50,
+     "text": "Oblivious"
+    },
+    {
+     "from": 51,
+     "to": 51,
+     "text": "Critical"
+    },
+    {
+     "from": 52,
+     "to": 52,
+     "text": "Cautious"
+    },
+    {
+     "from": 53,
+     "to": 53,
+     "text": "Resourceful"
+    },
+    {
+     "from": 54,
+     "to": 54,
+     "text": "Weary"
+    },
+    {
+     "from": 55,
+     "to": 55,
+     "text": "Wounded"
+    },
+    {
+     "from": 56,
+     "to": 56,
+     "text": "Anxious"
+    },
+    {
+     "from": 57,
+     "to": 57,
+     "text": "Powerful"
+    },
+    {
+     "from": 58,
+     "to": 58,
+     "text": "Athletic"
+    },
+    {
+     "from": 59,
+     "to": 59,
+     "text": "Driven"
+    },
+    {
+     "from": 60,
+     "to": 60,
+     "text": "Cruel"
+    },
+    {
+     "from": 61,
+     "to": 61,
+     "text": "Quiet"
+    },
+    {
+     "from": 62,
+     "to": 62,
+     "text": "Honest"
+    },
+    {
+     "from": 63,
+     "to": 63,
+     "text": "Infamous"
+    },
+    {
+     "from": 64,
+     "to": 64,
+     "text": "Dying"
+    },
+    {
+     "from": 65,
+     "to": 65,
+     "text": "Reclusive"
+    },
+    {
+     "from": 66,
+     "to": 66,
+     "text": "Artistic"
+    },
+    {
+     "from": 67,
+     "to": 67,
+     "text": "Disabled"
+    },
+    {
+     "from": 68,
+     "to": 68,
+     "text": "Confused"
+    },
+    {
+     "from": 69,
+     "to": 69,
+     "text": "Manipulative"
+    },
+    {
+     "from": 70,
+     "to": 70,
+     "text": "Relaxed"
+    },
+    {
+     "from": 71,
+     "to": 71,
+     "text": "Stealthy"
+    },
+    {
+     "from": 72,
+     "to": 72,
+     "text": "Confident"
+    },
+    {
+     "from": 73,
+     "to": 73,
+     "text": "Weak"
+    },
+    {
+     "from": 74,
+     "to": 74,
+     "text": "Friendly"
+    },
+    {
+     "from": 75,
+     "to": 75,
+     "text": "Wise"
+    },
+    {
+     "from": 76,
+     "to": 76,
+     "text": "Influential"
+    },
+    {
+     "from": 77,
+     "to": 77,
+     "text": "Young"
+    },
+    {
+     "from": 78,
+     "to": 78,
+     "text": "Adventurous"
+    },
+    {
+     "from": 79,
+     "to": 79,
+     "text": "Oppressed"
+    },
+    {
+     "from": 80,
+     "to": 80,
+     "text": "Vengeful"
+    },
+    {
+     "from": 81,
+     "to": 81,
+     "text": "Cooperative"
+    },
+    {
+     "from": 82,
+     "to": 82,
+     "text": "Armored"
+    },
+    {
+     "from": 83,
+     "to": 83,
+     "text": "Apathetic"
+    },
+    {
+     "from": 84,
+     "to": 84,
+     "text": "Determined"
+    },
+    {
+     "from": 85,
+     "to": 85,
+     "text": "Loyal"
+    },
+    {
+     "from": 86,
+     "to": 86,
+     "text": "Sick"
+    },
+    {
+     "from": 87,
+     "to": 87,
+     "text": "Religious"
+    },
+    {
+     "from": 88,
+     "to": 88,
+     "text": "Selfish"
+    },
+    {
+     "from": 89,
+     "to": 89,
+     "text": "Old"
+    },
+    {
+     "from": 90,
+     "to": 90,
+     "text": "Fervent"
+    },
+    {
+     "from": 91,
+     "to": 91,
+     "text": "Violent"
+    },
+    {
+     "from": 92,
+     "to": 92,
+     "text": "Agreeable"
+    },
+    {
+     "from": 93,
+     "to": 93,
+     "text": "Hot-tempered"
+    },
+    {
+     "from": 94,
+     "to": 94,
+     "text": "Stubborn"
+    },
+    {
+     "from": 95,
+     "to": 95,
+     "text": "Incompetent"
+    },
+    {
+     "from": 96,
+     "to": 96,
+     "text": "Greedy"
+    },
+    {
+     "from": 97,
+     "to": 97,
+     "text": "Cowardly"
+    },
+    {
+     "from": 98,
+     "to": 98,
+     "text": "Obsessed"
+    },
+    {
+     "from": 99,
+     "to": 99,
+     "text": "Careless"
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Ironsworn"
+    }
+   ]
+  },
+  "ask-the-oracle-almost-certain": {
+   "title": "Almost Certain",
+   "group": "ask-the-oracle",
+   "dice": "1d100",
+   "page": 107,
+   "rows": [
+    {
+     "from": 1,
+     "to": 10,
+     "text": "No"
+    },
+    {
+     "from": 11,
+     "to": 100,
+     "text": "Yes"
+    }
+   ]
+  },
+  "ask-the-oracle-likely": {
+   "title": "Likely",
+   "group": "ask-the-oracle",
+   "dice": "1d100",
+   "page": 107,
+   "rows": [
+    {
+     "from": 1,
+     "to": 25,
+     "text": "No"
+    },
+    {
+     "from": 26,
+     "to": 100,
+     "text": "Yes"
+    }
+   ]
+  },
+  "ask-the-oracle-fifty-fifty": {
+   "title": "50/50",
+   "group": "ask-the-oracle",
+   "dice": "1d100",
+   "page": 107,
+   "rows": [
+    {
+     "from": 1,
+     "to": 50,
+     "text": "No"
+    },
+    {
+     "from": 51,
+     "to": 100,
+     "text": "Yes"
+    }
+   ]
+  },
+  "ask-the-oracle-unlikely": {
+   "title": "Unlikely",
+   "group": "ask-the-oracle",
+   "dice": "1d100",
+   "page": 107,
+   "rows": [
+    {
+     "from": 1,
+     "to": 75,
+     "text": "No"
+    },
+    {
+     "from": 76,
+     "to": 100,
+     "text": "Yes"
+    }
+   ]
+  },
+  "ask-the-oracle-small-chance": {
+   "title": "Small Chance",
+   "group": "ask-the-oracle",
+   "dice": "1d100",
+   "page": 107,
+   "rows": [
+    {
+     "from": 1,
+     "to": 90,
+     "text": "No"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "Yes"
+    }
+   ]
+  },
+  "name-elf": {
+   "title": "Elf Names",
+   "group": "name",
+   "dice": "1d100",
+   "page": 186,
+   "rows": [
+    {
+     "from": 1,
+     "to": 2,
+     "text": "Arsula"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "text": "Naidita"
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "text": "Belesunna"
+    },
+    {
+     "from": 7,
+     "to": 8,
+     "text": "Vidarna"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "text": "Ninsunu"
+    },
+    {
+     "from": 11,
+     "to": 12,
+     "text": "Balathu"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "text": "Dorosi"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "text": "Gezera"
+    },
+    {
+     "from": 17,
+     "to": 18,
+     "text": "Zursan"
+    },
+    {
+     "from": 19,
+     "to": 20,
+     "text": "Seleeku"
+    },
+    {
+     "from": 21,
+     "to": 22,
+     "text": "Utamara"
+    },
+    {
+     "from": 23,
+     "to": 24,
+     "text": "Nebakay"
+    },
+    {
+     "from": 25,
+     "to": 26,
+     "text": "Dismashk"
+    },
+    {
+     "from": 27,
+     "to": 28,
+     "text": "Mitunu"
+    },
+    {
+     "from": 29,
+     "to": 30,
+     "text": "Atani"
+    },
+    {
+     "from": 31,
+     "to": 32,
+     "text": "Kinzura"
+    },
+    {
+     "from": 33,
+     "to": 34,
+     "text": "Sumula"
+    },
+    {
+     "from": 35,
+     "to": 36,
+     "text": "Ukames"
+    },
+    {
+     "from": 37,
+     "to": 38,
+     "text": "Ahmeshki"
+    },
+    {
+     "from": 39,
+     "to": 40,
+     "text": "Ilsit"
+    },
+    {
+     "from": 41,
+     "to": 42,
+     "text": "Mayatanay"
+    },
+    {
+     "from": 43,
+     "to": 44,
+     "text": "Etana"
+    },
+    {
+     "from": 45,
+     "to": 46,
+     "text": "Gamanna"
+    },
+    {
+     "from": 47,
+     "to": 48,
+     "text": "Nessana"
+    },
+    {
+     "from": 49,
+     "to": 50,
+     "text": "Uralar"
+    },
+    {
+     "from": 51,
+     "to": 52,
+     "text": "Tishetu"
+    },
+    {
+     "from": 53,
+     "to": 54,
+     "text": "Leucia"
+    },
+    {
+     "from": 55,
+     "to": 56,
+     "text": "Sutahe"
+    },
+    {
+     "from": 57,
+     "to": 58,
+     "text": "Dotani"
+    },
+    {
+     "from": 59,
+     "to": 60,
+     "text": "Uktannu"
+    },
+    {
+     "from": 61,
+     "to": 62,
+     "text": "Retenay"
+    },
+    {
+     "from": 63,
+     "to": 64,
+     "text": "Kendalanu"
+    },
+    {
+     "from": 65,
+     "to": 66,
+     "text": "Tahuta"
+    },
+    {
+     "from": 67,
+     "to": 68,
+     "text": "Mattissa"
+    },
+    {
+     "from": 69,
+     "to": 70,
+     "text": "Anatu"
+    },
+    {
+     "from": 71,
+     "to": 72,
+     "text": "Aralu"
+    },
+    {
+     "from": 73,
+     "to": 74,
+     "text": "Arakhi"
+    },
+    {
+     "from": 75,
+     "to": 76,
+     "text": "Ibrahem"
+    },
+    {
+     "from": 77,
+     "to": 78,
+     "text": "Sinosu"
+    },
+    {
+     "from": 79,
+     "to": 80,
+     "text": "Jemshida"
+    },
+    {
+     "from": 81,
+     "to": 82,
+     "text": "Visapni"
+    },
+    {
+     "from": 83,
+     "to": 84,
+     "text": "Hullata"
+    },
+    {
+     "from": 85,
+     "to": 86,
+     "text": "Sidura"
+    },
+    {
+     "from": 87,
+     "to": 88,
+     "text": "Kerihu"
+    },
+    {
+     "from": 89,
+     "to": 90,
+     "text": "Ereshki"
+    },
+    {
+     "from": 91,
+     "to": 92,
+     "text": "Cybela"
+    },
+    {
+     "from": 93,
+     "to": 94,
+     "text": "Anunna"
+    },
+    {
+     "from": 95,
+     "to": 96,
+     "text": "Otani"
+    },
+    {
+     "from": 97,
+     "to": 98,
+     "text": "Ditani"
+    },
+    {
+     "from": 99,
+     "to": 100,
+     "text": "Faraza"
+    }
+   ]
+  },
+  "name-ironlander-a": {
+   "title": "Table A",
+   "group": "name",
+   "dice": "1d100",
+   "page": 184,
+   "rows": [
+    {
+     "from": 1,
+     "to": 1,
+     "text": "Solana"
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "text": "Keelan"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "text": "Cadigan"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "text": "Sola"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "text": "Kodroth"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "text": "Kione"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "text": "Katja"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "text": "Tio"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "text": "Artiga"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "text": "Eos"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "text": "Bastien"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "text": "Elli"
+    },
+    {
+     "from": 13,
+     "to": 13,
+     "text": "Maura"
+    },
+    {
+     "from": 14,
+     "to": 14,
+     "text": "Haleema"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "text": "Abella"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "text": "Morter"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "text": "Wulan"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "text": "Mai"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "text": "Farina"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "text": "Pearce"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "text": "Wynne"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "text": "Haf"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "text": "Aeddon"
+    },
+    {
+     "from": 24,
+     "to": 24,
+     "text": "Khinara"
+    },
+    {
+     "from": 25,
+     "to": 25,
+     "text": "Milla"
+    },
+    {
+     "from": 26,
+     "to": 26,
+     "text": "Nakata"
+    },
+    {
+     "from": 27,
+     "to": 27,
+     "text": "Kynan"
+    },
+    {
+     "from": 28,
+     "to": 28,
+     "text": "Kiah"
+    },
+    {
+     "from": 29,
+     "to": 29,
+     "text": "Jaggar"
+    },
+    {
+     "from": 30,
+     "to": 30,
+     "text": "Beca"
+    },
+    {
+     "from": 31,
+     "to": 31,
+     "text": "Ikram"
+    },
+    {
+     "from": 32,
+     "to": 32,
+     "text": "Melia"
+    },
+    {
+     "from": 33,
+     "to": 33,
+     "text": "Sidan"
+    },
+    {
+     "from": 34,
+     "to": 34,
+     "text": "Deshi"
+    },
+    {
+     "from": 35,
+     "to": 35,
+     "text": "Tessa"
+    },
+    {
+     "from": 36,
+     "to": 36,
+     "text": "Sibila"
+    },
+    {
+     "from": 37,
+     "to": 37,
+     "text": "Morien"
+    },
+    {
+     "from": 38,
+     "to": 38,
+     "text": "Mona"
+    },
+    {
+     "from": 39,
+     "to": 39,
+     "text": "Padma"
+    },
+    {
+     "from": 40,
+     "to": 40,
+     "text": "Avella"
+    },
+    {
+     "from": 41,
+     "to": 41,
+     "text": "Naila"
+    },
+    {
+     "from": 42,
+     "to": 42,
+     "text": "Lio"
+    },
+    {
+     "from": 43,
+     "to": 43,
+     "text": "Cera"
+    },
+    {
+     "from": 44,
+     "to": 44,
+     "text": "Ithela"
+    },
+    {
+     "from": 45,
+     "to": 45,
+     "text": "Zhan"
+    },
+    {
+     "from": 46,
+     "to": 46,
+     "text": "Kaivan"
+    },
+    {
+     "from": 47,
+     "to": 47,
+     "text": "Valeri"
+    },
+    {
+     "from": 48,
+     "to": 48,
+     "text": "Hirsham"
+    },
+    {
+     "from": 49,
+     "to": 49,
+     "text": "Pemba"
+    },
+    {
+     "from": 50,
+     "to": 50,
+     "text": "Edda"
+    },
+    {
+     "from": 51,
+     "to": 51,
+     "text": "Lestara"
+    },
+    {
+     "from": 52,
+     "to": 52,
+     "text": "Lago"
+    },
+    {
+     "from": 53,
+     "to": 53,
+     "text": "Elstan"
+    },
+    {
+     "from": 54,
+     "to": 54,
+     "text": "Saskia"
+    },
+    {
+     "from": 55,
+     "to": 55,
+     "text": "Kabeera"
+    },
+    {
+     "from": 56,
+     "to": 56,
+     "text": "Caldas"
+    },
+    {
+     "from": 57,
+     "to": 57,
+     "text": "Nisus"
+    },
+    {
+     "from": 58,
+     "to": 58,
+     "text": "Serene"
+    },
+    {
+     "from": 59,
+     "to": 59,
+     "text": "Chenda"
+    },
+    {
+     "from": 60,
+     "to": 60,
+     "text": "Themon"
+    },
+    {
+     "from": 61,
+     "to": 61,
+     "text": "Erin"
+    },
+    {
+     "from": 62,
+     "to": 62,
+     "text": "Alban"
+    },
+    {
+     "from": 63,
+     "to": 63,
+     "text": "Parcell"
+    },
+    {
+     "from": 64,
+     "to": 64,
+     "text": "Jelma"
+    },
+    {
+     "from": 65,
+     "to": 65,
+     "text": "Willa"
+    },
+    {
+     "from": 66,
+     "to": 66,
+     "text": "Nadira"
+    },
+    {
+     "from": 67,
+     "to": 67,
+     "text": "Gwen"
+    },
+    {
+     "from": 68,
+     "to": 68,
+     "text": "Amara"
+    },
+    {
+     "from": 69,
+     "to": 69,
+     "text": "Masias"
+    },
+    {
+     "from": 70,
+     "to": 70,
+     "text": "Kanno"
+    },
+    {
+     "from": 71,
+     "to": 71,
+     "text": "Razeena"
+    },
+    {
+     "from": 72,
+     "to": 72,
+     "text": "Mira"
+    },
+    {
+     "from": 73,
+     "to": 73,
+     "text": "Perella"
+    },
+    {
+     "from": 74,
+     "to": 74,
+     "text": "Myrick"
+    },
+    {
+     "from": 75,
+     "to": 75,
+     "text": "Qamar"
+    },
+    {
+     "from": 76,
+     "to": 76,
+     "text": "Kormak"
+    },
+    {
+     "from": 77,
+     "to": 77,
+     "text": "Zura"
+    },
+    {
+     "from": 78,
+     "to": 78,
+     "text": "Zanita"
+    },
+    {
+     "from": 79,
+     "to": 79,
+     "text": "Brynn"
+    },
+    {
+     "from": 80,
+     "to": 80,
+     "text": "Tegan"
+    },
+    {
+     "from": 81,
+     "to": 81,
+     "text": "Pendry"
+    },
+    {
+     "from": 82,
+     "to": 82,
+     "text": "Quinn"
+    },
+    {
+     "from": 83,
+     "to": 83,
+     "text": "Fanir"
+    },
+    {
+     "from": 84,
+     "to": 84,
+     "text": "Glain"
+    },
+    {
+     "from": 85,
+     "to": 85,
+     "text": "Emelyn"
+    },
+    {
+     "from": 86,
+     "to": 86,
+     "text": "Kendi"
+    },
+    {
+     "from": 87,
+     "to": 87,
+     "text": "Althus"
+    },
+    {
+     "from": 88,
+     "to": 88,
+     "text": "Leela"
+    },
+    {
+     "from": 89,
+     "to": 89,
+     "text": "Ishana"
+    },
+    {
+     "from": 90,
+     "to": 90,
+     "text": "Flint"
+    },
+    {
+     "from": 91,
+     "to": 91,
+     "text": "Delkash"
+    },
+    {
+     "from": 92,
+     "to": 92,
+     "text": "Nia"
+    },
+    {
+     "from": 93,
+     "to": 93,
+     "text": "Nan"
+    },
+    {
+     "from": 94,
+     "to": 94,
+     "text": "Keeara"
+    },
+    {
+     "from": 95,
+     "to": 95,
+     "text": "Katania"
+    },
+    {
+     "from": 96,
+     "to": 96,
+     "text": "Morell"
+    },
+    {
+     "from": 97,
+     "to": 97,
+     "text": "Temir"
+    },
+    {
+     "from": 98,
+     "to": 98,
+     "text": "Bas"
+    },
+    {
+     "from": 99,
+     "to": 99,
+     "text": "Sabine"
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Tallus"
+    }
+   ]
+  },
+  "name-ironlander-b": {
+   "title": "Table B",
+   "group": "name",
+   "dice": "1d100",
+   "page": 185,
+   "rows": [
+    {
+     "from": 1,
+     "to": 1,
+     "text": "Segura"
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "text": "Gethin"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "text": "Bataar"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "text": "Basira"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "text": "Joa"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "text": "Glynn"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "text": "Toran"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "text": "Arasen"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "text": "Kuron"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "text": "Griff"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "text": "Owena"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "text": "Adda"
+    },
+    {
+     "from": 13,
+     "to": 13,
+     "text": "Euros"
+    },
+    {
+     "from": 14,
+     "to": 14,
+     "text": "Kova"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "text": "Kara"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "text": "Morgan"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "text": "Nanda"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "text": "Tamara"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "text": "Asha"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "text": "Delos"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "text": "Torgan"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "text": "Makari"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "text": "Selva"
+    },
+    {
+     "from": 24,
+     "to": 24,
+     "text": "Kimura"
+    },
+    {
+     "from": 25,
+     "to": 25,
+     "text": "Rhian"
+    },
+    {
+     "from": 26,
+     "to": 26,
+     "text": "Tristan"
+    },
+    {
+     "from": 27,
+     "to": 27,
+     "text": "Siorra"
+    },
+    {
+     "from": 28,
+     "to": 28,
+     "text": "Sayer"
+    },
+    {
+     "from": 29,
+     "to": 29,
+     "text": "Cortina"
+    },
+    {
+     "from": 30,
+     "to": 30,
+     "text": "Vesna"
+    },
+    {
+     "from": 31,
+     "to": 31,
+     "text": "Kataka"
+    },
+    {
+     "from": 32,
+     "to": 32,
+     "text": "Keyshia"
+    },
+    {
+     "from": 33,
+     "to": 33,
+     "text": "Mila"
+    },
+    {
+     "from": 34,
+     "to": 34,
+     "text": "Lili"
+    },
+    {
+     "from": 35,
+     "to": 35,
+     "text": "Vigo"
+    },
+    {
+     "from": 36,
+     "to": 36,
+     "text": "Sadia"
+    },
+    {
+     "from": 37,
+     "to": 37,
+     "text": "Malik"
+    },
+    {
+     "from": 38,
+     "to": 38,
+     "text": "Dag"
+    },
+    {
+     "from": 39,
+     "to": 39,
+     "text": "Kuno"
+    },
+    {
+     "from": 40,
+     "to": 40,
+     "text": "Reva"
+    },
+    {
+     "from": 41,
+     "to": 41,
+     "text": "Kai"
+    },
+    {
+     "from": 42,
+     "to": 42,
+     "text": "Kalina"
+    },
+    {
+     "from": 43,
+     "to": 43,
+     "text": "Jihan"
+    },
+    {
+     "from": 44,
+     "to": 44,
+     "text": "Hennion"
+    },
+    {
+     "from": 45,
+     "to": 45,
+     "text": "Abram"
+    },
+    {
+     "from": 46,
+     "to": 46,
+     "text": "Aida"
+    },
+    {
+     "from": 47,
+     "to": 47,
+     "text": "Myrtle"
+    },
+    {
+     "from": 48,
+     "to": 48,
+     "text": "Nekun"
+    },
+    {
+     "from": 49,
+     "to": 49,
+     "text": "Menna"
+    },
+    {
+     "from": 50,
+     "to": 50,
+     "text": "Tahir"
+    },
+    {
+     "from": 51,
+     "to": 51,
+     "text": "Sarria"
+    },
+    {
+     "from": 52,
+     "to": 52,
+     "text": "Nakura"
+    },
+    {
+     "from": 53,
+     "to": 53,
+     "text": "Akiya"
+    },
+    {
+     "from": 54,
+     "to": 54,
+     "text": "Talan"
+    },
+    {
+     "from": 55,
+     "to": 55,
+     "text": "Mattick"
+    },
+    {
+     "from": 56,
+     "to": 56,
+     "text": "Okoth"
+    },
+    {
+     "from": 57,
+     "to": 57,
+     "text": "Khulan"
+    },
+    {
+     "from": 58,
+     "to": 58,
+     "text": "Verena"
+    },
+    {
+     "from": 59,
+     "to": 59,
+     "text": "Beltran"
+    },
+    {
+     "from": 60,
+     "to": 60,
+     "text": "Del"
+    },
+    {
+     "from": 61,
+     "to": 61,
+     "text": "Ranna"
+    },
+    {
+     "from": 62,
+     "to": 62,
+     "text": "Alina"
+    },
+    {
+     "from": 63,
+     "to": 63,
+     "text": "Muna"
+    },
+    {
+     "from": 64,
+     "to": 64,
+     "text": "Mura"
+    },
+    {
+     "from": 65,
+     "to": 65,
+     "text": "Torrens"
+    },
+    {
+     "from": 66,
+     "to": 66,
+     "text": "Yuda"
+    },
+    {
+     "from": 67,
+     "to": 67,
+     "text": "Nazmi"
+    },
+    {
+     "from": 68,
+     "to": 68,
+     "text": "Ghalen"
+    },
+    {
+     "from": 69,
+     "to": 69,
+     "text": "Sarda"
+    },
+    {
+     "from": 70,
+     "to": 70,
+     "text": "Shona"
+    },
+    {
+     "from": 71,
+     "to": 71,
+     "text": "Kalidas"
+    },
+    {
+     "from": 72,
+     "to": 72,
+     "text": "Wena"
+    },
+    {
+     "from": 73,
+     "to": 73,
+     "text": "Sendra"
+    },
+    {
+     "from": 74,
+     "to": 74,
+     "text": "Kori"
+    },
+    {
+     "from": 75,
+     "to": 75,
+     "text": "Setara"
+    },
+    {
+     "from": 76,
+     "to": 76,
+     "text": "Lucia"
+    },
+    {
+     "from": 77,
+     "to": 77,
+     "text": "Maya"
+    },
+    {
+     "from": 78,
+     "to": 78,
+     "text": "Reema"
+    },
+    {
+     "from": 79,
+     "to": 79,
+     "text": "Yorath"
+    },
+    {
+     "from": 80,
+     "to": 80,
+     "text": "Rhoddri"
+    },
+    {
+     "from": 81,
+     "to": 81,
+     "text": "Shekhar"
+    },
+    {
+     "from": 82,
+     "to": 82,
+     "text": "Servan"
+    },
+    {
+     "from": 83,
+     "to": 83,
+     "text": "Reese"
+    },
+    {
+     "from": 84,
+     "to": 84,
+     "text": "Kenrick"
+    },
+    {
+     "from": 85,
+     "to": 85,
+     "text": "Indirra"
+    },
+    {
+     "from": 86,
+     "to": 86,
+     "text": "Giliana"
+    },
+    {
+     "from": 87,
+     "to": 87,
+     "text": "Jebran"
+    },
+    {
+     "from": 88,
+     "to": 88,
+     "text": "Kotama"
+    },
+    {
+     "from": 89,
+     "to": 89,
+     "text": "Fara"
+    },
+    {
+     "from": 90,
+     "to": 90,
+     "text": "Katrin"
+    },
+    {
+     "from": 91,
+     "to": 91,
+     "text": "Namba"
+    },
+    {
+     "from": 92,
+     "to": 92,
+     "text": "Lona"
+    },
+    {
+     "from": 93,
+     "to": 93,
+     "text": "Taylah"
+    },
+    {
+     "from": 94,
+     "to": 94,
+     "text": "Kato"
+    },
+    {
+     "from": 95,
+     "to": 95,
+     "text": "Esra"
+    },
+    {
+     "from": 96,
+     "to": 96,
+     "text": "Eleri"
+    },
+    {
+     "from": 97,
+     "to": 97,
+     "text": "Irsia"
+    },
+    {
+     "from": 98,
+     "to": 98,
+     "text": "Kayu"
+    },
+    {
+     "from": 99,
+     "to": 99,
+     "text": "Bevan"
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Chandra"
+    }
+   ]
+  },
+  "name-other-giants": {
+   "title": "Giants",
+   "group": "name",
+   "dice": "1d100",
+   "page": 187,
+   "rows": [
+    {
+     "from": 1,
+     "to": 4,
+     "text": "Chony"
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "text": "Banda"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "text": "Jochu"
+    },
+    {
+     "from": 13,
+     "to": 16,
+     "text": "Kira"
+    },
+    {
+     "from": 17,
+     "to": 20,
+     "text": "Khatir"
+    },
+    {
+     "from": 21,
+     "to": 24,
+     "text": "Chaidu"
+    },
+    {
+     "from": 25,
+     "to": 28,
+     "text": "Atan"
+    },
+    {
+     "from": 29,
+     "to": 32,
+     "text": "Buandu"
+    },
+    {
+     "from": 33,
+     "to": 36,
+     "text": "Javyn"
+    },
+    {
+     "from": 37,
+     "to": 40,
+     "text": "Khashin"
+    },
+    {
+     "from": 41,
+     "to": 44,
+     "text": "Bayara"
+    },
+    {
+     "from": 45,
+     "to": 48,
+     "text": "Temura"
+    },
+    {
+     "from": 49,
+     "to": 52,
+     "text": "Kidha"
+    },
+    {
+     "from": 53,
+     "to": 56,
+     "text": "Kathos"
+    },
+    {
+     "from": 57,
+     "to": 60,
+     "text": "Tanua"
+    },
+    {
+     "from": 61,
+     "to": 64,
+     "text": "Bashtu"
+    },
+    {
+     "from": 65,
+     "to": 68,
+     "text": "Jaran"
+    },
+    {
+     "from": 69,
+     "to": 72,
+     "text": "Othos"
+    },
+    {
+     "from": 73,
+     "to": 76,
+     "text": "Khutan"
+    },
+    {
+     "from": 77,
+     "to": 80,
+     "text": "Otaan"
+    },
+    {
+     "from": 81,
+     "to": 84,
+     "text": "Martu"
+    },
+    {
+     "from": 85,
+     "to": 88,
+     "text": "Baku"
+    },
+    {
+     "from": 89,
+     "to": 92,
+     "text": "Tuban"
+    },
+    {
+     "from": 93,
+     "to": 96,
+     "text": "Qudan"
+    },
+    {
+     "from": 97,
+     "to": 100,
+     "text": "Denua"
+    }
+   ]
+  },
+  "name-other-varou": {
+   "title": "Varou",
+   "group": "name",
+   "dice": "1d100",
+   "page": 187,
+   "rows": [
+    {
+     "from": 1,
+     "to": 4,
+     "text": "Vata"
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "text": "Zora"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "text": "Jasna"
+    },
+    {
+     "from": 13,
+     "to": 16,
+     "text": "Charna"
+    },
+    {
+     "from": 17,
+     "to": 20,
+     "text": "Tana"
+    },
+    {
+     "from": 21,
+     "to": 24,
+     "text": "Soveen"
+    },
+    {
+     "from": 25,
+     "to": 28,
+     "text": "Radka"
+    },
+    {
+     "from": 29,
+     "to": 32,
+     "text": "Zlata"
+    },
+    {
+     "from": 33,
+     "to": 36,
+     "text": "Leesla"
+    },
+    {
+     "from": 37,
+     "to": 40,
+     "text": "Byna"
+    },
+    {
+     "from": 41,
+     "to": 44,
+     "text": "Meeka"
+    },
+    {
+     "from": 45,
+     "to": 48,
+     "text": "Iskra"
+    },
+    {
+     "from": 49,
+     "to": 52,
+     "text": "Jarek"
+    },
+    {
+     "from": 53,
+     "to": 56,
+     "text": "Darva"
+    },
+    {
+     "from": 57,
+     "to": 60,
+     "text": "Neda"
+    },
+    {
+     "from": 61,
+     "to": 64,
+     "text": "Keha"
+    },
+    {
+     "from": 65,
+     "to": 68,
+     "text": "Zhivka"
+    },
+    {
+     "from": 69,
+     "to": 72,
+     "text": "Kvata"
+    },
+    {
+     "from": 73,
+     "to": 76,
+     "text": "Staysa"
+    },
+    {
+     "from": 77,
+     "to": 80,
+     "text": "Evka"
+    },
+    {
+     "from": 81,
+     "to": 84,
+     "text": "Vuksha"
+    },
+    {
+     "from": 85,
+     "to": 88,
+     "text": "Muko"
+    },
+    {
+     "from": 89,
+     "to": 92,
+     "text": "Dreko"
+    },
+    {
+     "from": 93,
+     "to": 96,
+     "text": "Aleko"
+    },
+    {
+     "from": 97,
+     "to": 100,
+     "text": "Vojan"
+    }
+   ]
+  },
+  "name-other-trolls": {
+   "title": "Trolls",
+   "group": "name",
+   "dice": "1d100",
+   "page": 187,
+   "rows": [
+    {
+     "from": 1,
+     "to": 4,
+     "text": "Rattle"
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "text": "Scratch"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "text": "Wallow"
+    },
+    {
+     "from": 13,
+     "to": 16,
+     "text": "Groak"
+    },
+    {
+     "from": 17,
+     "to": 20,
+     "text": "Gimble"
+    },
+    {
+     "from": 21,
+     "to": 24,
+     "text": "Scar"
+    },
+    {
+     "from": 25,
+     "to": 28,
+     "text": "Cratch"
+    },
+    {
+     "from": 29,
+     "to": 32,
+     "text": "Creech"
+    },
+    {
+     "from": 33,
+     "to": 36,
+     "text": "Shush"
+    },
+    {
+     "from": 37,
+     "to": 40,
+     "text": "Glush"
+    },
+    {
+     "from": 41,
+     "to": 44,
+     "text": "Slar"
+    },
+    {
+     "from": 45,
+     "to": 48,
+     "text": "Gnash"
+    },
+    {
+     "from": 49,
+     "to": 52,
+     "text": "Stoad"
+    },
+    {
+     "from": 53,
+     "to": 56,
+     "text": "Grig"
+    },
+    {
+     "from": 57,
+     "to": 60,
+     "text": "Bleat"
+    },
+    {
+     "from": 61,
+     "to": 64,
+     "text": "Chortle"
+    },
+    {
+     "from": 65,
+     "to": 68,
+     "text": "Cluck"
+    },
+    {
+     "from": 69,
+     "to": 72,
+     "text": "Slith"
+    },
+    {
+     "from": 73,
+     "to": 76,
+     "text": "Mongo"
+    },
+    {
+     "from": 77,
+     "to": 80,
+     "text": "Creak"
+    },
+    {
+     "from": 81,
+     "to": 84,
+     "text": "Burble"
+    },
+    {
+     "from": 85,
+     "to": 88,
+     "text": "Vrusk"
+    },
+    {
+     "from": 89,
+     "to": 92,
+     "text": "Snuffle"
+    },
+    {
+     "from": 93,
+     "to": 96,
+     "text": "Leech"
+    },
+    {
+     "from": 97,
+     "to": 100,
+     "text": "Herk"
+    }
+   ]
+  },
+  "place-region": {
+   "title": "Region",
+   "group": "place",
+   "dice": "1d100",
+   "page": 176,
+   "rows": [
+    {
+     "from": 1,
+     "to": 12,
+     "text": "Barrier Islands"
+    },
+    {
+     "from": 13,
+     "to": 24,
+     "text": "Ragged Coast"
+    },
+    {
+     "from": 25,
+     "to": 34,
+     "text": "Deep Wilds"
+    },
+    {
+     "from": 35,
+     "to": 46,
+     "text": "Flooded Lands"
+    },
+    {
+     "from": 47,
+     "to": 60,
+     "text": "Havens"
+    },
+    {
+     "from": 61,
+     "to": 72,
+     "text": "Hinterlands"
+    },
+    {
+     "from": 73,
+     "to": 84,
+     "text": "Tempest Hills"
+    },
+    {
+     "from": 85,
+     "to": 94,
+     "text": "Veiled Mountains"
+    },
+    {
+     "from": 95,
+     "to": 99,
+     "text": "Shattered Wastes"
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Elsewhere"
+    }
+   ]
+  },
+  "place-location": {
+   "title": "Location",
+   "group": "place",
+   "dice": "1d100",
+   "page": 176,
+   "rows": [
+    {
+     "from": 1,
+     "to": 1,
+     "text": "Hideout"
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "text": "Ruin"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "text": "Mine"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "text": "Waste"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "text": "Mystical Site"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "text": "Path"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "text": "Outpost"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "text": "Wall"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "text": "Battlefield"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "text": "Hovel"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "text": "Spring"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "text": "Lair"
+    },
+    {
+     "from": 13,
+     "to": 13,
+     "text": "Fort"
+    },
+    {
+     "from": 14,
+     "to": 14,
+     "text": "Bridge"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "text": "Camp"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "text": "Cairn/Grave"
+    },
+    {
+     "from": 17,
+     "to": 18,
+     "text": "Caravan"
+    },
+    {
+     "from": 19,
+     "to": 20,
+     "text": "Waterfall"
+    },
+    {
+     "from": 21,
+     "to": 22,
+     "text": "Cave"
+    },
+    {
+     "from": 23,
+     "to": 24,
+     "text": "Swamp"
+    },
+    {
+     "from": 25,
+     "to": 26,
+     "text": "Fen"
+    },
+    {
+     "from": 27,
+     "to": 28,
+     "text": "Ravine"
+    },
+    {
+     "from": 29,
+     "to": 30,
+     "text": "Road"
+    },
+    {
+     "from": 31,
+     "to": 32,
+     "text": "Tree"
+    },
+    {
+     "from": 33,
+     "to": 34,
+     "text": "Pond"
+    },
+    {
+     "from": 35,
+     "to": 36,
+     "text": "Fields"
+    },
+    {
+     "from": 37,
+     "to": 38,
+     "text": "Marsh"
+    },
+    {
+     "from": 39,
+     "to": 40,
+     "text": "Steading"
+    },
+    {
+     "from": 41,
+     "to": 42,
+     "text": "Rapids"
+    },
+    {
+     "from": 43,
+     "to": 44,
+     "text": "Pass"
+    },
+    {
+     "from": 45,
+     "to": 46,
+     "text": "Trail"
+    },
+    {
+     "from": 47,
+     "to": 48,
+     "text": "Glade"
+    },
+    {
+     "from": 49,
+     "to": 50,
+     "text": "Plain"
+    },
+    {
+     "from": 51,
+     "to": 52,
+     "text": "Ridge"
+    },
+    {
+     "from": 53,
+     "to": 54,
+     "text": "Cliff"
+    },
+    {
+     "from": 55,
+     "to": 56,
+     "text": "Grove"
+    },
+    {
+     "from": 57,
+     "to": 58,
+     "text": "Village"
+    },
+    {
+     "from": 59,
+     "to": 60,
+     "text": "Moor"
+    },
+    {
+     "from": 61,
+     "to": 62,
+     "text": "Thicket"
+    },
+    {
+     "from": 63,
+     "to": 64,
+     "text": "River Ford"
+    },
+    {
+     "from": 65,
+     "to": 66,
+     "text": "Valley"
+    },
+    {
+     "from": 67,
+     "to": 68,
+     "text": "Bay/Fjord"
+    },
+    {
+     "from": 69,
+     "to": 70,
+     "text": "Foothills"
+    },
+    {
+     "from": 71,
+     "to": 72,
+     "text": "Lake"
+    },
+    {
+     "from": 73,
+     "to": 75,
+     "text": "River"
+    },
+    {
+     "from": 76,
+     "to": 79,
+     "text": "Forest"
+    },
+    {
+     "from": 80,
+     "to": 83,
+     "text": "Coast"
+    },
+    {
+     "from": 84,
+     "to": 88,
+     "text": "Hill"
+    },
+    {
+     "from": 89,
+     "to": 93,
+     "text": "Mountain"
+    },
+    {
+     "from": 94,
+     "to": 99,
+     "text": "Woods"
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Anomaly"
+    }
+   ]
+  },
+  "place-coastal-waters-location": {
+   "title": "Coastal Waters Location",
+   "group": "place",
+   "dice": "1d100",
+   "page": 176,
+   "rows": [
+    {
+     "from": 1,
+     "to": 1,
+     "text": "Fleet"
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "text": "Sargassum"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "text": "Flotsam"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "text": "Mystical Site"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "text": "Lair"
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "text": "Wreck"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "text": "Harbor"
+    },
+    {
+     "from": 16,
+     "to": 23,
+     "text": "Ship/Boat"
+    },
+    {
+     "from": 24,
+     "to": 30,
+     "text": "Rocks"
+    },
+    {
+     "from": 31,
+     "to": 38,
+     "text": "Fjord"
+    },
+    {
+     "from": 39,
+     "to": 46,
+     "text": "Estuary"
+    },
+    {
+     "from": 47,
+     "to": 54,
+     "text": "Cove"
+    },
+    {
+     "from": 55,
+     "to": 62,
+     "text": "Bay"
+    },
+    {
+     "from": 63,
+     "to": 70,
+     "text": "Ice"
+    },
+    {
+     "from": 71,
+     "to": 85,
+     "text": "Island"
+    },
+    {
+     "from": 86,
+     "to": 99,
+     "text": "Open Water"
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Anomaly"
+    }
+   ]
+  },
+  "place-descriptor": {
+   "title": "Location Descriptor",
+   "group": "place",
+   "dice": "1d100",
+   "page": 177,
+   "rows": [
+    {
+     "from": 1,
+     "to": 2,
+     "text": "High"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "text": "Remote"
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "text": "Exposed"
+    },
+    {
+     "from": 7,
+     "to": 8,
+     "text": "Small"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "text": "Broken"
+    },
+    {
+     "from": 11,
+     "to": 12,
+     "text": "Diverse"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "text": "Rough"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "text": "Dark"
+    },
+    {
+     "from": 17,
+     "to": 18,
+     "text": "Shadowy"
+    },
+    {
+     "from": 19,
+     "to": 20,
+     "text": "Contested"
+    },
+    {
+     "from": 21,
+     "to": 22,
+     "text": "Grim"
+    },
+    {
+     "from": 23,
+     "to": 24,
+     "text": "Wild"
+    },
+    {
+     "from": 25,
+     "to": 26,
+     "text": "Fertile"
+    },
+    {
+     "from": 27,
+     "to": 28,
+     "text": "Blocked"
+    },
+    {
+     "from": 29,
+     "to": 30,
+     "text": "Ancient"
+    },
+    {
+     "from": 31,
+     "to": 32,
+     "text": "Perilous"
+    },
+    {
+     "from": 33,
+     "to": 34,
+     "text": "Hidden"
+    },
+    {
+     "from": 35,
+     "to": 36,
+     "text": "Occupied"
+    },
+    {
+     "from": 37,
+     "to": 38,
+     "text": "Rich"
+    },
+    {
+     "from": 39,
+     "to": 40,
+     "text": "Big"
+    },
+    {
+     "from": 41,
+     "to": 42,
+     "text": "Savage"
+    },
+    {
+     "from": 43,
+     "to": 44,
+     "text": "Defended"
+    },
+    {
+     "from": 45,
+     "to": 46,
+     "text": "Withered"
+    },
+    {
+     "from": 47,
+     "to": 48,
+     "text": "Mystical"
+    },
+    {
+     "from": 49,
+     "to": 50,
+     "text": "Inaccessible"
+    },
+    {
+     "from": 51,
+     "to": 52,
+     "text": "Protected"
+    },
+    {
+     "from": 53,
+     "to": 54,
+     "text": "Abandoned"
+    },
+    {
+     "from": 55,
+     "to": 56,
+     "text": "Wide"
+    },
+    {
+     "from": 57,
+     "to": 58,
+     "text": "Foul"
+    },
+    {
+     "from": 59,
+     "to": 60,
+     "text": "Dead"
+    },
+    {
+     "from": 61,
+     "to": 62,
+     "text": "Ruined"
+    },
+    {
+     "from": 63,
+     "to": 64,
+     "text": "Barren"
+    },
+    {
+     "from": 65,
+     "to": 66,
+     "text": "Cold"
+    },
+    {
+     "from": 67,
+     "to": 68,
+     "text": "Blighted"
+    },
+    {
+     "from": 69,
+     "to": 70,
+     "text": "Low"
+    },
+    {
+     "from": 71,
+     "to": 72,
+     "text": "Beautiful"
+    },
+    {
+     "from": 73,
+     "to": 74,
+     "text": "Abundant"
+    },
+    {
+     "from": 75,
+     "to": 76,
+     "text": "Lush"
+    },
+    {
+     "from": 77,
+     "to": 78,
+     "text": "Flooded"
+    },
+    {
+     "from": 79,
+     "to": 80,
+     "text": "Empty"
+    },
+    {
+     "from": 81,
+     "to": 82,
+     "text": "Strange"
+    },
+    {
+     "from": 83,
+     "to": 84,
+     "text": "Corrupted"
+    },
+    {
+     "from": 85,
+     "to": 86,
+     "text": "Peaceful"
+    },
+    {
+     "from": 87,
+     "to": 88,
+     "text": "Forgotten"
+    },
+    {
+     "from": 89,
+     "to": 90,
+     "text": "Expansive"
+    },
+    {
+     "from": 91,
+     "to": 92,
+     "text": "Settled"
+    },
+    {
+     "from": 93,
+     "to": 94,
+     "text": "Dense"
+    },
+    {
+     "from": 95,
+     "to": 96,
+     "text": "Civilized"
+    },
+    {
+     "from": 97,
+     "to": 98,
+     "text": "Desolate"
+    },
+    {
+     "from": 99,
+     "to": 100,
+     "text": "Isolated"
+    }
+   ]
+  },
+  "settlement-trouble": {
+   "title": "Settlement Trouble",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 181,
+   "rows": [
+    {
+     "from": 1,
+     "to": 2,
+     "text": "Outsiders rejected"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "text": "Dangerous discovery"
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "text": "Dreadful omens"
+    },
+    {
+     "from": 7,
+     "to": 8,
+     "text": "Natural disaster"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "text": "Old wounds reopened"
+    },
+    {
+     "from": 11,
+     "to": 12,
+     "text": "Important object is lost"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "text": "Someone is captured"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "text": "Mysterious phenomenon"
+    },
+    {
+     "from": 17,
+     "to": 18,
+     "text": "Revolt against a leader"
+    },
+    {
+     "from": 19,
+     "to": 20,
+     "text": "Vengeful outcast"
+    },
+    {
+     "from": 21,
+     "to": 22,
+     "text": "Rival settlement"
+    },
+    {
+     "from": 23,
+     "to": 24,
+     "text": "Nature strikes back"
+    },
+    {
+     "from": 25,
+     "to": 26,
+     "text": "Someone is missing"
+    },
+    {
+     "from": 27,
+     "to": 28,
+     "text": "Production halts"
+    },
+    {
+     "from": 29,
+     "to": 30,
+     "text": "Mysterious murders"
+    },
+    {
+     "from": 31,
+     "to": 32,
+     "text": "Debt comes due"
+    },
+    {
+     "from": 33,
+     "to": 34,
+     "text": "Unjust leadership"
+    },
+    {
+     "from": 35,
+     "to": 36,
+     "text": "Disastrous accident"
+    },
+    {
+     "from": 37,
+     "to": 38,
+     "text": "In league with the enemy"
+    },
+    {
+     "from": 39,
+     "to": 40,
+     "text": "Raiders prey on the weak"
+    },
+    {
+     "from": 41,
+     "to": 42,
+     "text": "Cursed past"
+    },
+    {
+     "from": 43,
+     "to": 44,
+     "text": "An innocent is accused"
+    },
+    {
+     "from": 45,
+     "to": 46,
+     "text": "Corrupted by dark magic"
+    },
+    {
+     "from": 47,
+     "to": 48,
+     "text": "Isolated by brutal weather"
+    },
+    {
+     "from": 49,
+     "to": 50,
+     "text": "Provisions are scarce"
+    },
+    {
+     "from": 51,
+     "to": 52,
+     "text": "Sickness run amok"
+    },
+    {
+     "from": 53,
+     "to": 54,
+     "text": "Allies become enemies"
+    },
+    {
+     "from": 55,
+     "to": 56,
+     "text": "Attack is imminent"
+    },
+    {
+     "from": 57,
+     "to": 58,
+     "text": "Lost caravan"
+    },
+    {
+     "from": 59,
+     "to": 60,
+     "text": "Dark secret revealed"
+    },
+    {
+     "from": 61,
+     "to": 62,
+     "text": "Urgent expedition"
+    },
+    {
+     "from": 63,
+     "to": 64,
+     "text": "A leader falls"
+    },
+    {
+     "from": 65,
+     "to": 66,
+     "text": "Families in conflict"
+    },
+    {
+     "from": 67,
+     "to": 68,
+     "text": "Incompetent leadership"
+    },
+    {
+     "from": 69,
+     "to": 70,
+     "text": "Reckless warmongering"
+    },
+    {
+     "from": 71,
+     "to": 72,
+     "text": "Beast on the hunt"
+    },
+    {
+     "from": 73,
+     "to": 74,
+     "text": "Betrayed from within"
+    },
+    {
+     "from": 75,
+     "to": 76,
+     "text": "Broken truce"
+    },
+    {
+     "from": 77,
+     "to": 78,
+     "text": "Wrathful haunt"
+    },
+    {
+     "from": 79,
+     "to": 80,
+     "text": "Conflict with firstborn"
+    },
+    {
+     "from": 81,
+     "to": 82,
+     "text": "Trade route blocked"
+    },
+    {
+     "from": 83,
+     "to": 84,
+     "text": "In the crossfire"
+    },
+    {
+     "from": 85,
+     "to": 86,
+     "text": "Stranger causes discord"
+    },
+    {
+     "from": 87,
+     "to": 88,
+     "text": "Important event threatened"
+    },
+    {
+     "from": 89,
+     "to": 90,
+     "text": "Dangerous tradition"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "Roll twice",
+     "twice": true
+    }
+   ]
+  },
+  "settlement-name": {
+   "title": "Settlement Name",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 178,
+   "rows": [
+    {
+     "from": 1,
+     "to": 15,
+     "text": "A feature of the landscape. Envision what it is. What makes it unusual or distinctive?",
+     "table": "settlement-name-landscape-feature"
+    },
+    {
+     "from": 16,
+     "to": 30,
+     "text": "A manmade edifice. What is it? Why is it important to this settlement’s history?",
+     "table": "settlement-name-manmade-edifice"
+    },
+    {
+     "from": 31,
+     "to": 45,
+     "text": "A creature. Why have the people of this settlement chosen this creature as their totem? How is it represented in art or rituals?",
+     "table": "settlement-name-creature"
+    },
+    {
+     "from": 46,
+     "to": 60,
+     "text": "A historical event. What happened here? What place or practice commemorates this event?",
+     "table": "settlement-name-historical-event"
+    },
+    {
+     "from": 61,
+     "to": 75,
+     "text": "A word in an Old World language. What culture is represented by this word? What does it translate to?",
+     "table": "settlement-name-old-world-language"
+    },
+    {
+     "from": 76,
+     "to": 90,
+     "text": "A season or environmental aspect. What influence does the weather have on this settlement?",
+     "table": "settlement-name-environmental-aspect"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "Something Else...",
+     "table": "settlement-name-something-else"
+    }
+   ]
+  },
+  "settlement-name-landscape-feature": {
+   "title": "Landscape Feature",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 178,
+   "rows": [
+    {
+     "from": 1,
+     "to": 10,
+     "text": "Highmount"
+    },
+    {
+     "from": 11,
+     "to": 20,
+     "text": "Brackwater"
+    },
+    {
+     "from": 21,
+     "to": 30,
+     "text": "Frostwood"
+    },
+    {
+     "from": 31,
+     "to": 40,
+     "text": "Redcrest"
+    },
+    {
+     "from": 41,
+     "to": 50,
+     "text": "Grimtree"
+    },
+    {
+     "from": 51,
+     "to": 60,
+     "text": "Stoneford"
+    },
+    {
+     "from": 61,
+     "to": 70,
+     "text": "Deepwater"
+    },
+    {
+     "from": 71,
+     "to": 80,
+     "text": "Whitefall"
+    },
+    {
+     "from": 81,
+     "to": 90,
+     "text": "Graycliff"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "Three Rivers"
+    }
+   ]
+  },
+  "settlement-name-manmade-edifice": {
+   "title": "Manmade Edifice",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 178,
+   "rows": [
+    {
+     "from": 1,
+     "to": 10,
+     "text": "Whitebridge"
+    },
+    {
+     "from": 11,
+     "to": 20,
+     "text": "Lonefort"
+    },
+    {
+     "from": 21,
+     "to": 30,
+     "text": "Highcairn"
+    },
+    {
+     "from": 31,
+     "to": 40,
+     "text": "Redhall"
+    },
+    {
+     "from": 41,
+     "to": 50,
+     "text": "Darkwell"
+    },
+    {
+     "from": 51,
+     "to": 60,
+     "text": "Timberwall"
+    },
+    {
+     "from": 61,
+     "to": 70,
+     "text": "Stonetower"
+    },
+    {
+     "from": 71,
+     "to": 80,
+     "text": "Thornhall"
+    },
+    {
+     "from": 81,
+     "to": 90,
+     "text": "Cinderhome"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "Fallowfield"
+    }
+   ]
+  },
+  "settlement-name-creature": {
+   "title": "Creature",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 178,
+   "rows": [
+    {
+     "from": 1,
+     "to": 10,
+     "text": "Ravencliff"
+    },
+    {
+     "from": 11,
+     "to": 20,
+     "text": "Bearmark"
+    },
+    {
+     "from": 21,
+     "to": 30,
+     "text": "Wolfcrag"
+    },
+    {
+     "from": 31,
+     "to": 40,
+     "text": "Eaglespire"
+    },
+    {
+     "from": 41,
+     "to": 50,
+     "text": "Wyvern's Rest"
+    },
+    {
+     "from": 51,
+     "to": 60,
+     "text": "Boarwood"
+    },
+    {
+     "from": 61,
+     "to": 70,
+     "text": "Foxhollow"
+    },
+    {
+     "from": 71,
+     "to": 80,
+     "text": "Elderwatch"
+    },
+    {
+     "from": 81,
+     "to": 90,
+     "text": "Elkfield"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "Dragonshadow"
+    }
+   ]
+  },
+  "settlement-name-historical-event": {
+   "title": "Historical Event",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 178,
+   "rows": [
+    {
+     "from": 1,
+     "to": 10,
+     "text": "Swordbreak"
+    },
+    {
+     "from": 11,
+     "to": 20,
+     "text": "Fool's Fall"
+    },
+    {
+     "from": 21,
+     "to": 30,
+     "text": "Firstmeet"
+    },
+    {
+     "from": 31,
+     "to": 40,
+     "text": "Brokenhelm"
+    },
+    {
+     "from": 41,
+     "to": 50,
+     "text": "Mournhaunt"
+    },
+    {
+     "from": 51,
+     "to": 60,
+     "text": "Olgar's Stand"
+    },
+    {
+     "from": 61,
+     "to": 70,
+     "text": "Lostwater"
+    },
+    {
+     "from": 71,
+     "to": 80,
+     "text": "Rojirra's Lament"
+    },
+    {
+     "from": 81,
+     "to": 90,
+     "text": "Lastmarch"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "Rockfall"
+    }
+   ]
+  },
+  "settlement-name-old-world-language": {
+   "title": "Old World Language",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 178,
+   "rows": [
+    {
+     "from": 1,
+     "to": 10,
+     "text": "Abon"
+    },
+    {
+     "from": 11,
+     "to": 20,
+     "text": "Daveza"
+    },
+    {
+     "from": 21,
+     "to": 30,
+     "text": "Damula"
+    },
+    {
+     "from": 31,
+     "to": 40,
+     "text": "Essus"
+    },
+    {
+     "from": 41,
+     "to": 50,
+     "text": "Sina"
+    },
+    {
+     "from": 51,
+     "to": 60,
+     "text": "Kazeera"
+    },
+    {
+     "from": 61,
+     "to": 70,
+     "text": "Khazu"
+    },
+    {
+     "from": 71,
+     "to": 80,
+     "text": "Sova"
+    },
+    {
+     "from": 81,
+     "to": 90,
+     "text": "Nabuma"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "Tiza"
+    }
+   ]
+  },
+  "settlement-name-environmental-aspect": {
+   "title": "Environmental Aspect",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 178,
+   "rows": [
+    {
+     "from": 1,
+     "to": 10,
+     "text": "Winterhome"
+    },
+    {
+     "from": 11,
+     "to": 20,
+     "text": "Windhaven"
+    },
+    {
+     "from": 21,
+     "to": 30,
+     "text": "Stormrest"
+    },
+    {
+     "from": 31,
+     "to": 40,
+     "text": "Bleakfrost"
+    },
+    {
+     "from": 41,
+     "to": 50,
+     "text": "Springtide"
+    },
+    {
+     "from": 51,
+     "to": 60,
+     "text": "Duskmoor"
+    },
+    {
+     "from": 61,
+     "to": 70,
+     "text": "Frostcrag"
+    },
+    {
+     "from": 71,
+     "to": 80,
+     "text": "Springbrook"
+    },
+    {
+     "from": 81,
+     "to": 90,
+     "text": "Icebreak"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "Summersong"
+    }
+   ]
+  },
+  "settlement-name-something-else": {
+   "title": "Something Else",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 178,
+   "rows": [
+    {
+     "from": 1,
+     "to": 10,
+     "text": "A trade good (Ironhome)"
+    },
+    {
+     "from": 11,
+     "to": 20,
+     "text": "An Old World city (New Arkesh)"
+    },
+    {
+     "from": 21,
+     "to": 30,
+     "text": "A founder or famous settler (Kei's Hall)"
+    },
+    {
+     "from": 31,
+     "to": 40,
+     "text": "A god (Elisora)"
+    },
+    {
+     "from": 41,
+     "to": 50,
+     "text": "A historical item (Blackhelm)"
+    },
+    {
+     "from": 51,
+     "to": 60,
+     "text": "A firstborn race (Elfbrook)"
+    },
+    {
+     "from": 61,
+     "to": 70,
+     "text": "An elvish word or name (Nessana)"
+    },
+    {
+     "from": 71,
+     "to": 80,
+     "text": "A mythic belief or event (Ghostwalk)"
+    },
+    {
+     "from": 81,
+     "to": 90,
+     "text": "A positive term (Hope)"
+    },
+    {
+     "from": 91,
+     "to": 100,
+     "text": "A negative term (Forsaken)"
+    }
+   ]
+  },
+  "settlement-quick-name-prefix": {
+   "title": "Prefix",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 180,
+   "rows": [
+    {
+     "from": 1,
+     "to": 4,
+     "text": "Bleak"
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "text": "Green"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "text": "Wolf"
+    },
+    {
+     "from": 13,
+     "to": 16,
+     "text": "Raven"
+    },
+    {
+     "from": 17,
+     "to": 20,
+     "text": "Gray"
+    },
+    {
+     "from": 21,
+     "to": 24,
+     "text": "Red"
+    },
+    {
+     "from": 25,
+     "to": 28,
+     "text": "Axe"
+    },
+    {
+     "from": 29,
+     "to": 32,
+     "text": "Great"
+    },
+    {
+     "from": 33,
+     "to": 36,
+     "text": "Wood"
+    },
+    {
+     "from": 37,
+     "to": 40,
+     "text": "Low"
+    },
+    {
+     "from": 41,
+     "to": 44,
+     "text": "White"
+    },
+    {
+     "from": 45,
+     "to": 48,
+     "text": "Storm"
+    },
+    {
+     "from": 49,
+     "to": 52,
+     "text": "Black"
+    },
+    {
+     "from": 53,
+     "to": 56,
+     "text": "Mourn"
+    },
+    {
+     "from": 57,
+     "to": 60,
+     "text": "New"
+    },
+    {
+     "from": 61,
+     "to": 64,
+     "text": "Stone"
+    },
+    {
+     "from": 65,
+     "to": 68,
+     "text": "Grim"
+    },
+    {
+     "from": 69,
+     "to": 72,
+     "text": "Lost"
+    },
+    {
+     "from": 73,
+     "to": 76,
+     "text": "High"
+    },
+    {
+     "from": 77,
+     "to": 80,
+     "text": "Rock"
+    },
+    {
+     "from": 81,
+     "to": 84,
+     "text": "Shield"
+    },
+    {
+     "from": 85,
+     "to": 88,
+     "text": "Sword"
+    },
+    {
+     "from": 89,
+     "to": 92,
+     "text": "Frost"
+    },
+    {
+     "from": 93,
+     "to": 96,
+     "text": "Thorn"
+    },
+    {
+     "from": 97,
+     "to": 100,
+     "text": "Long"
+    }
+   ]
+  },
+  "settlement-quick-name-suffix": {
+   "title": "Suffix",
+   "group": "settlement",
+   "dice": "1d100",
+   "page": 180,
+   "rows": [
+    {
+     "from": 1,
+     "to": 4,
+     "text": "moor"
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "text": "ford"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "text": "crag"
+    },
+    {
+     "from": 13,
+     "to": 16,
+     "text": "watch"
+    },
+    {
+     "from": 17,
+     "to": 20,
+     "text": "hope"
+    },
+    {
+     "from": 21,
+     "to": 24,
+     "text": "wood"
+    },
+    {
+     "from": 25,
+     "to": 28,
+     "text": "ridge"
+    },
+    {
+     "from": 29,
+     "to": 32,
+     "text": "stone"
+    },
+    {
+     "from": 33,
+     "to": 36,
+     "text": "haven"
+    },
+    {
+     "from": 37,
+     "to": 40,
+     "text": "fall(s)"
+    },
+    {
+     "from": 41,
+     "to": 44,
+     "text": "river"
+    },
+    {
+     "from": 45,
+     "to": 48,
+     "text": "field"
+    },
+    {
+     "from": 49,
+     "to": 52,
+     "text": "hill"
+    },
+    {
+     "from": 53,
+     "to": 56,
+     "text": "bridge"
+    },
+    {
+     "from": 57,
+     "to": 60,
+     "text": "mark"
+    },
+    {
+     "from": 61,
+     "to": 64,
+     "text": "cairn"
+    },
+    {
+     "from": 65,
+     "to": 68,
+     "text": "land"
+    },
+    {
+     "from": 69,
+     "to": 72,
+     "text": "hall"
+    },
+    {
+     "from": 73,
+     "to": 76,
+     "text": "mount"
+    },
+    {
+     "from": 77,
+     "to": 80,
+     "text": "rock"
+    },
+    {
+     "from": 81,
+     "to": 84,
+     "text": "brook"
+    },
+    {
+     "from": 85,
+     "to": 88,
+     "text": "barrow"
+    },
+    {
+     "from": 89,
+     "to": 92,
+     "text": "stead"
+    },
+    {
+     "from": 93,
+     "to": 96,
+     "text": "home"
+    },
+    {
+     "from": 97,
+     "to": 100,
+     "text": "wick"
+    }
+   ]
+  },
+  "turning-point-combat-action": {
+   "title": "Combat Action",
+   "group": "turning-point",
+   "dice": "1d100",
+   "page": 188,
+   "rows": [
+    {
+     "from": 1,
+     "to": 3,
+     "text": "Compel a surrender."
+    },
+    {
+     "from": 4,
+     "to": 6,
+     "text": "Coordinate with allies."
+    },
+    {
+     "from": 7,
+     "to": 9,
+     "text": "Gather reinforcements."
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "text": "Seize something or someone."
+    },
+    {
+     "from": 14,
+     "to": 17,
+     "text": "Provoke a reckless response."
+    },
+    {
+     "from": 18,
+     "to": 21,
+     "text": "Intimidate or frighten."
+    },
+    {
+     "from": 22,
+     "to": 25,
+     "text": "Reveal a surprising truth."
+    },
+    {
+     "from": 26,
+     "to": 29,
+     "text": "Shift focus to someone or something else."
+    },
+    {
+     "from": 30,
+     "to": 33,
+     "text": "Destroy something, or render it useless."
+    },
+    {
+     "from": 34,
+     "to": 39,
+     "text": "Take a decisive action."
+    },
+    {
+     "from": 40,
+     "to": 45,
+     "text": "Reinforce defenses."
+    },
+    {
+     "from": 46,
+     "to": 52,
+     "text": "Ready an action."
+    },
+    {
+     "from": 53,
+     "to": 60,
+     "text": "Use the terrain to gain advantage."
+    },
+    {
+     "from": 61,
+     "to": 68,
+     "text": "Leverage the advantage of a weapon or ability."
+    },
+    {
+     "from": 69,
+     "to": 78,
+     "text": "Create an opportunity."
+    },
+    {
+     "from": 79,
+     "to": 89,
+     "text": "Attack with precision."
+    },
+    {
+     "from": 90,
+     "to": 99,
+     "text": "Attack with power."
+    },
+    {
+     "from": 100,
+     "to": 100,
+     "text": "Take a completely unexpected action."
+    }
+   ]
+  },
+  "turning-point-mystic-backlash": {
+   "title": "Mystic Backlash",
+   "group": "turning-point",
+   "dice": "1d100",
+   "page": 189,
+   "rows": [
+    {
+     "from": 1,
+     "to": 4,
+     "text": "Your ritual has the opposite affect."
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "text": "You are sapped of strength."
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "text": "Your friend, ally, or companion is adversely affected."
+    },
+    {
+     "from": 13,
+     "to": 16,
+     "text": "You destroy an important object."
+    },
+    {
+     "from": 17,
+     "to": 20,
+     "text": "You inadvertently summon a horror."
+    },
+    {
+     "from": 21,
+     "to": 24,
+     "text": "You collapse, and drift into a troubled sleep."
+    },
+    {
+     "from": 25,
+     "to": 28,
+     "text": "You undergo a physical torment which leaves its mark upon you."
+    },
+    {
+     "from": 29,
+     "to": 32,
+     "text": "You hear ghostly voices whispering of dark portents."
+    },
+    {
+     "from": 33,
+     "to": 36,
+     "text": "You are lost in shadow, and find yourself in another place without memory of how you got there."
+    },
+    {
+     "from": 37,
+     "to": 40,
+     "text": "You alert someone or something to your presence."
+    },
+    {
+     "from": 41,
+     "to": 44,
+     "text": "You are not yourself, and act against a friend, ally, or companion."
+    },
+    {
+     "from": 45,
+     "to": 48,
+     "text": "You affect or damage your surroundings, causing a disturbance or potential harm."
+    },
+    {
+     "from": 49,
+     "to": 52,
+     "text": "You waste resources."
+    },
+    {
+     "from": 53,
+     "to": 56,
+     "text": "You suffer the loss of a sense for several hours."
+    },
+    {
+     "from": 57,
+     "to": 60,
+     "text": "You lose your connection to magic for a day or so, and cannot perform rituals."
+    },
+    {
+     "from": 61,
+     "to": 64,
+     "text": "Your ritual affects the target in an unexpected and problematic way."
+    },
+    {
+     "from": 65,
+     "to": 68,
+     "text": "Your ritual reveals a surprising and troubling truth."
+    },
+    {
+     "from": 69,
+     "to": 72,
+     "text": "You are tempted by dark powers."
+    },
+    {
+     "from": 73,
+     "to": 76,
+     "text": "You see a troubling vision of your future."
+    },
+    {
+     "from": 77,
+     "to": 80,
+     "text": "You can't perform this ritual again until you acquire an important component."
+    },
+    {
+     "from": 81,
+     "to": 84,
+     "text": "You develop a strange fear or compulsion."
+    },
+    {
+     "from": 85,
+     "to": 88,
+     "text": "Your ritual causes creatures to exhibit strange or aggressive behavior."
+    },
+    {
+     "from": 89,
+     "to": 92,
+     "text": "You are tormented by an apparition from your past."
+    },
+    {
+     "from": 93,
+     "to": 96,
+     "text": "You are wracked with sudden sickness."
+    },
+    {
+     "from": 97,
+     "to": 100,
+     "text": "Roll twice more on this table. Both results occur. If they are the same result, make it worse.",
+     "twice": true
+    }
+   ]
+  },
+  "turning-point-major-plot-twist": {
+   "title": "Major Plot Twist",
+   "group": "turning-point",
+   "dice": "1d100",
+   "page": 190,
+   "rows": [
+    {
+     "from": 1,
+     "to": 5,
+     "text": "It was all a diversion."
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "text": "A dark secret is revealed."
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "text": "A trap is sprung."
+    },
+    {
+     "from": 16,
+     "to": 20,
+     "text": "An assumption is revealed to be false."
+    },
+    {
+     "from": 21,
+     "to": 25,
+     "text": "A secret alliance is revealed."
+    },
+    {
+     "from": 26,
+     "to": 30,
+     "text": "Your actions benefit an enemy."
+    },
+    {
+     "from": 31,
+     "to": 35,
+     "text": "Someone returns unexpectedly."
+    },
+    {
+     "from": 36,
+     "to": 40,
+     "text": "A more dangerous foe is revealed."
+    },
+    {
+     "from": 41,
+     "to": 45,
+     "text": "You and an enemy share a common goal."
+    },
+    {
+     "from": 46,
+     "to": 50,
+     "text": "A true identity is revealed."
+    },
+    {
+     "from": 51,
+     "to": 55,
+     "text": "You are betrayed by someone who was trusted."
+    },
+    {
+     "from": 56,
+     "to": 60,
+     "text": "You are too late."
+    },
+    {
+     "from": 61,
+     "to": 65,
+     "text": "The true enemy is revealed."
+    },
+    {
+     "from": 66,
+     "to": 70,
+     "text": "The enemy gains new allies."
+    },
+    {
+     "from": 71,
+     "to": 75,
+     "text": "A new danger appears."
+    },
+    {
+     "from": 76,
+     "to": 80,
+     "text": "Someone or something goes missing."
+    },
+    {
+     "from": 81,
+     "to": 85,
+     "text": "The truth of a relationship is revealed."
+    },
+    {
+     "from": 86,
+     "to": 90,
+     "text": "Two seemingly unrelated situations are shown to be connected."
+    },
+    {
+     "from": 91,
+     "to": 95,
+     "text": "Unexpected powers or abilities are revealed."
+    },
+    {
+     "from": 96,
+     "to": 100,
+     "text": "Roll twice more on this table. Both results occur. If they are the same result, make it more dramatic.",
+     "twice": true
+    }
+   ]
+  },
+  "turning-point-challenge-rank": {
+   "title": "Challenge Rank",
+   "group": "turning-point",
+   "dice": "1d100",
+   "page": 190,
+   "rows": [
+    {
+     "from": 1,
+     "to": 20,
+     "text": "Troublesome"
+    },
+    {
+     "from": 21,
+     "to": 55,
+     "text": "Dangerous"
+    },
+    {
+     "from": 56,
+     "to": 80,
+     "text": "Formidable"
+    },
+    {
+     "from": 81,
+     "to": 93,
+     "text": "Extreme"
+    },
+    {
+     "from": 94,
+     "to": 100,
+     "text": "Epic"
+    }
+   ]
+  }
+ }
+}

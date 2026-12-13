@@ -1,0 +1,421 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A campaign for characters of level 2 to 3. The mill of Ashford, a marsh village of 114 people, has stopped turning. Three weeks ago the miller Aldric Ashby was taken by the Hollow Choir, a small cult that has dug into the mill cellar. It wants to wake a drowned thing under the marsh. The ghosts of the old mill hands are not guarding the mill. They are fleeing something worse that the cult has stirred up, and they will attack anyone who looks like a pursuer. The priest Jory Stoneford knows about the cult and quietly tolerates it for the sake of peace. The hunter Cait Feargdotter hides Aldric's daughter Tamsin, who saw the first rite and is hunted by the cult. The cult's ritual is finished on the third night after the party arrives.",
+    "playerDescription": "The marsh village of Ashford lives on its mill, and the mill has gone still. The great wheel has not turned for weeks, bread is short, and the villagers keep their doors shut after dusk. The village needs someone to find out why. Its headwoman, Cait Dunmore, will pay for the answer."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "undead", "investigation"],
+      "description": "Three-part structure. **1. Arrival and rumours** in Ashford: the party meets Cait Dunmore, Corr, Jory and Cait Feargdotter and learns that something is wrong at the mill. **2. The marsh causeway**: the way to the mill is blocked by restless spirits who are fleeing, not hunting. **3. The mill cellar**: the Hollow Choir, led by Vael Harrow, prepares a rite that will wake what sleeps under the marsh. The clock @[clock:third-night] runs from the party's arrival.",
+      "playerInfo": "The mill of Ashford has stopped, and the village will pay to know why.",
+      "links": [
+        { "target": "place:ashford", "role": "seat" },
+        { "target": "faction:hollow-choir", "role": "enemy" },
+        { "target": "quest:wake-the-mill", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "tags": ["village", "marsh"],
+      "fields": { "size": "village" },
+      "description": "A marsh village of 114 people on raised ground above the reeds. It has a well, a shrine, a mill and a smithy. Headwoman: @[npc:cait-dunmore]. Food is already short because the mill has stopped. People are frightened but polite, and most will not speak of the mill until they trust the party.",
+      "playerInfo": "A wet, quiet village of about a hundred people. Its houses stand on stilts and mounds above the reeds. The mill wheel at the far end hangs still.",
+      "rumors": [
+        { "text": "Lights move inside the mill at night, and the wheel groans as if something turned it backwards.", "truth": "true", "source": "secret:cult-in-cellar", "carrier": "npc:corr" },
+        { "text": "The shrine bell has not rung for the dead since the mill stopped. The priest is protecting someone.", "truth": "half", "source": "secret:cult-in-cellar", "carrier": "npc:cait-dunmore" },
+        { "text": "The hunter Cait Feargdotter has been buying too much bread for one person.", "truth": "true", "source": "secret:hidden-miller", "carrier": "npc:corr" },
+        { "text": "The miller's ghost walks the causeway and curses anyone who tries to restart the wheel.", "truth": "false", "source": "place:mill", "carrier": "npc:smith-hob" }
+      ],
+      "links": [
+        { "target": "npc:cait-dunmore", "role": "leader" },
+        { "target": "place:well", "role": "host" },
+        { "target": "place:shrine", "role": "host" },
+        { "target": "place:mill", "role": "host" },
+        { "target": "place:smithy", "role": "host" }
+      ]
+    },
+    {
+      "ref": "place:well",
+      "type": "place",
+      "name": "The Village Well",
+      "parent": "place:ashford",
+      "tags": ["village"],
+      "description": "The meeting point of Ashford. People trade news here at dawn. The water has begun to taste of iron since the cult started its rite. This is an early sign that the marsh is troubled.",
+      "playerInfo": "A stone well in the village square. The water tastes slightly of iron."
+    },
+    {
+      "ref": "place:shrine",
+      "type": "place",
+      "name": "Shrine of the Quiet Water",
+      "parent": "place:ashford",
+      "tags": ["village", "shrine"],
+      "description": "Small shrine tended by @[npc:jory-stoneford]. A rear door leads to a store room where Jory keeps the cult's \"donations\" so that he can say he never saw them.",
+      "playerInfo": "A small, tidy shrine of grey stone with a silent bell.",
+      "links": [{ "target": "npc:jory-stoneford", "role": "works" }]
+    },
+    {
+      "ref": "place:smithy",
+      "type": "place",
+      "name": "Hob's Smithy",
+      "parent": "place:ashford",
+      "tags": ["village"],
+      "description": "Run by the smith @[npc:smith-hob], who gossips freely and gets half of it wrong. A good place for false rumours and for buying basic gear.",
+      "playerInfo": "A smoky smithy with a loud smith who is happy to talk.",
+      "links": [{ "target": "npc:smith-hob", "role": "works" }]
+    },
+    {
+      "ref": "place:hunters-lodge",
+      "type": "place",
+      "name": "Feargdotter's Lodge",
+      "parent": "place:ashford",
+      "tags": ["hideout"],
+      "description": "A low timber lodge on the village edge. The loft hides @[npc:tamsin-ashby]. Signs for a careful search: two bowls on the table, a second bedroll, and fresh bread despite a hunter living alone.",
+      "playerInfo": "A low timber lodge with drying hides and a smoking chimney.",
+      "links": [
+        { "target": "npc:cait-feargdotter", "role": "lives" },
+        { "target": "secret:hidden-miller", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:marsh-causeway",
+      "type": "place",
+      "name": "The Marsh Causeway",
+      "tags": ["marsh", "undead"],
+      "description": "A raised plank road through the reeds from Ashford to the mill. Mist hangs at knee height. The spirits of the old mill hands wait here. They are driven out of the mill by what the cult has stirred up and will attack anything that comes from the mill's direction.",
+      "playerInfo": "A long plank causeway through reeds and mist. The mill is a dark shape at its far end."
+    },
+    {
+      "ref": "place:mill",
+      "type": "place",
+      "name": "The Silent Mill",
+      "parent": "place:ashford",
+      "tags": ["mill", "cult", "dungeon"],
+      "description": "A two-storey mill on a stone footing. The wheel is jammed with a chain, put there by the cult so that the noise would not cover the chanting. Above ground it looks abandoned. A trapdoor under the millstone leads down to the cellar where the Hollow Choir works.",
+      "playerInfo": "A tall mill with a motionless wheel. The doors hang open and the air smells of cold flour and marsh water.",
+      "rooms": [
+        { "key": "grain-floor", "name": "Grain Floor", "readAloud": "Sacks lie slit open and flour drifts across the boards like old snow. The great millstone stands still above a trapdoor that is far too clean.", "notes": "Search shows fresh scrape marks around the trapdoor. Hidden by the sacks: a chain and a muffled bell as an alarm for the cellar." },
+        { "key": "cellar-stairs", "name": "Cellar Stairs", "readAloud": "Wet steps lead down into a low humming. Candles stand in the dust at every third step, and the flames lean away from you.", "notes": "Two cultists keep watch here. They can be bargained with if the party shows the ring of @[npc:jory-stoneford]." },
+        { "key": "rite-chamber", "name": "Rite Chamber", "readAloud": "The floor of the old cellar has been broken open. A circle of grey water stands in the stone, and the miller Aldric kneels beside it, eyes wide, mouth sewn closed with thread.", "notes": "@[npc:vael-harrow] leads the rite. Stopping it ends the clock. Aldric is alive and can be freed. See @[enc:cellar-cult]." }
+      ],
+      "links": [
+        { "target": "faction:hollow-choir", "role": "host" },
+        { "target": "secret:cult-in-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "tags": ["leader", "village"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "Headwoman of Ashford. Practical and tired. She is not the hunter @[npc:cait-feargdotter]. Players often mix them up, so give them different voices. Cait Dunmore wants the mill running before the grain runs out and offers the reward in session 2.",
+      "playerInfo": "The headwoman of Ashford, a tired woman who wants the mill turning again.",
+      "links": [
+        { "target": "place:ashford", "role": "leader" },
+        { "target": "quest:wake-the-mill", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "tags": ["farmer", "timid", "miserly"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "Farmer. **Timid, miserly.** Wants to keep their family safe. They are waiting for someone who is late: the lodge's courier, who normally collects bread and eggs for a person Corr has never seen. The courier is three days late and Corr will not leave the cart track. Corr sells information for coin and spreads rumours freely, but only when no neighbours are listening.",
+      "playerInfo": "A nervous farmer who keeps checking the road, as if expecting someone.",
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:hidden-miller", "role": "clue" },
+        { "target": "secret:cult-in-cellar", "role": "clue" }
+      ],
+      "conversations": [
+        {
+          "title": "Corr at the cart track",
+          "session": 1,
+          "place": "place:ashford",
+          "occasion": "The party meets Corr waiting at the end of the village.",
+          "goal": "Learn that Corr is waiting for a courier and that someone is being fed in secret.",
+          "opening": "\"Not now. I am waiting for someone. They are late, and I do not like it.\"",
+          "topics": [
+            { "topic": "The mill", "answer": "\"Lights in the windows, and the wheel groans backwards. I say nothing more, I have a family.\"", "withholds": "That Corr has seen figures carrying a bound person into the mill." },
+            { "topic": "The one Corr is waiting for", "answer": "\"A courier. From the lodge. They take bread and eggs. Never said for whom.\"", "withholds": "That the bread feeds Tamsin, the miller's daughter." }
+          ],
+          "ending": "Corr offers more for 5 silver.",
+          "playerText": "A farmer is waiting nervously on the road for someone who is late."
+        }
+      ]
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "tags": ["priest", "generous", "deceitful"],
+      "fields": { "statBlock": "ref:creature:Priest" },
+      "description": "Priest of the Quiet Water. **Generous, deceitful.** Wants to keep the peace at any price. They would trade a favour for a favour. Jory has known about the Hollow Choir since the first night and decided that peace in the village was worth more than the miller. They give freely to the poor, which is why nobody suspects them. If the party presses with proof, Jory breaks quickly and offers a ring that gets the party past the cellar guards, in exchange for a promise to keep the village out of it.",
+      "playerInfo": "The village priest. They are warm and generous, and they ask the party not to stir up the village.",
+      "links": [
+        { "target": "place:shrine", "role": "works" },
+        { "target": "faction:hollow-choir", "role": "ally" },
+        { "target": "secret:cult-in-cellar", "role": "clue" },
+        { "target": "secret:hidden-miller", "role": "clue" }
+      ],
+      "conversations": [
+        {
+          "title": "A favour for a favour",
+          "session": 1,
+          "place": "place:shrine",
+          "occasion": "The party visits the shrine to ask about the mill.",
+          "goal": "Show Jory's generosity first, then the deal they offer.",
+          "opening": "\"Come in, come in. You look cold. Take bread, take a blanket. We all want the mill running, of course.\"",
+          "topics": [
+            { "topic": "The mill", "answer": "\"A sad matter. The miller left. Let the village grieve in peace.\"", "withholds": "That Jory knows the cult is in the cellar." },
+            { "topic": "Offer", "answer": "\"If you do something for me, I will do something for you. Keep the headwoman calm, and I will show you where the miller's key is hidden.\"", "withholds": "That the key opens the cellar trapdoor." }
+          ],
+          "ending": "Jory presses a small healing herb bundle into a hand and asks for discretion.",
+          "playerText": "The priest is kind and offers help, but wants the party to stay calm and quiet."
+        }
+      ]
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "tags": ["hunter", "honest", "bold"],
+      "fields": { "statBlock": "ref:creature:Scout" },
+      "description": "Hunter. **Honest, bold.** Wants to keep their family safe. Secret: hides a person who is being looked for (@[secret:hidden-miller]). They know more than they say: Cait saw the Hollow Choir cross the marsh and counted six robed figures. Cait does not lie, but will say nothing until the party earns trust, for example by helping with the courier or by sparing the spirits on the causeway. Not the same person as @[npc:cait-dunmore].",
+      "playerInfo": "A direct, weathered hunter who looks hard at strangers before speaking.",
+      "links": [
+        { "target": "place:hunters-lodge", "role": "lives" },
+        { "target": "secret:hidden-miller", "role": "clue" },
+        { "target": "npc:tamsin-ashby", "role": "ally" }
+      ],
+      "conversations": [
+        {
+          "title": "At the lodge door",
+          "session": 1,
+          "place": "place:hunters-lodge",
+          "occasion": "The party knocks at the lodge after hearing the bread rumour.",
+          "goal": "Trade trust for the truth about the six robed figures.",
+          "opening": "\"I do not know you. State your business, then decide whether you stay.\"",
+          "topics": [
+            { "topic": "The marsh", "answer": "\"Six robes crossed the causeway at night. They did not come back out.\"", "withholds": "That one of the robed figures followed Tamsin to the lodge." },
+            { "topic": "The bread", "answer": "\"I feed my family. That is all you need to know.\"", "withholds": "That Tamsin is hiding in the loft." }
+          ],
+          "ending": "Cait lets the party leave but watches them go.",
+          "playerText": "The hunter saw six robed figures cross to the mill at night."
+        }
+      ]
+    },
+    {
+      "ref": "npc:tamsin-ashby",
+      "type": "npc",
+      "name": "Tamsin Ashby",
+      "tags": ["witness", "hidden"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The miller's daughter, 17. She saw the first rite and fled to the lodge. She knows where the key is hidden, the number of cultists and that the ritual will be finished on the third night. She is frightened and will only speak if @[npc:cait-feargdotter] vouches for the party.",
+      "playerInfo": "A young woman hiding in a loft who knows what happened at the mill.",
+      "links": [
+        { "target": "place:hunters-lodge", "role": "lives" },
+        { "target": "faction:hollow-choir", "role": "enemy" }
+      ]
+    },
+    {
+      "ref": "npc:smith-hob",
+      "type": "npc",
+      "name": "Hob the Smith",
+      "tags": ["smith", "gossip"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "Loud, friendly smith who repeats every rumour he hears and believes half of them. Source of the false ghost-curse rumour.",
+      "playerInfo": "A cheerful smith who loves to talk.",
+      "links": [{ "target": "place:smithy", "role": "works" }]
+    },
+    {
+      "ref": "npc:vael-harrow",
+      "type": "npc",
+      "name": "Vael Harrow",
+      "tags": ["cult", "leader", "fanatic"],
+      "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "description": "Leader of the Hollow Choir. Calm, soft-spoken, certain. Vael believes the drowned thing under the marsh will end hunger and winter. Vael will bargain only until the third night.",
+      "playerInfo": "A robed figure seen only at a distance.",
+      "links": [
+        { "target": "faction:hollow-choir", "role": "leader" },
+        { "target": "place:mill", "role": "works" }
+      ]
+    },
+    {
+      "ref": "faction:hollow-choir",
+      "type": "faction",
+      "name": "The Hollow Choir",
+      "tags": ["cult"],
+      "description": "A small cult of six followers drawn from poor marsh families, led by @[npc:vael-harrow]. They hum a low chant that draws the drowned thing upward. The spirits of the old mill hands fled because of that sound.",
+      "links": [
+        { "target": "npc:vael-harrow", "role": "leader" },
+        { "target": "place:mill", "role": "host" },
+        { "target": "creature:Cultist", "role": "member" },
+        { "target": "creature:Cultist Fanatic", "role": "member" }
+      ]
+    },
+    {
+      "ref": "quest:wake-the-mill",
+      "type": "quest",
+      "name": "Wake the Mill",
+      "tags": ["main"],
+      "description": "Find out why the mill has stopped and stop it. @[npc:cait-dunmore] offers the village's savings. See the reward in session 2.",
+      "playerInfo": "Find out why the mill of Ashford has stopped, and set it turning again.",
+      "links": [{ "target": "place:mill", "role": "hook" }]
+    },
+    {
+      "ref": "secret:cult-in-cellar",
+      "type": "secret",
+      "name": "The Cult in the Cellar",
+      "tags": ["cult"],
+      "description": "The Hollow Choir meets in the mill cellar, holds the miller Aldric as the centrepiece of its rite and has the quiet tolerance of the priest. If the rite finishes on the third night, something drowned rises from the marsh. The spirits on the causeway are fleeing it, not guarding the cult. Clues: @[place:mill], @[npc:jory-stoneford], @[npc:corr] and the rumours of Ashford.",
+      "links": [{ "target": "faction:hollow-choir", "role": "clue" }]
+    },
+    {
+      "ref": "secret:hidden-miller",
+      "type": "secret",
+      "name": "The Hidden Witness",
+      "tags": ["witness"],
+      "description": "@[npc:cait-feargdotter] hides @[npc:tamsin-ashby], the miller's daughter, in the lodge loft. The cult wants her silenced. She knows where the cellar key is and when the rite finishes. Clues: the rumour of the extra bread, @[npc:corr]'s missing courier, @[place:hunters-lodge] and the hints of @[npc:jory-stoneford].",
+      "links": [{ "target": "npc:tamsin-ashby", "role": "clue" }]
+    },
+    {
+      "ref": "clock:third-night",
+      "type": "clock",
+      "name": "The Third Night",
+      "tags": ["deadline"],
+      "description": "Six segments. Fill one at each of these triggers: the party arrives, a full day passes, the party fights on the causeway, the cult learns of the party, a second day passes, the party enters the mill. When it fills, the rite finishes and the drowned thing wakes. Stopping Vael or breaking the circle in @[place:mill] ends the clock.",
+      "playerInfo": "Something is coming at the end of the third night."
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "tags": ["reward", "potion"],
+      "fields": { "rarity": "common" },
+      "description": "Part of the reward. Jory Stoneford hides one in the shrine store room. @[npc:cait-dunmore] hands over the rest of the pay.",
+      "playerInfo": "A red potion that restores health when drunk."
+    },
+    {
+      "ref": "note:running-notes",
+      "type": "note",
+      "name": "Running Notes",
+      "tags": ["gm"],
+      "description": "Three-part rhythm: investigate Ashford (session 1), cross the causeway and enter the mill (session 2). Keep the two Caits apart. The spirits are not villains. A party that talks to them learns the layout of the cellar and that something worse is rising. Reward is in session 2."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:causeway-spirits",
+      "name": "Spirits on the Causeway",
+      "place": "place:marsh-causeway",
+      "participants": [
+        { "target": "creature:Specter", "count": 2, "name": "Drowned mill hand" },
+        { "target": "creature:Will-o’-Wisp", "count": 1, "name": "Marsh light" }
+      ],
+      "difficulty": "medium",
+      "notes": "Moderate, about 900 XP. The spirits are fleeing something worse that the cult woke under the mill, and they attack anything coming from the mill's direction out of panic. They can be calmed by a prayer, a lantern lowered or the miller's name spoken. If calmed, they reveal that something drowned is rising in the cellar and that six robes are working below."
+    },
+    {
+      "ref": "enc:cellar-cult",
+      "name": "The Rite Chamber",
+      "place": "place:mill",
+      "participants": [
+        { "target": "npc:vael-harrow" },
+        { "target": "creature:Cultist", "count": 3, "name": "Choir singer" }
+      ],
+      "difficulty": "medium",
+      "notes": "Vael leads the chant and fights only if the party moves against Aldric or the circle. Breaking the circle or freeing Aldric ends the clock. If the party arrives early or with the priest's ring, the encounter can start as a tense negotiation."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "Ashford Holds Its Breath",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Level 2 characters with a reason to be on the marsh road: caravan guards, pilgrims, or hired hands. Give each a short link to the village, for example a cousin or an old debt.",
+          "links": []
+        },
+        "opening": {
+          "text": "Rain on the plank road. Ashford appears out of the mist with its mill wheel hanging still, and the first thing the party notices is that no one is working the fields.",
+          "links": ["place:ashford"]
+        },
+        "scenes": {
+          "text": "1. **The headwoman.** @[npc:cait-dunmore] asks the party to look into the mill.\n2. **Corr on the track.** @[npc:corr] waits for a late courier and hints at lights in the mill.\n3. **The shrine.** @[npc:jory-stoneford] is warm and offers a favour for a favour.\n4. **The lodge.** @[npc:cait-feargdotter] tests the party before saying anything. Remember: not the headwoman.\n5. **Smithy gossip.** @[npc:smith-hob] spreads the false ghost-curse rumour.",
+          "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter", "npc:smith-hob"]
+        },
+        "secrets": {
+          "text": "@[secret:hidden-miller] and @[secret:cult-in-cellar] can both begin to surface here. Start @[clock:third-night].",
+          "links": ["secret:hidden-miller", "secret:cult-in-cellar", "clock:third-night"]
+        },
+        "places": {
+          "text": "Village, shrine, smithy, well and the lodge. All are close together, so scenes can be reordered freely.",
+          "links": ["place:ashford", "place:shrine", "place:smithy", "place:well", "place:hunters-lodge"]
+        },
+        "npcs": {
+          "text": "The three requested people are the core cast. Give each a clear want. Corr is waiting, Jory trades, Cait Feargdotter shields.",
+          "links": ["npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter", "npc:tamsin-ashby"]
+        },
+        "encounters": {
+          "text": "No combat is needed. A scuffle with a cult scout is optional if the party is slow.",
+          "links": []
+        },
+        "rewards": {
+          "text": "Trust of the village. A tip about the key from Jory, or Tamsin's account if the party earns Cait Feargdotter's trust.",
+          "links": []
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "The Silent Mill",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Characters should reach level 3 after the causeway fight or on finishing the rite.",
+          "links": []
+        },
+        "opening": {
+          "text": "Dusk on the third day. Mist crawls up the causeway and the reeds hum with a note too low to hear properly.",
+          "links": ["place:marsh-causeway"]
+        },
+        "scenes": {
+          "text": "1. **The causeway.** Spirits flee towards the party in panic. A clever party calms them.\n2. **The grain floor.** Signs of the cult and the jammed wheel.\n3. **The cellar stairs.** Guards can be bluffed with the priest's ring.\n4. **The rite chamber.** Free Aldric, break the circle, or take Vael down.\n5. **Aftermath.** The wheel turns again and Jory must face the village.",
+          "links": ["place:marsh-causeway", "place:mill", "npc:vael-harrow"]
+        },
+        "secrets": {
+          "text": "The cult, its tolerated place in Ashford and the hidden witness all come together here.",
+          "links": ["secret:cult-in-cellar", "secret:hidden-miller"]
+        },
+        "places": {
+          "text": "The causeway and the mill with its three rooms.",
+          "links": ["place:marsh-causeway", "place:mill"]
+        },
+        "npcs": {
+          "text": "@[npc:vael-harrow] leads the rite. @[npc:tamsin-ashby] can guide the party if rescued.",
+          "links": ["npc:vael-harrow", "npc:tamsin-ashby"]
+        },
+        "encounters": {
+          "text": "The causeway spirits come first, the cellar rite last.",
+          "links": ["enc:causeway-spirits", "enc:cellar-cult"]
+        },
+        "rewards": {
+          "text": "From @[npc:cait-dunmore] and the village: 1 Potion of Healing (@[item:potion-of-healing]), 5 Rams (portable battering rams, from the village stores), 50 Baskets, 397 Silver Pieces, 14 Electrum Pieces and 1330 Copper Pieces. Split the coin by the group's choice.",
+          "links": ["item:potion-of-healing", "npc:cait-dunmore"]
+        }
+      }
+    }
+  ]
+}

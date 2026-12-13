@@ -1,0 +1,138 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "campaign": {
+    "name": "The Silent Bells",
+    "description": "A village whose bells stopped ringing.",
+    "playerDescription": "A quiet village by a ford."
+  },
+  "entries": [
+    {
+      "ref": "adventure:bells",
+      "type": "adventure",
+      "name": "The Silent Bells"
+    },
+    {
+      "ref": "place:greyford",
+      "type": "place",
+      "name": "Greyford",
+      "description": "A muddy village. The miller, @[npc:miller], has not been seen.",
+      "links": [
+        {
+          "target": "npc:miller",
+          "role": "lives"
+        }
+      ],
+      "rumors": [
+        {
+          "text": "Lights were seen in the crypt at night.",
+          "truth": "maybe",
+          "source": "secret:cellar",
+          "carrier": "npc:miller"
+        }
+      ]
+    },
+    {
+      "ref": "npc:miller",
+      "type": "npc",
+      "name": "Oswin the Miller",
+      "links": [
+        {
+          "target": "place:greyford",
+          "role": "works"
+        },
+        {
+          "target": "secret:cellar",
+          "role": "clue"
+        }
+      ]
+    },
+    {
+      "ref": "faction:cult",
+      "type": "faction",
+      "name": "The Hollow Choir",
+      "links": [
+        {
+          "target": "secret:cellar",
+          "role": "clue"
+        }
+      ]
+    },
+    {
+      "ref": "quest:find-miller",
+      "type": "quest",
+      "name": "Find the miller",
+      "links": [
+        {
+          "target": "npc:miller",
+          "role": "hook"
+        }
+      ]
+    },
+    {
+      "ref": "secret:cellar",
+      "type": "secret",
+      "name": "The cellar below the mill",
+      "description": "The choir meets there."
+    },
+    {
+      "ref": "item:lantern",
+      "type": "item",
+      "name": "A shuttered lantern",
+      "links": [
+        {
+          "target": "secret:cellar",
+          "role": "clue"
+        }
+      ]
+    },
+    {
+      "ref": "clock:bells",
+      "type": "clock",
+      "name": "The bells toll thirteen"
+    },
+    {
+      "ref": "event:tolling",
+      "type": "event",
+      "name": "The night of the tolling"
+    },
+    {
+      "ref": "note:gm",
+      "type": "note",
+      "name": "Table notes"
+    },
+    {
+      "ref": "table:rumors",
+      "type": "table",
+      "name": "Rumors"
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:cellar",
+      "name": "The cellar door",
+      "place": "place:greyford",
+      "participants": [
+        {
+          "target": "npc:miller"
+        }
+      ],
+      "notes": "See @[secret:cellar]."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The first night",
+      "sections": {
+        "opening": {
+          "text": "The party reaches @[place:greyford].",
+          "links": [
+            "place:greyford",
+            "enc:cellar"
+          ]
+        }
+      }
+    }
+  ]
+}

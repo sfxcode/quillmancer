@@ -1,0 +1,110 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "campaign": {
+    "name": "The Silent Bells",
+    "description": "A village whose bells stopped ringing."
+  },
+  "entries": [
+    {
+      "ref": "adventure:bells",
+      "type": "adventure",
+      "name": "The Silent Bells"
+    },
+    {
+      "ref": "place:village",
+      "type": "place",
+      "name": "Greyford",
+      "description": "A muddy village by the ford.",
+      "rumors": [
+        {
+          "text": "Lights were seen in the crypt at night.",
+          "truth": "true",
+          "source": "secret:crypt",
+          "carrier": "npc:priest"
+        }
+      ]
+    },
+    {
+      "ref": "place:chapel",
+      "type": "place",
+      "name": "The Chapel",
+      "parent": "place:village"
+    },
+    {
+      "ref": "npc:priest",
+      "type": "npc",
+      "name": "Brother Anselm",
+      "links": [
+        {
+          "target": "place:chapel",
+          "role": "works"
+        },
+        {
+          "target": "creature:Ghoul",
+          "role": "enemy"
+        },
+        {
+          "target": "secret:crypt",
+          "role": "clue"
+        }
+      ],
+      "description": "Keeps the keys of @[place:chapel]."
+    },
+    {
+      "ref": "secret:crypt",
+      "type": "secret",
+      "name": "The open crypt",
+      "fields": {
+        "holder": "ref:npc:priest"
+      }
+    },
+    {
+      "ref": "item:candle",
+      "type": "item",
+      "name": "Black candle stub",
+      "links": [
+        {
+          "target": "secret:crypt",
+          "role": "clue"
+        },
+        {
+          "target": "place:chapel"
+        }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:crypt",
+      "name": "Ghouls in the crypt",
+      "place": "place:chapel",
+      "participants": [
+        {
+          "target": "creature:Ghoul",
+          "role": "enemy"
+        }
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "Arrival",
+      "sections": {
+        "scenes": {
+          "text": "The group meets @[npc:priest].",
+          "links": [
+            "npc:priest"
+          ]
+        },
+        "encounters": {
+          "text": "",
+          "links": [
+            "enc:crypt"
+          ]
+        }
+      }
+    }
+  ]
+}

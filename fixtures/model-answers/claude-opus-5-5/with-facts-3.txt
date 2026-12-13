@@ -1,0 +1,554 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "An adventure for characters of level 2 to 3. The mill of the marsh village Ashford has stopped turning. The miller, Hob Wetherell, leads a small cult, the Drowned Choir. Its members have jammed the mill wheel so that the millrace backs up and floods the old crypt beneath the mill. There they hold a rite to wake \"the One Beneath the Water\". The rite drives the drowned dead of the fen from their rest. Specters and a will-o'-wisp now roam the marsh, fleeing the rite. The village priest Jory Stoneford knows about the cult and keeps quiet to keep the peace. The hunter Cait Feargdotter hides Tam, the miller's apprentice, who escaped the cellar. The cult is looking for him. Corr, a farmer, is waiting for his son Ewan, who went to the mill three days ago and never came back. Ewan is held in the cellar and will be drowned at the next rite.",
+    "playerDescription": "Ashford is a small village at the edge of a wide marsh. For as long as anyone can remember its mill has turned day and night. Now the wheel stands still, the millrace is rising, and at night strange lights drift over the fen. The village headwoman is looking for capable people who will find out what is wrong before the harvest rots unground."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "undead", "village"],
+      "description": "The characters come to @[place:ashford], learn why the mill has stopped, find the cult of the @[faction:drowned-choir] and stop the rite in the cellar before @[npc:ewan] is drowned. Running alongside: @[clock:rising-water].",
+      "playerInfo": "The mill of Ashford has stopped turning, and the village needs help."
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "tags": ["village", "marsh"],
+      "fields": { "size": "village" },
+      "description": "A marsh village of 114 people on a low rise above the fen. Houses of reed and timber stand around a well, a small shrine, a smithy and the watermill on the millrace. Headwoman is @[npc:cait-dunmore]. Since the mill stopped, the people have been nervous and are grinding grain by hand.",
+      "playerInfo": "A quiet marsh village of about a hundred people with a well, a shrine, a smithy and a watermill that has stopped turning.",
+      "rumors": [
+        {
+          "text": "At night you can hear singing from the mill, deep and wet, as if from under water.",
+          "truth": "true",
+          "source": "secret:cult-beneath-mill",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "The priest goes out to the mill after dark. They say he is blessing it, but nobody has seen him pray there.",
+          "truth": "half",
+          "source": "secret:jory-bargain",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "Cait the hunter buys twice as much bread as she used to, and she lives alone.",
+          "truth": "true",
+          "source": "secret:tam-hidden",
+          "carrier": "npc:cait-dunmore"
+        },
+        {
+          "text": "The lights in the fen are the souls of drowned people looking for someone to take with them.",
+          "truth": "half",
+          "source": "place:fen-path"
+        },
+        {
+          "text": "The miller has run off with the money for the flour and left the wheel to rot.",
+          "truth": "false",
+          "source": "npc:hob-wetherell"
+        }
+      ]
+    },
+    {
+      "ref": "place:ashford-mill",
+      "type": "place",
+      "name": "Ashford Mill",
+      "parent": "place:ashford",
+      "tags": ["mill", "dungeon"],
+      "description": "A watermill of dark timber on the millrace at the edge of the village. The wheel is jammed with old iron chains, so the race backs up and seeps into the cellar. Below the cellar lies an older crypt where the fen people once buried their drowned. This is where the @[faction:drowned-choir] meets.",
+      "playerInfo": "The mill stands still. Its wheel is wedged tight, and the water in the millrace stands high and brown.",
+      "links": [
+        { "target": "npc:hob-wetherell", "role": "owner" },
+        { "target": "faction:drowned-choir", "role": "seat" },
+        { "target": "secret:cult-beneath-mill", "role": "clue" }
+      ],
+      "rooms": [
+        {
+          "key": "1",
+          "name": "Mill wheel and millrace",
+          "readAloud": "The great wheel hangs motionless over brown water. Rusty chains are wound through its spokes, far more chain than any repair would ever need.",
+          "notes": "The chains bear scratched wave signs, the symbol of the Drowned Choir. Freeing the wheel takes an hour of work or a successful Strength (Athletics) check DC 15; the water in the cellar then starts to drain."
+        },
+        {
+          "key": "2",
+          "name": "Grinding floor",
+          "readAloud": "Flour dust lies thick on everything. The millstones are cold, and the sacks along the wall are full of grain that has started to sprout.",
+          "notes": "A trapdoor under a pile of empty baskets leads down. Footprints in the dust: many people, some barefoot and wet."
+        },
+        {
+          "key": "3",
+          "name": "Flooded cellar",
+          "readAloud": "Ankle-deep water, cold as a winter well. Storage shelves stand in it, and in the back wall a narrow opening leads into the dark, where stone steps go further down.",
+          "notes": "The miller's strongbox stands on a high shelf (the coins of the reward). Here Hob Wetherell keeps the ledger of the Choir."
+        },
+        {
+          "key": "4",
+          "name": "Drowned crypt",
+          "readAloud": "A low vault of green stone. The water reaches your knees. In the middle, on a stone slab, a young man is tied, and around him hooded figures sing in a deep, gurgling voice.",
+          "notes": "Location of @[enc:cellar-rite]. @[npc:ewan] is tied to the slab. If the rite is completed, the slab sinks and Ewan drowns."
+        }
+      ]
+    },
+    {
+      "ref": "place:ashford-shrine",
+      "type": "place",
+      "name": "Shrine of Ashford",
+      "parent": "place:ashford",
+      "tags": ["shrine"],
+      "description": "A small stone shrine with a carved offering box, tended by @[npc:jory-stoneford]. For a few weeks the offering box has held more silver than the village could ever give: payment from the Choir for Jory's silence.",
+      "playerInfo": "A small, well-kept shrine with an offering box by the door.",
+      "links": [
+        { "target": "npc:jory-stoneford", "role": "host" },
+        { "target": "secret:jory-bargain", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:ashford-smithy",
+      "type": "place",
+      "name": "Smithy",
+      "parent": "place:ashford",
+      "tags": ["smithy"],
+      "description": "The village smithy. The smith tells anyone who asks that the miller ordered a lot of heavy chain from him a month ago and paid well for it. He also saw Cait Feargdotter carry blankets and a second bowl to her hut.",
+      "playerInfo": "A sooty smithy with a talkative smith.",
+      "links": [
+        { "target": "secret:cult-beneath-mill", "role": "clue" },
+        { "target": "secret:tam-hidden", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:ashford-well",
+      "type": "place",
+      "name": "Village well",
+      "parent": "place:ashford",
+      "tags": ["well"],
+      "description": "The meeting point of the village. Here the characters hear most of the rumors. Since the millrace has been rising, the well water tastes of the marsh.",
+      "playerInfo": "The village well, where people meet and talk."
+    },
+    {
+      "ref": "place:fen-path",
+      "type": "place",
+      "name": "The fen path",
+      "tags": ["marsh", "wilderness"],
+      "description": "A path of planks and tussocks through the marsh between Ashford and the outlying farms. Here the drowned dead driven out by the rite wander at night. Cait Feargdotter's hunting hut stands at its edge.",
+      "playerInfo": "A narrow, treacherous path through the marsh. At night lights drift over the water."
+    },
+    {
+      "ref": "place:hunters-hut",
+      "type": "place",
+      "name": "Cait Feargdotter's hut",
+      "parent": "place:fen-path",
+      "tags": ["hut"],
+      "description": "A reed hut on stilts at the edge of the fen. @[npc:tam-reed] is hiding in the loft under a pile of hides.",
+      "playerInfo": "A hunter's hut on stilts, hung with drying hides.",
+      "links": [
+        { "target": "npc:cait-feargdotter", "role": "owner" },
+        { "target": "secret:tam-hidden", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "tags": ["headwoman"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "description": "Headwoman of Ashford, practical and worn out. She wants the mill turning again before the grain spoils and offers the characters the miller's strongbox as payment if they find out what happened. She knows nothing about the cult.",
+      "playerInfo": "The headwoman of Ashford, who hired the characters.",
+      "links": [
+        { "target": "place:ashford", "role": "leader" },
+        { "target": "quest:mill-turning", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "tags": ["farmer"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "description": "A farmer, timid and miserly. He wants to keep his family safe. He is waiting for his son @[npc:ewan], who took grain to the mill three days ago and has not come back. Corr is afraid to go and look, and he will not pay anyone to do it, but he does talk. He saw @[npc:jory-stoneford] walking to the mill at night.",
+      "playerInfo": "A nervous farmer who keeps looking down the road to the mill.",
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:jory-bargain", "role": "clue" },
+        { "target": "quest:find-ewan", "role": "hook" }
+      ],
+      "conversations": [
+        {
+          "title": "Corr at the well",
+          "session": 1,
+          "place": "place:ashford-well",
+          "occasion": "Corr is standing at the well and staring at the mill.",
+          "goal": "The characters learn that Ewan is missing and that Jory goes to the mill at night.",
+          "opening": "\"You're the ones Cait sent for? Have you been to the mill? Did you see a boy there, so tall, with red hair?\"",
+          "topics": [
+            {
+              "topic": "Ewan",
+              "answer": "His son took two sacks of grain to the mill three days ago and has not come back. He was supposed to be home by evening.",
+              "withholds": "He did not go looking himself because he is afraid. He is ashamed of it."
+            },
+            {
+              "topic": "The mill",
+              "answer": "He heard singing from the mill at night, deep and wet.",
+              "withholds": ""
+            },
+            {
+              "topic": "The priest",
+              "answer": "Only if pressed: he saw Jory walk to the mill after dark, twice, with a lantern.",
+              "withholds": "He fears the priest will refuse him blessings if he talks."
+            },
+            {
+              "topic": "Payment",
+              "answer": "He has nothing to spare. Maybe a basket of turnips.",
+              "withholds": "He has a few silver pieces buried under his hearth."
+            }
+          ],
+          "ending": "Corr begs them to bring Ewan back and promises to pray for them.",
+          "playerText": "Corr's son Ewan went to the mill three days ago and has not come back."
+        }
+      ]
+    },
+    {
+      "ref": "npc:ewan",
+      "type": "npc",
+      "name": "Ewan",
+      "tags": ["captive"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "description": "Corr's son, sixteen years old, red-haired. He came to the mill at the wrong time and saw the Choir. Now he is tied in the crypt and is to be drowned at the next rite.",
+      "playerInfo": "Corr's missing son.",
+      "links": [
+        { "target": "npc:corr", "role": "family" }
+      ]
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "tags": ["priest"],
+      "fields": { "statBlock": "creature:Priest" },
+      "description": "The village priest, generous and deceitful. He wants to keep the peace at any price. He found out about the Choir weeks ago. Instead of raising the alarm he made a deal with Hob: the Choir pays silver into the offering box and leaves the villagers alone, and Jory keeps quiet. He does not know that the Choir has taken Ewan, and he will be shaken to learn it. He would trade a favour for a favour: if the characters keep his part quiet, he tells them the way into the crypt and when the next rite begins.",
+      "playerInfo": "The friendly village priest, quick to hand out food and blessings.",
+      "links": [
+        { "target": "place:ashford-shrine", "role": "works" },
+        { "target": "npc:hob-wetherell", "role": "bargain" }
+      ],
+      "conversations": [
+        {
+          "title": "Jory in the shrine",
+          "session": 1,
+          "place": "place:ashford-shrine",
+          "occasion": "The characters visit the shrine or confront Jory about his visits to the mill.",
+          "goal": "The characters learn when the rite is held and how to reach the crypt.",
+          "opening": "\"Travellers! Come in, sit down, there is bread and a little beer. What brings you to our poor village?\"",
+          "topics": [
+            {
+              "topic": "The mill",
+              "answer": "He claims the miller fell ill and the wheel broke. Nothing to worry about.",
+              "withholds": "He knows about the Choir."
+            },
+            {
+              "topic": "His night walks",
+              "answer": "He says he was blessing the mill against bad luck.",
+              "withholds": "He was collecting the Choir's silver and negotiating with Hob."
+            },
+            {
+              "topic": "Ewan",
+              "answer": "If the characters tell him Ewan is held in the cellar, he goes pale. He offers a trade: his silence about them for their silence about him, and he tells them the rite begins at the next new moon, in two nights, and that the crypt is reached through a trapdoor under the baskets on the grinding floor.",
+              "withholds": "How much silver he has taken."
+            }
+          ],
+          "ending": "Jory asks them to keep the village out of it and to say nothing to Cait Dunmore.",
+          "playerText": "The priest Jory claims the miller is ill. Later he knows surprisingly much about the mill's cellar."
+        }
+      ]
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "tags": ["hunter"],
+      "fields": { "statBlock": "creature:Scout" },
+      "description": "A hunter, honest and bold. She wants to keep her family safe. Her secret: she is hiding @[npc:tam-reed], the miller's apprentice, who fled the crypt and is being hunted by the Choir. She knows more than she says: Tam told her about the cellar, the rite and Ewan. She keeps quiet because she does not know whom in the village she can trust. Once the characters have earned her trust, she guides them safely across the fen and lets Tam speak.",
+      "playerInfo": "A weathered hunter who knows the fen better than anyone.",
+      "links": [
+        { "target": "place:fen-path", "role": "lives" },
+        { "target": "npc:tam-reed", "role": "ally" }
+      ]
+    },
+    {
+      "ref": "npc:tam-reed",
+      "type": "npc",
+      "name": "Tam Reed",
+      "tags": ["apprentice", "fugitive"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "description": "The miller's apprentice, fourteen years old. He was supposed to join the Choir, saw what they did and fled through the millrace. He knows the layout of the cellar and the crypt, the number of cultists and that Ewan is tied there.",
+      "playerInfo": "A frightened boy hiding from someone.",
+      "links": [
+        { "target": "secret:cult-beneath-mill", "role": "clue" },
+        { "target": "place:hunters-hut", "role": "lives" }
+      ]
+    },
+    {
+      "ref": "npc:hob-wetherell",
+      "type": "npc",
+      "name": "Hob Wetherell",
+      "tags": ["miller", "cult leader"],
+      "fields": { "statBlock": "creature:Cultist Fanatic" },
+      "description": "The miller of Ashford and leader of the @[faction:drowned-choir]. His wife and daughter drowned in the fen years ago. He believes the One Beneath the Water will give them back if he feeds it the living. He is searching for Tam, who could betray him.",
+      "playerInfo": "The miller of Ashford. Nobody has seen him for days.",
+      "links": [
+        { "target": "faction:drowned-choir", "role": "leader" },
+        { "target": "secret:jory-bargain", "role": "clue" },
+        { "target": "secret:tam-hidden", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "faction:drowned-choir",
+      "type": "faction",
+      "name": "The Drowned Choir",
+      "tags": ["cult"],
+      "description": "A small cult of four villagers and the miller who worship the One Beneath the Water, an old power of the fen. Their rite floods the crypt beneath the mill and drives the drowned dead from their rest. Their sign is three wavy lines.",
+      "playerInfo": "Three wavy lines scratched into wood or iron.",
+      "links": [
+        { "target": "creature:Cultist", "role": "member" }
+      ]
+    },
+    {
+      "ref": "quest:mill-turning",
+      "type": "quest",
+      "name": "Get the mill turning again",
+      "description": "Cait Dunmore wants the mill working again. Payment: the miller's strongbox and a place to stay. The quest is solved when the wheel is freed and the cult in the cellar is stopped.",
+      "playerInfo": "Find out why the mill of Ashford has stopped and get it turning again.",
+      "links": [
+        { "target": "place:ashford-mill", "role": "location" }
+      ]
+    },
+    {
+      "ref": "quest:find-ewan",
+      "type": "quest",
+      "name": "Find Ewan",
+      "description": "Corr's son is held in the crypt. He must be freed before the rite at the new moon, see @[clock:rising-water].",
+      "playerInfo": "Corr's son Ewan went to the mill and never came back.",
+      "links": [
+        { "target": "npc:ewan", "role": "target" }
+      ]
+    },
+    {
+      "ref": "secret:cult-beneath-mill",
+      "type": "secret",
+      "name": "A cult meets beneath the mill",
+      "description": "The miller Hob Wetherell leads the Drowned Choir, which meets in the old crypt beneath the mill. They jammed the wheel on purpose to flood the crypt for their rite.",
+      "playerInfo": "The Drowned Choir meets in a crypt beneath the mill. The jammed wheel is no accident."
+    },
+    {
+      "ref": "secret:jory-bargain",
+      "type": "secret",
+      "name": "The priest's bargain",
+      "description": "Jory Stoneford knows about the cult and takes silver for his silence, as long as the Choir leaves the villagers alone. He does not know about Ewan.",
+      "playerInfo": "The priest Jory knew about the cult and took money to keep quiet."
+    },
+    {
+      "ref": "secret:tam-hidden",
+      "type": "secret",
+      "name": "The hidden apprentice",
+      "description": "Cait Feargdotter is hiding Tam Reed, the miller's apprentice, who escaped from the crypt and is being hunted by the Choir.",
+      "playerInfo": "The hunter Cait is hiding the miller's apprentice Tam, who escaped from the cult."
+    },
+    {
+      "ref": "secret:why-the-dead-walk",
+      "type": "secret",
+      "name": "Why the dead walk",
+      "description": "The specters and the will-o'-wisp in the fen are not hunting the living. They are the drowned dead of the old crypt, driven from their rest by the Choir's rite and fleeing it. When the rite is stopped and the water drains, they find their rest again.",
+      "playerInfo": "The spirits in the fen are fleeing the rite beneath the mill."
+    },
+    {
+      "ref": "clock:rising-water",
+      "type": "clock",
+      "name": "The rising water",
+      "description": "Six segments. Fill one segment each half day the characters spend without decisive action, and one when the Choir learns that they are investigating. 2: the well water turns brackish. 4: the Choir searches the fen for Tam at night (@[event:night-search]). 6: new moon, the rite is completed (@[event:drowning-rite]) and Ewan drowns.",
+      "playerInfo": "The water in the millrace is rising day by day."
+    },
+    {
+      "ref": "event:night-search",
+      "type": "event",
+      "name": "The night search",
+      "description": "Two cultists in hoods search the fen with lanterns and call for Tam by name. If the characters follow them, they lead them to the mill; if they are caught, they carry the Choir's amulet.",
+      "playerInfo": "Lanterns in the fen at night, and voices calling a name.",
+      "links": [
+        { "target": "secret:tam-hidden", "role": "clue" },
+        { "target": "place:fen-path", "role": "location" }
+      ]
+    },
+    {
+      "ref": "event:drowning-rite",
+      "type": "event",
+      "name": "The drowning rite",
+      "description": "At the new moon the Choir completes the rite: the stone slab sinks and Ewan drowns. Afterwards the marsh water stands in the village streets for a month, and more dead rise from the fen.",
+      "playerInfo": "On the night of the new moon, the singing beneath the mill swells."
+    },
+    {
+      "ref": "item:choir-amulet",
+      "type": "item",
+      "name": "Amulet of the Drowned Choir",
+      "tags": ["clue"],
+      "description": "A disc of green stone on a leather cord with three wavy lines. The same sign is scratched into the chains on the mill wheel. Every cultist wears one.",
+      "playerInfo": "A green stone amulet with three wavy lines.",
+      "links": [
+        { "target": "secret:cult-beneath-mill", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:choir-ledger",
+      "type": "item",
+      "name": "Hob's ledger",
+      "description": "A damp notebook in the cellar. Among flour accounts: payments \"to the shrine, for quiet\" every week.",
+      "playerInfo": "The miller's account book, with strange entries.",
+      "links": [
+        { "target": "secret:jory-bargain", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "fields": { "rarity": "common" },
+      "description": "In Hob's strongbox in the cellar.",
+      "playerInfo": "A small flask with a red, shimmering liquid."
+    },
+    {
+      "ref": "item:portable-ram",
+      "type": "item",
+      "name": "Ram, Portable",
+      "description": "Five portable rams in the mill's storeroom, once used to drive the wooden wedges of the mill gear. The headwoman lets the characters have them.",
+      "playerInfo": "Five portable rams with iron heads."
+    },
+    {
+      "ref": "item:basket",
+      "type": "item",
+      "name": "Basket",
+      "description": "Fifty sturdy reed baskets piled on the grinding floor. The trapdoor to the cellar lies under them. Worth a little to the village basket trader.",
+      "playerInfo": "A pile of reed baskets."
+    },
+    {
+      "ref": "table:fen-at-night",
+      "type": "table",
+      "name": "The fen at night (d6)",
+      "description": "1: a light drifts away over the water and goes out. 2: a cold wind with the smell of stagnant water, though no leaf moves. 3: a plank of the path breaks; Dexterity saving throw DC 10 or wet to the waist. 4: distant singing from the direction of the mill. 5: a pale face looks up from under the water, then sinks. 6: @[enc:fleeing-dead]."
+    },
+    {
+      "ref": "note:running-the-dead",
+      "type": "note",
+      "name": "Running the fleeing dead",
+      "description": "The specters and the will-o'-wisp are fleeing something worse. They attack only if they are blocked or attacked. Characters who step aside, or who speak to them of the mill, see them rush past toward the open fen. A character who succeeds on a Wisdom (Insight) check DC 13 notices that they keep looking back toward the mill. This is a clue to @[secret:why-the-dead-walk].",
+      "links": [
+        { "target": "secret:why-the-dead-walk", "role": "clue" }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:fleeing-dead",
+      "name": "The fleeing dead",
+      "place": "place:fen-path",
+      "participants": [
+        { "target": "creature:Specter", "count": 2, "name": "Drowned specter" },
+        { "target": "creature:Will-o’-Wisp", "count": 1 }
+      ],
+      "difficulty": "medium",
+      "notes": "Moderate, 900 XP. The dead are fleeing something worse: the rite beneath the mill. They fight only when their way is blocked or when they are attacked; otherwise they rush past the characters. If the characters stand in their way, the will-o'-wisp tries to lure one of them off the path into deep water."
+    },
+    {
+      "ref": "enc:cellar-rite",
+      "name": "The rite in the crypt",
+      "place": "place:ashford-mill",
+      "participants": [
+        { "target": "npc:hob-wetherell" },
+        { "target": "creature:Cultist", "count": 4, "name": "Choir member" }
+      ],
+      "difficulty": "medium",
+      "notes": "Knee-deep water: difficult terrain for everyone. The cultists keep singing until attacked. Hob tries to finish the rite: if he spends three turns at the slab undisturbed, the slab sinks and Ewan starts to drown. If the wheel above has been freed, the water drains and the terrain is no longer difficult. If Hob falls, the remaining cultists surrender."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The village without a mill",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Think about what each character wants in Ashford: payment, helping the people, curiosity about the lights in the fen. Who is afraid of deep water?"
+        },
+        "opening": {
+          "text": "The characters arrive in @[place:ashford] in the evening. The mill wheel stands still over brown water, women grind grain by hand at the @[place:ashford-well], and @[npc:cait-dunmore] asks them for help.",
+          "links": ["place:ashford", "npc:cait-dunmore", "quest:mill-turning"]
+        },
+        "scenes": {
+          "text": "- Corr at the well asks about his son.\n- Visit to the shrine and Jory's friendly lies.\n- The talkative smith and his chains.\n- A first look at the jammed mill wheel.\n- At night: lights in the fen, the fleeing dead, the night search for Tam.\n- Meeting the hunter Cait Feargdotter on the fen path.",
+          "links": ["npc:corr", "npc:jory-stoneford", "place:ashford-smithy", "place:ashford-mill", "event:night-search", "npc:cait-feargdotter"]
+        },
+        "secrets": {
+          "text": "- The wheel was jammed on purpose with chains bearing a wave sign.\n- There is singing from under the mill at night.\n- Jory visits the mill after dark.\n- The miller ordered heavy chain from the smith.\n- Cait Feargdotter buys bread for two.\n- The dead in the fen are fleeing, not hunting.\n- Corr's son Ewan went to the mill and did not return.",
+          "links": ["secret:cult-beneath-mill", "secret:jory-bargain", "secret:tam-hidden", "secret:why-the-dead-walk"]
+        },
+        "places": {
+          "text": "The well, the shrine, the smithy, the outside of the mill and the fen path with the hunter's hut.",
+          "links": ["place:ashford-well", "place:ashford-shrine", "place:ashford-smithy", "place:ashford-mill", "place:fen-path", "place:hunters-hut"]
+        },
+        "npcs": {
+          "text": "Cait Dunmore, Corr, Jory Stoneford, Cait Feargdotter.",
+          "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter"]
+        },
+        "encounters": {
+          "text": "The fleeing dead on the fen path at night; roll on the fen table while travelling.",
+          "links": ["enc:fleeing-dead"]
+        },
+        "rewards": {
+          "text": "Hospitality from the headwoman. Possibly an amulet of the Choir from a captured searcher.",
+          "links": ["item:choir-amulet"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "The song under the water",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Which character has won Cait Feargdotter's trust? Who made a deal with Jory, or refused one?"
+        },
+        "opening": {
+          "text": "Before dawn, Cait Feargdotter knocks: Tam is ready to talk. The water in the millrace has risen another hand's breadth.",
+          "links": ["npc:cait-feargdotter", "npc:tam-reed", "clock:rising-water"]
+        },
+        "scenes": {
+          "text": "- Tam describes the cellar, the crypt and Ewan on the slab.\n- Confronting Jory: a favour for a favour.\n- Freeing the mill wheel to drain the cellar.\n- Through the trapdoor into the flooded cellar; finding the ledger and the strongbox.\n- The rite in the crypt and Ewan's rescue.\n- Return to the village: what becomes of Jory?",
+          "links": ["npc:tam-reed", "npc:jory-stoneford", "place:ashford-mill", "item:choir-ledger", "npc:ewan"]
+        },
+        "secrets": {
+          "text": "- Hob Wetherell leads the Drowned Choir and wants his drowned family back.\n- Jory took silver for his silence.\n- The rite will be completed at the new moon.\n- Once the rite is stopped, the dead of the fen find rest.",
+          "links": ["secret:cult-beneath-mill", "secret:jory-bargain", "secret:why-the-dead-walk"]
+        },
+        "places": {
+          "text": "The hunter's hut, the shrine, the mill with its cellar and the drowned crypt.",
+          "links": ["place:hunters-hut", "place:ashford-shrine", "place:ashford-mill"]
+        },
+        "npcs": {
+          "text": "Tam Reed, Jory Stoneford, Hob Wetherell, Ewan.",
+          "links": ["npc:tam-reed", "npc:jory-stoneford", "npc:hob-wetherell", "npc:ewan"]
+        },
+        "encounters": {
+          "text": "The rite in the crypt.",
+          "links": ["enc:cellar-rite"]
+        },
+        "rewards": {
+          "text": "From Hob's strongbox and the mill: 1 Potion of Healing, 5 portable rams, 50 baskets, 397 silver pieces, 14 electrum pieces and 1,330 copper pieces. Corr's gratitude, and the village's goodwill.",
+          "links": ["item:potion-of-healing", "item:portable-ram", "item:basket"]
+        }
+      }
+    }
+  ]
+}

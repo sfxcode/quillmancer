@@ -1,0 +1,375 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "Level 2 to 3. The water mill of the marsh village Reedmere has stopped turning for three nights. The miller has vanished, the millrace runs black, and frogs sing in the cellar. A cult of the Sunken Sickle has taken over the mill cellar and is preparing a rite to wake the drowned god beneath the millrace. The PCs are sent to find out why the wheel stopped and to end the rite before the flood night.\n\nKey truths: the cult diverts the millrace water into a cistern under the cellar. Anselm the miller refused to grind the cult's bone-meal and was locked in the cellar. Hedda knows more than she says.",
+    "playerDescription": "The mill of the marsh village Reedmere has stopped turning. The miller is gone, the water is black, and strange sounds come from the cellar. The village asks you to find out what is wrong before the next full moon."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "description": "Three-session mystery and dungeon for level 2 to 3. Investigation in the village, then the mill and its cellar, then the flood night.",
+      "playerInfo": "A village mill has stopped. Something lives in its cellar."
+    },
+    {
+      "ref": "place:reedmere",
+      "type": "place",
+      "name": "Reedmere",
+      "fields": { "size": "village" },
+      "tags": ["marsh", "village"],
+      "description": "A village of about 80 people on stilts above the reeds. The only dry road leads to the mill on the millrace.",
+      "playerInfo": "A small marsh village with a mill at its edge.",
+      "rumors": [
+        {
+          "text": "The water under the mill is not water. It is something that breathes.",
+          "truth": "half",
+          "source": "secret:cult-under-mill",
+          "carrier": "npc:elder-hedda"
+        },
+        {
+          "text": "Anselm the miller drank with the strangers from the marsh and then went quiet.",
+          "truth": "true",
+          "source": "npc:miller-anselm",
+          "carrier": "npc:tavern-keeper-wenna"
+        },
+        {
+          "text": "The frogs stopped singing the night the wheel stopped.",
+          "truth": "false",
+          "source": "event:flood-night",
+          "carrier": "npc:tavern-keeper-wenna"
+        }
+      ]
+    },
+    {
+      "ref": "place:silent-mill",
+      "type": "place",
+      "name": "The Silent Mill",
+      "parent": "place:reedmere",
+      "fields": { "size": "hamlet" },
+      "tags": ["mill", "cult"],
+      "description": "A two-storey stone mill on the millrace. The wheel is still. A trapdoor in the floor leads to the cellar, where the cult has its cistern.",
+      "playerInfo": "A stone mill. The wheel is stuck and the floor smells of wet bone."
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "Mill Cellar",
+      "parent": "place:silent-mill",
+      "fields": { "size": "hamlet" },
+      "tags": ["dungeon", "cult"],
+      "description": "A flooded cellar with a brick cistern. The cult keeps the sluice closed here and chants at the black water.",
+      "playerInfo": "A dark, wet cellar. Candles burn on the steps.",
+      "rooms": [
+        {
+          "key": "sluice",
+          "name": "Sluice Chamber",
+          "readAloud": "Black water slides through a rusted gate. Bones are stacked along the walls, and the chant rises from below.",
+          "notes": "The cult leader and two cultists guard the sluice. Pulling the lever reopens the wheel."
+        },
+        {
+          "key": "cistern",
+          "name": "Bone Cistern",
+          "readAloud": "A round cistern full of black water. Something pale turns slowly under the surface.",
+          "notes": "Anselm is chained to the rim here. The rite takes place on the flood night."
+        }
+      ]
+    },
+    {
+      "ref": "npc:miller-anselm",
+      "type": "npc",
+      "name": "Anselm Grieve",
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "tags": ["miller", "missing"],
+      "links": [
+        { "target": "place:silent-mill", "role": "works" },
+        { "target": "secret:cult-under-mill", "role": "clue" }
+      ],
+      "description": "The miller. He refused to grind the cult's bone-meal and was locked in the cellar.",
+      "playerInfo": "The miller of Reedmere. Nobody has seen him for three days."
+    },
+    {
+      "ref": "npc:elder-hedda",
+      "type": "npc",
+      "name": "Elder Hedda",
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "tags": ["elder", "village"],
+      "links": [
+        { "target": "place:reedmere", "role": "lives" },
+        { "target": "secret:cult-under-mill", "role": "clue" }
+      ],
+      "description": "Village elder. She has seen the cult's boats at night and hides it out of fear.",
+      "playerInfo": "The village elder. She is worried and avoids questions about the mill."
+    },
+    {
+      "ref": "npc:tavern-keeper-wenna",
+      "type": "npc",
+      "name": "Wenna Brack",
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "tags": ["tavern", "gossip"],
+      "links": [
+        { "target": "place:reedmere", "role": "lives" }
+      ],
+      "description": "Keeps the only tavern. Spreads rumors freely.",
+      "playerInfo": "The tavern keeper. She knows all the gossip in the village."
+    },
+    {
+      "ref": "npc:cult-leader-vesk",
+      "type": "npc",
+      "name": "Vesk the Reaper",
+      "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "tags": ["cult", "leader"],
+      "links": [
+        { "target": "faction:sunken-sickle", "role": "leader" },
+        { "target": "place:mill-cellar", "role": "hook" }
+      ],
+      "description": "Leader of the Sunken Sickle in the cellar. Believes the drowned god will grant him the marsh.",
+      "playerInfo": "A thin man with wet hair who speaks softly and never blinks."
+    },
+    {
+      "ref": "faction:sunken-sickle",
+      "type": "faction",
+      "name": "The Sunken Sickle",
+      "tags": ["cult"],
+      "links": [
+        { "target": "npc:cult-leader-vesk", "role": "member" }
+      ],
+      "description": "A small cult of marsh folk who worship a drowned god beneath the millrace.",
+      "playerInfo": "A cult that hides in the marsh and works at night."
+    },
+    {
+      "ref": "quest:restart-the-mill",
+      "type": "quest",
+      "name": "Restart the Mill",
+      "links": [
+        { "target": "place:silent-mill", "role": "hook" },
+        { "target": "npc:elder-hedda", "role": "hook" }
+      ],
+      "description": "Elder Hedda asks the PCs to find out why the wheel stopped and get the water flowing again.",
+      "playerInfo": "The village needs the mill running before the flood night."
+    },
+    {
+      "ref": "secret:cult-under-mill",
+      "type": "secret",
+      "name": "The Drowned God",
+      "description": "The Sunken Sickle diverts the millrace into the cistern under the mill cellar to wake a drowned god. Anselm refused to help and was locked up.",
+      "playerInfo": "Something is wrong under the mill."
+    },
+    {
+      "ref": "note:millers-ledger",
+      "type": "note",
+      "name": "The Miller's Ledger",
+      "links": [
+        { "target": "secret:cult-under-mill", "role": "clue" },
+        { "target": "npc:miller-anselm", "role": "owner" }
+      ],
+      "description": "Anselm's ledger. Last entries list bone-meal deliveries and a sum of gold paid by someone called the Reaper.",
+      "playerInfo": "A ledger with strange deliveries listed in the last pages."
+    },
+    {
+      "ref": "item:sluice-key",
+      "type": "item",
+      "name": "Sluice Key",
+      "fields": { "rarity": "common" },
+      "links": [
+        { "target": "place:mill-cellar", "role": "hook" }
+      ],
+      "description": "The iron key of the sluice gate. Vesk wears it on a cord.",
+      "playerInfo": "An iron key with a fish-shaped bow."
+    },
+    {
+      "ref": "item:tidewater-pearl",
+      "type": "item",
+      "name": "Tidewater Pearl",
+      "fields": { "rarity": "uncommon" },
+      "links": [
+        { "target": "npc:cult-leader-vesk", "role": "owner" }
+      ],
+      "description": "A pearl the cult uses as an offering. Holding it lets the bearer breathe underwater for one hour a day.",
+      "playerInfo": "A pale pearl that feels cold in the hand."
+    },
+    {
+      "ref": "clock:rite-of-the-flood",
+      "type": "clock",
+      "name": "The Rite of the Flood",
+      "description": "Four segments. Each segment fills when the cult completes a stage of the rite. When full, the flood night begins.",
+      "links": [
+        { "target": "secret:cult-under-mill", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "event:flood-night",
+      "type": "event",
+      "name": "Flood Night",
+      "description": "The night of the full moon. If the rite completes, the millrace floods Reedmere and the drowned god rises.",
+      "links": [
+        { "target": "place:reedmere", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "note:marsh-map",
+      "type": "note",
+      "name": "Marsh Map",
+      "description": "A hand-drawn map of the marsh paths. The dry road to the mill is marked. A second path, the cult's boat route, runs under the reeds.",
+      "links": [
+        { "target": "place:reedmere", "role": "clue" }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:mill-gate",
+      "name": "Millrace Frogs",
+      "place": "place:silent-mill",
+      "participants": [
+        { "target": "creature:Giant Frog", "count": 2, "name": "Millrace frog" }
+      ],
+      "difficulty": "easy",
+      "notes": "The frogs guard the mill door. Quiet approach or a quick fight both work."
+    },
+    {
+      "ref": "enc:sluice-guard",
+      "name": "Sluice Chamber Cultists",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:cult-leader-vesk" },
+        { "target": "creature:Cultist", "count": 2 }
+      ],
+      "difficulty": "medium",
+      "notes": "Vesk and two cultists guard the sluice. If the alarm sounds, the cistern guard joins the fight."
+    },
+    {
+      "ref": "enc:cistern-rite",
+      "name": "Bone Cistern Rite",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Cultist Fanatic" },
+        { "target": "creature:Giant Centipede", "count": 2, "name": "Cistern centipede" }
+      ],
+      "difficulty": "hard",
+      "notes": "The rite is in progress. Stopping the rite fills the clock segment only if the sluice is still closed."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Stopped Wheel",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Level 2 to 3 characters. The PCs are travelers or hired help who arrive in Reedmere.",
+          "links": []
+        },
+        "opening": {
+          "text": "The PCs reach Reedmere on the dry road. The village is quiet and the mill wheel is still.",
+          "links": ["place:reedmere", "quest:restart-the-mill"]
+        },
+        "scenes": {
+          "text": "Hedda asks for help. In the tavern, Wenna shares rumors. At the mill door, the frogs are guarding the entrance.",
+          "links": ["npc:elder-hedda", "npc:tavern-keeper-wenna", "place:silent-mill"]
+        },
+        "secrets": {
+          "text": "The PCs can find the ledger, Hedda's hints, and the rumor about the water to learn the cult's secret.",
+          "links": ["secret:cult-under-mill", "note:millers-ledger"]
+        },
+        "places": {
+          "text": "Reedmere and the mill. The mill has the trapdoor to the cellar.",
+          "links": ["place:reedmere", "place:silent-mill"]
+        },
+        "npcs": {
+          "text": "Hedda, Wenna and Anselm (missing).",
+          "links": ["npc:elder-hedda", "npc:tavern-keeper-wenna", "npc:miller-anselm"]
+        },
+        "encounters": {
+          "text": "The frogs at the mill door.",
+          "links": ["enc:mill-gate"]
+        },
+        "rewards": {
+          "text": "Hedda pays a small reward when the PCs bring back the ledger.",
+          "links": []
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Into the Cellar",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The PCs enter the mill and go down into the cellar.",
+          "links": []
+        },
+        "opening": {
+          "text": "The trapdoor opens onto black water and candles on the steps.",
+          "links": ["place:mill-cellar"]
+        },
+        "scenes": {
+          "text": "The sluice chamber is guarded. The bone cistern holds Anselm chained to the rim. The PCs can free him or stop the rite.",
+          "links": ["place:mill-cellar", "npc:miller-anselm", "npc:cult-leader-vesk"]
+        },
+        "secrets": {
+          "text": "The cistern reveals the drowned god. The ledger and Vesk's pearl confirm the cult's plan.",
+          "links": ["secret:cult-under-mill", "item:tidewater-pearl"]
+        },
+        "places": {
+          "text": "The mill cellar with its sluice chamber and bone cistern.",
+          "links": ["place:mill-cellar"]
+        },
+        "npcs": {
+          "text": "Vesk the Reaper leads the cult. Anselm is the prisoner.",
+          "links": ["npc:cult-leader-vesk", "npc:miller-anselm"]
+        },
+        "encounters": {
+          "text": "The sluice guards and the rite in the cistern.",
+          "links": ["enc:sluice-guard", "enc:cistern-rite"]
+        },
+        "rewards": {
+          "text": "The Tidewater Pearl and the Sluice Key can be found on Vesk.",
+          "links": ["item:tidewater-pearl", "item:sluice-key"]
+        }
+      }
+    },
+    {
+      "number": 3,
+      "title": "Flood Night",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The PCs return to Reedmere or stay at the cistern as the full moon rises.",
+          "links": []
+        },
+        "opening": {
+          "text": "If the rite is not stopped, the water rises and the village floods.",
+          "links": ["event:flood-night", "clock:rite-of-the-flood"]
+        },
+        "scenes": {
+          "text": "The PCs race the clock. They can close the sluice, free Anselm, or defeat the cult before the flood.",
+          "links": ["clock:rite-of-the-flood", "place:silent-mill"]
+        },
+        "secrets": {
+          "text": "The drowned god rises only if the rite completes.",
+          "links": ["secret:cult-under-mill"]
+        },
+        "places": {
+          "text": "Reedmere and the mill cellar.",
+          "links": ["place:reedmere", "place:mill-cellar"]
+        },
+        "npcs": {
+          "text": "Hedda thanks or blames the PCs depending on the outcome.",
+          "links": ["npc:elder-hedda"]
+        },
+        "encounters": {
+          "text": "The final rite in the cistern.",
+          "links": ["enc:cistern-rite"]
+        },
+        "rewards": {
+          "text": "Reedmere rewards the PCs with a feast and a share of the mill's grain.",
+          "links": []
+        }
+      }
+    }
+  ]
+}

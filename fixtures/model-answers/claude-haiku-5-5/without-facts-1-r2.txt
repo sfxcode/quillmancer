@@ -1,0 +1,249 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "Level 2 to 3 adventure. The water mill of Sedge Hollow, a marsh village, has stopped turning. The millers' families have stopped answering their doors. The Sluice Brethren, a cult of the drowned wheel, have bound a water spirit in the mill cellar and need the village's grain and its people to feed the ritual. Hesk, the cult's brother, runs the cellar. Mara Reeve, the village headwoman, suspects the cult but has no proof. The clock of the ritual is ticking: when the millrace is fully silenced, the spirit wakes.",
+    "playerDescription": "The mill of Sedge Hollow, a small marsh village, has stopped turning. Nobody will say why. The villagers want the wheel to turn again, and the headwoman is willing to pay for help."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "mystery"],
+      "description": "A three-scene investigation and dungeon crawl for characters of level 2 to 3. The players find out why the mill stopped, clear the millrace, and descend into the cellar to stop the ritual."
+    },
+    {
+      "ref": "place:sedge-hollow",
+      "type": "place",
+      "name": "Sedge Hollow",
+      "tags": ["village", "marsh"],
+      "fields": { "size": "village" },
+      "description": "A village of about eighty people on raised ground in the reeds. Plank walkways connect the houses. The mill is the only stone building.",
+      "playerInfo": "A quiet marsh village. Everyone knows everyone, and everyone is worried.",
+      "rumors": [
+        {
+          "text": "The mill went silent the night the bell rang twice.",
+          "truth": "true",
+          "source": "event:mill-stops",
+          "carrier": "npc:mara-reeve"
+        },
+        {
+          "text": "Aldo's sons went down to the mill for grain and never came back up.",
+          "truth": "half",
+          "source": "secret:the-cult-in-the-cellar",
+          "carrier": "npc:aldo-miller"
+        },
+        {
+          "text": "The wheel is not stuck. Something under the mill is holding it.",
+          "truth": "true",
+          "source": "secret:the-wheel-is-bound",
+          "carrier": "npc:aldo-miller"
+        }
+      ]
+    },
+    {
+      "ref": "place:old-mill",
+      "type": "place",
+      "name": "The Old Mill",
+      "parent": "place:sedge-hollow",
+      "tags": ["mill", "stone", "cult"],
+      "description": "A two-storey stone mill on the edge of the reeds. The great wheel hangs still in the millrace. The cellar stairs are behind a flour sack that someone has dragged aside.",
+      "playerInfo": "A stone mill with a stopped wheel. Fresh footprints lead down into the cellar.",
+      "rooms": [
+        {
+          "key": "millrace",
+          "name": "Millrace",
+          "readAloud": "The wheel hangs motionless over black water. Rats wait on the beams, too still to be natural.",
+          "notes": "Ambush site for enc:millrace-ambush. The water is shallow but cold."
+        },
+        {
+          "key": "cellar",
+          "name": "Cellar",
+          "readAloud": "The air is damp and smells of wet stone and candle wax. A low ring of runes is painted on the floor around a stone basin.",
+          "notes": "Where the cult performs the ritual. Hesk and his followers wait here. The basin connects to the millrace below."
+        }
+      ],
+      "links": [
+        { "target": "secret:the-cult-in-the-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:aldo-miller",
+      "type": "npc",
+      "name": "Aldo Miller",
+      "tags": ["miller", "frightened"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The miller. His two sons went down to the cellar three nights ago. He knows the cult is involved but was threatened into silence and believes the wheel is cursed.",
+      "playerInfo": "A tired man who keeps looking at the cellar door.",
+      "links": [
+        { "target": "place:old-mill", "role": "lives" },
+        { "target": "secret:the-cult-in-the-cellar", "role": "clue" },
+        { "target": "secret:the-wheel-is-bound", "role": "clue" }
+      ],
+      "conversations": [
+        {
+          "title": "The sons",
+          "session": 1,
+          "place": "place:old-mill",
+          "occasion": "The players find Aldo sitting on the mill steps.",
+          "goal": "Tell the players about his sons without naming the cult.",
+          "opening": "He looks up and asks whether they came for the grain. Then he sees their faces.",
+          "topics": [
+            { "topic": "His sons", "answer": "Tomas and Pell went down for the last sacks of grain. They were not carrying anything.", "withholds": "He does not say that the cult paid him to keep the cellar door shut." },
+            { "topic": "The wheel", "answer": "It stopped on its own. The millrace went quiet and never started again.", "withholds": "He knows the cult bound it." }
+          ],
+          "ending": "He hands over a lantern and begs the players to bring his sons back.",
+          "playerText": "The miller's hands shake when he talks about the cellar."
+        }
+      ]
+    },
+    {
+      "ref": "npc:mara-reeve",
+      "type": "npc",
+      "name": "Mara Reeve",
+      "tags": ["leader", "pragmatic"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "Headwoman of Sedge Hollow. She suspects the Sluice Brethren and offers a reward to anyone who fixes the mill. She does not know about the ritual.",
+      "playerInfo": "The village's headwoman. She offers coin to anyone who can get the wheel turning again.",
+      "links": [
+        { "target": "place:sedge-hollow", "role": "leader" },
+        { "target": "quest:restart-the-wheel", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "npc:hesk-brother",
+      "type": "npc",
+      "name": "Brother Hesk",
+      "tags": ["cult", "leader", "zealot"],
+      "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "description": "Leader of the Sluice Brethren in the cellar. He believes the drowned wheel must be fed with living breath to wake the spirit that will grind the village's grain forever.",
+      "playerInfo": "A thin man in grey robes who speaks softly about water and patience.",
+      "links": [
+        { "target": "faction:sluice-brethren", "role": "leader" },
+        { "target": "place:old-mill", "role": "lives" },
+        { "target": "secret:the-wheel-is-bound", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "faction:sluice-brethren",
+      "type": "faction",
+      "name": "The Sluice Brethren",
+      "tags": ["cult"],
+      "description": "A small cult of water worshippers. They believe the village owes the marsh a tithe of its people. Their members are mostly villagers who were frightened or bribed.",
+      "playerInfo": "A secretive group of villagers who meet near the reeds at night."
+    },
+    {
+      "ref": "quest:restart-the-wheel",
+      "type": "quest",
+      "name": "Restart the Wheel",
+      "tags": ["main"],
+      "description": "Find out why the mill stopped, clear the cult from the cellar, and restart the wheel. The reward is paid by Mara Reeve.",
+      "playerInfo": "The headwoman will pay for the mill to turn again.",
+      "links": [
+        { "target": "place:old-mill", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "secret:the-cult-in-the-cellar",
+      "type": "secret",
+      "name": "The cult meets in the cellar",
+      "description": "The Sluice Brethren have been using the cellar for their rituals for a month. Aldo's sons were taken there as offerings, but they are still alive, held in a side passage.",
+      "playerInfo": ""
+    },
+    {
+      "ref": "secret:the-wheel-is-bound",
+      "type": "secret",
+      "name": "A spirit holds the wheel",
+      "description": "A water spirit has been bound beneath the mill. Its binding stops the wheel. When the ritual completes, it will grind the village's souls instead of grain.",
+      "playerInfo": ""
+    },
+    {
+      "ref": "event:mill-stops",
+      "type": "event",
+      "name": "The mill stops",
+      "description": "Three nights ago, the wheel stopped in the middle of a turn. The bell in the village rang twice and went silent.",
+      "links": [
+        { "target": "place:old-mill", "role": "clue" },
+        { "target": "secret:the-wheel-is-bound", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "clock:ritual-of-the-still-wheel",
+      "type": "clock",
+      "name": "The ritual of the still wheel",
+      "description": "Six segments. Each session in which the players do nothing, one segment fills. When full, the cult completes the ritual and the spirit wakes in the millrace.",
+      "links": [
+        { "target": "faction:sluice-brethren", "role": "owner" }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:millrace-ambush",
+      "name": "Rats in the millrace",
+      "place": "place:old-mill",
+      "participants": [
+        { "target": "creature:Swarm of Rats" },
+        { "target": "creature:Giant Rat", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "The rats attack when the players step onto the wet boards of the millrace."
+    },
+    {
+      "ref": "enc:cellar-cultists",
+      "name": "The cult in the cellar",
+      "place": "place:old-mill",
+      "participants": [
+        { "target": "npc:hesk-brother" },
+        { "target": "creature:Cultist", "count": 3 }
+      ],
+      "difficulty": "medium",
+      "notes": "Hesk and three cultists defend the basin. If Hesk falls, the cultists try to flee into the reeds."
+    },
+    {
+      "ref": "enc:wheel-spirit",
+      "name": "The bound spirit",
+      "place": "place:old-mill",
+      "participants": [
+        { "target": "creature:Ghoul", "count": 2 },
+        { "target": "creature:Specter" }
+      ],
+      "difficulty": "hard",
+      "notes": "Triggered if the players break the basin before the ritual is stopped. The specter is the spirit's echo; the ghouls are the cult's failed offerings."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Silent Wheel",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": { "text": "Characters of level 2 to 3. Ask why each one takes the headwoman's offer.", "links": [] },
+        "opening": { "text": "The players arrive in Sedge Hollow at dusk. The bell rings once, then stops. Mara Reeve meets them at the plank walk and explains the mill has stopped.", "links": ["place:sedge-hollow", "npc:mara-reeve", "event:mill-stops"] },
+        "scenes": { "text": "Aldo Miller sits on the mill steps. The players can talk to him, look at the footprints, and find the millrace. The rats attack when they enter the water.", "links": ["npc:aldo-miller", "place:old-mill"] },
+        "secrets": { "text": "The players can learn that the cult meets in the cellar. Aldo is the first clue; the footprints are the second; a rumor in the village is the third.", "links": ["secret:the-cult-in-the-cellar", "secret:the-wheel-is-bound"] },
+        "places": { "text": "Sedge Hollow and the Old Mill, with its millrace and cellar.", "links": ["place:sedge-hollow", "place:old-mill"] },
+        "npcs": { "text": "Aldo Miller and Mara Reeve. Brother Hesk stays hidden until session 2.", "links": ["npc:aldo-miller", "npc:mara-reeve"] },
+        "encounters": { "text": "The millrace ambush. Run it when the players go into the water.", "links": ["enc:millrace-ambush"] },
+        "rewards": { "text": "Award experience for a medium set of encounters. Mara Reeve pays once the wheel turns again.", "links": ["quest:restart-the-wheel"] }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Beneath the Wheel",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "opening": { "text": "The players go down into the cellar. The ritual runes glow faintly. Hesk is at the basin with his cultists.", "links": ["place:old-mill", "npc:hesk-brother"] },
+        "scenes": { "text": "Hesk tries to convince the players that the spirit will save the village. If they refuse, the cultists attack.", "links": ["npc:hesk-brother", "faction:sluice-brethren"] },
+        "secrets": { "text": "The side passage holds Tomas and Pell, alive and weak. Their rescue confirms the cult secret.", "links": ["secret:the-cult-in-the-cellar"] },
+        "places": { "text": "The cellar of the Old Mill.", "links": ["place:old-mill"] },
+        "npcs": { "text": "Brother Hesk, leader of the Sluice Brethren.", "links": ["npc:hesk-brother"] },
+        "encounters": { "text": "The cult fight, and the bound spirit if the basin is broken.", "links": ["enc:cellar-cultists", "enc:wheel-spirit"] },
+        "rewards": { "text": "Mara Reeve pays the reward and the wheel turns again. Award experience for the cult fight and the spirit if they appear.", "links": ["quest:restart-the-wheel", "clock:ritual-of-the-still-wheel"] }
+      }
+    }
+  ]
+}

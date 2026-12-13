@@ -1,0 +1,86 @@
+# @sfxcode/rpg-ai-prompt-kit
+
+Small, system-neutral building blocks for tools that work with chat AIs: assemble a prompt from optional parts,
+take the AI's answer back into a text or editor field, and ask the AI to correct or continue an answer.
+
+It suits the "copy the prompt, paste the answer" workflow: the user talks to any chat AI they like, and the
+application only builds prompts and reads answers – no API keys, no model calls.
+
+> **Status:** version `0.5.0`, part of the core packages of `sfxcode/rpg-ai`. ES module with bundled type declarations.
+> Licence: MIT (see `LICENSE`).
+
+## What it does
+
+| Area | Functions |
+|---|---|
+| Build a prompt | `section`, `bullets`, `joinBlocks` – empty parts drop out by themselves |
+| Text helpers | `slugify` (file names), `shortenAtWord` (one context line), `promptSize` (characters, words) |
+| Take an answer back | `cleanAnswer`, `markdownToHtml`, `markdownToText`, `htmlWithAnswer`, `textWithAnswer` |
+| Correct an answer | `correctionPrompt` – errors with JSON paths, unknown names with candidates, or "continue" |
+| Texts | `CORRECTION_TEXTS` in English and German, or your own `CorrectionTexts` |
+
+## Quick start
+
+```ts
+import { bullets, joinBlocks, promptSize, section } from '@sfxcode/rpg-ai-prompt-kit'
+
+const prompt = joinBlocks([
+  section('Task', 'Write a short village description.'),
+  section('Wishes', [bullets(['gloomy', wish, 'a mill'])]),   // an empty `wish` drops out
+  extraContext                                                  // '' or undefined drops out too
+])
+promptSize(prompt) // { characters, words } – show it before the user copies a long prompt
+```
+
+The user pastes the AI's answer back:
+
+```ts
+import { cleanAnswer, htmlWithAnswer, markdownToHtml } from '@sfxcode/rpg-ai-prompt-kit'
+
+const html = markdownToHtml(cleanAnswer(pasted))   // "**Mara** keeps the mill." → <p><strong>Mara</strong> keeps the mill.</p>
+field.value = htmlWithAnswer(field.value, html, 'append')
+```
+
+When a JSON answer has errors (found by your checker, e.g. `@sfxcode/rpg-ai-story-format`):
+
+```ts
+import { correctionPrompt } from '@sfxcode/rpg-ai-prompt-kit'
+
+correctionPrompt({
+  errors: [{ path: 'entries[0].links[0].target', text: 'place:mill does not exist' }],
+  names: [{ path: 'encounters[0].creatures[0]', input: 'Giant Ratt', label: 'creature', candidates: ['Giant Rat'] }]
+})
+```
+
+```
+Your JSON answer for the campaign import has errors. Correct only these places and then output the complete JSON
+again – only the JSON, without explanation.
+
+- `entries[0].links[0].target`: place:mill does not exist
+
+These names do not exist in the catalogue. Use exactly one of the names given or leave the place out:
+- `encounters[0].creatures[0]`: "Giant Ratt" (creature) – possible: Giant Rat
+```
+
+`correctionPrompt({ truncated: true, errors: [] })` asks the AI to continue where it stopped instead.
+
+## Documentation
+
+- [docs/architecture.md](docs/architecture.md) – the modules and the rules they follow.
+- [docs/recipes.md](docs/recipes.md) – complete flows: a field prompt, a JSON import with a correction loop.
+- [../../rulesets/srd/docs/walkthrough.md](../../rulesets/srd/docs/walkthrough.md) – prompt, answer and correction loop with all four packages.
+
+## For language models
+[`llms.txt`](llms.txt) is the index; [`llms-full.txt`](llms-full.txt) holds this README and all docs in one file to paste
+into a chat. It is generated: `pnpm exec jiti packages/prompt-kit/scripts/llms.ts` (a test fails when it is stale).
+
+## Design rules
+
+- System-neutral and own design: no game-system rules, names or data.
+- No imports from outside the package and no dependencies; a boundary test in the host enforces this.
+- Code, comments, tests and docs in English; German only in `src/locales/de.ts`.
+- Answers are treated as text: AI-written HTML is never passed into an editor, links are reduced to their text.
+
+## Development
+
+Tests live in `test/` and run with Vitest (`pnpm vitest run packages/prompt-kit`).

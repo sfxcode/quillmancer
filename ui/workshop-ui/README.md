@@ -1,0 +1,42 @@
+# @sfxcode/rpg-ai-workshop-ui
+
+Nuxt UI module for the campaign workshop of the rpg-ai packages: collect an idea (settings and text blocks), keep
+versions, and build a prompt from the rulesets that are installed. It knows no game system: an application registers
+its rulesets (`WorkshopRuleset` of `@sfxcode/rpg-ai-story-format`) and the components work with those.
+
+> **Status:** version `0.1.0`, work in progress. Built with the Nuxt module builder; the workspace uses the TypeScript source.
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({ modules: ['@nuxt/ui', '@pinia/colada-nuxt', '@sfxcode/rpg-ai-workshop-ui'] })
+
+// plugins/workshop.ts (after the module's own plugin)
+export default defineNuxtPlugin(() => { useWorkshop().register(myRuleset) })
+```
+
+## Components
+
+`WorkshopRulesetPicker`, `WorkshopIdeaList` (with examples and a `row-meta` slot), `WorkshopIdeaEditor` (settings, blocks
+in groups, a `block-editor` slot for the host's own text editor, `current()` and `replace()` for the host to change the
+draft), `WorkshopPromptPanel` (the prompt, an optional `runner`, a checked `draft` event) and `WorkshopSnapshotPanel`
+(versions). The pure helpers are in `@sfxcode/rpg-ai-workshop-ui/editor` (`blankIdea`, `buildPrompt`, …).
+
+How a game system joins: [docs/building-a-ruleset.md](docs/building-a-ruleset.md).
+
+## Storage
+
+Ideas go through an `IdeaStorage` (`list`, `get`, `save(idea, id?, meta?)`, `remove`, `snapshots`). A record carries `meta`
+for the host's own data (a status, a link to something made from the idea). The default keeps them in the Pinia Colada query
+cache, and the cache persister writes that part to IndexedDB, so the workshop works without a backend. Add the
+persister to the application's `colada.options.ts`:
+
+```ts
+import { workshopCachePersister } from '@sfxcode/rpg-ai-workshop-ui/persist'
+export default { plugins: [workshopCachePersister()] }
+```
+
+The cache is the store here, so a cleared cache is a lost workshop: for data that must last, call
+`useWorkshop().setStorage(...)` with a store of your own (a server, a database). An application's own persister leaves
+the workshop out with `isWorkshopEntry`. Use the module client-side only (`ssr: false`).
+
+`pnpm --filter @sfxcode/rpg-ai-workshop-ui playground:build` builds the playground app in `playground/`.

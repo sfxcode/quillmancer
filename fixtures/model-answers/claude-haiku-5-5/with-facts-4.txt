@@ -1,0 +1,250 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "For characters of level 2 to 3. The mill of the marsh village Ashford (114 people) has stopped turning. Beneath it, a cult hides in the cellar and keeps the wheel still. Two Specters and a Will-o’-Wisp fled from something worse below and now haunt the cellar's edges. Cait Dunmore, the village leader, wants the mill turning again. Jory Stoneford would keep the peace at any price. Cait Feargdotter, the hunter, knows more than they say and hides someone who is being looked for. Corr, a timid farmer, is waiting for someone who is late.",
+    "playerDescription": "The mill of the marsh village Ashford has stopped turning, and nobody will say why. The village leader asks for help. Something stirs in the cellar, and some villagers are hiding more than they admit."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["mill", "cult", "marsh", "level-2-3"],
+      "description": "Ashford is a marsh village of 114 people. Its mill has stopped turning. A cult hides in the cellar beneath it. Two Specters and a Will-o’-Wisp fled from something worse below and now lurk at the edges of the cellar. The villagers are split between a priest who wants peace at any price and a hunter who knows more than they say.",
+      "playerInfo": "The mill of Ashford has stopped turning, and the village leader asks for help. Something stirs in the marsh and beneath the mill."
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "fields": { "size": "village" },
+      "tags": ["marsh", "village"],
+      "description": "A marsh village of 114 people, led by @[npc:cait-dunmore]. It has a well, a shrine, a mill and a smithy. Rumors about the mill and about the hunter's secret circulate here.",
+      "playerInfo": "Ashford is a quiet marsh village of 114 people. Its mill has stopped turning, and the villagers talk about it in lowered voices.",
+      "rumors": [
+        {
+          "text": "The mill has not turned since the last frost, yet lamps burn in its cellar at night.",
+          "truth": "true",
+          "source": "secret:mill-cult",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "The priest says the mill is cursed and that nobody should go near it.",
+          "truth": "half",
+          "source": "secret:mill-cult",
+          "carrier": "npc:jory-stoneford"
+        },
+        {
+          "text": "Cait Feargdotter carries extra bread to the old barn at dusk.",
+          "truth": "half",
+          "source": "secret:hidden-fugitive",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "A stranger has been seen on the marsh road after dark.",
+          "truth": "true",
+          "source": "secret:hidden-fugitive",
+          "carrier": "npc:jory-stoneford"
+        },
+        {
+          "text": "The village leader is sure the marsh will be safe again by spring.",
+          "truth": "false",
+          "source": "secret:hidden-fugitive",
+          "carrier": "npc:cait-dunmore"
+        }
+      ]
+    },
+    {
+      "ref": "place:mill",
+      "type": "place",
+      "name": "The Mill",
+      "parent": "place:ashford",
+      "tags": ["mill", "cellar"],
+      "description": "The mill stands at the edge of the marsh. Its wheel has stopped. The cellar hides the cult and the creatures that fled from below.",
+      "playerInfo": "The old mill at the edge of the marsh. Its wheel has stopped, and it is quiet.",
+      "rooms": [
+        {
+          "key": "cellar",
+          "name": "Cellar",
+          "readAloud": "Damp stone steps lead down into the dark. Somewhere below, something moves slowly, and a cold draft carries the smell of wet earth.",
+          "notes": "The cult's hideout. Encounter @[enc:mill-cellar]. The Specters and the Will-o’-Wisp fled from something deeper."
+        }
+      ]
+    },
+    {
+      "ref": "place:shrine",
+      "type": "place",
+      "name": "The Shrine",
+      "parent": "place:ashford",
+      "tags": ["shrine", "religion"],
+      "description": "A small shrine where @[npc:jory-stoneford] keeps the village rites.",
+      "playerInfo": "The village shrine, tended by the priest."
+    },
+    {
+      "ref": "place:well",
+      "type": "place",
+      "name": "The Well",
+      "parent": "place:ashford",
+      "tags": ["well"],
+      "description": "The village well at the center of Ashford. People gather here and talk.",
+      "playerInfo": "The village well, where people gather to gossip."
+    },
+    {
+      "ref": "place:smithy",
+      "type": "place",
+      "name": "The Smithy",
+      "parent": "place:ashford",
+      "tags": ["smithy", "craft"],
+      "description": "The village smithy. The smith has heard the lamps in the mill at night.",
+      "playerInfo": "The village smithy. Its forge is still warm."
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "tags": ["leader"],
+      "links": [
+        { "target": "place:ashford", "role": "leader" }
+      ],
+      "description": "Leader of Ashford. Wants the mill turning again and the village kept calm.",
+      "playerInfo": "The leader of Ashford. Asks the players for help with the mill."
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "fields": { "statBlock": "creature:Commoner" },
+      "tags": ["farmer"],
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:mill-cult", "role": "clue" }
+      ],
+      "description": "Farmer. Timid and miserly. Wants to keep their family safe. Is waiting for someone who is late, and keeps glancing at the road.",
+      "playerInfo": "A farmer who is nervous and tight with money. Keeps watching the road."
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "fields": { "statBlock": "creature:Priest" },
+      "tags": ["priest"],
+      "links": [
+        { "target": "place:shrine", "role": "works" },
+        { "target": "place:ashford", "role": "lives" }
+      ],
+      "description": "Priest of the village shrine. Generous and deceitful. Wants to keep the peace at any price. Would trade a favour for a favour.",
+      "playerInfo": "The village priest. Very generous, and very eager for things to stay quiet."
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "tags": ["hunter"],
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:mill-cult", "role": "clue" }
+      ],
+      "description": "Hunter. Honest and bold. Wants to keep their family safe. Hides a person who is being looked for. Knows more than they say about the cellar.",
+      "playerInfo": "A hunter of Ashford. Speaks plainly and briefly."
+    },
+    {
+      "ref": "faction:mill-cult",
+      "type": "faction",
+      "name": "The Silent Wheel",
+      "tags": ["cult"],
+      "description": "A small cult that hides in the mill cellar. It wants the wheel to stay still so that nobody looks below.",
+      "playerInfo": "A secret cult has taken root under the mill."
+    },
+    {
+      "ref": "quest:restart-the-mill",
+      "type": "quest",
+      "name": "Make the Wheel Turn Again",
+      "links": [
+        { "target": "place:mill", "role": "hook" },
+        { "target": "npc:cait-dunmore", "role": "hook" }
+      ],
+      "description": "Cait Dunmore asks the players to find out why the mill stopped and to get it turning again.",
+      "playerInfo": "Find out why the mill has stopped and make its wheel turn again."
+    },
+    {
+      "ref": "secret:mill-cult",
+      "type": "secret",
+      "name": "The cult in the cellar",
+      "description": "A cult hides in the mill cellar and keeps the wheel still. The Specters and the Will-o’-Wisp fled from something worse that the cult woke."
+    },
+    {
+      "ref": "secret:hidden-fugitive",
+      "type": "secret",
+      "name": "The person in the old barn",
+      "description": "Cait Feargdotter hides a person who is being looked for. Cait knows more than they say."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:mill-cellar",
+      "name": "Specters in the Cellar",
+      "place": "place:mill",
+      "participants": [
+        { "target": "creature:Specter", "count": 2, "name": "Specters" },
+        { "target": "creature:Will-o’-Wisp", "count": 1, "name": "Will-o’-Wisp" }
+      ],
+      "difficulty": "medium",
+      "notes": "Moderate for the party (900 XP). The creatures are fleeing something worse from deeper in the cellar."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Still Wheel",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Characters of level 2 to 3. The adventure starts in the marsh village of Ashford.",
+          "links": ["place:ashford"]
+        },
+        "opening": {
+          "text": "The players arrive in Ashford. The mill has stopped turning, and @[npc:cait-dunmore] asks for help.",
+          "links": ["place:ashford", "quest:restart-the-mill", "npc:cait-dunmore"]
+        },
+        "scenes": {
+          "text": "The players talk with the villagers at the well, the shrine and the smithy. Each person has something to hide.",
+          "links": ["place:well", "place:shrine", "place:smithy"]
+        },
+        "secrets": {
+          "text": "The players can learn about the cult in the cellar and the person hidden in the old barn.",
+          "links": ["secret:mill-cult", "secret:hidden-fugitive"]
+        },
+        "places": {
+          "text": "The mill stands at the edge of the marsh, with its wheel stopped.",
+          "links": ["place:mill"]
+        },
+        "npcs": {
+          "text": "The players meet Corr, Jory Stoneford, Cait Feargdotter and Cait Dunmore.",
+          "links": ["npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter", "npc:cait-dunmore"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Under the Mill",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "scenes": {
+          "text": "The players descend into the mill cellar, where the cult hides.",
+          "links": ["place:mill"]
+        },
+        "encounters": {
+          "text": "The Specters and the Will-o’-Wisp fled from something deeper in the cellar.",
+          "links": ["enc:mill-cellar"]
+        },
+        "rewards": {
+          "text": "1 × Potion of Healing, 5 × Ram, Portable, 50 × Basket, 397 × Silver Piece, 14 × Electrum Piece, 1330 × Copper Piece.",
+          "links": []
+        }
+      }
+    }
+  ]
+}

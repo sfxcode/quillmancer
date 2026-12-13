@@ -1,0 +1,22 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "campaign": {
+    "name": "Clocks"
+  },
+  "entries": [
+    {
+      "ref": "table:omens",
+      "type": "table",
+      "name": "Omens",
+      "die": "d6",
+      "rows": [
+        {
+          "roll": 1
+        }
+      ]
+    }
+  ],
+  "encounters": [],
+  "sessions": []
+}

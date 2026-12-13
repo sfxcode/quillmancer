@@ -1,0 +1,654 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A short campaign for characters of level 2 to 3, played over two sessions. The watermill of the marsh village of Moorbrook has stopped turning. The miller, Osric Fenn, has vanished, and the village will run out of flour before the winter. The truth: the village midwife, Velda Rook, leads a small cult called the Drowned Eye. The cult jammed the millwheel and diverted the millrace into a forgotten burial vault under the mill cellar. They are slowly flooding the vault with marsh water to wake the drowned dead for their patron, a green hag called Granny Sedge. Osric discovered the cultists and is held alive in the cellar. He is to be drowned as the last offering at the next full moon. If the party frees him, clears the cellar and breaks the dam, the mill turns again and the rite fails. Granny Sedge stays in the deep marsh as a possible sequel.",
+    "playerDescription": "Moorbrook is a quiet village of reed roofs and plank walkways at the edge of the Greywater Marsh. For three generations its watermill has ground the grain of every farm in the valley. Ten days ago the wheel stopped, and the miller has not been seen since. The flour is running out, winter is coming, and the village reeve is offering silver to anyone who can find out why the mill fell silent."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["investigation", "dungeon", "cult", "marsh"],
+      "description": "Two sessions. **Session 1:** arrival in @[place:moorbrook], investigation in the village and a first look at @[place:the-mill]. **Session 2:** the descent into @[place:mill-cellar] and @[place:drowned-vault], the rescue of @[npc:osric-fenn] and the confrontation with @[npc:velda-rook]. The flooding is tracked on @[clock:the-flooding]. If the clock fills, the rite at @[event:full-moon-rite] takes place.",
+      "playerInfo": "The mill of Moorbrook has stopped turning, and its miller is missing.",
+      "links": [
+        { "target": "place:moorbrook", "role": "seat" },
+        { "target": "faction:drowned-eye", "role": "enemy" },
+        { "target": "quest:find-the-miller", "role": "hook" },
+        { "target": "quest:turn-the-wheel", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "place:moorbrook",
+      "type": "place",
+      "name": "Moorbrook",
+      "tags": ["village", "marsh"],
+      "fields": { "size": "village" },
+      "description": "About two hundred people live here on raised earth mounds joined by plank walkways. Peat cutters, eel fishers and a few grain farms on the dry ground to the east. Everyone knows everyone else. Many people owe their lives or their children's lives to the midwife @[npc:velda-rook], so no one suspects her.",
+      "playerInfo": "A marsh village of reed roofs, plank walkways and peat smoke. The mill stands at its northern edge, where the Moorbrook stream leaves the marsh.",
+      "rumors": [
+        {
+          "text": "Lights have been seen in the mill at night, although no one lives there any more.",
+          "truth": "true",
+          "source": "secret:miller-is-alive",
+          "carrier": "npc:pip-harrow"
+        },
+        {
+          "text": "Osric drank too much and drowned in the marsh. His body will turn up in spring.",
+          "truth": "false",
+          "source": "npc:osric-fenn",
+          "carrier": "npc:bram-tolley"
+        },
+        {
+          "text": "The stream below the mill is lower than any old woman can remember, but the marsh above it is rising. The water has to be going somewhere.",
+          "truth": "true",
+          "source": "secret:the-diverted-race",
+          "carrier": "npc:edda-marsh"
+        },
+        {
+          "text": "Old Granny Sedge in the deep marsh grants wishes, if you pay her the right price.",
+          "truth": "half",
+          "source": "secret:the-hag-patron",
+          "carrier": "npc:bram-tolley"
+        },
+        {
+          "text": "Velda the midwife has been out in the marsh at night collecting herbs a lot lately. Strange time for herbs.",
+          "truth": "half",
+          "source": "secret:velda-leads-the-cult",
+          "carrier": "npc:edda-marsh"
+        },
+        {
+          "text": "The mill was built on an old burial ground. The dead never liked the noise of the wheel.",
+          "truth": "half",
+          "source": "place:drowned-vault",
+          "carrier": "npc:bram-tolley"
+        }
+      ],
+      "links": [
+        { "target": "npc:maren-holt", "role": "leader" }
+      ]
+    },
+    {
+      "ref": "place:drowned-goose",
+      "type": "place",
+      "name": "The Drowned Goose",
+      "parent": "place:moorbrook",
+      "tags": ["inn", "tavern"],
+      "description": "The only inn of the village, a long, low peat-smoked hall. Eel stew, thin ale, and a fire that never quite drives out the damp. With no flour, there is no bread on the tables, and the mood is tense.",
+      "playerInfo": "A smoky inn with eel stew and thin ale. There has been no bread for a week.",
+      "links": [
+        { "target": "npc:bram-tolley", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "place:the-mill",
+      "type": "place",
+      "name": "Fenn's Mill",
+      "parent": "place:moorbrook",
+      "tags": ["mill", "dungeon"],
+      "description": "A three-storey timber watermill on a stone base, with an undershot wheel on the millrace. The cult has jammed the wheel with an iron bar and closed the race sluice, sending the water through an old culvert into @[place:drowned-vault]. By day the mill looks abandoned. At night two cultists keep watch.",
+      "playerInfo": "A tall, dark timber mill with a great wheel that hangs motionless above a nearly dry millrace.",
+      "rooms": [
+        {
+          "key": "1",
+          "name": "Wheel and Millrace",
+          "readAloud": "The great wheel hangs still, its paddles green with slime. The channel beneath it holds only a trickle of brown water, and the stream bed is dotted with dying fish.",
+          "notes": "An iron bar has been jammed through the spokes (DC 12 Strength (Athletics) to pull it free). The sluice gate upstream is shut and chained. Fresh mud and boot prints lead from the sluice to a reed bed where a hidden culvert runs under the mill."
+        },
+        {
+          "key": "2",
+          "name": "Grinding Floor",
+          "readAloud": "Sacks of grain are stacked against the walls, some slit open and sprouting. The millstones stand silent in the middle of the room. Something has been painted on the beams above them: a single wide-open eye, with water dripping from it.",
+          "notes": "The eye is the sign of @[faction:drowned-eye]. The painting is fresh, and the paint is mixed with marsh mud. Osric's ledger lies under a toppled stool (see @[item:osric-ledger])."
+        },
+        {
+          "key": "3",
+          "name": "Loft",
+          "readAloud": "Dust, cobwebs and the smell of old grain. Something leathery shifts in the rafters.",
+          "notes": "A nest of stirges (@[enc:loft-stirges]). Among the droppings is Osric's lost boot, with a torn piece of a cult robe stuck to it."
+        },
+        {
+          "key": "4",
+          "name": "Cellar Trapdoor",
+          "readAloud": "Behind the millstone gearing, a trapdoor in the floor. The boards around it are damp, and you can hear water moving below.",
+          "notes": "Locked with a new padlock (DC 13 Dexterity with thieves' tools, or break it with DC 15 Strength). The key is carried by @[npc:velda-rook]. Leads down to @[place:mill-cellar]."
+        }
+      ],
+      "links": [
+        { "target": "npc:osric-fenn", "role": "owner" },
+        { "target": "secret:the-diverted-race", "role": "clue" },
+        { "target": "faction:drowned-eye", "role": "seat" }
+      ]
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "Mill Cellar",
+      "parent": "place:the-mill",
+      "tags": ["dungeon", "cult"],
+      "description": "The stone cellar under the mill. The cult has turned it into its shrine and its prison. Water stands ankle-deep here and rises a little every day.",
+      "rooms": [
+        {
+          "key": "5",
+          "name": "Flooded Storeroom",
+          "readAloud": "Cold black water laps around your ankles. Barrels float against the walls. Candles burn on a shelf, and someone has drawn a circle of eyes around them in chalk.",
+          "notes": "Cultists rest here (@[enc:cellar-cultists]). On the shelf are hymns to the Mother in the Reeds, which point to @[npc:granny-sedge]."
+        },
+        {
+          "key": "6",
+          "name": "The Old Cistern",
+          "readAloud": "A bound man hangs in chains on the far wall, up to his chest in water. He lifts his head as your light reaches him.",
+          "notes": "@[npc:osric-fenn], weak and feverish (1 hit point remaining, 2 levels of Exhaustion). He can tell the party that the midwife leads the cult. The water reaches his chin when @[clock:the-flooding] is at 5."
+        },
+        {
+          "key": "7",
+          "name": "Broken Wall",
+          "readAloud": "Part of the cellar's back wall has been knocked down. Behind it, worn steps lead deeper into older stonework, and the roar of water rises from the dark.",
+          "notes": "Leads down to @[place:drowned-vault]. The cultists broke through here after finding the old vault in Osric's cellar."
+        }
+      ],
+      "links": [
+        { "target": "secret:miller-is-alive", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:drowned-vault",
+      "type": "place",
+      "name": "The Drowned Vault",
+      "parent": "place:mill-cellar",
+      "tags": ["crypt", "dungeon", "undead"],
+      "description": "A burial vault much older than the village, built by a forgotten marsh people. The diverted millrace pours into it through a culvert in the ceiling. The marsh water, blessed by @[npc:granny-sedge], is raising the dead buried here as zombies. When the vault is full, the hag will have an army to rule the marsh. Closing the culvert or reopening the sluice above stops the flooding.",
+      "rooms": [
+        {
+          "key": "8",
+          "name": "Burial Hall",
+          "readAloud": "A long hall of stone niches, half under water. A waterfall roars from a hole in the ceiling. Shapes stir in the black water between the niches, and a woman in a dripping green robe is singing at the edge of the pool.",
+          "notes": "The final confrontation (@[enc:the-rite]). The culvert can be blocked with a fallen slab (two characters, DC 13 Strength (Athletics) each, as an action) or by pulling the chained sluice above. Once the water stops, the zombies lose their resistance to fear: they flee or stop moving on a failed DC 10 Wisdom save at the start of their turns (optional rule)."
+        }
+      ],
+      "links": [
+        { "target": "secret:the-diverted-race", "role": "clue" },
+        { "target": "creature:Zombie", "role": "lives" }
+      ]
+    },
+    {
+      "ref": "place:sedge-hollow",
+      "type": "place",
+      "name": "Sedge Hollow",
+      "tags": ["marsh", "lair"],
+      "description": "A hummock in the deep marsh, half a day from the village, with a crooked hut on stilts. The lair of @[npc:granny-sedge]. Not meant to be visited in this campaign; it is the hook for a sequel.",
+      "playerInfo": "A place in the deep marsh that the villagers avoid and do not like to name.",
+      "links": [
+        { "target": "npc:granny-sedge", "role": "lives" }
+      ]
+    },
+    {
+      "ref": "npc:osric-fenn",
+      "type": "npc",
+      "name": "Osric Fenn",
+      "tags": ["miller", "captive"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The miller, about fifty, broad, grumpy and honest. He found the broken wall in his cellar and heard the cultists singing below. Before he could tell anyone, they caught him. He knows that Velda is their leader, and he will say so as soon as he is free.",
+      "playerInfo": "The miller of Moorbrook, missing for ten days.",
+      "links": [
+        { "target": "place:the-mill", "role": "lives" },
+        { "target": "secret:velda-leads-the-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:maren-holt",
+      "type": "npc",
+      "name": "Maren Holt",
+      "tags": ["reeve", "quest-giver"],
+      "fields": { "statBlock": "ref:creature:Noble" },
+      "description": "The village reeve, a sharp woman in her sixties. She is worried about the winter and does not believe in ghosts. She offers 50 gp to find the miller and another 100 gp to get the mill running again. She trusts Velda completely, because Velda delivered all three of her grandchildren.",
+      "playerInfo": "The reeve of Moorbrook. She is paying for help.",
+      "links": [
+        { "target": "place:moorbrook", "role": "lives" },
+        { "target": "quest:find-the-miller", "role": "hook" },
+        { "target": "quest:turn-the-wheel", "role": "hook" }
+      ],
+      "conversations": [
+        {
+          "title": "The Reeve's Offer",
+          "session": 1,
+          "place": "place:drowned-goose",
+          "occasion": "The party arrives in Moorbrook and is sent to the reeve, who is eating in the inn.",
+          "goal": "Hire the party and get the mill turning before the flour runs out.",
+          "opening": "\"You look like people who can swing a sword and still count to ten. Good. I have a mill that won't turn, a miller who won't come home, and a village that will be eating peat by midwinter.\"",
+          "topics": [
+            {
+              "topic": "The miller",
+              "answer": "Osric Fenn has run the mill for thirty years. He was last seen ten days ago, the evening before the wheel stopped. His door was locked and his dog was gone.",
+              "withholds": "Nothing; she simply does not know more."
+            },
+            {
+              "topic": "The mill",
+              "answer": "The wheel just stopped. Two of the farm lads went to look and came back saying something bit them in the loft. Nobody has been back since.",
+              "withholds": "She is embarrassed that she has not sent anyone else and plays it down."
+            },
+            {
+              "topic": "Payment",
+              "answer": "50 gp for news of Osric, alive or dead. 100 gp more when the wheel turns. Free board at the Drowned Goose while you work.",
+              "withholds": "She could go up to 150 gp if pressed (DC 14 Charisma (Persuasion)), but she will not offer it."
+            },
+            {
+              "topic": "Velda Rook",
+              "answer": "The best woman in the village. Ask her about anyone who is ill or missing; she knows every household.",
+              "withholds": "Nothing; she has no suspicion."
+            }
+          ],
+          "ending": "She shakes hands on the deal and tells the party to speak with Velda, the midwife, \"who knows everything that goes on here\".",
+          "playerText": "The reeve offers 50 gp for news of the miller Osric Fenn and 100 gp more once the mill turns again."
+        }
+      ]
+    },
+    {
+      "ref": "npc:velda-rook",
+      "type": "npc",
+      "name": "Velda Rook",
+      "tags": ["midwife", "villain", "cult-leader"],
+      "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "description": "The village midwife and herb woman, about forty, warm, patient and loved by everyone. Years ago, when a fever took her own child, she went to @[npc:granny-sedge] for help and came back changed. She now leads @[faction:drowned-eye] and truly believes the drowned dead will protect Moorbrook. She carries the key to the cellar trapdoor and the @[item:drowned-eye-amulet]. She will try to steer the party toward the marsh and away from the mill.",
+      "playerInfo": "The kind midwife and herb woman of Moorbrook.",
+      "links": [
+        { "target": "faction:drowned-eye", "role": "leader" },
+        { "target": "place:moorbrook", "role": "lives" },
+        { "target": "npc:granny-sedge", "role": "ally" },
+        { "target": "item:drowned-eye-amulet", "role": "owner" }
+      ],
+      "conversations": [
+        {
+          "title": "Tea with the Midwife",
+          "session": 1,
+          "place": "place:moorbrook",
+          "occasion": "The party visits Velda in her herb-scented cottage, on the reeve's advice.",
+          "goal": "Learn what the party knows and send them into the marsh, away from the mill.",
+          "opening": "\"Come in, come in, out of the damp. You'll be the ones Maren hired. Sit, I've nettle tea. Poor Osric. I fear the marsh has him.\"",
+          "topics": [
+            {
+              "topic": "Osric",
+              "answer": "He drank more than he admitted and walked the marsh paths at night. She thinks he fell into a bog hole. She suggests searching the marsh paths toward the north.",
+              "withholds": "That Osric is chained in his own cellar."
+            },
+            {
+              "topic": "The mill",
+              "answer": "\"Beetles and bats, I expect. Old timber. I wouldn't go poking in there; the floors are rotten.\"",
+              "withholds": "That the cult meets there every night. A character who notices she avoids the subject (DC 13 Wisdom (Insight)) feels that she is nervous."
+            },
+            {
+              "topic": "The eye symbol",
+              "answer": "She claims never to have seen it and says it is probably a children's prank.",
+              "withholds": "It is her cult's sign. Her shawl pin is shaped like a closed eye (DC 14 Wisdom (Perception) to notice)."
+            },
+            {
+              "topic": "Granny Sedge",
+              "answer": "\"A story to frighten children. Don't go looking for her.\"",
+              "withholds": "Everything. She goes pale for a moment."
+            }
+          ],
+          "ending": "She gives the party a bundle of dried marsh herbs \"against the fever\" and wishes them luck. That night she warns the cultists, and the mill's guard is doubled.",
+          "playerText": "Velda believes Osric drowned in the marsh and advises against going into the old mill."
+        },
+        {
+          "title": "At the Edge of the Pool",
+          "session": 2,
+          "place": "place:drowned-vault",
+          "occasion": "The party interrupts the rite in the vault.",
+          "goal": "Win time until the vault is full, or convince the party that the cult protects the village.",
+          "opening": "\"You don't understand. The marsh takes our children, our fishers, our harvests. The Mother in the Reeds offers us protectors who never sleep. Is a mill worth more than that?\"",
+          "topics": [
+            {
+              "topic": "Why?",
+              "answer": "Her daughter died of marsh fever. Granny Sedge promised that no one in Moorbrook would die like that again, once the drowned dead stand guard.",
+              "withholds": "That the hag has never kept a promise without a terrible price."
+            },
+            {
+              "topic": "Surrender",
+              "answer": "If the culvert is blocked and her cultists are down, she breaks down and surrenders (her morale breaks).",
+              "withholds": "Nothing."
+            }
+          ],
+          "ending": "Either she fights to the end, or she surrenders and asks to be judged by the village rather than by strangers.",
+          "playerText": "The midwife Velda leads the cult. She serves the Mother in the Reeds and wanted to raise the drowned dead as guardians of the village."
+        }
+      ]
+    },
+    {
+      "ref": "npc:bram-tolley",
+      "type": "npc",
+      "name": "Bram Tolley",
+      "tags": ["innkeeper", "gossip"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "Owner of the Drowned Goose, fat, loud and full of stories, half of them wrong. He passes on every rumor he hears.",
+      "playerInfo": "The talkative innkeeper of the Drowned Goose.",
+      "links": [
+        { "target": "place:drowned-goose", "role": "works" }
+      ]
+    },
+    {
+      "ref": "npc:pip-harrow",
+      "type": "npc",
+      "name": "Pip Harrow",
+      "tags": ["child", "witness"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "A ten-year-old eel boy who sneaks out at night to check his traps near the mill. He saw candlelight in the mill and figures in green robes going in, and one of them sounded like the midwife. He is afraid no one will believe him and will only talk if a character earns his trust (a small gift, or DC 12 Charisma (Persuasion)).",
+      "playerInfo": "A barefoot village boy who sells eels at the inn.",
+      "links": [
+        { "target": "place:moorbrook", "role": "lives" },
+        { "target": "secret:velda-leads-the-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:edda-marsh",
+      "type": "npc",
+      "name": "Edda Marsh",
+      "tags": ["hunter", "guide", "ally"],
+      "fields": { "statBlock": "ref:creature:Scout" },
+      "description": "A quiet fowler and marsh guide. She knows every path and has noticed that the marsh water rises above the mill while the stream below it dries up. She can guide the party and may join them as an ally.",
+      "playerInfo": "A fowler who knows the marsh paths better than anyone.",
+      "links": [
+        { "target": "place:moorbrook", "role": "lives" },
+        { "target": "secret:the-diverted-race", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:granny-sedge",
+      "type": "npc",
+      "name": "Granny Sedge",
+      "tags": ["hag", "patron", "sequel"],
+      "fields": { "statBlock": "ref:creature:Green Hag" },
+      "description": "A green hag in the deep marsh, worshipped by the cult as the Mother in the Reeds. She wants an army of drowned dead to rule the marsh and the villages around it. She does not appear in person in this campaign; she watches through the eyes of frogs and ravens. If the rite fails, she will remember the party.",
+      "links": [
+        { "target": "place:sedge-hollow", "role": "lives" },
+        { "target": "faction:drowned-eye", "role": "ally" }
+      ]
+    },
+    {
+      "ref": "faction:drowned-eye",
+      "type": "faction",
+      "name": "The Drowned Eye",
+      "tags": ["cult"],
+      "description": "A cult of six villagers led by @[npc:velda-rook]: grieving or desperate people she helped and then recruited. They wear green, mud-stained robes and an open-eye sign. They believe the drowned dead will protect Moorbrook. Most are not evil, only misled; captured cultists may confess (DC 12 Charisma (Intimidation or Persuasion)).",
+      "playerInfo": "A sign of a dripping open eye has appeared in the mill.",
+      "links": [
+        { "target": "creature:Cultist", "role": "member" },
+        { "target": "npc:granny-sedge", "role": "ally" }
+      ]
+    },
+    {
+      "ref": "quest:find-the-miller",
+      "type": "quest",
+      "name": "Find the Miller",
+      "description": "Find out what happened to @[npc:osric-fenn]. He is alive in @[place:mill-cellar]. Reward from @[npc:maren-holt]: 50 gp.",
+      "playerInfo": "Find the missing miller Osric Fenn, alive or dead. Reward: 50 gp.",
+      "links": [
+        { "target": "npc:osric-fenn", "role": "target" },
+        { "target": "npc:maren-holt", "role": "quest giver" }
+      ]
+    },
+    {
+      "ref": "quest:turn-the-wheel",
+      "type": "quest",
+      "name": "Turn the Wheel",
+      "description": "Free the jammed wheel, reopen the sluice and stop the flooding of @[place:drowned-vault]. Reward from @[npc:maren-holt]: 100 gp.",
+      "playerInfo": "Get the mill of Moorbrook turning again. Reward: 100 gp.",
+      "links": [
+        { "target": "place:the-mill", "role": "target" },
+        { "target": "npc:maren-holt", "role": "quest giver" }
+      ]
+    },
+    {
+      "ref": "secret:miller-is-alive",
+      "type": "secret",
+      "name": "The miller is alive in his own cellar",
+      "description": "Osric Fenn did not drown. The cult holds him chained in the old cistern under the mill, to be drowned as the last offering of the rite.",
+      "playerInfo": "Osric Fenn is alive and held prisoner in the cellar of his mill.",
+      "links": [
+        { "target": "place:mill-cellar", "role": "seat" }
+      ]
+    },
+    {
+      "ref": "secret:the-diverted-race",
+      "type": "secret",
+      "name": "The water is being diverted",
+      "description": "The wheel did not break: it was jammed on purpose, and the millrace was diverted through a hidden culvert into the old vault under the mill.",
+      "playerInfo": "Someone stopped the mill on purpose and is sending the water of the millrace somewhere under the mill."
+    },
+    {
+      "ref": "secret:velda-leads-the-cult",
+      "type": "secret",
+      "name": "The midwife leads the cult",
+      "description": "Velda Rook, the beloved midwife, is the leader of the Drowned Eye.",
+      "playerInfo": "Velda Rook, the midwife, leads the cult of the Drowned Eye."
+    },
+    {
+      "ref": "secret:the-hag-patron",
+      "type": "secret",
+      "name": "The Mother in the Reeds",
+      "description": "The cult's goddess, the Mother in the Reeds, is in truth the green hag Granny Sedge, who wants an army of drowned dead.",
+      "playerInfo": "The Mother in the Reeds whom the cult worships is a hag who lives in the deep marsh.",
+      "links": [
+        { "target": "npc:granny-sedge", "role": "seat" }
+      ]
+    },
+    {
+      "ref": "item:osric-ledger",
+      "type": "item",
+      "name": "Osric's Ledger",
+      "tags": ["clue", "document"],
+      "description": "The miller's account book. The last entry, in a shaky hand: \"Wall in the cellar gave way. Old steps below. Heard singing down there last night. Will tell Maren tomorrow.\" A scribbled note in the margin mentions that the midwife asked twice to store \"herbs\" in his cellar.",
+      "playerInfo": "The miller's account book, with a last strange entry about his cellar.",
+      "links": [
+        { "target": "place:the-mill", "role": "lies in" },
+        { "target": "secret:miller-is-alive", "role": "clue" },
+        { "target": "secret:velda-leads-the-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:drowned-eye-amulet",
+      "type": "item",
+      "name": "Amulet of the Drowned Eye",
+      "tags": ["cult", "clue"],
+      "description": "A carved bone eye on a cord, always wet to the touch. Through it, Granny Sedge can see what its wearer sees. Destroying it (or throwing it into a fire) makes it scream like an old woman. Worth nothing to merchants, but a clue to the hag.",
+      "playerInfo": "A carved bone eye on a cord, always damp, no matter how long it lies in the sun.",
+      "links": [
+        { "target": "secret:the-hag-patron", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:hymn-sheets",
+      "type": "item",
+      "name": "Hymns to the Mother in the Reeds",
+      "tags": ["cult", "clue", "document"],
+      "description": "Water-stained sheets with cult songs. They praise the Mother in the Reeds, \"who dwells in the hollow of the sedge and gives the drowned their second breath\".",
+      "playerInfo": "Water-stained sheets with songs to a Mother in the Reeds.",
+      "links": [
+        { "target": "place:mill-cellar", "role": "lies in" },
+        { "target": "secret:the-hag-patron", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:potions-of-healing",
+      "type": "item",
+      "name": "Potion of Healing (2)",
+      "tags": ["reward"],
+      "fields": { "rarity": "common" },
+      "description": "Two potions in Velda's satchel, brewed by her own hand. She carries them into the final fight and may drink one.",
+      "links": [
+        { "target": "npc:velda-rook", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "clock:the-flooding",
+      "type": "clock",
+      "name": "The Flooding of the Vault",
+      "description": "Six segments. Fill one segment for each day that passes, and one more for each night the party does not watch the mill. At 3, the cult's zombies begin to wander into the marsh at night. At 5, the water in the cistern reaches Osric's chin. At 6, the vault is full: the rite of @[event:full-moon-rite] takes place, Osric drowns and the zombies rise in full number (add two more Zombies to @[enc:the-rite]). Reopening the sluice or blocking the culvert stops the clock."
+    },
+    {
+      "ref": "event:full-moon-rite",
+      "type": "event",
+      "name": "The Rite of the Full Moon",
+      "description": "On the night the flooding clock is full, the cult gathers in the vault. Velda sings, Osric is drowned, and the dead of the vault rise to serve Granny Sedge. If this happens, the party faces the full force of @[enc:the-rite] and the dead later march on the village.",
+      "links": [
+        { "target": "place:drowned-vault", "role": "place" },
+        { "target": "clock:the-flooding", "role": "trigger" }
+      ]
+    },
+    {
+      "ref": "table:marsh-encounters",
+      "type": "table",
+      "name": "Marsh Encounters (d6)",
+      "description": "Roll when the party travels the marsh paths.\n\n1. A cloud of biting gnats: a Swarm of Insects attacks.\n2. Two Giant Frogs lurk in a reed pool.\n3. A Constrictor Snake in the branches of a dead willow.\n4. A raven watches the party with an unnatural stare (Granny Sedge's spy) and follows them.\n5. A zombie, dripping with marsh water, stumbling away from the mill (only if @[clock:the-flooding] is at 3 or more).\n6. Edda Marsh, checking her bird snares; she offers to guide the party.",
+      "links": [
+        { "target": "creature:Swarm of Insects", "role": "entry" },
+        { "target": "creature:Giant Frog", "role": "entry" },
+        { "target": "creature:Constrictor Snake", "role": "entry" },
+        { "target": "creature:Raven", "role": "entry" },
+        { "target": "creature:Zombie", "role": "entry" }
+      ]
+    },
+    {
+      "ref": "note:running-the-cult",
+      "type": "note",
+      "name": "Running the Cult",
+      "description": "The cultists are villagers in masks; some of them may be people the party met in the inn. Use this: when a cultist is unmasked, it is the eel seller, the baker's widow, the ferryman. Cultists flee when half of them are down. Velda fights until the culvert is blocked or she is reduced to a quarter of her hit points, then surrenders. Killing cultists who surrender will turn the village against the party."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:marsh-path",
+      "name": "Frogs in the Reeds",
+      "place": "place:moorbrook",
+      "participants": [
+        { "target": "creature:Giant Frog", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "Optional, if the party follows Velda's advice and searches the marsh paths north of the village. Use @[table:marsh-encounters] for further travel."
+    },
+    {
+      "ref": "enc:loft-stirges",
+      "name": "Stirges in the Loft",
+      "place": "place:the-mill",
+      "participants": [
+        { "target": "creature:Stirge", "count": 4 }
+      ],
+      "difficulty": "easy",
+      "notes": "In room 3. The stirges attack anyone who climbs into the loft. Use 6 stirges for a party of level 3."
+    },
+    {
+      "ref": "enc:mill-watch",
+      "name": "The Night Watch",
+      "place": "place:the-mill",
+      "participants": [
+        { "target": "creature:Cultist", "count": 2, "name": "Cultist on watch" }
+      ],
+      "difficulty": "easy",
+      "notes": "Only at night, on the grinding floor (room 2). If the party has spoken to Velda, there are four cultists instead of two (medium). One tries to run to the village to warn her."
+    },
+    {
+      "ref": "enc:cellar-cultists",
+      "name": "Cultists in the Flooded Cellar",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Cultist", "count": 3 },
+        { "target": "creature:Zombie", "count": 1, "name": "Drowned guard" }
+      ],
+      "difficulty": "medium",
+      "notes": "In room 5. The water is difficult terrain. A cultist knocked into the water has disadvantage on attacks until the end of its next turn."
+    },
+    {
+      "ref": "enc:the-rite",
+      "name": "The Rite in the Vault",
+      "place": "place:drowned-vault",
+      "participants": [
+        { "target": "npc:velda-rook" },
+        { "target": "creature:Cultist", "count": 2 },
+        { "target": "creature:Zombie", "count": 3, "name": "Drowned dead" }
+      ],
+      "difficulty": "hard",
+      "notes": "In room 8. Each round, at the end of the round, one more zombie rises from the water until the culvert is blocked (at most 3 more). If @[clock:the-flooding] is full, add 2 zombies at the start. Blocking the culvert is the key to winning this fight."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Wheel Stands Still",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Why are the characters in Moorbrook? They are travelling the marsh road, they were sent by a grain merchant who has not received his flour, or one of them has a relative in the village. Ask each player what their character would want from a quiet marsh village."
+        },
+        "opening": {
+          "text": "Open in @[place:drowned-goose] on a wet evening. There is no bread on the tables, and an angry farmer is shouting at the innkeeper about it. Then the reeve @[npc:maren-holt] stands up and asks the strangers for help.",
+          "links": ["place:drowned-goose", "npc:maren-holt"]
+        },
+        "scenes": {
+          "text": "- The reeve's offer (conversation).\n- Gossip in the inn with @[npc:bram-tolley].\n- Tea with the midwife @[npc:velda-rook], who sends the party toward the marsh.\n- Finding @[npc:pip-harrow] at his eel traps, and winning his trust.\n- Meeting @[npc:edda-marsh] at the dry stream.\n- First look at @[place:the-mill]: the jammed wheel, the eye symbol, the ledger, the stirges.\n- A night watch at the mill, if the party thinks of it.",
+          "links": ["npc:bram-tolley", "npc:velda-rook", "npc:pip-harrow", "npc:edda-marsh", "place:the-mill"]
+        },
+        "secrets": {
+          "text": "Reveal two or three of these, wherever they fit:\n- Lights in the mill at night.\n- The stream is dry, but the marsh above the mill rises.\n- The wheel was jammed with an iron bar.\n- Osric's ledger mentions singing below the cellar.\n- The midwife asked to store herbs in Osric's cellar.\n- Pip heard a voice like the midwife's at the mill.",
+          "links": ["secret:miller-is-alive", "secret:the-diverted-race", "secret:velda-leads-the-cult"]
+        },
+        "places": {
+          "text": "The village with its walkways, the smoky inn, Velda's herb cottage, the mill with its dead wheel.",
+          "links": ["place:moorbrook", "place:drowned-goose", "place:the-mill"]
+        },
+        "npcs": {
+          "text": "Maren the worried reeve, Bram the gossip, Velda the kind midwife, Pip the frightened eel boy, Edda the silent fowler.",
+          "links": ["npc:maren-holt", "npc:bram-tolley", "npc:velda-rook", "npc:pip-harrow", "npc:edda-marsh"]
+        },
+        "encounters": {
+          "text": "The stirges in the loft, the night watch if the party comes back after dark, and frogs if they go into the marsh.",
+          "links": ["enc:loft-stirges", "enc:mill-watch", "enc:marsh-path"]
+        },
+        "rewards": {
+          "text": "Free board at the inn. Osric's ledger. A small pouch of coins under the miller's bed (12 gp)."
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "What the Water Wakes",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Recap what the party has learned. Who do they suspect? Has anyone told the reeve? Check @[clock:the-flooding]."
+        },
+        "opening": {
+          "text": "Start at the cellar trapdoor of the mill, with the sound of rushing water below. If the party warned Velda, open with the doubled night watch instead.",
+          "links": ["place:the-mill", "clock:the-flooding"]
+        },
+        "scenes": {
+          "text": "- Through the trapdoor into the flooded cellar.\n- The fight with the cultists in the storeroom; unmasking familiar faces.\n- Freeing @[npc:osric-fenn] from the cistern; he names Velda.\n- Down through the broken wall into @[place:drowned-vault].\n- Velda's speech at the edge of the pool and the fight for the culvert.\n- Back in the village: the wheel turns again, judgment over Velda, the reeve pays.",
+          "links": ["place:mill-cellar", "npc:osric-fenn", "place:drowned-vault", "npc:velda-rook"]
+        },
+        "secrets": {
+          "text": "- The miller is alive in the cistern.\n- The midwife leads the cult.\n- The hymns and the amulet point to the Mother in the Reeds and the deep marsh.",
+          "links": ["secret:miller-is-alive", "secret:velda-leads-the-cult", "secret:the-hag-patron"]
+        },
+        "places": {
+          "text": "The flooded cellar, the cistern, the drowned vault with its roaring culvert.",
+          "links": ["place:mill-cellar", "place:drowned-vault"]
+        },
+        "npcs": {
+          "text": "Velda, now revealed, sad and determined. Osric, weak but furious. The masked cultists.",
+          "links": ["npc:velda-rook", "npc:osric-fenn", "faction:drowned-eye"]
+        },
+        "encounters": {
+          "text": "Cultists in the cellar, then the rite in the vault.",
+          "links": ["enc:cellar-cultists", "enc:the-rite"]
+        },
+        "rewards": {
+          "text": "50 gp for finding Osric, 100 gp for getting the wheel turning. Two potions of healing from Velda's satchel. The Amulet of the Drowned Eye, a hook to Granny Sedge. Osric grinds the party's grain for free for life, and the village names a loaf after them.",
+          "links": ["item:potions-of-healing", "item:drowned-eye-amulet", "item:hymn-sheets", "npc:granny-sedge"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# Architecture
+
+Four small modules, all pure functions of strings. Nothing here knows a game system, a model or an API: the
+application decides what to ask, and the user carries prompts and answers between the application and the AI.
+
+## Building prompts (`sections.ts`, `text.ts`)
+
+A prompt builder usually has many optional parts (wishes the user may leave empty, context that may be missing).
+Instead of `if` around every part, the helpers drop empty parts themselves:
+
+| Function | Behaviour |
+|---|---|
+| `joinBlocks(parts)` | the parts that have text, separated by one blank line |
+| `bullets(items)` | a Markdown list; empty items drop out; empty when nothing is left |
+| `section(heading, body, level = 2)` | `## heading` and its body (a list of parts is joined by line breaks); empty when the body is empty |
+| `shortenAtWord(text, max, minRatio = 0.6)` | one context line: whitespace collapsed, cut at the last space before `max` (not before `minRatio × max`), ` …` when cut |
+| `slugify(text, { replacements, fallback })` | lower case, the caller's transliterations, accents dropped, other characters as dashes; `fallback` (`prompt`) when nothing is left |
+| `promptSize(prompt)` | `{ characters, words }` to show before the user copies a long prompt |
+
+Language-specific behaviour comes from the caller: `slugify` takes `replacements` (e.g. a language's own letters
+spelled out) applied after lower-casing and before accents are dropped.
+
+## Taking an answer back (`answer.ts`)
+
+Chat AIs answer in light Markdown; editor fields take HTML, plain-text fields take text.
+
+1. `cleanAnswer(answer)` – normalises line endings, removes a surrounding code fence, turns an HTML answer into
+   plain text (with entities decoded) and trims outer blank lines. AI-written HTML never reaches the editor.
+2. `markdownToHtml(markdown)` – paragraphs, single line breaks as `<br>`, headings as `<h3>`, bullet and numbered
+   lists, quotes, bold and italics. Inline code becomes plain text, links become their text (no links from an AI
+   into the application). Everything else is escaped.
+3. `markdownToText(markdown)` – the same answer for a plain-text field: marks and heading signs removed, list
+   markers kept as `- `, paragraphs kept.
+4. `htmlWithAnswer(existing, html, mode)` / `textWithAnswer(existing, text, mode)` – `replace` the field or
+   `append` the answer (after a blank line for text).
+
+## Correcting an answer (`correction.ts`, `locales/`)
+
+`correctionPrompt(input, locale = 'en')` turns a checker's results into the next prompt:
+
+```ts
+interface CorrectionInput {
+  truncated?: boolean                          // the answer was cut off: ask to continue, nothing else
+  errors: { path: string, text: string }[]     // JSON path and the worded problem
+  names?: { path: string, input: string, label: string, candidates: string[] }[]
+}
+```
+
+- A cut-off answer gets only the request to continue exactly where it ended, without repeating anything.
+- Otherwise: the intro, one line per error (`` `path`: text ``), and a block of unknown names with the catalogue
+  candidates to choose from. The AI is asked to output the complete JSON again, only the JSON.
+- Empty input gives an empty string.
+
+Texts come from `CORRECTION_TEXTS.en` / `.de`, or the caller passes its own `CorrectionTexts` object (`truncated`,
+`intro`, `names`, `possible`, `quote`). The checker supplies the error texts in the same language.
+
+## Why this split
+
+The package holds what every AI feature of a roleplaying tool repeats; the prompts themselves (what to ask for a
+village, a campaign, a character) stay in the application, because they carry its game system.

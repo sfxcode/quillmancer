@@ -1,0 +1,6 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "campaign": { "name": Lanterns },
+  "entries": []
+}

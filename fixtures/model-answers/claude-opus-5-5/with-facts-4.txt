@@ -1,0 +1,603 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A short adventure for characters of level 2 to 3. The marsh village of Ashford lives off its watermill, and the mill has stopped turning. The miller, Wenna Hale, leads a small cult, the Drowned Lantern, that meets in the mill cellar. The mill was built over the barrow of an old marsh lord, and its blessed millstone works as a seal: while the wheel turns, the dead below sleep. The cult chained the wheel to break the seal and wake the barrow lord, a Wight, which they think will give them power over the fen. The waking has already driven the barrow's weaker spirits, two Specters and a Will-o'-Wisp, out into the marsh, where they haunt the village edge. Priest Jory Stoneford knows about the cult and keeps quiet in return for its silver, because he wants peace at any price. The miller's apprentice Tam, son of the farmer Corr, saw the cellar rites, escaped, and is hidden by the hunter Cait Feargdotter while the cult searches for him.",
+    "playerDescription": "Ashford is a small village of reed roofs and peat smoke on the edge of a wide fen. For three weeks its mill wheel has not turned, the flour is running out, and at night pale lights drift over the marsh. Headwoman Cait Dunmore needs someone to find out why the mill has gone silent and to get it turning again before winter."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "undead", "village"],
+      "description": "Level 2 to 3, two sessions. Session 1: arrive in @[place:ashford], meet the villagers, face the fleeing spirits in @[place:fen] and find out who is hiding what. Session 2: go into @[place:mill-cellar], break the @[faction:drowned-lantern] and stop or destroy the barrow lord in @[place:drowned-crypt] before @[clock:seal-breaks] fills up.",
+      "playerInfo": "The mill of Ashford has stopped turning. Find out why."
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "tags": ["village", "marsh"],
+      "fields": { "size": "village" },
+      "links": [
+        { "target": "npc:cait-dunmore", "role": "leader" }
+      ],
+      "description": "A marsh village of 114 people on a low island of firm ground, linked to the road by a plank causeway. Its heart is a well, a small shrine, the watermill on the millrace and a smithy. Without the mill the villagers grind grain by hand, and everyone is tired, hungry and suspicious. People bar their doors at dusk since the lights appeared in the fen.",
+      "playerInfo": "A small marsh village of about a hundred people with a well, a shrine, a smithy and a watermill that no longer turns.",
+      "rumors": [
+        {
+          "text": "Brother Jory goes to the mill at night to bless it. Must be a strong curse, he's been at it for weeks.",
+          "truth": "half",
+          "source": "secret:jory-pact",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "Cait the hunter has bought twice her usual bread these last days, and she lives alone.",
+          "truth": "true",
+          "source": "secret:hidden-tam",
+          "carrier": "npc:cait-dunmore"
+        },
+        {
+          "text": "The first mill was built on the grave mound of a marsh king. The old folk said the wheel keeps him down.",
+          "truth": "true",
+          "source": "secret:seal-under-mill",
+          "carrier": "npc:jory-stoneford"
+        },
+        {
+          "text": "The lights in the fen are the drowned dead coming to take the village.",
+          "truth": "half",
+          "source": "event:lights-in-fen",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "Tam, Corr's boy, ran off to the city with the miller's silver.",
+          "truth": "false",
+          "source": "npc:tam",
+          "carrier": "npc:wenna-hale"
+        }
+      ]
+    },
+    {
+      "ref": "place:ashford-well",
+      "type": "place",
+      "name": "Village Well",
+      "parent": "place:ashford",
+      "tags": ["well", "gathering-place"],
+      "description": "A stone well with a mossy roof, the only clean water in the village. In the mornings this is where gossip is traded; the rumors of @[place:ashford] are best heard here.",
+      "playerInfo": "The village well, where people meet in the morning."
+    },
+    {
+      "ref": "place:ashford-shrine",
+      "type": "place",
+      "name": "Shrine of the Still Water",
+      "parent": "place:ashford",
+      "tags": ["shrine"],
+      "links": [
+        { "target": "npc:jory-stoneford", "role": "host" },
+        { "target": "secret:jory-pact", "role": "clue" },
+        { "target": "secret:seal-under-mill", "role": "clue" }
+      ],
+      "description": "A small shrine of grey stone with a wooden porch, kept by @[npc:jory-stoneford]. The offering box holds far more silver than a poor village gives, some of it in old, green-tarnished coins from the barrow (clue to @[secret:jory-pact]). An old carving above the altar shows a millstone pressing down a crowned figure in reeds, with the words \"While the water turns, he sleeps\" (clue to @[secret:seal-under-mill]).",
+      "playerInfo": "A small, well-kept shrine with an old carving above the altar."
+    },
+    {
+      "ref": "place:ashford-mill",
+      "type": "place",
+      "name": "Ashford Mill",
+      "parent": "place:ashford",
+      "tags": ["mill", "dungeon"],
+      "links": [
+        { "target": "npc:wenna-hale", "role": "owner" },
+        { "target": "faction:drowned-lantern", "role": "seat" }
+      ],
+      "description": "A two-storey timber mill on a stone base over the millrace. The wheel has been chained to its frame with new iron chain that the smithy did not make. The miller @[npc:wenna-hale] says the axle is cracked and she is waiting for a wright from the city. The trapdoor to @[place:mill-cellar] is under the grain bins.",
+      "playerInfo": "The village watermill. Its great wheel stands still above the rushing water.",
+      "rooms": [
+        {
+          "key": "1",
+          "name": "Wheel and millrace",
+          "readAloud": "The water rushes past the great wheel, which stands still. Heavy black chains bind its spokes to the frame.",
+          "notes": "The chains are locked with a padlock; Wenna has the key. Cutting them takes time and noise. Once freed, the wheel turns again and the seal starts to hold (see @[clock:seal-breaks])."
+        },
+        {
+          "key": "2",
+          "name": "Grinding floor",
+          "readAloud": "Flour dust lies thick on everything. The two millstones are silent, and the air smells of damp and something sweet and rotten.",
+          "notes": "The upper millstone carries the same carving as the shrine. A careful search finds wet footprints leading to the grain bins."
+        },
+        {
+          "key": "3",
+          "name": "Grain bins and trapdoor",
+          "readAloud": "Three wooden bins stand against the back wall. One of them has been pushed aside recently; scrape marks run across the floor.",
+          "notes": "The trapdoor below leads to @[place:mill-cellar]. The 50 baskets of the reward are stacked here."
+        }
+      ]
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "Mill Cellar",
+      "parent": "place:ashford-mill",
+      "tags": ["cellar", "cult", "dungeon"],
+      "description": "A damp stone cellar below the mill, where the foundations of the mill sit on the stones of the old barrow. The @[faction:drowned-lantern] has made it a temple: reed lanterns, a drowned altar and a hole broken through the floor into @[place:drowned-crypt].",
+      "rooms": [
+        {
+          "key": "4",
+          "name": "Lantern hall",
+          "readAloud": "Green-glassed lanterns hang from the beams, and their light makes the wet walls look like the bottom of a pond. Someone has painted eyes on every stone.",
+          "notes": "Cult meeting room. At night the cultists of @[enc:cellar-cult] are here. The cult's chest with the coins of @[item:cult-hoard] stands under the altar."
+        },
+        {
+          "key": "5",
+          "name": "Broken floor",
+          "readAloud": "In the middle of the cellar the flagstones have been levered up. Below them black water gleams, and steps of older stone lead down into it.",
+          "notes": "The way into @[place:drowned-crypt]. The cold here is unnatural. @[item:portable-ram] lies next to the hole, used to break the old stones."
+        }
+      ]
+    },
+    {
+      "ref": "place:drowned-crypt",
+      "type": "place",
+      "name": "Drowned Crypt",
+      "parent": "place:mill-cellar",
+      "tags": ["crypt", "barrow", "undead"],
+      "description": "The half-flooded burial chamber of the old marsh lord, knee-deep in black water. In its centre lies a stone bier, and above it, in the ceiling, the underside of the mill's foundation stone, the seal. While the wheel is chained, the barrow lord wakes a little more each night.",
+      "rooms": [
+        {
+          "key": "6",
+          "name": "Bier of the marsh lord",
+          "readAloud": "The water is cold enough to hurt. On a stone bier lies a tall figure in rotted mail, a crown of bog iron on its brow. Its fingers are moving.",
+          "notes": "Location of @[enc:crypt-wight]. If the wheel turns again before the fight, the Wight is sluggish (the GM may give it disadvantage on its first attack) or does not wake at all, depending on @[clock:seal-breaks]."
+        }
+      ]
+    },
+    {
+      "ref": "place:ashford-smithy",
+      "type": "place",
+      "name": "Smithy",
+      "parent": "place:ashford",
+      "tags": ["smithy"],
+      "description": "A smoky smithy at the causeway end. The smith can tell the characters that the chain on the mill wheel is not his work and that the miller bought a load of iron chain from a pedlar a month ago.",
+      "playerInfo": "The village smithy, the warmest place in Ashford."
+    },
+    {
+      "ref": "place:hunters-hut",
+      "type": "place",
+      "name": "Cait's Hut",
+      "parent": "place:ashford",
+      "tags": ["hut", "hideout"],
+      "links": [
+        { "target": "npc:cait-feargdotter", "role": "owner" },
+        { "target": "secret:hidden-tam", "role": "clue" }
+      ],
+      "description": "A reed hut on stilts at the very edge of the village, where the fen begins. Two bowls stand by the fire, and a boy's muddy boots dry by the door (clue to @[secret:hidden-tam]). @[npc:tam] hides in the loft under the eaves.",
+      "playerInfo": "The hunter's hut on stilts at the fen's edge."
+    },
+    {
+      "ref": "place:fen",
+      "type": "place",
+      "name": "Ashford Fen",
+      "tags": ["marsh", "wilderness"],
+      "description": "Reed beds, black pools and peat paths around the village. Since the cult began its work, the spirits that fled the barrow drift here at night. The paths are treacherous; a guide such as @[npc:cait-feargdotter] helps a lot.",
+      "playerInfo": "Endless reeds, black water and narrow peat paths. At night pale lights drift over it."
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "tags": ["headwoman"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "quest:turn-the-wheel", "role": "hook" }
+      ],
+      "description": "Headwoman of Ashford, a broad, practical woman in her fifties. She is worried about the winter stores and does not believe the axle story any more. She hires the characters and pays them from the village purse; she trusts @[npc:jory-stoneford] completely, which is a mistake.",
+      "playerInfo": "The headwoman of Ashford, practical and worried.",
+      "conversations": [
+        {
+          "title": "The job",
+          "session": 1,
+          "place": "place:ashford-well",
+          "occasion": "The characters arrive in Ashford.",
+          "goal": "Hire the characters to get the mill turning.",
+          "opening": "\"You're not the wheelwright. Pity. Then perhaps you're something better. Our mill's been dead three weeks.\"",
+          "topics": [
+            {
+              "topic": "The mill",
+              "answer": "Wenna Hale says the axle is cracked and a wright is coming from the city. Nobody has seen the wright, and nobody has seen the crack."
+            },
+            {
+              "topic": "The lights in the fen",
+              "answer": "They came a few nights after the wheel stopped. Two goats were found dead and cold as ice."
+            },
+            {
+              "topic": "Tam",
+              "answer": "Corr's boy, the miller's apprentice. Gone for a week. Wenna says he ran off with her silver.",
+              "withholds": "She has heard that the hunter buys more bread than usual, but she will only mention it if asked about strange things in the village."
+            }
+          ],
+          "ending": "She offers the village's thanks and whatever the cult has hidden, if the characters find it.",
+          "playerText": "Cait Dunmore asks you to find out why the mill has stopped and to make it turn again."
+        }
+      ]
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "tags": ["farmer"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "npc:tam", "role": "father" },
+        { "target": "secret:hidden-tam", "role": "clue" },
+        { "target": "quest:find-tam", "role": "hook" }
+      ],
+      "description": "A thin, nervous farmer, timid and miserly; he counts every copper twice and haggles over a cup of water. He wants to keep his family safe. Every evening he waits at the causeway for his son @[npc:tam], who is late, a whole week late. He does not believe Tam stole anything. That he keeps waiting at the edge of the fen, near Cait's hut, is a clue to @[secret:hidden-tam].",
+      "playerInfo": "A nervous farmer who waits at the causeway every evening.",
+      "conversations": [
+        {
+          "title": "Waiting at the causeway",
+          "session": 1,
+          "place": "place:ashford",
+          "occasion": "Evening, Corr stands at the causeway staring into the fen.",
+          "goal": "Get the characters to find his son, as cheaply as possible.",
+          "opening": "\"You haven't seen a boy on the road, have you? About so tall, red hair. He's late. He's never late.\"",
+          "topics": [
+            {
+              "topic": "Tam",
+              "answer": "Tam worked at the mill and slept there sometimes. He came home frightened the last time, talking about singing under the floor."
+            },
+            {
+              "topic": "Payment",
+              "answer": "He offers a few coppers, then a sack of turnips, and complains about the price either way. If Tam comes home safe he will give much more than he admits."
+            },
+            {
+              "topic": "Brother Jory",
+              "answer": "He saw the priest walk to the mill after dark. He thinks Jory is blessing it.",
+              "withholds": "He also saw Jory come back with a heavy purse, but is too afraid to accuse a priest."
+            }
+          ],
+          "ending": "He goes back to waiting, wringing his cap.",
+          "playerText": "Corr's son Tam, the miller's apprentice, has been missing for a week."
+        }
+      ]
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "tags": ["priest"],
+      "fields": { "statBlock": "creature:Priest" },
+      "links": [
+        { "target": "place:ashford-shrine", "role": "works" },
+        { "target": "faction:drowned-lantern", "role": "ally" }
+      ],
+      "description": "The village priest, round-faced and warm. He is generous, gives bread to the poor and heals for free, but he is deceitful. He wants to keep the peace at any price. When he found out about the cult he did not fight it; he made a deal: silence for silver, which he gives away as alms. He would trade a favour for a favour: if the characters promise to keep his part quiet, he tells them the way into the cellar and the cult's meeting night. He knows the old shrine carving and the legend of the barrow lord, but pretends it is only a story.",
+      "playerInfo": "The kindly village priest, known for his generosity.",
+      "conversations": [
+        {
+          "title": "A favour for a favour",
+          "session": 1,
+          "place": "place:ashford-shrine",
+          "occasion": "The characters come to the shrine, or confront him with the silver in the offering box.",
+          "goal": "Keep the village calm and his own name clean.",
+          "opening": "\"Peace be with you, friends. Ashford has had enough trouble. Whatever brings you, let's keep our voices low.\"",
+          "topics": [
+            {
+              "topic": "The carving",
+              "answer": "An old tale of a marsh king under the mill. \"Just a story to make children behave.\"",
+              "withholds": "He believes the tale and knows the wheel is the seal."
+            },
+            {
+              "topic": "The mill at night",
+              "answer": "He goes to bless it against bad luck.",
+              "withholds": "He goes to collect the cult's silver."
+            },
+            {
+              "topic": "The deal",
+              "answer": "If the characters keep his name out of it, he tells them the cult meets on tithe night, how to open the trapdoor and that the miller leads them."
+            }
+          ],
+          "ending": "If exposed, he begs the characters not to tell the village, offering healing and his help in the fight.",
+          "playerText": "Brother Jory knows more about the mill than he first admitted."
+        }
+      ]
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "tags": ["hunter", "guide"],
+      "fields": { "statBlock": "creature:Scout" },
+      "links": [
+        { "target": "place:hunters-hut", "role": "lives" },
+        { "target": "npc:tam", "role": "protects" },
+        { "target": "secret:hidden-tam", "role": "clue" }
+      ],
+      "description": "A lean hunter and fen guide, honest and bold. She is the sister of Tam's late mother, so the boy is her family, and she wants to keep him safe. She hides @[npc:tam], who is being looked for by the cult. She knows more than she says: she has seen cultists searching the reeds at night and has watched the spirits flee from the mill, not towards it. She will not lie outright; she just stays silent until she trusts the characters. Buying twice her usual bread gives her away.",
+      "playerInfo": "A bold fen hunter who knows every path through the marsh.",
+      "conversations": [
+        {
+          "title": "At the fen's edge",
+          "session": 1,
+          "place": "place:hunters-hut",
+          "occasion": "The characters look for a guide into the fen or follow the bread clue.",
+          "goal": "Find out whether the characters can be trusted with Tam.",
+          "opening": "\"If you're going into the fen at night, you'll want me. If you're looking for something else, say so plainly.\"",
+          "topics": [
+            {
+              "topic": "The lights",
+              "answer": "They are not hunting. They are running, from the mill outwards. Something under the mill frightens even the dead."
+            },
+            {
+              "topic": "Tam",
+              "answer": "If the characters show they are against the miller, she admits Tam is with her.",
+              "withholds": "Until then she says only that the boy is alive and that is all she will say."
+            },
+            {
+              "topic": "The cult",
+              "answer": "She has seen people with green lanterns searching the reeds. One of them had the miller's walk."
+            }
+          ],
+          "ending": "If trusted, she brings Tam down from the loft and offers to guide the characters.",
+          "playerText": "Cait the hunter says the lights in the fen are fleeing from the mill."
+        }
+      ]
+    },
+    {
+      "ref": "npc:tam",
+      "type": "npc",
+      "name": "Tam",
+      "tags": ["apprentice", "witness"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "links": [
+        { "target": "place:hunters-hut", "role": "lives" },
+        { "target": "secret:jory-pact", "role": "clue" },
+        { "target": "secret:seal-under-mill", "role": "clue" }
+      ],
+      "description": "Corr's fifteen-year-old son and the miller's apprentice. He saw the cult break the cellar floor and heard Wenna say \"the stone must stop, then he will rise\". He also saw Jory take a purse from her. He fled, and the cult is looking for him. He can draw a map of the cellar and knows where Wenna keeps the key to the chains.",
+      "playerInfo": "Corr's son, the miller's apprentice, missing for a week."
+    },
+    {
+      "ref": "npc:wenna-hale",
+      "type": "npc",
+      "name": "Wenna Hale",
+      "tags": ["miller", "cult-leader", "villain"],
+      "fields": { "statBlock": "creature:Cultist Fanatic" },
+      "links": [
+        { "target": "faction:drowned-lantern", "role": "leader" },
+        { "target": "place:ashford", "role": "lives" }
+      ],
+      "description": "The miller, a sharp-tongued, flour-dusted woman. Years ago she found the old stones under the mill and heard the barrow lord whisper. She believes he will make her mistress of the whole fen. She chained the wheel, spreads the lie that Tam stole from her, and pays Jory to keep the village away. She carries the key to the chains on a cord around her neck.",
+      "playerInfo": "The miller of Ashford. She says the wheel's axle is cracked."
+    },
+    {
+      "ref": "faction:drowned-lantern",
+      "type": "faction",
+      "name": "The Drowned Lantern",
+      "tags": ["cult"],
+      "links": [
+        { "target": "creature:Cultist", "role": "member" }
+      ],
+      "description": "A small cult of four villagers and outsiders led by @[npc:wenna-hale]. They worship the barrow lord under the mill and want to wake him. They meet in @[place:mill-cellar] by green lanterns. Their goal: break the seal before winter and rule the fen at the side of the dead lord. They are searching for @[npc:tam], who could expose them."
+    },
+    {
+      "ref": "quest:turn-the-wheel",
+      "type": "quest",
+      "name": "Turn the Wheel",
+      "links": [
+        { "target": "place:ashford-mill", "role": "location" }
+      ],
+      "description": "Given by @[npc:cait-dunmore]: find out why the mill stopped and get it turning. To finish it the characters must break the chains (key from @[npc:wenna-hale]) and deal with the @[faction:drowned-lantern] and the stirring barrow lord.",
+      "playerInfo": "Find out why the mill has stopped and make it turn again."
+    },
+    {
+      "ref": "quest:find-tam",
+      "type": "quest",
+      "name": "The Boy Who Is Late",
+      "links": [
+        { "target": "npc:tam", "role": "target" }
+      ],
+      "description": "Corr wants his son back. Tam is safe in @[place:hunters-hut]. Finding him gives the characters the key witness against the cult and against Jory.",
+      "playerInfo": "Find Corr's missing son Tam."
+    },
+    {
+      "ref": "secret:jory-pact",
+      "type": "secret",
+      "name": "The Priest's Silence",
+      "description": "@[npc:jory-stoneford] knows about the cult and takes its silver to keep quiet. He gives most of it away as alms, so the village thinks him generous. Clues: the barrow coins in the shrine's offering box, Tam's testimony, Corr's rumor about Jory's night visits.",
+      "playerInfo": "Brother Jory has known about the cult all along and took its silver to keep quiet."
+    },
+    {
+      "ref": "secret:hidden-tam",
+      "type": "secret",
+      "name": "The Boy in the Loft",
+      "description": "@[npc:cait-feargdotter] hides @[npc:tam] in her hut because the cult is hunting him. Clues: the bread rumor, the second bowl and boots in the hut, Corr waiting at the fen's edge near her hut.",
+      "playerInfo": "Tam is alive and hiding with the hunter Cait."
+    },
+    {
+      "ref": "secret:seal-under-mill",
+      "type": "secret",
+      "name": "The Seal under the Mill",
+      "description": "The mill stands over the barrow of an old marsh lord. The blessed millstone and the turning wheel together form a seal; when the wheel stops, the seal weakens and the dead wake. The cult chained the wheel on purpose. Clues: the shrine carving, the rumor of the marsh king, Tam's testimony, @[item:sealstone].",
+      "playerInfo": "The mill wheel keeps an old barrow lord asleep. That is why the cult stopped it."
+    },
+    {
+      "ref": "clock:seal-breaks",
+      "type": "clock",
+      "name": "The Seal Breaks",
+      "description": "Six segments. Fill one each night the wheel stays chained, and one when the cult holds its rite (@[event:tithe-night]). At 2: the spirits flee into the fen (@[event:lights-in-fen]). At 4: livestock die and the village well turns cold and bitter. At 6: the Wight rises and walks to the village with the cult. Freeing the wheel stops the clock; each day it turns again clears one segment."
+    },
+    {
+      "ref": "event:lights-in-fen",
+      "type": "event",
+      "name": "Lights in the Fen",
+      "links": [
+        { "target": "place:fen", "role": "location" }
+      ],
+      "description": "Each night pale lights and cold shapes drift over the fen and to the village edge: the barrow's lesser dead fleeing the waking lord. If the characters go out at night, they meet @[enc:fleeing-spirits]."
+    },
+    {
+      "ref": "event:tithe-night",
+      "type": "event",
+      "name": "Tithe Night",
+      "links": [
+        { "target": "place:mill-cellar", "role": "location" }
+      ],
+      "description": "Every third night the cult gathers in the cellar, pays Jory his silver and performs a rite at the broken floor. A good moment to catch them together, or a bad one to arrive unprepared."
+    },
+    {
+      "ref": "item:sealstone",
+      "type": "item",
+      "name": "The Upper Millstone",
+      "links": [
+        { "target": "place:ashford-mill", "role": "location" },
+        { "target": "secret:seal-under-mill", "role": "clue" }
+      ],
+      "description": "The upper millstone carries the same carving as the shrine: a crowned figure pressed down in the reeds. A spell such as Detect Magic shows a faint aura of abjuration, strongest when the stone turns."
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "fields": { "rarity": "common" },
+      "description": "A red potion in a reed-wrapped flask, found in the cult chest in @[place:mill-cellar]."
+    },
+    {
+      "ref": "item:portable-ram",
+      "type": "item",
+      "name": "Portable Ram (5)",
+      "description": "Five iron-shod portable rams the cult used to lever up the barrow stones. They lie by the broken floor in @[place:mill-cellar]. The smith or the headwoman will buy them."
+    },
+    {
+      "ref": "item:baskets",
+      "type": "item",
+      "name": "Baskets (50)",
+      "description": "Fifty new reed baskets stacked by the grain bins in @[place:ashford-mill], bought by Wenna to carry the barrow's grave goods away. The village is glad to take them off the characters' hands."
+    },
+    {
+      "ref": "item:cult-hoard",
+      "type": "item",
+      "name": "The Cult's Chest",
+      "description": "A wooden chest under the cult altar in @[place:mill-cellar] holding 397 silver pieces, 14 electrum pieces and 1330 copper pieces, partly old barrow coins, plus @[item:potion-of-healing]."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:fleeing-spirits",
+      "name": "Fleeing Spirits",
+      "place": "place:fen",
+      "participants": [
+        { "target": "creature:Specter", "count": 2 },
+        { "target": "creature:Will-o’-Wisp", "count": 1 }
+      ],
+      "difficulty": "medium",
+      "notes": "900 XP. The spirits are fleeing something worse: they come from the direction of the mill and drift away from it. They attack whoever stands in their way, but do not pursue far. If a character uses an action to step aside, shows holy symbols or speaks of the mill, the GM can let one specter pass by. Observant characters see that they all flee from the mill, which points to @[place:drowned-crypt]. The Will-o'-Wisp tries to lure a lone character into a deep pool."
+    },
+    {
+      "ref": "enc:cellar-cult",
+      "name": "The Drowned Lantern",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:wenna-hale" },
+        { "target": "creature:Cultist", "count": 4 }
+      ],
+      "difficulty": "medium",
+      "notes": "On tithe night all of them are here; otherwise only Wenna and two cultists. The cultists are villagers in masks; they flee or surrender when Wenna falls. If Jory has made a deal with the characters, he heals them or distracts the cult. Wenna carries the key to the chains."
+    },
+    {
+      "ref": "enc:crypt-wight",
+      "name": "The Barrow Lord",
+      "place": "place:drowned-crypt",
+      "participants": [
+        { "target": "creature:Wight", "count": 1, "name": "The Marsh Lord" },
+        { "target": "creature:Zombie", "count": 2, "name": "Drowned retainers" }
+      ],
+      "difficulty": "hard",
+      "notes": "Only if @[clock:seal-breaks] is at 4 or more, or if the characters go down before freeing the wheel. If the wheel turns again during the fight, the Wight is weakened (disadvantage on attack rolls) and retreats to its bier. Knee-deep water is difficult terrain. If the clock is lower and the wheel turns, the Wight never wakes and this encounter is skipped."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Silent Mill",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Level 2 to 3. Think about how each character can be tied to Ashford: a relative in the village, a debt to the headwoman, or simply passing through on the causeway road."
+        },
+        "opening": {
+          "text": "The characters reach Ashford across the plank causeway at dusk. The mill wheel stands still over the rushing race, and as the sun sets, a pale light rises far out in the reeds. @[npc:cait-dunmore] meets them at the well.",
+          "links": ["npc:cait-dunmore", "place:ashford-well"]
+        },
+        "scenes": {
+          "text": "- The headwoman's request at the well.\n- Corr at the causeway, waiting for his son.\n- A visit to the mill: Wenna Hale's axle story and the strange new chains.\n- The shrine: Jory's kindness, the silver in the offering box, the carving.\n- Night in the fen: the fleeing spirits.\n- Cait's hut: the boy in the loft.",
+          "links": ["npc:corr", "npc:wenna-hale", "npc:jory-stoneford", "npc:cait-feargdotter", "event:lights-in-fen"]
+        },
+        "secrets": {
+          "text": "- The wheel was chained on purpose; the axle is fine.\n- The spirits flee from the mill, not towards the village.\n- The mill is built over a barrow and the wheel is a seal.\n- Jory takes silver from the miller.\n- Tam is alive and hiding with the hunter.\n- The cult meets on tithe night.",
+          "links": ["secret:seal-under-mill", "secret:jory-pact", "secret:hidden-tam", "event:tithe-night"]
+        },
+        "places": {
+          "text": "The well, the shrine, the mill above ground, the smithy, Cait's hut and the fen.",
+          "links": ["place:ashford", "place:ashford-well", "place:ashford-shrine", "place:ashford-mill", "place:ashford-smithy", "place:hunters-hut", "place:fen"]
+        },
+        "npcs": {
+          "text": "Cait Dunmore, Corr, Jory Stoneford, Cait Feargdotter, Wenna Hale, and perhaps Tam.",
+          "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter", "npc:wenna-hale", "npc:tam"]
+        },
+        "encounters": {
+          "text": "The fleeing spirits in the fen at night.",
+          "links": ["enc:fleeing-spirits"]
+        },
+        "rewards": {
+          "text": "Mostly information and allies: Tam's testimony, Cait's guidance, perhaps Jory's deal. Returning Tam to Corr earns his grudging gratitude.",
+          "links": ["quest:find-tam"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Below the Millstone",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The characters know or suspect what lies under the mill. Check @[clock:seal-breaks]: how many nights have they waited?",
+          "links": ["clock:seal-breaks"]
+        },
+        "opening": {
+          "text": "Night falls over Ashford. From the mill comes a faint green glow through the floorboards and a low singing. Tonight is tithe night, or the characters have chosen their own moment.",
+          "links": ["event:tithe-night", "place:ashford-mill"]
+        },
+        "scenes": {
+          "text": "- Getting into the mill unseen, through the trapdoor under the grain bins.\n- Confronting the Drowned Lantern in the lantern hall.\n- Taking the key from Wenna and freeing the wheel, perhaps while the cult fights back.\n- If the seal is weak: going down into the drowned crypt to face the barrow lord.\n- Aftermath: the wheel turns, flour dust in the air, the village decides what to do with Jory.",
+          "links": ["place:mill-cellar", "place:drowned-crypt", "faction:drowned-lantern", "npc:jory-stoneford"]
+        },
+        "secrets": {
+          "text": "- Wenna leads the cult and carries the key.\n- Turning the wheel weakens the barrow lord.\n- Jory's part in it all, if not yet uncovered.",
+          "links": ["secret:seal-under-mill", "secret:jory-pact"]
+        },
+        "places": {
+          "text": "The mill, the cellar and the drowned crypt.",
+          "links": ["place:ashford-mill", "place:mill-cellar", "place:drowned-crypt"]
+        },
+        "npcs": {
+          "text": "Wenna Hale and her cultists; Jory if he keeps his bargain; Cait Feargdotter as guide or backup.",
+          "links": ["npc:wenna-hale", "npc:jory-stoneford", "npc:cait-feargdotter"]
+        },
+        "encounters": {
+          "text": "The cult in the cellar; the barrow lord, if the seal is weak enough.",
+          "links": ["enc:cellar-cult", "enc:crypt-wight"]
+        },
+        "rewards": {
+          "text": "From the cult's chest and the mill: 1 Potion of Healing, 5 portable rams, 50 baskets, 397 silver pieces, 14 electrum pieces and 1330 copper pieces. And the thanks of Ashford, with bread from the first flour.",
+          "links": ["item:cult-hoard", "item:potion-of-healing", "item:portable-ram", "item:baskets", "quest:turn-the-wheel"]
+        }
+      }
+    }
+  ]
+}

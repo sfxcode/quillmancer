@@ -1,0 +1,44 @@
+---
+layout: home
+
+hero:
+  name: rpg-ai
+  text: Building blocks for AI-written roleplaying campaigns
+  tagline: A story format, a generator engine and a prompt kit that work with any game system, plus free rulesets and a Nuxt UI module.
+  actions:
+    - theme: brand
+      text: Get started
+      link: /guide/getting-started
+    - theme: alt
+      text: What is rpg-ai?
+      link: /guide/
+    - theme: alt
+      text: GitHub
+      link: https://github.com/sfxcode/rpg-ai
+
+features:
+  - title: Story format
+    details: One tolerant JSON format for campaigns that a chat AI writes. It repairs small slips, checks references and reports findings with their JSON path.
+    link: /packages/story-format/
+    linkText: story-format
+  - title: Generators
+    details: Seeded randomness, dice, tables and generators for villages, people and encounters. The game system only supplies names, catalogues and chances.
+    link: /packages/generators/
+    linkText: generators
+  - title: Prompt kit
+    details: Build prompts from blocks, show their size, clean the pasted answer and build the correction prompt when the check finds errors.
+    link: /packages/prompt-kit/
+    linkText: prompt-kit
+  - title: Rulesets
+    details: Free rulesets built from open sources, an SRD 5.2.1 reference set and Ironsworn's oracle tables, each with its own version and licence.
+    link: /packages/ruleset-srd/
+    linkText: ruleset-srd
+  - title: Workshop UI
+    details: A Nuxt UI module for the campaign workshop - collect an idea, keep versions and build the prompt from the installed rulesets.
+    link: /packages/workshop-ui/
+    linkText: workshop-ui
+  - title: No AI service inside
+    details: The application builds the prompt, the user pastes it into any chat AI and pastes the answer back. Nothing here calls a model.
+    link: /guide/
+    linkText: How it works
+---

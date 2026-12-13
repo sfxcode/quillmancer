@@ -1,0 +1,9 @@
+import type { CorrectionTexts } from './index'
+
+export const en: CorrectionTexts = {
+  truncated: 'Your answer was cut off. Continue exactly where it ends – without repeating anything and without an introduction.',
+  intro: 'Your JSON answer for the campaign import has errors. Correct only these places and then output the complete JSON again – only the JSON, without explanation.',
+  names: 'These names do not exist in the catalogue. Use exactly one of the names given or leave the place out:',
+  possible: 'possible',
+  quote: text => `"${text}"`
+}

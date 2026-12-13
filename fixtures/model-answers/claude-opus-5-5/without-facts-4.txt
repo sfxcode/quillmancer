@@ -1,0 +1,608 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A short campaign for characters of level 2 to 3, planned for two sessions. The watermill of the marsh village of Brackwater has stopped turning. Officially the wheel is broken and the miller has left. In truth, the miller's apprentice Corran Fen leads a small cult, the Still Water, from the mill cellar. The cult has jammed the wheel, because the green hag Mother Sallow promised them that if the water stands still for three moons, the marsh will give back its drowned dead. The cult keeps the miller Aldo locked up below. Aldo is meant to be the last offering on the night of the Drowning Rite. The hag does not care about the dead. She wants the village to starve, to fall into despair and to give itself over to her.",
+    "playerDescription": "Brackwater is a village on stilts and dikes at the edge of the Reedmere marsh. For as long as anyone remembers, the old watermill has ground the grain for the whole fen. Two weeks ago it went silent. The miller has vanished, flour is running out, and the villagers say they hear singing under the mill at night. The village elder is looking for anyone willing to find out what happened."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["investigation", "cult", "marsh", "dungeon"],
+      "links": [
+        { "target": "place:brackwater", "role": "seat" },
+        { "target": "quest:restart-the-mill", "role": "hook" },
+        { "target": "faction:the-still-water", "role": "enemy" }
+      ],
+      "description": "Structure: **Session 1** – arrival in @[place:brackwater], the first investigation in the village and at @[place:the-mill], a first contact with the cult. **Session 2** – the descent into @[place:mill-cellar], freeing @[npc:aldo-miller], stopping the @[clock:the-drowning-rite] and optionally confronting @[npc:mother-sallow] in @[place:hag-hollow].\n\nThe adventure ends when the wheel turns again. Whether the hag survives decides whether Brackwater stays in danger.",
+      "playerInfo": "The mill of Brackwater has stopped turning, and the village needs help."
+    },
+    {
+      "ref": "place:brackwater",
+      "type": "place",
+      "name": "Brackwater",
+      "tags": ["village", "marsh", "stilts"],
+      "fields": { "size": "village" },
+      "links": [
+        { "target": "place:reedmere", "role": "neighbour" }
+      ],
+      "description": "About 120 inhabitants: eel fishers, reed cutters and a few farmers working the dry fields on the dikes. Houses stand on stilts and are connected by plank walks. Since the mill stopped, people have been grinding grain by hand, and bread is rationed. The mood is tense and suspicious, and some already whisper about a curse.",
+      "playerInfo": "A village of stilt houses and plank walks at the edge of the marsh. Fog, croaking frogs and the smell of peat smoke. The large mill stands at the end of the dike where the millrace leaves the marsh.",
+      "rumors": [
+        {
+          "text": "At night you can hear singing under the mill, slow, like a hymn underwater.",
+          "truth": "true",
+          "source": "secret:cult-in-cellar",
+          "carrier": "npc:bess-heron"
+        },
+        {
+          "text": "Aldo the miller ran off with the tithe money. He always was a miser.",
+          "truth": "false",
+          "source": "secret:miller-alive",
+          "carrier": "npc:corran-fen"
+        },
+        {
+          "text": "Someone still buys bread and salt pork for the mill. Who would eat there, now that it is empty?",
+          "truth": "true",
+          "source": "secret:miller-alive",
+          "carrier": "npc:bess-heron"
+        },
+        {
+          "text": "Young Corran has been strange since the winter. He goes out into the marsh alone, at night, without a lantern.",
+          "truth": "true",
+          "source": "secret:corran-leads",
+          "carrier": "npc:tobin-reed"
+        },
+        {
+          "text": "Old Mother Sallow in the marsh grants wishes, if you give her what she asks for.",
+          "truth": "half",
+          "source": "secret:hag-patron",
+          "carrier": "npc:wenna-thatch"
+        },
+        {
+          "text": "The drowned of the great flood will come back if the water ever stands still.",
+          "truth": "false",
+          "source": "faction:the-still-water",
+          "carrier": "npc:corran-fen"
+        }
+      ]
+    },
+    {
+      "ref": "place:sodden-heron",
+      "type": "place",
+      "name": "The Sodden Heron",
+      "parent": "place:brackwater",
+      "tags": ["tavern", "inn"],
+      "links": [
+        { "target": "npc:bess-heron", "role": "owner" }
+      ],
+      "description": "The only tavern of Brackwater, on the highest stilts in the village. Eel stew, thin beer, three guest rooms. The best place to collect rumors.",
+      "playerInfo": "A crooked tavern on high stilts. A stuffed heron hangs above the door, its feathers grey with damp."
+    },
+    {
+      "ref": "place:the-mill",
+      "type": "place",
+      "name": "Brackwater Mill",
+      "parent": "place:brackwater",
+      "tags": ["mill", "investigation"],
+      "links": [
+        { "target": "secret:cult-in-cellar", "role": "clue" },
+        { "target": "faction:the-still-water", "role": "seat" }
+      ],
+      "description": "A three-storey timber mill on a stone base. The waterwheel has been jammed from below with an oak beam wedged between the paddles and the stone; anyone who climbs down into the millrace (DC 12 Strength (Athletics)) finds it, and the cut marks are fresh. The ground floor holds the millstones and the grain loft. A trapdoor under the grain sacks leads into @[place:mill-cellar]. Swarms of rats have spread through the unattended grain.",
+      "playerInfo": "The mill stands dark and silent. The waterwheel is still, moss is already growing on the paddles, and the doors are barred from the inside.",
+      "rooms": [
+        {
+          "key": "m1",
+          "name": "Wheel and millrace",
+          "readAloud": "Black water stands motionless in the millrace. The great wheel hangs still, its paddles dripping. Something dark is wedged between the lowest paddle and the stone wall.",
+          "notes": "The oak beam was cut and wedged in deliberately. Removing it takes a DC 15 Strength check or a rope and two people. If it is removed before the cult is defeated, the cult notices immediately and advances the @[clock:the-drowning-rite] by one step."
+        },
+        {
+          "key": "m2",
+          "name": "Millstone hall",
+          "readAloud": "Flour dust lies on everything like grey snow. Between the millstones, footprints lead back and forth, many of them, all toward the grain sacks at the back wall.",
+          "notes": "DC 12 Wisdom (Survival): the tracks are a few days old and come from at least five people, some barefoot and muddy. The rats of @[enc:mill-rats] nest here."
+        },
+        {
+          "key": "m3",
+          "name": "Miller's chamber",
+          "readAloud": "A narrow room under the roof: a bed, a chest, a desk. The bed is made, the chest is still full of clothes.",
+          "notes": "Aldo's purse with the tithe money is still in the chest, which contradicts the rumor that he ran away. @[item:corrans-ledger] lies in the desk."
+        }
+      ]
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "The Mill Cellar",
+      "parent": "place:the-mill",
+      "tags": ["dungeon", "cult", "shrine"],
+      "links": [
+        { "target": "secret:miller-alive", "role": "clue" },
+        { "target": "faction:the-still-water", "role": "seat" }
+      ],
+      "description": "Under the mill lies an older stone vault, the remains of a flood shrine from the time before the dikes. The cult has turned it into a temple of standing water. The cellar is partly flooded; the water reaches to the knees in places (difficult terrain).",
+      "playerInfo": "A damp stone vault under the mill, older than the mill itself.",
+      "rooms": [
+        {
+          "key": "c1",
+          "name": "Grain stair",
+          "readAloud": "Slippery stone steps lead down into darkness. The air smells of rot and wet stone, and from below you hear water dripping and a low, droning song.",
+          "notes": "A cultist stands watch at the foot of the stairs. DC 13 Dexterity (Stealth) to sneak past or take him by surprise; if he raises the alarm, the cultists from c3 come prepared."
+        },
+        {
+          "key": "c2",
+          "name": "The drowned niches",
+          "readAloud": "Along the walls are niches with old bones, wrapped in rotten reed mats. In two of the niches the bodies are fresh and grey from the water.",
+          "notes": "The cult has pulled two drowned villagers out of the marsh and the hag has raised them as @[enc:drowned-guardians]. They rise as soon as anyone who is not wearing the cult's reed mark passes."
+        },
+        {
+          "key": "c3",
+          "name": "Shrine of standing water",
+          "readAloud": "A round vault. In the middle, a stone basin full of black, completely still water. Candles of rush pith stand around it. On an altar of millstones lies a figure of knotted reeds and bone.",
+          "notes": "The cult's main room, see @[enc:cellar-cultists]. On the altar lies @[item:still-water-idol]. If the basin is stirred or the idol destroyed, the cultists lose their nerve (see the encounter)."
+        },
+        {
+          "key": "c4",
+          "name": "The holding pen",
+          "readAloud": "Behind a grate of rusted iron, a man in a filthy nightshirt crouches on a stone ledge above the water. He lifts his head. \"Thank the gods. You have to stop him before the new moon.\"",
+          "notes": "@[npc:aldo-miller] is held here. The key is on @[npc:corran-fen]; the lock can also be picked with thieves' tools (DC 13)."
+        }
+      ]
+    },
+    {
+      "ref": "place:reedmere",
+      "type": "place",
+      "name": "The Reedmere",
+      "tags": ["marsh", "wilderness"],
+      "description": "A wide marsh of reed beds, peat pools and channels. Paths shift with the water; without a guide, travelers easily get lost (DC 13 Wisdom (Survival) per hour, on a failure roll on @[table:marsh-encounters]).",
+      "playerInfo": "Endless reed, fog over black water, and somewhere in the distance the call of a bittern."
+    },
+    {
+      "ref": "place:hag-hollow",
+      "type": "place",
+      "name": "Sallow Hollow",
+      "parent": "place:reedmere",
+      "tags": ["lair", "hag"],
+      "links": [
+        { "target": "npc:mother-sallow", "role": "owner" }
+      ],
+      "description": "A hut of willow and peat on a small island deep in the marsh, surrounded by dead willows hung with bundles of hair and reed dolls. The hag receives visitors here as a friendly old herb woman.",
+      "playerInfo": "A crooked hut on an island of dead willows. Smoke rises from the roof, and it smells of herbs and something sweetish."
+    },
+    {
+      "ref": "npc:wenna-thatch",
+      "type": "npc",
+      "name": "Wenna Thatch",
+      "tags": ["elder", "quest-giver"],
+      "fields": { "statBlock": "creature:Priest Acolyte" },
+      "links": [
+        { "target": "place:brackwater", "role": "lives" },
+        { "target": "quest:restart-the-mill", "role": "hook" },
+        { "target": "secret:corran-leads", "role": "clue" }
+      ],
+      "description": "The village elder and keeper of the little shrine of the river god. Over sixty, sharp-tongued, practical. She suspects a curse but does not want to say so out loud, so as not to cause a panic. She noticed that Corran avoids her shrine since the winter.",
+      "playerInfo": "The elder of Brackwater, a grey-haired woman with a walking stick and a sharp gaze.",
+      "conversations": [
+        {
+          "title": "The elder's request",
+          "session": 1,
+          "place": "place:brackwater",
+          "occasion": "The characters arrive in the village, or are sent for.",
+          "goal": "To win the characters for the task and pay them a fair price.",
+          "opening": "\"You've come at the right time, or the wrong one. Our mill is silent, our miller is gone, and in a month there'll be no bread. Find out what's wrong and get that wheel turning again.\"",
+          "topics": [
+            {
+              "topic": "Reward",
+              "answer": "The village collects 60 gp, plus free board at the Sodden Heron.",
+              "withholds": "She would also give the old silver chalice of the shrine if things get bad."
+            },
+            {
+              "topic": "The miller",
+              "answer": "Aldo is grumpy and stingy but honest. She does not believe he ran away.",
+              "withholds": ""
+            },
+            {
+              "topic": "Corran, the apprentice",
+              "answer": "He keeps the mill locked and says the wheel axle is broken and he is waiting for a carpenter from the city.",
+              "withholds": "She noticed that he stopped coming to the shrine in the winter, and that he looks at the marsh like a lovesick boy."
+            },
+            {
+              "topic": "Mother Sallow",
+              "answer": "\"An old herb woman in the marsh. Some go to her for remedies. I'd keep away.\"",
+              "withholds": "Her own sister went to Sallow thirty years ago and never came back."
+            }
+          ],
+          "ending": "She hands over a spare key to the mill's side door, which Aldo once left with her.",
+          "playerText": "The elder Wenna asks you to find the missing miller and get the mill working again. The village offers 60 gp."
+        }
+      ]
+    },
+    {
+      "ref": "npc:bess-heron",
+      "type": "npc",
+      "name": "Bess Heron",
+      "tags": ["innkeeper", "rumors"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "links": [
+        { "target": "place:sodden-heron", "role": "works" },
+        { "target": "secret:cult-in-cellar", "role": "clue" },
+        { "target": "secret:miller-alive", "role": "clue" }
+      ],
+      "description": "Landlady of the Sodden Heron, round, loud, warm-hearted. She sells Corran a basket of bread and salt pork every two days and has wondered who eats it. She has heard the singing herself on her way home.",
+      "playerInfo": "The landlady of the Sodden Heron. She knows everyone and talks a lot."
+    },
+    {
+      "ref": "npc:tobin-reed",
+      "type": "npc",
+      "name": "Tobin Reed",
+      "tags": ["guide", "eel-fisher"],
+      "fields": { "statBlock": "creature:Scout" },
+      "links": [
+        { "target": "place:brackwater", "role": "lives" },
+        { "target": "secret:corran-leads", "role": "clue" },
+        { "target": "secret:hag-patron", "role": "clue" }
+      ],
+      "description": "An eel fisher who knows the marsh better than anyone. He has seen Corran's boat at night, tied up at Sallow Hollow. He is afraid of the hag and only speaks if the characters gain his trust or pay him (5 gp). He will guide the characters through the marsh for 2 gp a day.",
+      "playerInfo": "A wiry eel fisher with a punt and a dozen traps. He knows the marsh paths."
+    },
+    {
+      "ref": "npc:corran-fen",
+      "type": "npc",
+      "name": "Corran Fen",
+      "tags": ["villain", "cult-leader", "apprentice"],
+      "fields": { "statBlock": "creature:Cultist Fanatic" },
+      "links": [
+        { "target": "faction:the-still-water", "role": "leader" },
+        { "target": "place:the-mill", "role": "works" },
+        { "target": "npc:mother-sallow", "role": "ally" }
+      ],
+      "description": "The miller's apprentice, 22 years old. His parents drowned in the great flood when he was a child. Mother Sallow promised him he would see them again if the water stands still for three moons and a 'master of the wheel' is given to the marsh. He believes it completely. He is not cruel by nature, but he is desperate and has gone too far to turn back.\n\nIf confronted with proof that the hag lied (for example the drowned in @[place:mill-cellar] are only empty puppets), he may break down and surrender (DC 14 Charisma (Persuasion), with advantage if the characters bring evidence).",
+      "playerInfo": "The miller's apprentice, a pale young man with flour-white hands and tired eyes.",
+      "conversations": [
+        {
+          "title": "At the mill door",
+          "session": 1,
+          "place": "place:the-mill",
+          "occasion": "The characters come to the mill and Corran opens the side door.",
+          "goal": "To send the characters away without raising suspicion.",
+          "opening": "\"The axle is broken. I've sent for a carpenter. There's nothing to see here, and the rats are bad, you don't want to go in.\"",
+          "topics": [
+            {
+              "topic": "Where is Aldo?",
+              "answer": "\"Gone. Took the tithe money and left at night. I always said he was a miser.\"",
+              "withholds": "Aldo is locked up in the cellar below them."
+            },
+            {
+              "topic": "The singing at night",
+              "answer": "\"Frogs. Or drunks from the Heron. I sleep in the village, not here.\"",
+              "withholds": "He leads the singing himself."
+            },
+            {
+              "topic": "The bread he buys",
+              "answer": "\"For the rat-catcher I hired.\"",
+              "withholds": "The food is for the cultists and the prisoner."
+            }
+          ],
+          "ending": "If pressed, he slams the door and warns the cult, which advances the @[clock:the-drowning-rite] by one step.",
+          "playerText": "Corran, the miller's apprentice, says the mill axle is broken and Aldo ran off with the money."
+        }
+      ]
+    },
+    {
+      "ref": "npc:aldo-miller",
+      "type": "npc",
+      "name": "Aldo Grist",
+      "tags": ["miller", "prisoner"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "links": [
+        { "target": "place:the-mill", "role": "owner" },
+        { "target": "secret:hag-patron", "role": "clue" }
+      ],
+      "description": "The miller, fifty, stocky, stubborn. He surprised Corran and the cultists in the cellar and was overpowered. He has overheard their talk: 'the Mother in the hollow', 'the master of the wheel at the new moon'. Once freed he can explain how to free the wheel and pays the characters an extra 30 gp from his hidden purse.",
+      "playerInfo": "The missing miller of Brackwater."
+    },
+    {
+      "ref": "npc:mother-sallow",
+      "type": "npc",
+      "name": "Mother Sallow",
+      "tags": ["hag", "patron", "villain"],
+      "fields": { "statBlock": "creature:Green Hag" },
+      "links": [
+        { "target": "place:hag-hollow", "role": "lives" },
+        { "target": "faction:the-still-water", "role": "patron" }
+      ],
+      "description": "A green hag who appears as a kindly old herb woman. She has lived in the marsh for a hundred years and feeds on despair. The cult is only a tool to her: a starving village will come to her for help and make bargains she can collect on. The drowned she 'returns' are puppets without souls.\n\nShe is too strong for a direct fight at level 2, but she does not fight to the death: at half hit points she flees invisibly into the marsh. She prefers to bargain, offering the characters a 'cure' or a favor in exchange for leaving the cult alone.",
+      "playerInfo": "An old herb woman in the marsh, said to grant wishes."
+    },
+    {
+      "ref": "faction:the-still-water",
+      "type": "faction",
+      "name": "The Still Water",
+      "tags": ["cult"],
+      "links": [
+        { "target": "place:mill-cellar", "role": "seat" }
+      ],
+      "description": "A small cult of six villagers who lost family in the great flood or in the marsh. They wear a mark of braided reed on the wrist and believe that standing water opens the way back for the drowned. Members: @[npc:corran-fen] (leader) and five cultists, among them a reed cutter, two eel fishers and a widow. Most of them are grieving, not evil; if the leader falls and the idol is destroyed, they surrender.",
+      "playerInfo": "Several villagers wear a strange bracelet of braided reed."
+    },
+    {
+      "ref": "quest:restart-the-mill",
+      "type": "quest",
+      "name": "Make the Wheel Turn",
+      "links": [
+        { "target": "place:the-mill", "role": "seat" },
+        { "target": "npc:wenna-thatch", "role": "host" }
+      ],
+      "description": "Main quest. Find out why the mill has stopped and get it working again. Reward: 60 gp from the village, 30 gp from Aldo if he is rescued.",
+      "playerInfo": "Find out why the mill has stopped and get the wheel turning again."
+    },
+    {
+      "ref": "quest:find-the-miller",
+      "type": "quest",
+      "name": "Where Is Aldo?",
+      "links": [
+        { "target": "npc:aldo-miller", "role": "seat" }
+      ],
+      "description": "Side quest that leads into the main quest. Aldo is alive in @[place:mill-cellar]; if the characters do not reach him before the rite, he is drowned in the shrine basin.",
+      "playerInfo": "The miller has vanished. Is he really gone with the money?"
+    },
+    {
+      "ref": "quest:the-hag-bargain",
+      "type": "quest",
+      "name": "The Mother in the Hollow",
+      "links": [
+        { "target": "npc:mother-sallow", "role": "seat" }
+      ],
+      "description": "Optional. After the cult is defeated, the characters can go after Mother Sallow. Killing or driving her off makes Brackwater safe for good; leaving her means she will try again in a year. She may also offer the characters a bargain (see her entry).",
+      "playerInfo": "Someone in the marsh pulled the strings behind the cult."
+    },
+    {
+      "ref": "secret:cult-in-cellar",
+      "type": "secret",
+      "name": "A cult meets in the mill cellar",
+      "description": "Under the mill, in an old flood shrine, the Still Water holds its rites. They jammed the wheel on purpose.",
+      "playerInfo": "A cult has jammed the wheel and meets in the cellar under the mill."
+    },
+    {
+      "ref": "secret:corran-leads",
+      "type": "secret",
+      "name": "Corran leads the cult",
+      "links": [
+        { "target": "npc:corran-fen", "role": "about" }
+      ],
+      "description": "The miller's apprentice is the leader of the Still Water.",
+      "playerInfo": "Corran, the miller's apprentice, is the leader of the cult."
+    },
+    {
+      "ref": "secret:miller-alive",
+      "type": "secret",
+      "name": "Aldo is alive and held prisoner",
+      "links": [
+        { "target": "npc:aldo-miller", "role": "about" }
+      ],
+      "description": "Aldo never ran off. He is locked up in the cellar and is to be drowned at the new moon as the 'master of the wheel'.",
+      "playerInfo": "The miller is alive and held prisoner in the mill cellar."
+    },
+    {
+      "ref": "secret:hag-patron",
+      "type": "secret",
+      "name": "A hag stands behind the cult",
+      "links": [
+        { "target": "npc:mother-sallow", "role": "about" }
+      ],
+      "description": "Mother Sallow, a green hag, gave the cult its belief and its rite. The returned dead are her puppets. Her goal is a starving, desperate village.",
+      "playerInfo": "The herb woman Mother Sallow is a hag who gave the cult its belief."
+    },
+    {
+      "ref": "item:still-water-idol",
+      "type": "item",
+      "name": "Idol of Still Water",
+      "tags": ["cult", "evidence"],
+      "links": [
+        { "target": "secret:cult-in-cellar", "role": "clue" },
+        { "target": "secret:hag-patron", "role": "clue" }
+      ],
+      "description": "A figure of knotted reed, bone and grey hair, on the altar in the cellar. The hair is wound in the same way as the bundles on the willows of @[place:hag-hollow]; anyone who has seen them, or who succeeds on a DC 13 Intelligence (Arcana) check, recognizes hag work. Destroying it breaks the morale of the cultists.",
+      "playerInfo": "A disturbing figure of reed, bone and hair."
+    },
+    {
+      "ref": "item:corrans-ledger",
+      "type": "item",
+      "name": "Corran's Ledger",
+      "tags": ["evidence"],
+      "links": [
+        { "target": "secret:corran-leads", "role": "clue" }
+      ],
+      "description": "The mill's account book. In the back, in Corran's handwriting, are a list of six names, the phrase 'three moons of standing water, then the master of the wheel', and a crossed-off count of days. Seven days remain until the new moon.",
+      "playerInfo": "The mill's account book, with strange notes in the back."
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "tags": ["reward"],
+      "fields": { "rarity": "common" },
+      "description": "Two potions in the cult's supplies in the shrine, bought by Corran from a peddler.",
+      "playerInfo": "A red potion in a small glass bottle."
+    },
+    {
+      "ref": "clock:the-drowning-rite",
+      "type": "clock",
+      "name": "The Drowning Rite",
+      "links": [
+        { "target": "faction:the-still-water", "role": "owner" }
+      ],
+      "description": "Four steps until the rite at the new moon. Advance one step for each day that passes, and whenever the characters alarm the cult.\n\n1. The cult grows wary and posts a second guard in the cellar.\n2. Corran stops buying bread; the prisoner gets nothing more to eat.\n3. Mother Sallow sends two @[creature:Giant Frog] to watch the mill from the millrace.\n4. **The rite:** Aldo is drowned in the basin. The cult believes the dead will return; instead, the hag raises him as a zombie, and the village falls into despair.",
+      "playerInfo": ""
+    },
+    {
+      "ref": "event:bread-runs-out",
+      "type": "event",
+      "name": "The last loaf",
+      "description": "On the third day after the characters arrive, the village's flour runs out. Arguments break out in front of the Sodden Heron, and someone suggests asking Mother Sallow for help, exactly what the hag wants.",
+      "playerInfo": "The village has run out of flour, and tempers are rising."
+    },
+    {
+      "ref": "event:night-singing",
+      "type": "event",
+      "name": "Singing in the night",
+      "links": [
+        { "target": "secret:cult-in-cellar", "role": "clue" }
+      ],
+      "description": "If the characters watch the mill at night, they hear a slow hymn from below the floor and see figures with reed bracelets slip in through the side door one by one.",
+      "playerInfo": "At night, singing comes from under the mill."
+    },
+    {
+      "ref": "note:running-the-adventure",
+      "type": "note",
+      "name": "Notes for the game master",
+      "description": "- The investigation should not stall: if the characters get stuck, let @[npc:bess-heron] mention the bread baskets or @[npc:tobin-reed] mention Corran's boat.\n- The cultists are grieving villagers. Allow surrender, persuasion and mercy; a purely bloody resolution should leave a bitter taste in the village.\n- @[npc:mother-sallow] is a **hard to deadly** opponent at this level. Make it clear that fleeing or bargaining are valid choices.\n- Freeing the wheel at the end: describe the first creak of the turning wheel as a moment of triumph, with the whole village cheering on the dike."
+    },
+    {
+      "ref": "table:marsh-encounters",
+      "type": "table",
+      "name": "Encounters in the Reedmere",
+      "description": "Roll 1d6:\n\n1. 1d4 @[creature:Giant Frog] in a peat pool.\n2. A @[creature:Swarm of Insects] rises from the reeds.\n3. A @[creature:Crocodile] lurks in a channel.\n4. Tobin's eel traps, emptied and torn apart.\n5. A reed doll hanging from a dead willow; the way to @[place:hag-hollow] is near.\n6. 1d4 @[creature:Stirge] at dusk."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:mill-rats",
+      "name": "Rats in the grain",
+      "place": "place:the-mill",
+      "participants": [
+        { "target": "creature:Swarm of Rats", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "The rats have been feeding on the unguarded grain in the millstone hall. They burst out of the sacks when someone moves them, which can also be used as a distraction."
+    },
+    {
+      "ref": "enc:marsh-frogs",
+      "name": "Watchers in the millrace",
+      "place": "place:the-mill",
+      "participants": [
+        { "target": "creature:Giant Frog", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "Only if the @[clock:the-drowning-rite] has reached step 3. The frogs attack anyone who climbs into the millrace to free the wheel."
+    },
+    {
+      "ref": "enc:drowned-guardians",
+      "name": "The drowned niches",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Zombie", "count": 2, "name": "Drowned villager" }
+      ],
+      "difficulty": "medium",
+      "notes": "Room c2. Two drowned villagers, raised by the hag. Anyone who recognizes them (a DC 10 check for locals) knows them as a fisher and a girl drowned last autumn. That they are mindless proves the hag's promise is a lie."
+    },
+    {
+      "ref": "enc:cellar-cultists",
+      "name": "The rite of standing water",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:corran-fen" },
+        { "target": "creature:Cultist", "count": 4, "name": "Still Water cultist" }
+      ],
+      "difficulty": "hard",
+      "notes": "Room c3. Knee-deep water is difficult terrain. Corran casts spells from behind the basin while the cultists hold the characters back. If the idol is destroyed or Corran falls, each cultist must succeed on a DC 10 Wisdom saving throw or surrender. If the cult was alarmed, add one more cultist."
+    },
+    {
+      "ref": "enc:sallow-hollow",
+      "name": "Mother Sallow",
+      "place": "place:hag-hollow",
+      "participants": [
+        { "target": "npc:mother-sallow" },
+        { "target": "creature:Giant Frog", "count": 2 }
+      ],
+      "difficulty": "deadly",
+      "notes": "Optional. The hag first tries to bargain or deceive with illusions. In a fight she uses invisibility and the marsh, and flees at half hit points. Allies such as @[npc:tobin-reed] or a freed @[npc:corran-fen] can tip the balance."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Wheel Stands Still",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Why are the characters in the fen? A merchant needs flour from Brackwater, a character has relatives there, or they are simply passing on the dike road. Ask each player what their character expects from a village in the marsh.",
+          "links": []
+        },
+        "opening": {
+          "text": "Fog over the dike road, the croaking of frogs, and then the mill: dark, silent, the wheel motionless above black water. In the village, @[npc:wenna-thatch] is already waiting.",
+          "links": ["npc:wenna-thatch", "place:brackwater"]
+        },
+        "scenes": {
+          "text": "- The elder's request.\n- Evening at the Sodden Heron: rumors and Bess's bread baskets.\n- At the mill door with @[npc:corran-fen].\n- Investigating the mill: the jammed wheel, the tracks, the miller's chamber.\n- A night watch at the mill: the singing.\n- A trip into the marsh with @[npc:tobin-reed] (optional).",
+          "links": ["place:sodden-heron", "npc:corran-fen", "place:the-mill", "event:night-singing", "npc:tobin-reed"]
+        },
+        "secrets": {
+          "text": "Clues to deliver this session, as many as fit naturally.",
+          "links": ["secret:cult-in-cellar", "secret:corran-leads", "secret:miller-alive", "secret:hag-patron"]
+        },
+        "places": {
+          "text": "The village, the tavern, the mill above ground and the edge of the marsh.",
+          "links": ["place:brackwater", "place:sodden-heron", "place:the-mill", "place:reedmere"]
+        },
+        "npcs": {
+          "text": "Wenna, Bess, Tobin and Corran.",
+          "links": ["npc:wenna-thatch", "npc:bess-heron", "npc:tobin-reed", "npc:corran-fen"]
+        },
+        "encounters": {
+          "text": "The rats in the grain; possibly an encounter in the marsh.",
+          "links": ["enc:mill-rats"]
+        },
+        "rewards": {
+          "text": "The spare key from Wenna, the ledger, and Aldo's purse as proof that he did not run away.",
+          "links": ["item:corrans-ledger"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Below the Mill",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The characters know or suspect that something is going on under the mill. Remind them how many steps the @[clock:the-drowning-rite] has advanced.",
+          "links": ["clock:the-drowning-rite"]
+        },
+        "opening": {
+          "text": "The trapdoor under the grain sacks, the slippery stair, and from below the slow droning hymn of the Still Water.",
+          "links": ["place:mill-cellar"]
+        },
+        "scenes": {
+          "text": "- Past the guard on the stair.\n- The drowned niches.\n- The rite in the shrine.\n- Freeing @[npc:aldo-miller].\n- Freeing the wheel; the village celebrates.\n- Optional: the trail to @[npc:mother-sallow] in Sallow Hollow.",
+          "links": ["npc:aldo-miller", "npc:mother-sallow", "place:hag-hollow", "quest:the-hag-bargain"]
+        },
+        "secrets": {
+          "text": "Whatever is still missing, especially the hag behind the cult.",
+          "links": ["secret:hag-patron", "secret:miller-alive"]
+        },
+        "places": {
+          "text": "The cellar, the millrace, and possibly Sallow Hollow.",
+          "links": ["place:mill-cellar", "place:the-mill", "place:hag-hollow"]
+        },
+        "npcs": {
+          "text": "Corran, Aldo and possibly Mother Sallow.",
+          "links": ["npc:corran-fen", "npc:aldo-miller", "npc:mother-sallow"]
+        },
+        "encounters": {
+          "text": "Drowned guardians, the rite, the frogs in the millrace, and the optional hag.",
+          "links": ["enc:drowned-guardians", "enc:cellar-cultists", "enc:marsh-frogs", "enc:sallow-hollow"]
+        },
+        "rewards": {
+          "text": "60 gp from the village, 30 gp from Aldo, two potions of healing from the shrine, and the gratitude of Brackwater (free bread for life).",
+          "links": ["item:potion-of-healing", "quest:restart-the-mill"]
+        }
+      }
+    }
+  ]
+}

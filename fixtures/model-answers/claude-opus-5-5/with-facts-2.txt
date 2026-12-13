@@ -1,0 +1,507 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "An adventure for characters of level 2 to 3. The water mill of the marsh village Ashford has stood still for nine days. The miller, Odran Vell, has jammed the wheel himself: he leads a small cult, the Kindred of the Still Water, that meets in the mill cellar. With the wheel stopped, the millrace sluice can be opened into the cellar, and the water is slowly washing open a drowned crypt beneath it. In the crypt lies the Drowned Lord, a wight the cult wants to wake. The restless dead of the marsh can feel him stirring; specters and a will-o'-wisp now drift towards the village, fleeing something worse. Priest Jory Stoneford takes the cult's silver to keep the peace, hunter Cait Feargdotter hides the miller's apprentice Tam, who saw too much, and farmer Corr waits for his daughter Nell, who took grain to the mill and never came back. Nell is a prisoner in the cellar, meant to be the offering that wakes the Drowned Lord.",
+    "playerDescription": "Ashford is a quiet village on stilts and dikes at the edge of the marsh. For as long as anyone remembers, its mill wheel has turned day and night. Nine days ago it stopped. No flour, no explanation from the miller, and since then cold lights and pale shapes have been seen out in the reeds. The village head is looking for someone willing to find out why."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "undead", "level-2-3"],
+      "description": "The heroes come to Ashford, learn that the mill is silent and the dead are restless, uncover that the miller leads a cult, and must stop the waking of the Drowned Lord before @[clock:the-waking] runs out. Two sessions: investigation in the village and the marsh, then the descent into the mill cellar.",
+      "playerInfo": "The mill of Ashford has stopped turning. Find out why.",
+      "links": [
+        { "target": "place:ashford", "role": "seat" },
+        { "target": "quest:turn-the-mill", "role": "hook" },
+        { "target": "quest:find-nell", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "tags": ["village", "marsh"],
+      "fields": { "size": "village" },
+      "description": "A marsh village of 114 people, built on dikes and wooden stilts. Led by @[npc:cait-dunmore]. At its heart are the old well, the small shrine, the smithy and, at the end of the dike, the water mill on the millrace. Without flour the village is running short of bread; tempers are fraying.",
+      "playerInfo": "A village of reed roofs, plank walks and peat smoke. The well, the shrine and the smithy stand on the central dike; the mill lies at its end, its wheel motionless.",
+      "links": [
+        { "target": "npc:cait-dunmore", "role": "leader" }
+      ],
+      "rumors": [
+        { "text": "Odran the miller has not sold a sack of flour in weeks, but he bought every candle the smith's wife had.", "truth": "true", "source": "secret:miller-leads-cult", "carrier": "npc:corr" },
+        { "text": "Men go into the mill after dark and nobody comes out until dawn.", "truth": "true", "source": "secret:miller-leads-cult", "carrier": "npc:cait-feargdotter" },
+        { "text": "The shrine suddenly has new silver candlesticks. Where did Jory get the money in a year like this?", "truth": "true", "source": "secret:jory-takes-silver", "carrier": "npc:corr" },
+        { "text": "Jory told the village head not to send anyone to the mill. He says Odran is ill and needs rest.", "truth": "half", "source": "secret:jory-takes-silver", "carrier": "npc:cait-dunmore" },
+        { "text": "Cait the hunter buys twice as much bread as she used to, and she lives alone.", "truth": "true", "source": "secret:cait-hides-tam", "carrier": "npc:corr" },
+        { "text": "The smith says Cait asked for a second pair of boots, a small size, for a boy.", "truth": "true", "source": "secret:cait-hides-tam", "carrier": "npc:jory-stoneford" },
+        { "text": "The village was built over the graves of an old marsh lord who drowned with his whole household.", "truth": "half", "source": "secret:drowned-crypt", "carrier": "npc:cait-dunmore" },
+        { "text": "The lights in the marsh are the miller's ghosts; he made a pact with the dead.", "truth": "false", "source": "place:the-marsh", "carrier": "npc:jory-stoneford" }
+      ]
+    },
+    {
+      "ref": "place:ashford-well",
+      "type": "place",
+      "name": "The Old Well",
+      "parent": "place:ashford",
+      "tags": ["meeting-place"],
+      "description": "The village's meeting place. Mornings and evenings the villagers gather here and talk; the best spot to collect rumors.",
+      "playerInfo": "A stone well with a roof of reeds, worn smooth by generations of hands."
+    },
+    {
+      "ref": "place:ashford-shrine",
+      "type": "place",
+      "name": "The Shrine",
+      "parent": "place:ashford",
+      "tags": ["shrine"],
+      "description": "A small timber shrine, tended by @[npc:jory-stoneford]. Two new silver candlesticks stand on the altar, bought with the cult's money. Behind the altar, in a box, Jory keeps a note from Odran: 'For your silence and your blessing. The wheel will turn again after the new moon.'",
+      "playerInfo": "A modest shrine with a bench, an altar and, oddly, two gleaming silver candlesticks.",
+      "links": [
+        { "target": "npc:jory-stoneford", "role": "host" },
+        { "target": "secret:jory-takes-silver", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:ashford-smithy",
+      "type": "place",
+      "name": "The Smithy",
+      "parent": "place:ashford",
+      "tags": ["smithy"],
+      "description": "The village smithy. The smith knows who bought what: candles and chains for the miller, small boots for Cait. He can repair gear and has an old portable ram that belonged to the dike builders.",
+      "playerInfo": "Hammer blows and the smell of hot iron; the only building in Ashford with a stone floor."
+    },
+    {
+      "ref": "place:ashford-mill",
+      "type": "place",
+      "name": "Ashford Mill",
+      "parent": "place:ashford",
+      "tags": ["mill", "dungeon"],
+      "description": "The water mill at the end of the dike. The wheel is jammed with an iron bar driven through its spokes, and the millrace sluice has been reset so that water runs down a hidden channel into the cellar. The doors are barred from inside during the day; at night cultists come and go through the cellar hatch on the water side. Fifty new baskets are stacked in the storeroom, never used: Odran's cover story for the visitors.",
+      "playerInfo": "A tall timber mill on stone foundations. The great wheel stands still in the dark water, an iron bar wedged through its spokes.",
+      "links": [
+        { "target": "npc:odran-vell", "role": "owner" },
+        { "target": "secret:miller-leads-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "The Mill Cellar",
+      "parent": "place:ashford-mill",
+      "tags": ["dungeon", "cult"],
+      "description": "The cellar beneath the mill, now the cult's hidden sanctuary. Water from the millrace pours through a new channel into the lowest vault, where it has washed away the floor and opened the way to the drowned crypt.",
+      "links": [
+        { "target": "faction:still-water", "role": "seat" },
+        { "target": "secret:drowned-crypt", "role": "clue" }
+      ],
+      "rooms": [
+        { "key": "1", "name": "Grain Store", "readAloud": "Sacks of rotting grain are piled against the walls. The air is damp and smells of mould and candle wax.", "notes": "Cellar hatch from the water side. Wet footprints lead to a door hidden behind the sacks (DC 12 Wisdom (Perception) to spot)." },
+        { "key": "2", "name": "Chapel of the Still Water", "readAloud": "Dozens of candles burn around a pool of black water. On the wall, painted in tar, a wheel with a bar through its spokes.", "notes": "The cultists gather here. Odran's ledger lies on a lectern. Encounter @[enc:cult-chapel]." },
+        { "key": "3", "name": "Holding Cell", "readAloud": "Behind an iron grate a young woman huddles on wet straw, her wrists chained.", "notes": "@[npc:nell] is held here. Key on Odran's belt; the lock can also be picked (DC 13 Dexterity) or forced with the portable ram." },
+        { "key": "4", "name": "The Flooded Vault", "readAloud": "Water roars down a channel into a vault where the floor has collapsed. Beneath it, black steps lead down into older stone, carved with drowned faces.", "notes": "Entrance to the drowned crypt. Encounter @[enc:drowned-lord] if the clock has run out or the heroes descend." }
+      ]
+    },
+    {
+      "ref": "place:the-marsh",
+      "type": "place",
+      "name": "The Ashford Marsh",
+      "tags": ["wilderness", "marsh"],
+      "description": "Reed beds, peat channels and black pools around the village. Since the wheel stopped, the restless dead have been drifting towards the village. Near the hunters' paths, small footprints and a dropped apprentice's cap with flour in the seams lead towards @[place:feargdotter-hut].",
+      "playerInfo": "Endless reeds, mist in the mornings, and paths only the hunters know.",
+      "links": [
+        { "target": "secret:cait-hides-tam", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:feargdotter-hut",
+      "type": "place",
+      "name": "Feargdotter's Hut",
+      "parent": "place:the-marsh",
+      "tags": ["hut"],
+      "description": "Cait Feargdotter's hunting hut on a small island in the reeds. Two bedrolls, two bowls, and a loft where @[npc:tam] hides when visitors come.",
+      "playerInfo": "A reed-thatched hut on stilts, hides drying on racks, a dog that barks at strangers.",
+      "links": [
+        { "target": "npc:cait-feargdotter", "role": "owner" },
+        { "target": "secret:cait-hides-tam", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "tags": ["village-head"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The head of Ashford, a practical widow in her fifties. She is worried about bread and about the lights in the marsh, and she hires the heroes. She trusts Jory and does not yet suspect him.",
+      "playerInfo": "The village head of Ashford; brisk, tired and glad of any help.",
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "quest:turn-the-mill", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "tags": ["farmer"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "A farmer, timid and miserly. He wants to keep his family safe. He is waiting for someone who is late: his daughter @[npc:nell] took his grain to the mill four days ago and has not come back. He has not told anyone, afraid of losing the grain he owes the mill and of making the miller angry. He counts every copper and haggles even over a reward for finding his own daughter.",
+      "playerInfo": "A thin farmer who keeps glancing down the dike towards the mill.",
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "quest:find-nell", "role": "hook" }
+      ],
+      "conversations": [
+        {
+          "title": "The man waiting at the well",
+          "session": 1,
+          "place": "place:ashford-well",
+          "occasion": "The heroes notice Corr standing at the well every evening, staring down the dike.",
+          "goal": "Learn that Nell is missing and that she went to the mill.",
+          "opening": "\"You're not waiting for anyone, are you? No. Of course not. Nobody comes along that dike anymore.\"",
+          "topics": [
+            { "topic": "Who he is waiting for", "answer": "His daughter Nell. She took two sacks of grain to the mill four days ago.", "withholds": "That he sent her alone because he did not want to pay the cart fee." },
+            { "topic": "The miller", "answer": "Odran has not sold flour in weeks, yet he bought all the candles in the village.", "withholds": "" },
+            { "topic": "Why he told no one", "answer": "He was afraid. Odran is a big man, and the grain was owed.", "withholds": "That he is ashamed." },
+            { "topic": "Reward", "answer": "He offers a few copper pieces, then, embarrassed, a little more.", "withholds": "" }
+          ],
+          "ending": "Corr begs the heroes to bring Nell home and to say nothing to Odran that might anger him.",
+          "playerText": "Corr's daughter Nell went to the mill four days ago and has not returned."
+        }
+      ]
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "tags": ["priest"],
+      "fields": { "statBlock": "ref:creature:Priest" },
+      "description": "The priest of the Ashford shrine, generous and deceitful. He wants to keep the peace at any price. He knows the miller holds night gatherings and has taken silver to bless them and to keep the village away, telling himself it is harmless. He does not know about Nell or the Drowned Lord; when he learns of them he is horrified. He trades a favour for a favour: he heals the heroes and gives them a Potion of Healing if they keep his part quiet.",
+      "playerInfo": "A warm, round-faced priest who hands out bread from the shrine stores and always has a kind word.",
+      "links": [
+        { "target": "place:ashford-shrine", "role": "works" },
+        { "target": "faction:still-water", "role": "ally" },
+        { "target": "secret:miller-leads-cult", "role": "clue" }
+      ],
+      "conversations": [
+        {
+          "title": "A blessing and a warning",
+          "session": 1,
+          "place": "place:ashford-shrine",
+          "occasion": "The heroes visit the shrine or Jory seeks them out after they speak to the village head.",
+          "goal": "Jory wants to steer the heroes away from the mill; the heroes can learn that he is hiding something.",
+          "opening": "\"Welcome, welcome. You'll have come about the mill. Poor Odran is ill, you know. Best to let him rest.\"",
+          "topics": [
+            { "topic": "Odran", "answer": "Ill with marsh fever; the wheel will turn again after the new moon.", "withholds": "That Odran pays him and that the 'new moon' is the date of the ritual." },
+            { "topic": "The silver candlesticks", "answer": "A gift from a pious traveller.", "withholds": "They were bought with the cult's silver (DC 13 Wisdom (Insight) to sense the lie)." },
+            { "topic": "The lights in the marsh", "answer": "Restless souls, nothing more. Prayer will calm them.", "withholds": "" },
+            { "topic": "A favour", "answer": "If the heroes leave the mill alone until the new moon, he will heal them and give them a potion.", "withholds": "" }
+          ],
+          "ending": "If confronted with the note or the ledger, Jory confesses, begs the heroes to keep it quiet, and tells them the cellar hatch is on the water side.",
+          "playerText": "Jory says the miller is ill and asks the heroes to leave the mill alone until the new moon."
+        }
+      ]
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "tags": ["hunter"],
+      "fields": { "statBlock": "ref:creature:Scout" },
+      "description": "A hunter, honest and bold. She wants to keep her family safe: her sister's children live in the village. She hides @[npc:tam], the miller's apprentice, who fled the mill after seeing the cult and is being hunted by Odran's people. She knows more than she says: Tam told her about the chained girl and the steps under the cellar. She will not lie outright, but she avoids questions until she trusts the heroes. Once she does, she guides them through the marsh to the water side of the mill.",
+      "playerInfo": "A weathered hunter with a longbow and a grey dog, who looks you straight in the eye.",
+      "links": [
+        { "target": "place:feargdotter-hut", "role": "lives" },
+        { "target": "npc:tam", "role": "ally" }
+      ],
+      "conversations": [
+        {
+          "title": "On the hunters' path",
+          "session": 1,
+          "place": "place:the-marsh",
+          "occasion": "After the encounter with the fleeing dead, Cait appears from the reeds with her bow drawn.",
+          "goal": "Win Cait's trust and learn what Tam saw.",
+          "opening": "\"They're running. The dead are running. In twenty years I've never seen that. What are you doing out here?\"",
+          "topics": [
+            { "topic": "The fleeing dead", "answer": "They come from the direction of the mill, every night closer to the village.", "withholds": "" },
+            { "topic": "The mill", "answer": "She has seen men going there at night, with lanterns, by the water side.", "withholds": "That Tam told her everything about the cellar." },
+            { "topic": "The apprentice Tam", "answer": "She says she has not seen him in the village.", "withholds": "That he is in her hut. (True as stated, but evasive; DC 12 Wisdom (Insight) to notice.)" },
+            { "topic": "Trust", "answer": "If the heroes show they are against the miller, she takes them to her hut and lets Tam speak.", "withholds": "" }
+          ],
+          "ending": "Cait offers to guide the heroes to the cellar hatch on the water side, unseen by the cult.",
+          "playerText": "Cait has seen men with lanterns going to the mill at night, from the water side."
+        }
+      ]
+    },
+    {
+      "ref": "npc:odran-vell",
+      "type": "npc",
+      "name": "Odran Vell",
+      "tags": ["miller", "cult-leader", "villain"],
+      "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "description": "The miller of Ashford, a broad, quiet man who lost his wife and son to marsh fever. He believes the Drowned Lord can give back what the marsh has taken and leads the Kindred of the Still Water. He jammed the wheel himself. He carries the key to Nell's cell.",
+      "playerInfo": "The miller of Ashford. Nobody has seen him in the village for days.",
+      "links": [
+        { "target": "faction:still-water", "role": "leader" },
+        { "target": "place:ashford-mill", "role": "lives" }
+      ]
+    },
+    {
+      "ref": "npc:tam",
+      "type": "npc",
+      "name": "Tam",
+      "tags": ["apprentice", "witness"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The miller's apprentice, fourteen years old. He saw the cult chain Nell in the cellar and saw the steps beneath the flooded vault, then fled into the marsh, where Cait found him. Terrified, he knows the cellar layout, the hidden door behind the sacks, and that the ritual will be at the new moon.",
+      "playerInfo": "The miller's apprentice, missing for days.",
+      "links": [
+        { "target": "secret:miller-leads-cult", "role": "clue" },
+        { "target": "secret:drowned-crypt", "role": "clue" },
+        { "target": "faction:still-water", "role": "enemy" }
+      ]
+    },
+    {
+      "ref": "npc:nell",
+      "type": "npc",
+      "name": "Nell",
+      "tags": ["captive"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "Corr's daughter, seventeen, sharp-tongued and stubborn. Held in the mill cellar as the offering for the waking of the Drowned Lord.",
+      "playerInfo": "Corr's daughter, who took grain to the mill and never came back.",
+      "links": [
+        { "target": "npc:corr", "role": "family" },
+        { "target": "place:mill-cellar", "role": "prisoner" }
+      ]
+    },
+    {
+      "ref": "faction:still-water",
+      "type": "faction",
+      "name": "Kindred of the Still Water",
+      "tags": ["cult"],
+      "description": "A small cult of five grieving villagers and marsh folk under @[npc:odran-vell]. They believe that when the wheel stands still and the water flows into the crypt, the Drowned Lord will rise and return their dead. Their sign is a wheel with a bar through its spokes.",
+      "playerInfo": "Someone has been painting a wheel with a bar through its spokes on posts along the dike.",
+      "links": [
+        { "target": "place:mill-cellar", "role": "seat" },
+        { "target": "creature:Cultist", "role": "member" }
+      ]
+    },
+    {
+      "ref": "quest:turn-the-mill",
+      "type": "quest",
+      "name": "Turn the Mill Again",
+      "description": "@[npc:cait-dunmore] asks the heroes to find out why the mill has stopped and to get it running again. She offers 397 silver pieces and 14 electrum pieces from the village chest. Pulling the iron bar from the wheel and resetting the sluice ends the flooding of the crypt.",
+      "playerInfo": "The village head wants the mill turning again and will pay from the village chest.",
+      "links": [
+        { "target": "place:ashford-mill", "role": "target" }
+      ]
+    },
+    {
+      "ref": "quest:find-nell",
+      "type": "quest",
+      "name": "Bring Nell Home",
+      "description": "@[npc:corr] asks the heroes to find his daughter. She is in @[place:mill-cellar], room 3. Corr's reward is meagre (a bag of copper); the real gain is the gratitude of the village.",
+      "playerInfo": "Corr's daughter Nell went to the mill and has not come back.",
+      "links": [
+        { "target": "npc:nell", "role": "target" }
+      ]
+    },
+    {
+      "ref": "secret:miller-leads-cult",
+      "type": "secret",
+      "name": "The miller leads a cult",
+      "description": "Odran Vell stopped the mill himself and leads the Kindred of the Still Water in the cellar.",
+      "playerInfo": "The miller is behind it: he stopped the mill and leads a cult in its cellar."
+    },
+    {
+      "ref": "secret:jory-takes-silver",
+      "type": "secret",
+      "name": "The priest is paid for his silence",
+      "description": "Jory Stoneford takes the cult's silver to bless their gatherings and keep the village away from the mill.",
+      "playerInfo": "Jory has been paid by the miller to keep people away from the mill."
+    },
+    {
+      "ref": "secret:cait-hides-tam",
+      "type": "secret",
+      "name": "The hunter hides the apprentice",
+      "description": "Cait Feargdotter hides Tam, the miller's apprentice, in her hut. The cult is looking for him.",
+      "playerInfo": "Tam the apprentice is alive and hiding with Cait the hunter."
+    },
+    {
+      "ref": "secret:drowned-crypt",
+      "type": "secret",
+      "name": "The Drowned Lord beneath the mill",
+      "description": "Beneath the mill cellar lies the drowned crypt of an old marsh lord, now a wight. The cult is flooding it open and will wake him with Nell as the offering at the new moon. His stirring is what drives the restless dead out of the marsh.",
+      "playerInfo": "Under the mill lies an old crypt, and something in it is waking."
+    },
+    {
+      "ref": "item:odrans-ledger",
+      "type": "item",
+      "name": "Odran's Ledger",
+      "tags": ["clue"],
+      "description": "The miller's ledger, found on the lectern in the cult chapel. The last pages list no flour, but payments 'to the shrine for silence', names of the five members, and a sketch of the steps below the vault with the words 'when the water reaches the Lord, give him the girl'.",
+      "playerInfo": "A flour-dusted ledger whose last pages have nothing to do with flour.",
+      "links": [
+        { "target": "secret:miller-leads-cult", "role": "clue" },
+        { "target": "secret:jory-takes-silver", "role": "clue" },
+        { "target": "secret:drowned-crypt", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "fields": { "rarity": "common" },
+      "description": "Given by @[npc:jory-stoneford] in exchange for a favour, or found in Odran's chest if Jory is exposed."
+    },
+    {
+      "ref": "item:portable-ram",
+      "type": "item",
+      "name": "Ram, Portable",
+      "description": "Five old portable rams from the dike builders, stored at the smithy and in the mill. Useful against the barred mill doors and Nell's cell grate."
+    },
+    {
+      "ref": "clock:the-waking",
+      "type": "clock",
+      "name": "The Waking of the Drowned Lord",
+      "description": "6 segments. Fill one segment each night the heroes do not act against the cult, and one when they alert the cult openly. At 3: the dead flee into the village itself. At 5: the crypt is open, Nell is taken down the steps. At 6: the Drowned Lord rises and the cult's ritual succeeds; he leads the dead against Ashford."
+    },
+    {
+      "ref": "event:dead-on-the-dike",
+      "type": "event",
+      "name": "The Dead on the Dike",
+      "description": "On the first night, cold lights and pale shapes are seen on the dike. They are not attacking the village; they are fleeing the mill. If the heroes watch, they see the shapes avoid the mill and drift towards the reeds.",
+      "links": [
+        { "target": "place:the-marsh", "role": "location" }
+      ]
+    },
+    {
+      "ref": "note:running-the-adventure",
+      "type": "note",
+      "name": "Running the Adventure",
+      "description": "The heroes can solve the mystery in several ways: by following Corr's lead to the mill, by pressing Jory, or by finding Tam through Cait. The fleeing dead are a warning, not the true enemy; let clever players notice that they never come near the mill. If the heroes stop the water (pull the bar from the wheel, reset the sluice) before the clock reaches 6, the Drowned Lord stays weakened: give him half his hit points in @[enc:drowned-lord], or let him remain asleep if the heroes do not descend."
+    },
+    {
+      "ref": "table:marsh-signs",
+      "type": "table",
+      "name": "Signs in the Marsh (d6)",
+      "description": "1. A cold light hovering over a pool, which drifts away from the mill.\n2. A wheel with a bar through its spokes, painted in tar on a post.\n3. Small bare footprints leading to Cait's island.\n4. A dead heron, frozen solid in the warm reeds.\n5. The sound of rushing water from beneath the ground near the mill.\n6. A flour-stained apprentice's cap caught in the reeds."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:fleeing-dead",
+      "name": "The Fleeing Dead",
+      "place": "place:the-marsh",
+      "participants": [
+        { "target": "creature:Specter", "count": 2 },
+        { "target": "creature:Will-o’-Wisp", "count": 1 }
+      ],
+      "difficulty": "medium",
+      "notes": "900 XP. The dead are fleeing something worse beneath the mill. They attack only if the heroes block their path; a hero who steps aside or holds up a light from the shrine can let them pass. If they are left alone they keep drifting towards the village. A successful DC 13 Wisdom (Religion) check reveals they are fleeing, not hunting."
+    },
+    {
+      "ref": "enc:cult-chapel",
+      "name": "The Chapel of the Still Water",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:odran-vell" },
+        { "target": "creature:Cultist", "count": 4, "name": "Kindred of the Still Water" }
+      ],
+      "difficulty": "medium",
+      "notes": "At night all five are here; by day only Odran and one cultist. The cultists are grieving villagers: two surrender when Odran falls, or if a hero names someone they lost. Odran fights to the end."
+    },
+    {
+      "ref": "enc:drowned-lord",
+      "name": "The Drowned Lord",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Wight", "count": 1, "name": "The Drowned Lord" },
+        { "target": "creature:Zombie", "count": 2, "name": "Drowned retainers" }
+      ],
+      "difficulty": "hard",
+      "notes": "Only if the clock has run out or the heroes descend into the crypt. If the heroes stopped the water first, the Drowned Lord has half his hit points. For a group of level 2, drop the zombies."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Silent Wheel",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Why are the heroes in Ashford? A trader who missed his flour delivery sent them, a hero has kin in the village, or they were travelling the dike road and need shelter for the night."
+        },
+        "opening": {
+          "text": "Dusk on the dike road. The heroes reach Ashford as the mist rises. The first thing they notice is the silence: no clatter of the wheel. At the well @[npc:cait-dunmore] is arguing with villagers about bread. In the reeds beyond the village, a cold light flickers.",
+          "links": ["npc:cait-dunmore", "place:ashford-well"]
+        },
+        "scenes": {
+          "text": "- The village head asks for help (@[quest:turn-the-mill]).\n- Corr at the well, waiting for his daughter (@[quest:find-nell]).\n- Jory's blessing and warning at the shrine.\n- The dead on the dike at night (@[event:dead-on-the-dike]).\n- Into the marsh: the fleeing dead and Cait the hunter.\n- Cait's hut and Tam's story, if the heroes win her trust.",
+          "links": ["quest:turn-the-mill", "quest:find-nell", "event:dead-on-the-dike", "npc:cait-feargdotter"]
+        },
+        "secrets": {
+          "text": "- Odran bought all the candles and sells no flour.\n- Jory's silver candlesticks are new.\n- Cait buys bread for two.\n- The dead are fleeing the mill, not attacking the village.\n- Men go to the mill at night by the water side.\n- Tam saw a girl in chains and steps beneath the cellar.",
+          "links": ["secret:miller-leads-cult", "secret:jory-takes-silver", "secret:cait-hides-tam", "secret:drowned-crypt"]
+        },
+        "places": {
+          "text": "Ashford with its well, shrine and smithy; the mill from the outside; the marsh and Cait's hut.",
+          "links": ["place:ashford", "place:ashford-well", "place:ashford-shrine", "place:ashford-smithy", "place:ashford-mill", "place:the-marsh", "place:feargdotter-hut"]
+        },
+        "npcs": {
+          "text": "Cait Dunmore, Corr, Jory Stoneford, Cait Feargdotter, Tam.",
+          "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter", "npc:tam"]
+        },
+        "encounters": {
+          "text": "The fleeing dead in the marsh.",
+          "links": ["enc:fleeing-dead"]
+        },
+        "rewards": {
+          "text": "Jory's Potion of Healing, if the heroes accept his favour. The portable rams at the smithy can be borrowed.",
+          "links": ["item:potion-of-healing", "item:portable-ram"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Below the Still Water",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Recap what the heroes know and how far @[clock:the-waking] has advanced.",
+          "links": ["clock:the-waking"]
+        },
+        "opening": {
+          "text": "Night at the mill. Cait guides the heroes through the reeds to the water side, where lantern light leaks from the cellar hatch and the sound of rushing water comes from beneath the ground.",
+          "links": ["npc:cait-feargdotter", "place:ashford-mill"]
+        },
+        "scenes": {
+          "text": "- Getting in: the barred doors (portable ram) or the cellar hatch on the water side.\n- The grain store and the hidden door.\n- The chapel of the Still Water and Odran's ledger.\n- Freeing Nell.\n- The flooded vault: stop the water, or descend to face the Drowned Lord.\n- Return to Ashford: confronting Jory, Corr's reunion with Nell, the wheel turning again.",
+          "links": ["place:mill-cellar", "npc:nell", "item:odrans-ledger", "npc:jory-stoneford"]
+        },
+        "secrets": {
+          "text": "- The ledger names the shrine as recipient of silver.\n- The ledger shows the steps and the plan for Nell.\n- The water channel washes the crypt open; stopping the wheel was the key.\n- The cultists are grieving villagers, not monsters.",
+          "links": ["secret:miller-leads-cult", "secret:jory-takes-silver", "secret:drowned-crypt"]
+        },
+        "places": {
+          "text": "The mill and its cellar: grain store, chapel, holding cell, flooded vault.",
+          "links": ["place:ashford-mill", "place:mill-cellar"]
+        },
+        "npcs": {
+          "text": "Odran Vell, Nell, the cultists; afterwards Jory and Corr.",
+          "links": ["npc:odran-vell", "npc:nell", "faction:still-water", "npc:jory-stoneford", "npc:corr"]
+        },
+        "encounters": {
+          "text": "The cult in the chapel; the Drowned Lord if the heroes descend or the clock has run out.",
+          "links": ["enc:cult-chapel", "enc:drowned-lord"]
+        },
+        "rewards": {
+          "text": "From the village chest: 397 silver pieces and 14 electrum pieces. In Odran's chest: 1,330 copper pieces (the cult's offerings), and the Potion of Healing if Jory did not hand it over. The five portable rams and the 50 baskets from the mill storeroom are the village's thanks, to keep or sell.",
+          "links": ["item:potion-of-healing", "item:portable-ram"]
+        }
+      }
+    }
+  ]
+}

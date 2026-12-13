@@ -1,0 +1,38 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "campaign": {
+    "name": "The Silent Bells",
+    "description": "A village whose bells stopped ringing.",
+    "playerDescription": "A quiet village by a ford."
+  },
+  "entries": {},
+  "encounters": [
+    {
+      "ref": "enc:cellar",
+      "name": "The cellar door",
+      "place": "place:greyford",
+      "participants": [
+        {
+          "target": "npc:miller"
+        }
+      ],
+      "notes": "See @[secret:cellar]."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The first night",
+      "sections": {
+        "opening": {
+          "text": "The party reaches @[place:greyford].",
+          "links": [
+            "place:greyford",
+            "enc:cellar"
+          ]
+        }
+      }
+    }
+  ]
+}

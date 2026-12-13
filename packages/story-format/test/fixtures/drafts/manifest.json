@@ -1,0 +1,476 @@
+{
+  "about": "Fixture drafts for the story format. See README.md in this folder for how to use them without the TypeScript code.",
+  "cases": [
+    {
+      "file": "valid/minimal.json",
+      "description": "only the required campaign name; every list may be missing",
+      "expect": []
+    },
+    {
+      "file": "valid/full-campaign.json",
+      "description": "every core type, links in both directions, a secret with three clues, an encounter and a session",
+      "expect": []
+    },
+    {
+      "file": "valid/other-format-name.json",
+      "description": "a draft that names another format: still read, with a hint",
+      "expect": [
+        {
+          "level": "hint",
+          "code": "unknownFormat",
+          "path": "format"
+        }
+      ]
+    },
+    {
+      "file": "invalid/missing-campaign.json",
+      "description": "no campaign object",
+      "expect": [
+        {
+          "level": "error",
+          "code": "missingCampaign",
+          "path": "campaign"
+        }
+      ]
+    },
+    {
+      "file": "invalid/missing-campaign-name.json",
+      "description": "campaign without a name",
+      "expect": [
+        {
+          "level": "error",
+          "code": "missingName",
+          "path": "campaign.name"
+        }
+      ]
+    },
+    {
+      "file": "invalid/entries-not-a-list.json",
+      "description": "entries is an object",
+      "expect": [
+        {
+          "level": "error",
+          "code": "notAList",
+          "path": "entries"
+        }
+      ]
+    },
+    {
+      "file": "invalid/newer-version.json",
+      "description": "a version this package does not know yet",
+      "expect": [
+        {
+          "level": "error",
+          "code": "newerVersion",
+          "path": "version"
+        }
+      ]
+    },
+    {
+      "file": "invalid/unknown-type.json",
+      "description": "an entry of a type that is not in the format",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownType",
+          "path": "entries[7].type"
+        },
+        {
+          "level": "error",
+          "code": "refTypeMismatch",
+          "path": "entries[7].ref"
+        }
+      ]
+    },
+    {
+      "file": "invalid/invalid-ref.json",
+      "description": "a ref that is not prefix:key; everything that pointed at the entry no longer resolves",
+      "expect": [
+        {
+          "level": "error",
+          "code": "invalidRef",
+          "path": "entries[1].ref"
+        },
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "entries[2].links[0].target"
+        },
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "encounters[0].place"
+        },
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "sessions[0].sections.opening.links[0]"
+        },
+        {
+          "level": "error",
+          "code": "unknownMention",
+          "path": "sessions[0].sections.opening.text"
+        }
+      ]
+    },
+    {
+      "file": "invalid/ref-type-mismatch.json",
+      "description": "the ref prefix names another type than the entry; what pointed at the old ref no longer resolves",
+      "expect": [
+        {
+          "level": "error",
+          "code": "refTypeMismatch",
+          "path": "entries[2].ref"
+        },
+        {
+          "level": "error",
+          "code": "unknownMention",
+          "path": "entries[1].description"
+        },
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "entries[1].links[0].target"
+        },
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "entries[1].rumors[0].carrier"
+        },
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "entries[4].links[0].target"
+        },
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "encounters[0].participants[0].target"
+        }
+      ]
+    },
+    {
+      "file": "invalid/duplicate-ref.json",
+      "description": "two entries with the same ref",
+      "expect": [
+        {
+          "level": "error",
+          "code": "duplicateRef",
+          "path": "entries[3].ref"
+        }
+      ]
+    },
+    {
+      "file": "invalid/entry-without-name.json",
+      "description": "an entry without a name",
+      "expect": [
+        {
+          "level": "error",
+          "code": "missingName",
+          "path": "entries[4].name"
+        }
+      ]
+    },
+    {
+      "file": "invalid/unknown-link-target.json",
+      "description": "a link to an entry that does not exist",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "entries[2].links[0].target"
+        }
+      ]
+    },
+    {
+      "file": "invalid/unknown-mention.json",
+      "description": "a mention of an entry that does not exist",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownMention",
+          "path": "entries[1].description"
+        }
+      ]
+    },
+    {
+      "file": "invalid/unknown-link-role.json",
+      "description": "a link role outside the core roles: only a hint",
+      "expect": [
+        {
+          "level": "hint",
+          "code": "unknownRole",
+          "path": "entries[4].links[0].role"
+        }
+      ]
+    },
+    {
+      "file": "invalid/parent-is-another-type.json",
+      "description": "a parent of another type than the entry",
+      "expect": [
+        {
+          "level": "error",
+          "code": "parentTypeMismatch",
+          "path": "entries[2].parent"
+        }
+      ]
+    },
+    {
+      "file": "invalid/unknown-parent.json",
+      "description": "a parent that does not exist",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "entries[2].parent"
+        }
+      ]
+    },
+    {
+      "file": "invalid/too-few-clues.json",
+      "description": "a secret that only one entry points to: a hint",
+      "expect": [
+        {
+          "level": "hint",
+          "code": "fewClues",
+          "path": "entries[5]"
+        }
+      ]
+    },
+    {
+      "file": "invalid/rumor-without-text.json",
+      "description": "a rumor without text",
+      "expect": [
+        {
+          "level": "error",
+          "code": "missingText",
+          "path": "entries[1].rumors[0].text"
+        }
+      ]
+    },
+    {
+      "file": "invalid/rumor-unknown-truth.json",
+      "description": "a rumor truth outside the allowed values",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownTruth",
+          "path": "entries[1].rumors[0].truth"
+        }
+      ]
+    },
+    {
+      "file": "invalid/rumor-source-missing.json",
+      "description": "a rumor whose source does not exist (and one clue fewer)",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "entries[1].rumors[0].source"
+        }
+      ]
+    },
+    {
+      "file": "invalid/field-ref-missing.json",
+      "description": "a field value that is a ref (`ref:…`) to nothing",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "entries[2].fields.home"
+        }
+      ]
+    },
+    {
+      "file": "invalid/encounter-ref-wrong.json",
+      "description": "an encounter whose ref is not enc:…; the session link to it no longer resolves",
+      "expect": [
+        {
+          "level": "error",
+          "code": "invalidEncounterRef",
+          "path": "encounters[0].ref"
+        },
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "sessions[0].sections.opening.links[1]"
+        }
+      ]
+    },
+    {
+      "file": "invalid/encounter-place-missing.json",
+      "description": "an encounter at a place that does not exist",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "encounters[0].place"
+        }
+      ]
+    },
+    {
+      "file": "invalid/encounter-participant-missing.json",
+      "description": "an encounter participant that does not exist",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "encounters[0].participants[0].target"
+        }
+      ]
+    },
+    {
+      "file": "invalid/session-number-twice.json",
+      "description": "two sessions with number 1",
+      "expect": [
+        {
+          "level": "error",
+          "code": "duplicateSessionNumber",
+          "path": "sessions[1].number"
+        }
+      ]
+    },
+    {
+      "file": "invalid/session-number-zero.json",
+      "description": "a session number below 1",
+      "expect": [
+        {
+          "level": "error",
+          "code": "invalidSessionNumber",
+          "path": "sessions[0].number"
+        }
+      ]
+    },
+    {
+      "file": "invalid/session-link-missing.json",
+      "description": "a session section that links an entry that does not exist",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "sessions[0].sections.opening.links[2]"
+        }
+      ]
+    },
+    {
+      "file": "messy/prose-and-fence.txt",
+      "description": "a chat answer: a sentence before, the JSON in a code fence, a sentence after",
+      "expect": [
+        {
+          "level": "hint",
+          "code": "textBeforeJson",
+          "path": ""
+        },
+        {
+          "level": "hint",
+          "code": "textAfterJson",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "file": "messy/trailing-commas.txt",
+      "description": "commas before a closing bracket are removed, with a hint",
+      "expect": [
+        {
+          "level": "hint",
+          "code": "trailingCommasRemoved",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "file": "messy/comments.txt",
+      "description": "comments in the JSON are removed, with a hint",
+      "expect": [
+        {
+          "level": "hint",
+          "code": "commentsRemoved",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "file": "messy/truncated.txt",
+      "description": "the answer stops inside the JSON: the AI ran out of room",
+      "expect": [
+        {
+          "level": "error",
+          "code": "truncated",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "file": "messy/no-json.txt",
+      "description": "prose only: no JSON object at all",
+      "expect": [
+        {
+          "level": "error",
+          "code": "noJsonObject",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "file": "messy/broken-json.txt",
+      "description": "a value without quotes: not JSON, with line and column",
+      "expect": [
+        {
+          "level": "error",
+          "code": "invalidJson",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "file": "messy/names-for-refs.txt",
+      "description": "a typical slip: the AI links by name instead of by ref",
+      "expect": [
+        {
+          "level": "error",
+          "code": "unknownRef",
+          "path": "entries[1].links[0].target"
+        }
+      ]
+    },
+    {
+      "file": "valid/custom-section-and-ref-like-text.json",
+      "description": "a session section that is not one of the eight known ones, and a field text that only starts with ref: (it is text, not a ref)",
+      "expect": []
+    },
+    {
+      "file": "invalid/clock-segments-not-a-number.json",
+      "description": "a clock whose segments is text",
+      "expect": [
+        {
+          "level": "error",
+          "code": "invalidNumber",
+          "path": "entries[0].fields.segments"
+        }
+      ]
+    },
+    {
+      "file": "invalid/clock-filled-over-segments.json",
+      "description": "a clock with more filled than segments",
+      "expect": [
+        {
+          "level": "error",
+          "code": "invalidNumber",
+          "path": "entries[0].fields.filled"
+        }
+      ]
+    },
+    {
+      "file": "invalid/table-row-without-text.json",
+      "description": "a table row without text",
+      "expect": [
+        {
+          "level": "error",
+          "code": "missingText",
+          "path": "entries[0].rows[0].text"
+        }
+      ]
+    }
+  ]
+}

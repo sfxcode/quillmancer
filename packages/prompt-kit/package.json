@@ -1,0 +1,68 @@
+{
+  "name": "@sfxcode/rpg-ai-prompt-kit",
+  "version": "0.5.0",
+  "description": "System-neutral building blocks for AI prompts in roleplaying tools: taking a chat AI's answer back into a field.",
+  "author": {
+    "name": "sfxcode",
+    "url": "https://github.com/sfxcode"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/sfxcode/rpg-ai/tree/main/packages/prompt-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sfxcode/rpg-ai.git",
+    "directory": "packages/prompt-kit"
+  },
+  "bugs": {
+    "url": "https://github.com/sfxcode/rpg-ai/issues"
+  },
+  "keywords": [
+    "rpg",
+    "ai",
+    "roleplaying",
+    "tabletop",
+    "prompt",
+    "prompt-engineering",
+    "chat-ai"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "llms.txt",
+    "llms-full.txt"
+  ],
+  "scripts": {
+    "build": "tsdown"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
+  "typedocOptions": {
+    "entryPoints": [
+      "src/index.ts"
+    ],
+    "tsconfig": "../../tsconfig.json",
+    "readme": "none",
+    "disableGit": true,
+    "basePath": "../..",
+    "sourceLinkTemplate": "https://github.com/sfxcode/rpg-ai/blob/main/{path}#L{line}"
+  }
+}

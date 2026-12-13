@@ -1,0 +1,28 @@
+# @sfxcode/rpg-ai-story-format
+
+> A system-neutral JSON format for roleplaying campaigns written by a chat AI, and the code that reads an AI's answer
+> forgivingly, checks it (references, links, clues) and says precisely what is wrong. The format holds the story only:
+> places, people, factions, quests, secrets with clues, events, clocks, tables, encounters and sessions. Rules values
+> of a game system belong to an extension.
+
+To write a draft, read the specification and copy the shape of the example. A draft is one JSON object with `campaign`,
+`entries`, `encounters` and `sessions`; an entry is addressed by a ref `type:key` (lower-case letters, digits, dashes) and
+a text mentions another entry as `@[type:key]`.
+
+## Start here
+- [Full reference in one file](llms-full.txt): specification, story-only profile and a valid example draft. Paste this into a chat.
+- [JSON Schema](story.schema.json): the shape of a draft (draft 2020-12). Rules across the draft (refs that resolve, clues per secret) are in the specification, not in the schema.
+- [Specification](docs/format.md): every key, type and rule, with the findings a check reports.
+- [Example drafts](test/fixtures/drafts/valid/): valid drafts, from the smallest (`minimal.json`) to a full campaign (`full-campaign.json`).
+
+## Using the code
+- [README](README.md): what the package does and the three layers (format, idea, workshop).
+- [Story-only profile](docs/story-only.md): a campaign story with the core types and no ruleset.
+- [Writing an extension](docs/extending.md): add entry types, fields and sections for a game system.
+- [Architecture](docs/architecture.md): the read, check and describe pipeline.
+
+## Optional
+- `describeFormat(options)` returns the specification as Markdown for a prompt, `storySchema(options)` the schema, both
+  from the same options, so an extension's types and fields appear in them.
+- `readDraft(answer)` finds the JSON in an answer (code fences, prose around it, comments, trailing commas, cut-off
+  answers), `checkDraft(draft)` returns findings with JSON paths, in English or German.

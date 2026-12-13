@@ -1,0 +1,17 @@
+# @sfxcode/rpg-ai-prompt-kit
+
+> Small, system-neutral building blocks for tools that work with chat AIs: assemble a prompt from optional parts, take
+> the AI's answer back into a text or editor field, and ask the AI to correct or continue an answer. It suits the "copy
+> the prompt, paste the answer" workflow: no API keys, no model calls.
+
+## Start here
+- [Full reference in one file](llms-full.txt): README and docs together. Paste this into a chat.
+- [README](README.md): what the package does, a quick start and the design rules.
+- [Recipes](docs/recipes.md): complete flows, such as a field prompt and a JSON import with a correction loop.
+- [Architecture](docs/architecture.md): the modules and the rules they follow.
+
+## Optional
+- `section`, `bullets` and `joinBlocks` build a prompt; empty parts drop out by themselves.
+- `cleanAnswer`, `markdownToHtml`, `markdownToText`, `htmlWithAnswer` and `textWithAnswer` take an answer back.
+- `correctionPrompt` asks for a correction (errors with JSON paths, unknown names with candidates) or for a continuation;
+  `CORRECTION_TEXTS` come in English and German, or bring your own `CorrectionTexts`.

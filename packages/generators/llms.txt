@@ -1,0 +1,22 @@
+# @sfxcode/rpg-ai-generators
+
+> A system-neutral generator engine for roleplaying tools: seeded randomness, dice, weighted draws and tables, plus
+> generators (names, places, encounters, weather, traps and more) that take their rules and data from a ruleset. Same
+> seed, same input, same ruleset version: the same result, every time. The package contains no rules content of any game
+> system, only a small ruleset of its own design (`NEUTRAL`).
+
+## Start here
+- [Full reference in one file](llms-full.txt): README and all docs together. Paste this into a chat.
+- [README](README.md): concepts, a quick start, the list of modules and the design rules.
+- [Writing a ruleset](docs/rulesets.md): capabilities per generator, the neutral ruleset, conformance checks.
+- [Building blocks](docs/building-blocks.md): every building block with its rules and an example.
+
+## More
+- [Architecture](docs/architecture.md): the engine: rng, seed contract, context, capabilities, ids, registry.
+- [Encounters](docs/encounters.md): the encounter pipeline, steps, rerolls, and writing the rules.
+- [Testing](docs/testing.md): determinism, golden tests and conformance checks.
+
+## Optional
+- `runGenerator(generator, input, { ruleset, seed })` runs a generator; `checkConformance(ruleset, generators, inputs)`
+  checks a ruleset against the generators it claims to support.
+- `createRng`, `parseDice`, `rollTable`, `drawWeightedDistinct` and the other building blocks can be used on their own.

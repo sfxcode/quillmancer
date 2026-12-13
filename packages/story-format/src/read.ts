@@ -1,0 +1,236 @@
+// Reading a chat AI's answer: the JSON object is found inside whatever surrounds it (a code fence, a sentence before
+// or after), a cut-off answer is recognised as such, and two common slips are repaired with a hint: commas before a
+// closing bracket and comments. Everything else that isn't valid JSON is an error with line and column.
+// Long answers come in pieces: a cut-off answer with its continuation pasted below it (each in its own code fence) is
+// joined again, and an answer split on purpose into objects with `part` and `parts` is merged into one draft.
+import { Findings } from './findings'
+import type { Finding } from './findings'
+
+export interface ReadResult {
+  // The parsed object; undefined when the answer can't be read
+  data?: Record<string, unknown>
+  findings: Finding[]
+  // The answer ends inside the JSON: the AI stopped early (ask it to continue)
+  truncated: boolean
+}
+
+interface Scan {
+  // Index of the closing bracket of the first top-level object, -1 when it never closes
+  end: number
+  // Text without comments and without commas before a closing bracket
+  cleaned: string
+  comments: number
+  commas: number
+}
+
+// Walks the text from the first `{` and keeps track of strings and nesting, so brackets and slashes inside strings
+// don't count. Comments (`// …`, `/* … */`) and commas directly before `}` or `]` are dropped from `cleaned`.
+function scan(text: string, start: number): Scan {
+  let depth = 0
+  let inString = false
+  let escaped = false
+  let cleaned = ''
+  let comments = 0
+  let commas = 0
+  for (let i = start; i < text.length; i++) {
+    const c = text[i]!
+    if (inString) {
+      cleaned += c
+      if (escaped) escaped = false
+      else if (c === '\\') escaped = true
+      else if (c === '"') inString = false
+      continue
+    }
+    if (c === '"') {
+      inString = true
+      cleaned += c
+      continue
+    }
+    if (c === '/' && text[i + 1] === '/') {
+      const lineEnd = text.indexOf('\n', i)
+      i = lineEnd === -1 ? text.length : lineEnd - 1
+      comments++
+      continue
+    }
+    if (c === '/' && text[i + 1] === '*') {
+      const commentEnd = text.indexOf('*/', i + 2)
+      i = commentEnd === -1 ? text.length : commentEnd + 1
+      comments++
+      continue
+    }
+    if (c === '}' || c === ']') {
+      const trimmed = cleaned.trimEnd()
+      if (trimmed.endsWith(',')) {
+        cleaned = trimmed.slice(0, -1)
+        commas++
+      }
+    }
+    cleaned += c
+    if (c === '{' || c === '[') depth++
+    else if (c === '}' || c === ']') {
+      depth--
+      if (depth === 0) return { end: i, cleaned, comments, commas }
+    }
+  }
+  return { end: -1, cleaned, comments, commas }
+}
+
+// Line and column (1-based) of a position in the text
+function position(text: string, index: number): { line: number, column: number } {
+  const before = text.slice(0, index)
+  return { line: before.split('\n').length, column: index - before.lastIndexOf('\n') }
+}
+
+const ONLY_FENCE = /^`{3,}\s*$/
+
+function excerpt(text: string): string {
+  return `${text.slice(0, 60)}${text.length > 60 ? '…' : ''}`
+}
+
+// The code fences of a text with their content, in order
+const FENCE = /^`{3,}[\w-]*\s*$/
+function fencedBlocks(text: string): string[] {
+  const blocks: string[] = []
+  let current: string[] | undefined
+  for (const line of text.split('\n')) {
+    if (FENCE.test(line.trim())) {
+      if (current) {
+        blocks.push(current.join('\n'))
+        current = undefined
+      } else {
+        current = []
+      }
+    } else if (current) {
+      current.push(line)
+    }
+  }
+  // The last block of a cut-off answer often has no closing fence
+  if (current?.length) blocks.push(current.join('\n'))
+  return blocks
+}
+
+// Joins a cut-off piece and its continuation. A continuation often starts again at the line that was cut off, or
+// repeats the last characters: that overlap is dropped. Whitespace at the seam is kept (the cut may be inside a text).
+export function joinContinuation(first: string, next: string): string {
+  const head = first.replace(/\n+$/, '')
+  const tail = next.replace(/^\n+/, '')
+  const lastLine = head.slice(head.lastIndexOf('\n') + 1)
+  const restart = lastLine.trimStart()
+  if (restart.length >= 3 && tail.trimStart().startsWith(restart)) return head.slice(0, head.length - lastLine.length) + tail
+  for (let k = Math.min(head.length, tail.length, 2000); k >= 8; k--) {
+    if (head.endsWith(tail.slice(0, k))) return head + tail.slice(k)
+  }
+  return head + tail
+}
+
+// Every complete top-level object in the text, from the first `{` on
+function objects(text: string): Array<{ start: number, end: number }> {
+  const found: Array<{ start: number, end: number }> = []
+  let from = text.indexOf('{')
+  while (from !== -1) {
+    const { end } = scan(text, from)
+    if (end === -1) break
+    found.push({ start: from, end })
+    from = text.indexOf('{', end + 1)
+  }
+  return found
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+const LISTS = ['entries', 'encounters', 'sessions'] as const
+
+// An answer split on purpose: objects with `part` (1, 2, …) and `parts` (the total). The first part brings the
+// envelope and the campaign; the lists are concatenated (duplicate refs are left for checkDraft to report).
+function mergeParts(text: string, findings: Findings): ReadResult | undefined {
+  const found = objects(text)
+  if (found.length < 2) return undefined
+  const parsed: Array<Record<string, unknown>> = []
+  for (const { start } of found) {
+    try {
+      const value = JSON.parse(scan(text, start).cleaned) as unknown
+      if (!isRecord(value) || typeof value.part !== 'number') return undefined
+      parsed.push(value)
+    } catch {
+      return undefined
+    }
+  }
+  parsed.sort((a, b) => Number(a.part) - Number(b.part))
+  const total = Math.max(...parsed.map(p => (typeof p.parts === 'number' ? p.parts : 0)), parsed.length)
+  const have = new Set(parsed.map(p => p.part))
+  const missing = Array.from({ length: total }, (_, i) => i + 1).filter(n => !have.has(n))
+  if (missing.length) {
+    findings.error('', 'missingParts', { missing: missing.join(', '), total })
+    return { findings: findings.list, truncated: false }
+  }
+  const { part: _part, parts: _parts, ...first } = parsed[0]!
+  const merged: Record<string, unknown> = { ...first }
+  for (const list of LISTS) {
+    merged[list] = parsed.flatMap(p => (Array.isArray(p[list]) ? p[list] as unknown[] : []))
+  }
+  if (!isRecord(merged.campaign)) merged.campaign = parsed.find(p => isRecord(p.campaign))?.campaign
+  findings.hint('', 'partsMerged', { count: parsed.length })
+  return { data: merged, findings: findings.list, truncated: false }
+}
+
+export function readDraft(answer: string): ReadResult {
+  const text = answer.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
+  const merged = mergeParts(text, new Findings())
+  if (merged) return merged
+  const first = readOne(text)
+  if (first.data) return first
+  // A cut-off answer with its continuation below it, each in a code fence: join the pieces and read again
+  const blocks = fencedBlocks(text).filter(b => b.trim())
+  if (blocks.length >= 2 && blocks[0]!.includes('{')) {
+    const joined = blocks.reduce(joinContinuation)
+    const again = readOne(joined)
+    if (again.data) {
+      return { ...again, findings: [...again.findings, { level: 'hint', path: '', code: 'partsJoined', params: { count: blocks.length } }] }
+    }
+  }
+  return first
+}
+
+function readOne(text: string): ReadResult {
+  const findings = new Findings()
+  const start = text.indexOf('{')
+  if (start === -1) {
+    findings.error('', 'noJsonObject')
+    return { findings: findings.list, truncated: false }
+  }
+  const before = text.slice(0, start).replace(/^`{3,}[\w-]*\s*$/m, '').trim()
+  if (before) findings.hint('', 'textBeforeJson', { excerpt: excerpt(before) })
+
+  const result = scan(text, start)
+  if (result.end === -1) {
+    findings.error('', 'truncated')
+    return { findings: findings.list, truncated: true }
+  }
+  const after = text.slice(result.end + 1).split('\n').filter(l => l.trim() && !ONLY_FENCE.test(l.trim())).join(' ').trim()
+  if (after) findings.hint('', 'textAfterJson', { excerpt: excerpt(after) })
+
+  const raw = text.slice(start, result.end + 1)
+  try {
+    return checkObject(JSON.parse(raw) as unknown, findings)
+  } catch {
+    // Strict JSON failed: try again without comments and trailing commas
+  }
+  try {
+    const data = JSON.parse(result.cleaned) as unknown
+    if (result.commas) findings.hint('', 'trailingCommasRemoved', { count: result.commas })
+    if (result.comments) findings.hint('', 'commentsRemoved', { count: result.comments })
+    return checkObject(data, findings)
+  } catch (e) {
+    const detail = (e as Error).message
+    const at = /position (\d+)/.exec(detail)
+    findings.error('', 'invalidJson', { detail, ...(at ? position(result.cleaned, Number(at[1])) : {}) })
+    return { findings: findings.list, truncated: false }
+  }
+}
+
+function checkObject(data: unknown, findings: Findings): ReadResult {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    findings.error('', 'notAnObject')
+    return { findings: findings.list, truncated: false }
+  }
+  return { data: data as Record<string, unknown>, findings: findings.list, truncated: false }
+}

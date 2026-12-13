@@ -1,0 +1,612 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A short campaign for characters of level 2 to 3. The water mill of the marsh village Reedmere has stopped turning, and the village's grain is rotting in the sacks. The truth: the miller, Aldous Wren, leads a small cult called the Still Water. On the orders of a green hag the cult calls the Drowned Mother, they dammed the millrace to drain an old flooded shrine beneath the mill cellar. At the next new moon they mean to give the miller's own daughter, Mara, to the hag in exchange for the return of Aldous's drowned wife. The hag has no intention of returning anyone. The party has to find out why the mill is silent, uncover the cult, rescue Mara before the ritual and finally confront the hag in her lair in the marsh.",
+    "playerDescription": "Reedmere is a village of reed roofs and plank walkways deep in the marsh. For as long as anyone can remember, its mill wheel has turned day and night. Two weeks ago it stopped. The miller won't open his doors, the grain is going mouldy and the village head is offering coin to anyone who can get the wheel turning again before the village goes hungry."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "investigation", "dungeon"],
+      "description": "Three acts: (1) arrival in @[place:reedmere] and investigation, (2) the dammed millrace and the mill cellar with the cult of @[faction:still-water], (3) the hag @[npc:mother-sedge] in @[place:sedge-hollow]. The pressure comes from @[clock:new-moon-ritual].",
+      "playerInfo": "The mill of Reedmere has stopped turning. The village head is looking for help.",
+      "links": [
+        { "target": "place:reedmere", "role": "seat" },
+        { "target": "quest:turn-the-wheel", "role": "hook" },
+        { "target": "quest:find-mara", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "place:reedmere",
+      "type": "place",
+      "name": "Reedmere",
+      "tags": ["village", "marsh"],
+      "fields": { "size": "village" },
+      "description": "About two hundred souls living on low mounds in the marsh, linked by plank walkways. Fishing, reed cutting and eel trapping. The only solid ground for fields is a strip of dyke to the north, and the mill grinds the grain from there. Without the mill the village has flour for perhaps three more weeks.",
+      "playerInfo": "A damp, quiet village on stilts and mounds. People are friendly but worried; the silence of the mill wheel weighs on everyone.",
+      "rumors": [
+        {
+          "text": "The miller has been seen rowing out into the marsh at night with a lantern, towards the old sedge pools.",
+          "truth": "true",
+          "source": "secret:miller-leads-cult",
+          "carrier": "npc:tam-reed"
+        },
+        {
+          "text": "Someone has piled stones and logs across the millrace upstream. That's no beaver dam.",
+          "truth": "true",
+          "source": "secret:dammed-race",
+          "carrier": "npc:bertil-hale"
+        },
+        {
+          "text": "Before the village was built there was a temple out here, and it sank into the marsh. Grandmother said it lies under the mill.",
+          "truth": "half",
+          "source": "secret:shrine-below",
+          "carrier": "npc:ottilie-marsh"
+        },
+        {
+          "text": "Mara Wren ran away with a tinker. Her father is too ashamed to show his face.",
+          "truth": "false",
+          "source": "npc:mara-wren",
+          "carrier": "npc:bertil-hale"
+        },
+        {
+          "text": "On still nights you can hear a woman singing in the reeds. Whoever follows the song doesn't come back.",
+          "truth": "true",
+          "source": "secret:the-drowned-mother",
+          "carrier": "npc:tam-reed"
+        }
+      ]
+    },
+    {
+      "ref": "place:drowned-lantern",
+      "type": "place",
+      "name": "The Drowned Lantern",
+      "parent": "place:reedmere",
+      "tags": ["inn", "tavern"],
+      "description": "The village's only inn, a long low hall on stilts above the water. A rusty lantern hangs from the gable, which is said to have been fished out of the marsh. The party can stay here, and this is where most of the gossip is heard.",
+      "playerInfo": "A smoky inn on stilts. Eel stew, thin beer, a warm fire.",
+      "links": [
+        { "target": "npc:bertil-hale", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "place:the-mill",
+      "type": "place",
+      "name": "Wren's Mill",
+      "parent": "place:reedmere",
+      "tags": ["mill", "dungeon"],
+      "description": "A three-storey timber mill on a stone base, standing on the only fast stream through the marsh. The millrace has run almost dry since the cult dammed it upstream. The doors are barred; Aldous Wren only speaks through the hatch. Below the cellar lies the old shrine, see @[place:mill-cellar].",
+      "playerInfo": "The great wheel hangs still over a muddy, almost dry millrace. The shutters are closed.",
+      "links": [
+        { "target": "npc:aldous-wren", "role": "owner" },
+        { "target": "faction:still-water", "role": "seat" }
+      ],
+      "rooms": [
+        {
+          "key": "1",
+          "name": "Millrace and wheel",
+          "readAloud": "The great wheel looms above you, its paddles green with slime. Below it there is only a trickle of brown water between banks of stinking mud.",
+          "notes": "A DC 12 Wisdom (Survival) check shows that the water level dropped suddenly, not slowly as in a drought. Fresh boot prints lead upstream."
+        },
+        {
+          "key": "2",
+          "name": "Grinding floor",
+          "readAloud": "Flour dust lies thick over everything. The millstones are still, and among the sacks someone has drawn a spiral in the dust with a finger.",
+          "notes": "The spiral is the cult's sign. On a shelf lies @[item:millers-ledger]. A trapdoor behind the grain chute leads to the cellar."
+        },
+        {
+          "key": "3",
+          "name": "Miller's chamber",
+          "readAloud": "A narrow bed, a cold hearth, and on the table a portrait of a smiling woman, framed with dried water lilies.",
+          "notes": "The portrait shows Elsbeth Wren, Aldous's wife, who drowned in the marsh a year ago. The water lilies are a clue to the hag's promise."
+        }
+      ]
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "Mill cellar and sunken shrine",
+      "parent": "place:the-mill",
+      "tags": ["dungeon", "cult", "shrine"],
+      "description": "The mill cellar is the cult's meeting place. Behind a broken wall a stair leads down into the old, half-drained shrine that the cult has been uncovering. Here they intend to perform the ritual at the new moon.",
+      "playerInfo": "A damp cellar beneath the mill, and below it something much older.",
+      "rooms": [
+        {
+          "key": "C1",
+          "name": "Grain cellar",
+          "readAloud": "Sacks of mouldy grain are stacked along the walls. The air smells of rot and wet stone. In the far wall gapes a fresh hole, framed by broken bricks.",
+          "notes": "Swarms of rats feed on the grain. Muddy tools lie by the hole."
+        },
+        {
+          "key": "C2",
+          "name": "Sunken stair",
+          "readAloud": "Slippery steps of green stone lead down into darkness. Water drips everywhere, and the walls are carved with spirals and the faces of women with weeds for hair.",
+          "notes": "The carvings show the old cult of a marsh spirit; a DC 13 Intelligence (Religion or History) check recognises it as hag worship. The steps are difficult terrain."
+        },
+        {
+          "key": "C3",
+          "name": "Shrine of the Still Water",
+          "readAloud": "A round chamber, ankle-deep in black water. In the middle stands a stone basin, and next to it, bound to a pillar, a young woman struggles against her gag.",
+          "notes": "Mara Wren is held here. The basin is a scrying pool through which @[npc:mother-sedge] watches the ritual. Here lies @[item:sedge-idol]. If the cult is defeated, the hag speaks through the pool and mocks the party before withdrawing to @[place:sedge-hollow]."
+        }
+      ],
+      "links": [
+        { "target": "secret:shrine-below", "role": "clue" },
+        { "target": "secret:the-drowned-mother", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:millrace-dam",
+      "type": "place",
+      "name": "The dam on the millrace",
+      "parent": "place:reedmere",
+      "tags": ["marsh", "wilderness"],
+      "description": "Half an hour upstream, the cult has blocked the stream with logs, stones and wicker and diverted it into the marsh. Two or three cultists keep watch here at night. If the dam is broken, the wheel turns again, but the shrine floods again as well, which is the last thing the cult wants.",
+      "playerInfo": "A crude barrier of logs and stones across the stream, hidden among tall reeds.",
+      "links": [
+        { "target": "secret:dammed-race", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:sedge-hollow",
+      "type": "place",
+      "name": "Sedge Hollow",
+      "tags": ["marsh", "lair"],
+      "description": "A deep pool among the old sedge beds, a half-day's punt from the village. On a hummock in the middle stands a hut of driftwood and bones: the lair of @[npc:mother-sedge]. Mist hangs over the water at all hours.",
+      "playerInfo": "A pool in the deep marsh where even the frogs fall silent.",
+      "links": [
+        { "target": "npc:mother-sedge", "role": "lives" }
+      ],
+      "rooms": [
+        {
+          "key": "S1",
+          "name": "The pool",
+          "readAloud": "The mist parts to reveal a black pool, still as glass. The reeds around it are bent, as though something large lies in them.",
+          "notes": "Giant frogs lurk in the reeds. Anyone wading through the pool risks being pulled under."
+        },
+        {
+          "key": "S2",
+          "name": "Bone hut",
+          "readAloud": "A hut of driftwood held together with bones and braided hair. Inside, a kettle bubbles, and a woman's voice sings sweetly.",
+          "notes": "The hag uses illusion to appear as Elsbeth Wren. Her hoard: a few silver coins, a potion of healing and the true remains of Elsbeth, whom she drowned herself."
+        }
+      ]
+    },
+    {
+      "ref": "npc:aldous-wren",
+      "type": "npc",
+      "name": "Aldous Wren",
+      "tags": ["miller", "cult-leader"],
+      "fields": { "statBlock": "creature:Cultist Fanatic" },
+      "description": "The miller, about fifty, grey, gaunt, hollow-eyed. Since his wife Elsbeth drowned a year ago he has been broken by grief. The hag promised him Elsbeth back in exchange for the 'blood of her blood', his daughter Mara. He believes it and hates himself for it. If he is shown proof that Elsbeth is truly dead and that the hag killed her, he can be turned.",
+      "playerInfo": "The miller of Reedmere, a quiet man who has hardly been seen since his wife's death.",
+      "links": [
+        { "target": "faction:still-water", "role": "leader" },
+        { "target": "place:the-mill", "role": "lives" },
+        { "target": "npc:mother-sedge", "role": "ally" }
+      ],
+      "conversations": [
+        {
+          "title": "Through the hatch",
+          "session": 1,
+          "place": "place:the-mill",
+          "occasion": "The party knocks at the barred mill door.",
+          "goal": "Aldous wants to get rid of the party without arousing suspicion.",
+          "opening": "A hatch slides open. Bloodshot eyes peer out. \"The wheel's broken. I'm waiting for a carpenter from the city. Go away.\"",
+          "topics": [
+            {
+              "topic": "The wheel",
+              "answer": "The axle is cracked, he says, and it would be dangerous to turn it.",
+              "withholds": "The wheel is fine; only the water is missing."
+            },
+            {
+              "topic": "Mara",
+              "answer": "She has gone to relatives in the city. He grows short and angry.",
+              "withholds": "Mara is bound in the shrine beneath the mill."
+            },
+            {
+              "topic": "Elsbeth",
+              "answer": "His voice breaks. \"The marsh took her. The marsh gives back, too, sometimes.\"",
+              "withholds": "The hag's promise to return her."
+            }
+          ],
+          "ending": "He slams the hatch shut. If the party pushes too hard, he warns the cult and @[clock:new-moon-ritual] advances one segment.",
+          "playerText": "The miller claims the wheel is broken and his daughter is in the city. He seemed afraid."
+        }
+      ]
+    },
+    {
+      "ref": "npc:mara-wren",
+      "type": "npc",
+      "name": "Mara Wren",
+      "tags": ["victim", "miller's-daughter"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "description": "The miller's daughter, nineteen, stubborn and brave. She discovered her father's cult and was seized. If rescued, she can tell the party about the hag and the promise, and she wants her father to live.",
+      "playerInfo": "The miller's daughter. No one has seen her for about ten days.",
+      "links": [
+        { "target": "npc:aldous-wren", "role": "daughter" },
+        { "target": "place:mill-cellar", "role": "prisoner" },
+        { "target": "secret:the-drowned-mother", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:mother-sedge",
+      "type": "npc",
+      "name": "Mother Sedge, the Drowned Mother",
+      "tags": ["hag", "villain"],
+      "fields": { "statBlock": "creature:Green Hag" },
+      "description": "An old green hag who has lurked in the marsh for generations. She drowned Elsbeth Wren and then appeared to the grieving miller in Elsbeth's shape. She wants the old shrine beneath the mill drained so she can use it again as a gateway to the village, and she wants Mara as a servant or meal. She is cruel and vain and prefers to flee rather than die.",
+      "playerInfo": "The villagers whisper of a singing woman in the reeds.",
+      "links": [
+        { "target": "place:sedge-hollow", "role": "lives" },
+        { "target": "faction:still-water", "role": "patron" }
+      ],
+      "conversations": [
+        {
+          "title": "The voice in the pool",
+          "session": 2,
+          "place": "place:mill-cellar",
+          "occasion": "After the fight in the shrine, the water in the basin begins to ripple.",
+          "goal": "The hag wants to frighten the party and lure them into her marsh.",
+          "opening": "A sweet woman's voice rises from the black water: \"Such brave little mice. Come and visit me, and I'll give the miller back his wife.\"",
+          "topics": [
+            {
+              "topic": "Elsbeth",
+              "answer": "She laughs. \"She is with me. Part of her, anyway.\"",
+              "withholds": "She drowned Elsbeth herself."
+            },
+            {
+              "topic": "What she wants",
+              "answer": "\"The old door, open again. The village belongs to the marsh.\"",
+              "withholds": "Without the shrine she cannot reach the village directly."
+            }
+          ],
+          "ending": "The water goes still, and the voice fades into laughter.",
+          "playerText": "A voice from the basin calls itself the Drowned Mother and invites you into the marsh."
+        }
+      ]
+    },
+    {
+      "ref": "npc:ottilie-marsh",
+      "type": "npc",
+      "name": "Ottilie Marsh",
+      "tags": ["village-head", "quest-giver"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "description": "The village head, a sturdy woman in her sixties, practical and impatient. She offers 50 gold pieces for getting the mill turning again and doubles it when she learns of the cult. She knows the old legends of the sunken temple.",
+      "playerInfo": "The village head of Reedmere, who is looking for help.",
+      "links": [
+        { "target": "place:reedmere", "role": "leader" },
+        { "target": "quest:turn-the-wheel", "role": "hook" }
+      ],
+      "conversations": [
+        {
+          "title": "The village head's offer",
+          "session": 1,
+          "place": "place:drowned-lantern",
+          "occasion": "Ottilie seeks out the party at the inn on their first evening.",
+          "goal": "She wants the mill turning again before the grain is ruined.",
+          "opening": "\"You look like folk who can swing more than a scythe. Our mill's gone silent, and Aldous won't say why. Fifty gold if it turns again.\"",
+          "topics": [
+            {
+              "topic": "Aldous",
+              "answer": "\"A good man once. Since Elsbeth drowned, he's like a ghost.\"",
+              "withholds": "Nothing; she knows nothing of the cult."
+            },
+            {
+              "topic": "Old stories",
+              "answer": "\"They say there was a temple here before the village. The mill was built on its stones.\"",
+              "withholds": "Nothing."
+            }
+          ],
+          "ending": "She pays 10 gold in advance for food and lodging.",
+          "playerText": "The village head offers 50 gold to get the mill turning again."
+        }
+      ]
+    },
+    {
+      "ref": "npc:bertil-hale",
+      "type": "npc",
+      "name": "Bertil Hale",
+      "tags": ["innkeeper"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "description": "The fat, talkative landlord of the Drowned Lantern. He knows every rumour and believes half of them. He found the dam on the millrace while eel fishing but has told only a few people.",
+      "playerInfo": "The landlord of the Drowned Lantern.",
+      "links": [
+        { "target": "place:drowned-lantern", "role": "works" },
+        { "target": "secret:dammed-race", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:tam-reed",
+      "type": "npc",
+      "name": "Tam Reed",
+      "tags": ["child", "witness"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "description": "A ten-year-old eel boy who roams the marsh at night. He has seen the miller and cloaked figures rowing to the sedge pools and has heard the singing. He's afraid no one will believe him, and he'll show the party the way to the dam or to Sedge Hollow for a few coppers.",
+      "playerInfo": "A barefoot boy who knows every channel in the marsh.",
+      "links": [
+        { "target": "place:reedmere", "role": "lives" },
+        { "target": "secret:miller-leads-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:brother-cale",
+      "type": "npc",
+      "name": "Cale Thatcher",
+      "tags": ["cultist"],
+      "fields": { "statBlock": "creature:Cultist" },
+      "description": "A young reed cutter and member of the cult, who joined because the Drowned Mother promised him a good harvest. He is a coward; captured, he quickly reveals the ritual date and the way into the shrine.",
+      "playerInfo": "A reed cutter from the village, often seen near the mill.",
+      "links": [
+        { "target": "faction:still-water", "role": "member" },
+        { "target": "secret:miller-leads-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "faction:still-water",
+      "type": "faction",
+      "name": "The Still Water",
+      "tags": ["cult"],
+      "description": "A small cult of about six villagers led by @[npc:aldous-wren]. They worship the 'Drowned Mother' (@[npc:mother-sedge]), who promised each of them something: lost relatives, wealth, revenge. Their sign is a spiral. They meet in the mill cellar and keep watch at the dam.",
+      "playerInfo": "Spirals scratched into posts and doorframes have been appearing in the village.",
+      "links": [
+        { "target": "place:mill-cellar", "role": "seat" }
+      ]
+    },
+    {
+      "ref": "quest:turn-the-wheel",
+      "type": "quest",
+      "name": "Turn the wheel",
+      "description": "Find out why the mill has stopped and get it turning again. Solution: break the dam upstream (@[place:millrace-dam]). Reward: 50 gold pieces from @[npc:ottilie-marsh], 100 once the cult is exposed.",
+      "playerInfo": "The village head wants the mill running again. Reward: 50 gold pieces."
+    },
+    {
+      "ref": "quest:find-mara",
+      "type": "quest",
+      "name": "Where is Mara?",
+      "description": "Find the miller's daughter and rescue her from the shrine before the new moon. If she is rescued, the village is grateful; if she is lost, the hag gains a servant and the campaign takes a darker turn.",
+      "playerInfo": "No one has seen the miller's daughter for days.",
+      "links": [
+        { "target": "npc:mara-wren", "role": "goal" }
+      ]
+    },
+    {
+      "ref": "quest:end-the-drowned-mother",
+      "type": "quest",
+      "name": "The Drowned Mother",
+      "description": "Seek out the hag in @[place:sedge-hollow] and destroy or drive her away, so that she no longer threatens the village. Recovering Elsbeth's remains can bring Aldous back to his senses.",
+      "playerInfo": "Something in the marsh is behind it all."
+    },
+    {
+      "ref": "secret:miller-leads-cult",
+      "type": "secret",
+      "name": "The miller leads the cult",
+      "description": "Aldous Wren himself leads the Still Water. He dammed the race and imprisoned his own daughter.",
+      "playerInfo": "The miller is the head of the cult."
+    },
+    {
+      "ref": "secret:dammed-race",
+      "type": "secret",
+      "name": "The millrace was dammed on purpose",
+      "description": "The wheel is not broken. The cult blocked the stream upstream to drain the shrine beneath the mill.",
+      "playerInfo": "Someone deliberately dammed the stream."
+    },
+    {
+      "ref": "secret:shrine-below",
+      "type": "secret",
+      "name": "The shrine beneath the mill",
+      "description": "The mill was built on the ruins of an old shrine to a marsh spirit. The cult has broken through the cellar wall and drained it for the ritual.",
+      "playerInfo": "There is an ancient shrine beneath the mill."
+    },
+    {
+      "ref": "secret:the-drowned-mother",
+      "type": "secret",
+      "name": "The Drowned Mother is a hag",
+      "description": "The cult's goddess is a green hag who drowned Elsbeth Wren herself and is deceiving the miller. She will not return anyone.",
+      "playerInfo": "The 'Drowned Mother' is a hag who murdered Elsbeth Wren."
+    },
+    {
+      "ref": "item:millers-ledger",
+      "type": "item",
+      "name": "The miller's ledger",
+      "tags": ["clue", "document"],
+      "description": "A ledger of flour deliveries. The last pages are no longer accounts: lists of names (the cult members), a sketch of the cellar with a stair 'to the old stones', and the note 'At the dark moon she gives Elsbeth back. Blood of her blood.'",
+      "playerInfo": "The miller's account book, its last pages full of strange notes.",
+      "links": [
+        { "target": "secret:miller-leads-cult", "role": "clue" },
+        { "target": "secret:the-drowned-mother", "role": "clue" },
+        { "target": "secret:shrine-below", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:sedge-idol",
+      "type": "item",
+      "name": "Sedge idol",
+      "tags": ["cult", "clue"],
+      "description": "A figure of braided reeds, mud and hair in the shape of a stooped woman with long fingers. Anyone who knows hag lore (DC 12 Intelligence (Arcana)) recognises it as a hag's token. It is not magical.",
+      "playerInfo": "A creepy reed figure from the shrine.",
+      "links": [
+        { "target": "secret:the-drowned-mother", "role": "clue" },
+        { "target": "secret:shrine-below", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "tags": ["potion", "reward"],
+      "fields": { "rarity": "common" },
+      "description": "In the hag's hut in @[place:sedge-hollow], among bones and jars.",
+      "playerInfo": "A small vial of red liquid."
+    },
+    {
+      "ref": "clock:new-moon-ritual",
+      "type": "clock",
+      "name": "Until the new moon",
+      "description": "Six segments. One segment per day that passes, plus one if the party openly confronts the miller or the cult notices them. When the clock is full, the ritual takes place: Mara is taken into the marsh, and the hag gains her gateway into the village.",
+      "playerInfo": "The ritual is coming soon."
+    },
+    {
+      "ref": "event:night-of-the-dark-moon",
+      "type": "event",
+      "name": "Night of the dark moon",
+      "description": "If @[clock:new-moon-ritual] fills: the cult gathers in the shrine, Mara is taken to Sedge Hollow by punt, and the following night the singing is heard in the village and the first child disappears. The party must then pursue the hag directly.",
+      "links": [
+        { "target": "clock:new-moon-ritual", "role": "trigger" }
+      ]
+    },
+    {
+      "ref": "table:marsh-encounters",
+      "type": "table",
+      "name": "Marsh encounters (d6)",
+      "description": "1: three Giant Frogs in the reeds. 2: a Swarm of Insects over a stagnant pool. 3: Tam Reed on an eel hunt, who has something to tell. 4: two cultists rowing to the hag with an offering. 5: a Constrictor Snake in a willow over the channel. 6: the singing in the mist; DC 12 Wisdom saving throw or walk towards it."
+    },
+    {
+      "ref": "note:running-the-hag",
+      "type": "note",
+      "name": "Running the hag",
+      "description": "A green hag is a serious opponent for level 2 to 3. Let her use illusions and invisibility and fight from the water. She flees below 15 hit points. If the party has gathered Elsbeth's story, a turned Aldous can help in the fight, or Mara can distract the hag by calling out to her."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:frogs-in-the-reeds",
+      "name": "Frogs in the reeds",
+      "place": "place:millrace-dam",
+      "participants": [
+        { "target": "creature:Giant Frog", "count": 3 }
+      ],
+      "difficulty": "easy",
+      "notes": "On the way to the dam. The frogs try to drag a character into the water."
+    },
+    {
+      "ref": "enc:dam-watch",
+      "name": "The watch at the dam",
+      "place": "place:millrace-dam",
+      "participants": [
+        { "target": "npc:brother-cale" },
+        { "target": "creature:Cultist", "count": 2, "name": "Cloaked watchers" }
+      ],
+      "difficulty": "medium",
+      "notes": "At night. Cale surrenders as soon as the others fall. If one escapes, the clock advances one segment."
+    },
+    {
+      "ref": "enc:grain-cellar",
+      "name": "Rats in the grain",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Swarm of Rats", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "Room C1. The noise can warn the cultists below."
+    },
+    {
+      "ref": "enc:shrine-ritual",
+      "name": "In the Shrine of the Still Water",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:aldous-wren" },
+        { "target": "creature:Cultist", "count": 3 },
+        { "target": "creature:Zombie", "count": 1, "name": "Drowned servant" }
+      ],
+      "difficulty": "hard",
+      "notes": "Room C3, ankle-deep water. The zombie is a drowned villager the hag has sent. Aldous can be talked down if the party has proof of the hag's deception (DC 13 Charisma (Persuasion) with proof, otherwise impossible)."
+    },
+    {
+      "ref": "enc:sedge-hollow",
+      "name": "Mother Sedge",
+      "place": "place:sedge-hollow",
+      "participants": [
+        { "target": "npc:mother-sedge" },
+        { "target": "creature:Giant Frog", "count": 2 }
+      ],
+      "difficulty": "hard",
+      "notes": "The hag first appears as Elsbeth. The frogs attack from the pool. She flees under water when badly hurt."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The silent wheel",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Why are the characters in the marsh? Travelling on the dyke road, sent by a merchant who is owed flour, or relatives of a Reedmere family.",
+          "links": []
+        },
+        "opening": {
+          "text": "Evening in @[place:drowned-lantern]. The silence is the first thing the party notices: no creak of a wheel, no splash of water. Then @[npc:ottilie-marsh] sits down at their table.",
+          "links": ["place:drowned-lantern", "npc:ottilie-marsh"]
+        },
+        "scenes": {
+          "text": "- Rumours at the inn from @[npc:bertil-hale].\n- The barred mill and the conversation through the hatch with @[npc:aldous-wren].\n- @[npc:tam-reed] whispers about the night rower.\n- Following the stream to the dam, fight with the watch, capturing @[npc:brother-cale].\n- Breaking the dam: the wheel turns again, and water starts flooding back into the shrine. The cult must act now.",
+          "links": ["npc:bertil-hale", "npc:aldous-wren", "npc:tam-reed", "npc:brother-cale", "place:millrace-dam"]
+        },
+        "secrets": {
+          "text": "The race was dammed deliberately. The miller rows into the marsh at night. Mara did not go to the city. There is a temple beneath the mill.",
+          "links": ["secret:dammed-race", "secret:miller-leads-cult", "secret:shrine-below"]
+        },
+        "places": {
+          "text": "Reedmere, the inn, the mill from outside, the dam.",
+          "links": ["place:reedmere", "place:drowned-lantern", "place:the-mill", "place:millrace-dam"]
+        },
+        "npcs": {
+          "text": "Ottilie, Bertil, Tam, Aldous, Cale.",
+          "links": ["npc:ottilie-marsh", "npc:bertil-hale", "npc:tam-reed", "npc:aldous-wren", "npc:brother-cale"]
+        },
+        "encounters": {
+          "text": "Frogs on the way, the watch at the dam.",
+          "links": ["enc:frogs-in-the-reeds", "enc:dam-watch"]
+        },
+        "rewards": {
+          "text": "10 gold pieces advance from Ottilie, 50 gold pieces when the wheel turns. The cultists carry a few silver pieces and spiral amulets.",
+          "links": []
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Beneath the stones",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The party now knows or suspects that the cult is in the mill. Who wants to save Mara, who wants to punish the miller?",
+          "links": []
+        },
+        "opening": {
+          "text": "The water rushes again, and the wheel groans. But at night a light flickers behind the cellar windows of the mill, and chanting can be heard.",
+          "links": ["place:the-mill"]
+        },
+        "scenes": {
+          "text": "- Breaking into the mill, finding @[item:millers-ledger].\n- The rat-infested grain cellar.\n- Down the sunken stair into the shrine; fight against the cult, rescuing @[npc:mara-wren].\n- The voice of @[npc:mother-sedge] from the basin.\n- If there is time: punting out to @[place:sedge-hollow] and confronting the hag.",
+          "links": ["item:millers-ledger", "npc:mara-wren", "npc:mother-sedge", "place:sedge-hollow"]
+        },
+        "secrets": {
+          "text": "Aldous leads the cult. The Drowned Mother is a hag who murdered Elsbeth.",
+          "links": ["secret:miller-leads-cult", "secret:the-drowned-mother", "secret:shrine-below"]
+        },
+        "places": {
+          "text": "The mill, cellar and shrine, Sedge Hollow.",
+          "links": ["place:the-mill", "place:mill-cellar", "place:sedge-hollow"]
+        },
+        "npcs": {
+          "text": "Aldous, Mara, Mother Sedge.",
+          "links": ["npc:aldous-wren", "npc:mara-wren", "npc:mother-sedge"]
+        },
+        "encounters": {
+          "text": "Rats, the shrine ritual, and possibly the hag herself.",
+          "links": ["enc:grain-cellar", "enc:shrine-ritual", "enc:sedge-hollow"]
+        },
+        "rewards": {
+          "text": "100 gold pieces from Ottilie once the cult is exposed, a Potion of Healing from the hag's hut, the village's gratitude and free lodging. If Aldous is spared and redeemed, the mill grinds for the party free of charge for life.",
+          "links": ["item:potion-of-healing"]
+        }
+      }
+    }
+  ]
+}

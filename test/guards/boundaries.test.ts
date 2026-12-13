@@ -1,0 +1,89 @@
+import { readFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { importsOf, walk, workspacePackages } from './lib'
+import type { Kind } from './lib'
+
+// Guard: which package may use which. Core packages stand alone; a ruleset may use the engine and the story format as
+// peers; the UI module may use the core; a proof of concept may use the story format and the prompt kit.
+const CORE = ['@sfxcode/rpg-ai-story-format', '@sfxcode/rpg-ai-prompt-kit', '@sfxcode/rpg-ai-generators']
+const RULESET_PEERS = ['@sfxcode/rpg-ai-generators', '@sfxcode/rpg-ai-story-format']
+const POC_PEERS = ['@sfxcode/rpg-ai-story-format', '@sfxcode/rpg-ai-prompt-kit']
+const UI_IMPORTS = ['@nuxt/kit', '@nuxt/schema', 'vue', '@pinia/colada', '@pinia/colada-plugin-cache-persister', 'idb', '#app', '#imports']
+const UI_DEPENDENCIES = ['@nuxt/kit', 'idb']
+const UI_PEERS = ['@nuxt/ui', '@pinia/colada', '@pinia/colada-nuxt', '@pinia/colada-plugin-cache-persister', '@sfxcode/rpg-ai-prompt-kit', '@sfxcode/rpg-ai-story-format', 'nuxt', 'pinia', 'vue']
+
+// What the source of a package of this kind may import besides its own files.
+const ALLOWED_IMPORTS: Record<Kind, string[]> = {
+  packages: [],
+  rulesets: RULESET_PEERS,
+  ui: [...UI_IMPORTS, ...CORE],
+  pocs: POC_PEERS
+}
+// What may be listed as a peer dependency. Core packages and rulesets list nothing else, so a ruleset never drags in the UI.
+const ALLOWED_PEERS: Record<Kind, string[]> = { packages: [], rulesets: RULESET_PEERS, ui: UI_PEERS, pocs: POC_PEERS }
+// Test-only helpers a package of this kind may list as devDependency among the workspace packages.
+const ALLOWED_DEV_WORKSPACE: Record<Kind, string[]> = {
+  packages: [],
+  rulesets: [...CORE],
+  ui: ['@sfxcode/rpg-ai-ruleset-srd', '@sfxcode/rpg-ai-ruleset-oracles', ...CORE],
+  pocs: POC_PEERS
+}
+
+const packages = workspacePackages()
+const sources = packages.flatMap(pkg => walk(join(pkg.dir, 'src')).filter(file => /\.(?:ts|vue|js|mjs)$/.test(file)).map(file => ({ pkg, file })))
+
+describe('package boundaries', () => {
+  it('finds all four kinds of package', () => {
+    expect(new Set(packages.map(p => p.kind))).toEqual(new Set(['packages', 'rulesets', 'ui', 'pocs']))
+    expect(packages.map(p => p.manifest.name).sort()).toEqual([
+      '@sfxcode/rpg-ai-foundry', '@sfxcode/rpg-ai-generators', '@sfxcode/rpg-ai-manuscript', '@sfxcode/rpg-ai-prompt-kit',
+      '@sfxcode/rpg-ai-ruleset-oracles', '@sfxcode/rpg-ai-ruleset-srd', '@sfxcode/rpg-ai-story-format', '@sfxcode/rpg-ai-workshop-ui'
+    ])
+    expect(sources.length).toBeGreaterThan(0)
+  })
+
+  it.each(sources.map(s => [relative(process.cwd(), s.file), s]))('%s imports only what its kind may import', (_, { pkg, file }) => {
+    for (const target of importsOf(readFileSync(file, 'utf8'))) {
+      if (ALLOWED_IMPORTS[pkg.kind].includes(target)) continue
+      expect(target.startsWith('.'), `${target} is not a relative import`).toBe(true)
+      expect(join(file, '..', target).startsWith(pkg.dir), `${target} leaves the package`).toBe(true)
+    }
+  })
+
+  it.each(packages.map(p => [p.manifest.name, p]))('%s lists only allowed dependencies', (_, pkg) => {
+    const { manifest, kind } = pkg
+    const dependencies = Object.keys(manifest.dependencies ?? {})
+    if (kind === 'ui') expect(dependencies.every(n => UI_DEPENDENCIES.includes(n)), dependencies.join(', ')).toBe(true)
+    else expect(dependencies).toEqual([])
+
+    const peers = Object.keys(manifest.peerDependencies ?? {})
+    expect(peers.every(n => ALLOWED_PEERS[kind].includes(n)), peers.join(', ')).toBe(true)
+
+    const workspaceDev = Object.keys(manifest.devDependencies ?? {}).filter(n => n.startsWith('@sfxcode/rpg-ai-'))
+    expect(workspaceDev.every(n => ALLOWED_DEV_WORKSPACE[kind].includes(n)), workspaceDev.join(', ')).toBe(true)
+    for (const name of [...peers.filter(n => n.startsWith('@sfxcode/rpg-ai-')), ...workspaceDev]) {
+      const range = manifest.peerDependencies?.[name] ?? manifest.devDependencies?.[name]
+      expect(range, `${name} must use the workspace protocol`).toMatch(/^workspace:/)
+    }
+  })
+
+  it('a core package never lists any other workspace package of a higher kind', () => {
+    for (const pkg of packages.filter(p => p.kind === 'packages')) {
+      const all = Object.keys({ ...pkg.manifest.dependencies, ...pkg.manifest.peerDependencies, ...pkg.manifest.devDependencies })
+      expect(all.filter(n => /ruleset-|workshop-ui|foundry|manuscript/.test(n)), pkg.manifest.name).toEqual([])
+    }
+  })
+
+  it('every package folder name matches its package name', () => {
+    for (const pkg of packages) {
+      const suffix = (pkg.manifest.name as string).replace('@sfxcode/rpg-ai-', '')
+      expect(suffix.endsWith(pkg.folder) || suffix === pkg.folder, `${pkg.manifest.name} in ${pkg.kind}/${pkg.folder}`).toBe(true)
+    }
+  })
+
+  it('the core packages share one version', () => {
+    const versions = packages.filter(p => p.kind === 'packages').map(p => p.manifest.version)
+    expect(new Set(versions).size).toBe(1)
+  })
+})

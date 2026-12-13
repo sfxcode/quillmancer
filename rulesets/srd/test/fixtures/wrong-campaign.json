@@ -1,0 +1,19 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": { "name": "The Broken Bridge" },
+  "entries": [
+    { "ref": "place:bridge", "type": "place", "name": "Old Bridge", "fields": { "size": "metropolis" } },
+    { "ref": "npc:troll", "type": "npc", "name": "Grumbold", "fields": { "statBlock": "Troll" }, "links": [{ "target": "place:bridge", "role": "lives" }] },
+    { "ref": "npc:toll", "type": "npc", "name": "Toll keeper", "fields": { "statBlock": "ref:creature:Bandit Captian" } },
+    { "ref": "item:ring", "type": "item", "name": "Ring", "fields": { "rarity": "epic" } }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:bridge", "name": "Under the bridge", "place": "place:bridge",
+      "participants": [{ "target": "creature:Troll", "role": "enemy" }, { "target": "creature:Bridge Gremlin", "role": "enemy" }, { "target": "npc:nobody" }]
+    }
+  ],
+  "sessions": []
+}

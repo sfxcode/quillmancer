@@ -1,0 +1,7 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "campaign": { "name": "Lanterns" },
+  "entries": [
+    { "ref": "place:mill", "type": "place", "name": "The Old Mill" },
+    { "ref": "npc:miller", "type": "npc", "name": "Os

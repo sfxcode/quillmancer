@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest'
+import { checkRows, createRng, drawWeightedDistinct, rangesByWeight } from '../src'
+
+describe('rangesByWeight', () => {
+  it('covers 1..size in proportion, without gaps', () => {
+    const rows = rangesByWeight([3, 1, 1])
+    expect(rows).toEqual([{ from: 1, to: 60 }, { from: 61, to: 80 }, { from: 81, to: 100 }])
+    expect(checkRows(rows, { count: 1, sides: 100, bonus: 0 })).toEqual([])
+  })
+
+  it('keeps every row at the minimum and fixes rounding on the widest rows', () => {
+    const rows = rangesByWeight([100, 1, 1, 1], { minimum: 2 })
+    expect(rows.map(r => r.to - r.from + 1)).toEqual([94, 2, 2, 2])
+    const odd = rangesByWeight([1, 1, 1], { size: 20 })
+    expect(odd.at(-1)!.to).toBe(20)
+    expect(odd.map(r => r.to - r.from + 1).sort()).toEqual([6, 7, 7])
+  })
+})
+
+describe('drawWeightedDistinct', () => {
+  it('draws different values, at most as many as there are', () => {
+    const list = ['a', 'b', 'c'].map((value, i) => ({ value, weight: i + 1 }))
+    const drawn = drawWeightedDistinct(list, 5, createRng(1))
+    expect([...drawn].sort()).toEqual(['a', 'b', 'c'])
+    expect(drawWeightedDistinct(list, 2, createRng(1))).toEqual(drawn.slice(0, 2))
+  })
+
+  it('favours heavy values and takes the last when no weight is left', () => {
+    const heavy = { value: 'heavy', weight: 99 }
+    let first = 0
+    for (let seed = 1; seed <= 200; seed++) if (drawWeightedDistinct([{ value: 'light', weight: 1 }, heavy], 1, createRng(seed))[0] === 'heavy') first++
+    expect(first).toBeGreaterThan(180)
+    expect(drawWeightedDistinct([{ value: 'x', weight: 0 }, { value: 'y', weight: 0 }], 1, () => 0.3)).toEqual(['y'])
+  })
+})

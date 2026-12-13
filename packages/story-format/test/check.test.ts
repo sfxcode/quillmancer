@@ -1,0 +1,113 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { checkDraft, readDraft } from '../src'
+import type { CheckOptions, Loose } from '../src'
+
+const small = () => JSON.parse(readFileSync(new URL('./fixtures/small-draft.json', import.meta.url), 'utf8')) as Loose
+const options: CheckOptions = { externalPrefixes: ['creature'] }
+const findings = (data: Record<string, unknown>, o: CheckOptions = options) => checkDraft(data, o).findings
+const errors = (data: Record<string, unknown>, o: CheckOptions = options) =>
+  findings(data, o).filter(f => f.level === 'error').map(f => `${f.path} ${f.code}`)
+
+describe('checkDraft', () => {
+  it('accepts the small sample without findings', () => {
+    const result = checkDraft(readDraft(JSON.stringify(small())).data!, options)
+    expect(result.findings).toEqual([])
+    expect(result.draft?.entries).toHaveLength(6)
+  })
+
+  it('fills in missing lists', () => {
+    const result = checkDraft({ campaign: { name: 'Only a name' } })
+    expect(result.findings).toEqual([])
+    expect(result.draft).toMatchObject({ entries: [], encounters: [], sessions: [] })
+  })
+
+  it('stops early when the campaign or a list is unusable', () => {
+    expect(errors({})).toEqual(['campaign missingCampaign'])
+    expect(errors({ campaign: { name: 'A' }, entries: {} })).toEqual(['entries notAList'])
+    expect(checkDraft({ campaign: {} }).draft).toBeUndefined()
+  })
+
+  it('refuses a newer format version and hints at an unknown format', () => {
+    expect(errors({ campaign: { name: 'A' }, version: 99 })).toEqual(['version newerVersion'])
+    expect(findings({ campaign: { name: 'A' }, format: 'other' })).toMatchObject([{ level: 'hint', code: 'unknownFormat' }])
+  })
+
+  it('checks refs, types and duplicates', () => {
+    const d = small()
+    d.entries.push(
+      { ref: 'npc:priest', type: 'npc', name: 'Twin' },
+      { ref: 'place:Bad Key', type: 'place', name: 'Bad' },
+      { ref: 'npc:x', type: 'place', name: 'Mixed' },
+      { ref: 'dragon:y', type: 'dragon', name: 'Unknown' }
+    )
+    expect(errors(d)).toEqual([
+      'entries[6].ref duplicateRef',
+      'entries[7].ref invalidRef',
+      'entries[8].ref refTypeMismatch',
+      'entries[9].type unknownType'
+    ])
+    expect(errors(d, { ...options, types: ['dragon'] })).toHaveLength(3)
+  })
+
+  it('checks parents, links, field refs and mentions', () => {
+    const d = small()
+    d.entries[2].parent = 'npc:priest'
+    d.entries[3].links.push({ target: 'npc:nobody' }, 'place:nowhere')
+    d.entries[3].description = 'Knows @[npc:ghost] and @[enc:crypt].'
+    d.entries[4].fields.holder = 'ref:faction:none'
+    expect(errors(d)).toEqual([
+      'entries[2].parent parentTypeMismatch',
+      'entries[3].links[3].target unknownRef',
+      'entries[3].links[4] unknownRef',
+      'entries[3].description unknownMention',
+      'entries[4].fields.holder unknownRef'
+    ])
+  })
+
+  it('needs the external prefix to accept bestiary refs', () => {
+    expect(errors(small(), {})).toEqual([
+      'entries[3].links[1].target unknownRef',
+      'encounters[0].participants[0].target unknownRef'
+    ])
+  })
+
+  it('hints at unknown roles and too few clues', () => {
+    const d = small()
+    d.entries[3].links[0].role = 'sweetheart'
+    d.entries[5].links[0].role = 'Clue'
+    d.entries[3].links.pop()
+    expect(findings(d).map(f => [f.level, f.path, f.code, f.params?.count])).toEqual([
+      ['hint', 'entries[3].links[0].role', 'unknownRole', undefined],
+      ['hint', 'entries[4]', 'fewClues', 2]
+    ])
+    expect(findings(d, { ...options, roles: ['sweetheart'], minClues: 2 })).toEqual([])
+  })
+
+  it('checks rumors', () => {
+    const d = small()
+    d.entries[1].rumors.push({ text: '', truth: 'maybe', source: 'secret:none' }, 'loose talk')
+    expect(errors(d)).toEqual([
+      'entries[1].rumors[1].text missingText',
+      'entries[1].rumors[1].truth unknownTruth',
+      'entries[1].rumors[1].source unknownRef',
+      'entries[1].rumors[2] notAnObject'
+    ])
+  })
+
+  it('checks encounters and sessions', () => {
+    const d = small()
+    d.encounters.push({ ref: 'place:wrong', name: 'Wrong prefix' }, { ref: 'enc:crypt', name: 'Twice', place: 'place:moon' })
+    d.sessions.push({ number: 1, title: 'Again' }, { number: 0, title: '' })
+    d.sessions[0].sections.scenes.links.push('enc:nowhere')
+    expect(errors(d)).toEqual([
+      'encounters[1].ref invalidEncounterRef',
+      'encounters[2].ref duplicateRef',
+      'encounters[2].place unknownRef',
+      'sessions[0].sections.scenes.links[1] unknownRef',
+      'sessions[1].number duplicateSessionNumber',
+      'sessions[2].number invalidSessionNumber',
+      'sessions[2].title missingName'
+    ])
+  })
+})

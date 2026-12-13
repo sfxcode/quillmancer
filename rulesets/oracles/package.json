@@ -1,0 +1,77 @@
+{
+  "name": "@sfxcode/rpg-ai-ruleset-oracles",
+  "version": "0.1.0",
+  "description": "Oracle ruleset for the rpg-ai packages, built from the oracle tables of Ironsworn (CC-BY-4.0, via Datasworn): chained tables for names, places, characters, actions and themes.",
+  "author": {
+    "name": "sfxcode",
+    "url": "https://github.com/sfxcode"
+  },
+  "license": "(MIT AND CC-BY-4.0)",
+  "homepage": "https://github.com/sfxcode/rpg-ai/tree/main/rulesets/oracles#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sfxcode/rpg-ai.git",
+    "directory": "rulesets/oracles"
+  },
+  "bugs": {
+    "url": "https://github.com/sfxcode/rpg-ai/issues"
+  },
+  "keywords": [
+    "rpg",
+    "ai",
+    "roleplaying",
+    "tabletop",
+    "oracles",
+    "ruleset",
+    "solo-play",
+    "random-tables"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "ATTRIBUTION.md"
+  ],
+  "scripts": {
+    "build": "tsdown"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
+  "peerDependencies": {
+    "@sfxcode/rpg-ai-generators": "workspace:>=0.5.0 <1.0.0",
+    "@sfxcode/rpg-ai-story-format": "workspace:>=0.5.0 <1.0.0"
+  },
+  "devDependencies": {
+    "@sfxcode/rpg-ai-generators": "workspace:*",
+    "@sfxcode/rpg-ai-prompt-kit": "workspace:*",
+    "@sfxcode/rpg-ai-story-format": "workspace:*"
+  },
+  "typedocOptions": {
+    "entryPoints": [
+      "src/index.ts"
+    ],
+    "tsconfig": "../../tsconfig.json",
+    "readme": "none",
+    "disableGit": true,
+    "basePath": "../..",
+    "sourceLinkTemplate": "https://github.com/sfxcode/rpg-ai/blob/main/{path}#L{line}"
+  }
+}

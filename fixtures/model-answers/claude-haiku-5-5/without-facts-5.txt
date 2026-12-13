@@ -1,0 +1,341 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "Level 2 to 3. The waterwheel of the mill outside Reedmere stopped three nights ago, and the miller has not been seen since. The Still Choir, a marsh cult, has taken the mill's cellar and is grinding something beneath the millstone that should stay buried. Varek, the cult's leader, plans to finish the rite on the next full moon. The adventure has three parts: the village and the reeve's request, the mill above ground, and the cellar below. Secret: the wheel was never stopped by accident. The Choir sealed a drowned relic under the millstone in exchange for the village's dead, and the stopping of the wheel is the first step of the rite.",
+    "playerDescription": "The mill outside the marsh village of Reedmere has gone silent. Its wheel no longer turns, the miller is missing, and the village is afraid to go near it. The elder asks you to find out why."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "levels-2-3"],
+      "description": "A short investigation adventure for levels 2 to 3. The players arrive in Reedmere, learn that the mill stopped, search the mill for the miller and the cult's signs, and then descend into the cellar to stop the rite before the full moon.",
+      "playerInfo": "A quiet village, a stopped mill and a missing miller."
+    },
+    {
+      "ref": "place:reedmere",
+      "type": "place",
+      "name": "Reedmere",
+      "fields": {
+        "size": "village"
+      },
+      "tags": ["marsh", "village"],
+      "rumors": [
+        {
+          "text": "The mill only turns at night when no one is watching it.",
+          "truth": "true",
+          "source": "secret:the-buried-wheel",
+          "carrier": "npc:elder-hedda"
+        }
+      ],
+      "description": "A village of about sixty people on raised earth in the marsh. Its people fish, cut reeds and keep the old mill running. The reeve keeps a watch at the causeway. Since the wheel stopped, people lock their doors early.",
+      "playerInfo": "Reedmere is a small village on the marsh. The mill is its only source of flour, and the wheel has been silent for three nights."
+    },
+    {
+      "ref": "place:mill",
+      "type": "place",
+      "name": "The Mill",
+      "parent": "place:reedmere",
+      "tags": ["mill"],
+      "description": "A two-storey stone mill with a wooden waterwheel on the millrace. The ground floor holds the grinding stones and sacks of grain. Cult sentries in grey robes have been posted at the door. The cellar door is hidden under a rug in the back room.",
+      "playerInfo": "The mill stands on the edge of the marsh. Its wheel is still, and there are signs of people coming and going at night."
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "The Mill Cellar",
+      "parent": "place:mill",
+      "tags": ["cellar", "cult"],
+      "rooms": [
+        {
+          "key": "stairs",
+          "name": "Stairs Down",
+          "readAloud": "The stone steps are wet and cold. The air smells of stagnant water and old flour, and somewhere below, something is slowly grinding.",
+          "notes": "Two cultists wait at the bottom. If the alarm is raised in the mill, they come up the stairs."
+        },
+        {
+          "key": "grain-pit",
+          "name": "The Grain Pit",
+          "readAloud": "A round pit filled with black water. Bones rise through the surface like teeth, and the miller's ring is on a rope hanging over the edge.",
+          "notes": "The miller Jorn is tied to a post above the water. He is alive but weak. The drowned amulet is in the water and can be found with a successful search."
+        },
+        {
+          "key": "altar",
+          "name": "The Altar Chamber",
+          "readAloud": "The millstone has been lifted off its axle and set upright over a bronze basin. Varek kneels before it while his cultists chant. The rite is nearly done.",
+          "notes": "Varek fights to the end. If the rite is stopped by breaking the basin, the wheel starts turning again on the next night."
+        }
+      ],
+      "description": "The cellar is an old drainage vault under the mill, flooded from the marsh. The cult has cut a passage down to the altar chamber, where the buried relic sits beneath the millstone."
+    },
+    {
+      "ref": "npc:miller-jorn",
+      "type": "npc",
+      "name": "Jorn the Miller",
+      "fields": {
+        "statBlock": "creature:Commoner"
+      },
+      "tags": ["miller", "missing"],
+      "links": [
+        { "target": "place:mill", "role": "works" },
+        { "target": "place:reedmere", "role": "lives" }
+      ],
+      "description": "Jorn is a broad, quiet man who has run the mill for twenty years. He was taken by the cult when he tried to see why the wheel had stopped. He is held in the grain pit, weak from cold and hunger.",
+      "playerInfo": "The miller is a respected man in the village. Nobody has seen him in three days."
+    },
+    {
+      "ref": "npc:elder-hedda",
+      "type": "npc",
+      "name": "Elder Hedda",
+      "fields": {
+        "statBlock": "creature:Commoner"
+      },
+      "tags": ["elder", "reedmere"],
+      "links": [
+        { "target": "place:reedmere", "role": "lives" },
+        { "target": "quest:restart-the-wheel", "role": "hook" }
+      ],
+      "description": "Hedda is the oldest woman in Reedmere and keeps its memories. She knows the old saying that the mill turns only when the village pays its dues. She is afraid, but she trusts the party more than the reeve.",
+      "playerInfo": "The elder is wise and worried. She asks you to find out what happened to the mill and the miller."
+    },
+    {
+      "ref": "npc:varek-the-still",
+      "type": "npc",
+      "name": "Varek the Still",
+      "fields": {
+        "statBlock": "creature:Cultist Fanatic"
+      },
+      "tags": ["cult-leader", "antagonist"],
+      "links": [
+        { "target": "faction:still-choir", "role": "leader" },
+        { "target": "place:mill-cellar", "role": "lives" }
+      ],
+      "description": "Varek was once a miller's apprentice in Reedmere. He believes the drowned relic will let the village never starve again, and he is sincere. He fights in the altar chamber and does not surrender.",
+      "playerInfo": "The leader of the cult is a former villager who wants to end hunger in Reedmere."
+    },
+    {
+      "ref": "npc:tomas-reeve",
+      "type": "npc",
+      "name": "Tomas the Reeve",
+      "fields": {
+        "statBlock": "creature:Guard"
+      },
+      "tags": ["reeve", "village-watch"],
+      "links": [
+        { "target": "place:reedmere", "role": "lives" },
+        { "target": "quest:restart-the-wheel", "role": "hook" }
+      ],
+      "description": "Tomas keeps the causeway watch and is frightened of the mill. He sent two men there and they did not return. He wants the problem solved quietly, without a panic in the village.",
+      "playerInfo": "The reeve is in charge of the village watch and wants the mill solved fast."
+    },
+    {
+      "ref": "faction:still-choir",
+      "type": "faction",
+      "name": "The Still Choir",
+      "tags": ["cult", "marsh"],
+      "links": [
+        { "target": "npc:varek-the-still", "role": "leader" }
+      ],
+      "description": "A small cult that worships the drowned thing under the mill. Its members are former villagers and marsh folk who believe the village has forgotten its debt. They meet by night and chant in unison, which is why they are called the Choir.",
+      "playerInfo": "A secret cult that gathers in the marsh and keeps quiet about its beliefs."
+    },
+    {
+      "ref": "quest:restart-the-wheel",
+      "type": "quest",
+      "name": "Restart the Wheel",
+      "links": [
+        { "target": "npc:elder-hedda", "role": "hook" },
+        { "target": "npc:miller-jorn", "role": "hook" }
+      ],
+      "description": "The party is asked to find the miller and get the wheel turning again. Success means Jorn is freed, the cult is stopped and the rite is broken. Reward: 50 gold per character, plus the miller's thanks and free flour for a season.",
+      "playerInfo": "Find the miller and make the wheel turn again."
+    },
+    {
+      "ref": "secret:the-buried-wheel",
+      "type": "secret",
+      "name": "The Buried Wheel",
+      "description": "The drowned relic under the millstone is a bargain made long ago. Each generation the village gives one life to the water, and the wheel keeps turning. The Choir wants to end the bargain by taking the whole village. Stopping the wheel is the first step of the rite, and the mill cannot turn again until the basin is broken.",
+      "playerInfo": "Something under the mill is connected to the wheel."
+    },
+    {
+      "ref": "note:miller-ledger",
+      "type": "note",
+      "name": "Jorn's Ledger",
+      "tags": ["clue"],
+      "links": [
+        { "target": "secret:the-buried-wheel", "role": "clue" },
+        { "target": "npc:miller-jorn", "role": "owner" }
+      ],
+      "description": "The miller's ledger has a column of names that stop without a date, all from the years when the wheel was said to 'run hungry'. Beside one of the names Jorn wrote: 'Gave the water what it asked. Wheel turns again.'",
+      "playerInfo": "A ledger with a list of old names, some written in a shaky hand."
+    },
+    {
+      "ref": "note:wet-footprints",
+      "type": "note",
+      "name": "Wet Footprints on the Stones",
+      "tags": ["clue"],
+      "links": [
+        { "target": "secret:the-buried-wheel", "role": "clue" }
+      ],
+      "description": "Wet prints lead from the millrace door to the back room of the mill and stop at the rug. The prints are of bare feet, and the water in them smells of the marsh, not the river.",
+      "playerInfo": "Wet footprints go from the millrace into the back room."
+    },
+    {
+      "ref": "item:drowned-amulet",
+      "type": "item",
+      "name": "Drowned Amulet",
+      "fields": {
+        "rarity": "uncommon"
+      },
+      "tags": ["relic", "clue"],
+      "links": [
+        { "target": "secret:the-buried-wheel", "role": "clue" }
+      ],
+      "description": "A bronze amulet shaped like a wheel with a hole in its centre. It is cold to the touch and can be used as a focus for a water-related spell. Carrying it near the basin makes the water sway.",
+      "playerInfo": "A bronze amulet shaped like a small wheel, found in dark water."
+    },
+    {
+      "ref": "clock:ritual-tide",
+      "type": "clock",
+      "name": "The Ritual Tide",
+      "links": [
+        { "target": "faction:still-choir", "role": "owner" },
+        { "target": "event:moonrise-rite", "role": "hook" }
+      ],
+      "description": "A six-segment clock. It fills one segment each night the cult works on the rite. When it is full, the rite is complete and the marsh takes one villager. Stopping the cult or breaking the basin empties the clock."
+    },
+    {
+      "ref": "event:moonrise-rite",
+      "type": "event",
+      "name": "The Moonrise Rite",
+      "links": [
+        { "target": "faction:still-choir", "role": "owner" }
+      ],
+      "description": "On the night of the full moon, the Choir holds the final rite in the altar chamber. The mill's wheel turns once in silence, and the water rises in the cellar. The event happens only if the clock fills."
+    },
+    {
+      "ref": "table:marsh-noises",
+      "type": "table",
+      "name": "Marsh Noises at Night",
+      "tags": ["random", "marsh"],
+      "description": "Roll one d6 each hour while the party is on the marsh road.\n1. Frogs stop all at once.\n2. A bell rings under the water.\n3. Lantern light moves through the reeds.\n4. A child's voice calls a name from the causeway.\n5. Splashing, then silence.\n6. Nothing. The silence is worse."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:marsh-road-ambush",
+      "name": "Frogs on the Causeway",
+      "place": "place:reedmere",
+      "participants": [
+        { "target": "creature:Giant Frog", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "Two giant frogs hide in the reeds beside the causeway. They attack anyone who walks near the water. The cult has used them to watch the road."
+    },
+    {
+      "ref": "enc:mill-wheel-guard",
+      "name": "Sentries at the Mill Door",
+      "place": "place:mill",
+      "participants": [
+        { "target": "creature:Cultist", "count": 3, "name": "Cult sentries" }
+      ],
+      "difficulty": "medium",
+      "notes": "Three sentries stand at the door and in the back room. If one of them spots the party, they raise the alarm and the cellar cultists come up."
+    },
+    {
+      "ref": "enc:cellar-ritual",
+      "name": "The Altar Chamber",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:varek-the-still" },
+        { "target": "creature:Cultist", "count": 4, "name": "Choir cultists" }
+      ],
+      "difficulty": "hard",
+      "notes": "Varek leads the chant at the basin and fights to the last. The cultists try to keep the party away from the basin. Breaking the basin stops the rite and empties the clock."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "Silence at the Mill",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Characters of level 2 to 3. The party should have a reason to be in the marsh, such as trade, a debt or a rumour.",
+          "links": []
+        },
+        "opening": {
+          "text": "The party reaches Reedmere by the causeway at dusk. Elder Hedda asks them to find the miller and restart the wheel. The reeve Tomas is more nervous than the elder and asks for the matter to be handled quietly.",
+          "links": ["place:reedmere", "npc:elder-hedda", "npc:tomas-reeve", "quest:restart-the-wheel"]
+        },
+        "scenes": {
+          "text": "On the way to the mill the party is attacked in the reeds. Afterwards they can search the mill's ground floor, find the wet footprints and the ledger, and decide whether to go down into the cellar tonight.",
+          "links": ["note:wet-footprints", "note:miller-ledger"]
+        },
+        "secrets": {
+          "text": "The party can learn the buried wheel secret from the ledger, the footprints, the amulet or Hedda's rumour. Any three of these are enough to understand the cult's plan.",
+          "links": ["secret:the-buried-wheel"]
+        },
+        "places": {
+          "text": "The party explores the causeway, the mill and the back room. The cellar door is under the rug.",
+          "links": ["place:mill", "place:mill-cellar"]
+        },
+        "npcs": {
+          "text": "Hedda, Tomas and Jorn are the people the party meets in this session. Varek is only mentioned in passing.",
+          "links": ["npc:elder-hedda", "npc:tomas-reeve", "npc:miller-jorn", "npc:varek-the-still"]
+        },
+        "encounters": {
+          "text": "The party meets the frogs on the causeway and the sentries at the mill door.",
+          "links": ["enc:marsh-road-ambush", "enc:mill-wheel-guard"]
+        },
+        "rewards": {
+          "text": "Experience for the frogs and the sentries. A small reward from Hedda for the first clue, plus a gift of flour if the party reports back before the next session.",
+          "links": ["quest:restart-the-wheel"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Under the Millstone",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The party is at the mill with full strength, or with one character wounded from the causeway.",
+          "links": []
+        },
+        "opening": {
+          "text": "The party goes down the cellar stairs. The water is cold, and the bones in the grain pit rise and fall with the tide. The clock has filled one segment for each night the cult has worked.",
+          "links": ["place:mill-cellar", "clock:ritual-tide"]
+        },
+        "scenes": {
+          "text": "The party frees Jorn from the grain pit and finds the drowned amulet. They then reach the altar chamber and must decide whether to fight Varek or break the basin. The moon is almost full.",
+          "links": ["item:drowned-amulet", "npc:miller-jorn", "event:moonrise-rite"]
+        },
+        "secrets": {
+          "text": "Varek believes the relic is a gift. If the party confronts him with the ledger, he may hesitate for a moment.",
+          "links": ["secret:the-buried-wheel", "note:miller-ledger"]
+        },
+        "places": {
+          "text": "The cellar has three key rooms: the stairs, the grain pit and the altar chamber.",
+          "links": ["place:mill-cellar"]
+        },
+        "npcs": {
+          "text": "Varek leads the cult. Jorn is weak but alive.",
+          "links": ["npc:varek-the-still", "npc:miller-jorn", "faction:still-choir"]
+        },
+        "encounters": {
+          "text": "The final fight takes place in the altar chamber against Varek and four cultists.",
+          "links": ["enc:cellar-ritual"]
+        },
+        "rewards": {
+          "text": "Reward of 50 gold per character for ending the cult. Jorn gives the party a silver wheel pendant and the village holds a feast. If the basin is broken, the wheel turns again the next night.",
+          "links": ["quest:restart-the-wheel", "item:drowned-amulet"]
+        }
+      }
+    }
+  ]
+}

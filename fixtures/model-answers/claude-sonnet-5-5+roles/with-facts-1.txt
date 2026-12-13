@@ -1,0 +1,314 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A level 2 to 3 adventure in the marsh village of Ashford. The mill has stopped turning because a small cult has taken over its cellar and is trying to bind restless spirits to a rite. The miller, Orin Millwright, escaped and is hidden by the hunter Cait Feargdotter, who does not trust the village leadership. The spirits in the cellar (two Specters and a Will-o'-Wisp) are not the cult's allies: they are fleeing something worse that the rite is calling up. The heroes must find out why the mill is silent, decide who to trust, and stop the rite before the clock runs out.",
+    "playerDescription": "The marsh village of Ashford (114 people) depends on its mill, but the great wheel has stood still for days. The villagers are nervous, the fog is thick, and nobody wants to talk about what they heard at night. Cait Dunmore, the village leader, is looking for people who dare to find out what is wrong."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "level-2-3", "mystery"],
+      "description": "Three-act mystery for characters of level 2 to 3. Act one: arrive in Ashford and learn that the mill has stopped. Act two: investigate the village, find the missing miller, and uncover the cult. Act three: descend into the mill cellar and break the rite.\n\nThe cult wants the spirits bound before the new moon. The spirits themselves are terrified, which gives clever players a chance to talk instead of fight.",
+      "playerInfo": "The mill of Ashford has stopped turning and the villagers are afraid.",
+      "links": [
+        { "target": "place:ashford", "role": "at" },
+        { "target": "quest:wake-the-mill", "role": "hook" },
+        { "target": "clock:the-rite", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "tags": ["village", "marsh"],
+      "fields": { "size": "village" },
+      "description": "A marsh village of 114 people on raised ground between reed beds. It has a well, a shrine, a mill and a smithy. Cait Dunmore leads the village council of one: she decides, and people grumble but follow. Since the mill stopped, grain is piling up unground and tempers are short.",
+      "playerInfo": "Ashford is a quiet marsh village of 114 people with a well, a shrine, a mill and a smithy. Fog hangs over the reeds from dusk until late morning.",
+      "links": [
+        { "target": "npc:cait-dunmore", "role": "leader" },
+        { "target": "npc:corr", "role": "lives" },
+        { "target": "npc:jory-stoneford", "role": "lives" },
+        { "target": "npc:cait-feargdotter", "role": "lives" }
+      ],
+      "rumors": [
+        { "text": "The miller ran off with the village's seed grain.", "truth": "false", "source": "npc:orin-millwright", "carrier": "npc:corr" },
+        { "text": "Lights move in the mill cellar after midnight.", "truth": "true", "source": "secret:cult-in-the-cellar", "carrier": "npc:corr" },
+        { "text": "The hunter Cait Feargdotter has been buying far more bread than one person eats.", "truth": "true", "source": "secret:hidden-miller", "carrier": "npc:cait-dunmore" }
+      ]
+    },
+    {
+      "ref": "place:mill",
+      "type": "place",
+      "name": "The Mill",
+      "parent": "place:ashford",
+      "tags": ["mill", "dungeon"],
+      "description": "A three-storey timber mill on the river bank. The wheel is locked with a wedge from the inside. The ground floor is empty and swept clean, which is wrong: the cult cleans up after itself. A trapdoor behind the grain chute leads to the cellar.",
+      "playerInfo": "The water wheel stands still, though the river runs fast. The mill door is barred and nobody has seen the miller for days.",
+      "links": [
+        { "target": "secret:cult-in-the-cellar", "role": "clue" },
+        { "target": "enc:cellar-spirits", "role": "host" },
+        { "target": "faction:grey-lantern", "role": "host" }
+      ],
+      "rooms": [
+        { "key": "1", "name": "Grinding floor", "readAloud": "The great millstones sit motionless. Not a grain of flour lies on the floor, and the air smells of cold wax.", "notes": "Wheel is wedged shut from inside. Wax drippings by the chute are a clue." },
+        { "key": "2", "name": "Cellar", "readAloud": "Candles ring a chalk circle on the flagstones. In the air above it, pale shapes flicker and twist, as if trying to climb the walls.", "notes": "Cult ritual site. The spirits (2 Specters, 1 Will-o'-Wisp) are held by the circle. Breaking the chalk frees them." }
+      ]
+    },
+    {
+      "ref": "place:shrine",
+      "type": "place",
+      "name": "The Shrine of the Quiet Water",
+      "parent": "place:ashford",
+      "tags": ["shrine"],
+      "description": "A small stone shrine kept by Jory Stoneford. Fresh candle wax of the same grey tallow found in the mill stands on the offering shelf.",
+      "playerInfo": "A modest shrine where villagers leave small offerings for the marsh.",
+      "links": [
+        { "target": "npc:jory-stoneford", "role": "works" },
+        { "target": "secret:cult-in-the-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:smithy",
+      "type": "place",
+      "name": "The Smithy",
+      "parent": "place:ashford",
+      "tags": ["smithy"],
+      "description": "The smith has noticed that Cait Feargdotter ordered a second bed frame and extra door bolts for her hunting lodge. He thinks nothing of it, but mentions it to anyone who asks.",
+      "playerInfo": "The smithy rings with hammer blows. The smith repairs tools and sells simple iron goods.",
+      "links": [
+        { "target": "secret:hidden-miller", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:well",
+      "type": "place",
+      "name": "The Village Well",
+      "parent": "place:ashford",
+      "tags": ["well"],
+      "description": "The common well, where gossip travels fastest. Wet boot prints of someone small and careful lead from the reeds to the well every dawn, then back toward the hunting lodge.",
+      "playerInfo": "A stone well at the heart of the village where people gather in the morning.",
+      "links": [
+        { "target": "secret:hidden-miller", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "tags": ["leader", "village"],
+      "fields": { "statBlock": "ref:creature:Noble" },
+      "description": "Village leader of Ashford. Practical, tired, and worried that the village will starve without flour. She offers the heroes 5 Ram (portable battering rams) worth of tools and the village's thanks, and has no idea about the cult. She suspects Cait Feargdotter of something but cannot say what.",
+      "playerInfo": "Cait Dunmore leads Ashford and will ask the heroes to find out why the mill stopped.",
+      "links": [
+        { "target": "place:ashford", "role": "leader" },
+        { "target": "quest:wake-the-mill", "role": "patron" }
+      ]
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "tags": ["farmer", "timid", "miserly"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "Farmer, timid and miserly. Wants to keep his family safe. He is waiting for someone who is late: his brother-in-law, who left three days ago to fetch a cart and has not returned (he was taken by the cult). Corr saw the lights in the cellar but is too scared to say so unless paid or reassured.",
+      "playerInfo": "Corr is a nervous farmer who clutches his purse and keeps glancing at the road.",
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:cult-in-the-cellar", "role": "clue" }
+      ],
+      "conversations": [
+        {
+          "title": "Waiting at the road",
+          "session": 1,
+          "place": "place:ashford",
+          "occasion": "The heroes find Corr watching the road at dusk.",
+          "goal": "Learn about the lights in the mill.",
+          "opening": "\"You're not him. Have you seen a man with a handcart? He's late. He's never late.\"",
+          "topics": [
+            { "topic": "The mill", "answer": "He saw lights in the cellar window after midnight, three nights running.", "withholds": "That his brother-in-law went to the mill and never came back." },
+            { "topic": "Payment", "answer": "He will talk for a few coins, no less.", "withholds": "He would rather give up information than money if his family is threatened." }
+          ],
+          "ending": "He returns to watching the road.",
+          "playerText": "Corr is waiting for someone who is overdue and is afraid to talk about the mill."
+        }
+      ]
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "tags": ["priest", "generous", "deceitful"],
+      "fields": { "statBlock": "ref:creature:Priest" },
+      "description": "Priest of the shrine, generous in public and deceitful in private. Wants to keep the peace at any price. He knows the cult meets in the mill (they pay the shrine well) but tells himself it is harmless. He would trade a favour for a favour: he will give up the cult's name if the heroes keep the shrine's role quiet.",
+      "playerInfo": "Jory Stoneford is the soft-spoken priest of Ashford who offers food and blessings to strangers.",
+      "links": [
+        { "target": "place:shrine", "role": "works" },
+        { "target": "faction:grey-lantern", "role": "ally" },
+        { "target": "secret:cult-in-the-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "tags": ["hunter", "honest", "bold"],
+      "fields": { "statBlock": "ref:creature:Scout" },
+      "description": "Hunter, honest and bold. Wants to keep her family safe. Secret: she hides the miller Orin Millwright in her hunting lodge because the cult is looking for him. She knows more than she says and will not betray him unless the heroes prove they are not with the cult.",
+      "playerInfo": "Cait Feargdotter is a plain-spoken hunter who knows the marsh paths better than anyone.",
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "npc:orin-millwright", "role": "ally" },
+        { "target": "secret:hidden-miller", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:orin-millwright",
+      "type": "npc",
+      "name": "Orin Millwright",
+      "tags": ["miller", "hidden"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The missing miller. He refused to let the cult use his cellar, was threatened, and fled to Cait Feargdotter. He knows the cult wants the cellar circle completed by the new moon and that the wheel was wedged from inside.",
+      "playerInfo": "Orin is the miller of Ashford. Nobody has seen him in days.",
+      "links": [
+        { "target": "place:mill", "role": "owner" },
+        { "target": "secret:hidden-miller", "role": "target" }
+      ]
+    },
+    {
+      "ref": "npc:sister-vesna",
+      "type": "npc",
+      "name": "Sister Vesna",
+      "tags": ["cult", "leader"],
+      "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "description": "Leader of the Grey Lantern cult in Ashford. She believes the spirits can be bound to turn the mill without water, making Ashford the heart of a new congregation. She does not know that the spirits are fleeing something that her rite is calling closer.",
+      "playerInfo": "A stranger in grey who has been seen near the mill after dark.",
+      "links": [
+        { "target": "faction:grey-lantern", "role": "leader" },
+        { "target": "place:mill", "role": "at" }
+      ]
+    },
+    {
+      "ref": "faction:grey-lantern",
+      "type": "faction",
+      "name": "The Grey Lantern",
+      "tags": ["cult"],
+      "description": "A small cult of six who burn grey tallow candles and believe the dead can be bound to labour. They have wedged the wheel and use the mill cellar for a rite scheduled for the new moon.",
+      "links": [
+        { "target": "npc:sister-vesna", "role": "leader" },
+        { "target": "place:mill", "role": "host" }
+      ]
+    },
+    {
+      "ref": "quest:wake-the-mill",
+      "type": "quest",
+      "name": "Wake the Mill",
+      "tags": ["main"],
+      "description": "Cait Dunmore asks the heroes to find out why the mill is silent and restore it. Reward: see session rewards.",
+      "playerInfo": "Find out why the mill of Ashford stopped and get it turning again.",
+      "links": [
+        { "target": "npc:cait-dunmore", "role": "patron" },
+        { "target": "place:mill", "role": "target" }
+      ]
+    },
+    {
+      "ref": "secret:hidden-miller",
+      "type": "secret",
+      "name": "The miller is hidden at the hunting lodge",
+      "description": "Cait Feargdotter hides Orin Millwright at her lodge in the reeds because the cult is searching for him. He can describe the cellar and the cult's plan.",
+      "links": [
+        { "target": "npc:orin-millwright", "role": "target" }
+      ]
+    },
+    {
+      "ref": "secret:cult-in-the-cellar",
+      "type": "secret",
+      "name": "A cult holds the mill cellar",
+      "description": "The Grey Lantern cult uses the mill cellar to bind spirits. Jory Stoneford has been taking their donations and looking away. The rite completes at the new moon.",
+      "links": [
+        { "target": "faction:grey-lantern", "role": "target" }
+      ]
+    },
+    {
+      "ref": "clock:the-rite",
+      "type": "clock",
+      "name": "The Rite of the New Moon",
+      "fields": { "segments": 6, "filled": 1 },
+      "description": "Advance one segment for each day the heroes delay, or when the cult is alerted. At 6 the rite binds the spirits and something worse arrives through the circle."
+    },
+    {
+      "ref": "event:night-lights",
+      "type": "event",
+      "name": "Lights over the mill",
+      "fields": { "when": "Every night after midnight" },
+      "description": "Pale lights drift in the mill windows. A hooded figure carries sacks into the mill that are not grain."
+    },
+    {
+      "ref": "table:marsh-fog",
+      "type": "table",
+      "name": "Marsh fog encounters",
+      "fields": { "die": "d6", "rows": [
+        { "roll": "1", "text": "A lost goat bleats from the reeds." },
+        { "roll": "2", "text": "A will-o'-wisp glow leads away from the path (harmless illusion)." },
+        { "roll": "3", "text": "A villager hurries past without speaking." },
+        { "roll": "4", "text": "Cold wind carries the smell of tallow." },
+        { "roll": "5", "text": "Tracks of two people carrying something heavy." },
+        { "roll": "6", "text": "Silence: even the frogs stop singing." }
+      ] },
+      "description": "Roll when the heroes travel between the village and the mill in fog."
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "fields": { "rarity": "common" },
+      "description": "Reward from Cait Dunmore. Restores 2d4+2 hit points."
+    },
+    {
+      "ref": "item:portable-ram",
+      "type": "item",
+      "name": "Portable Ram",
+      "description": "Reward: 5 rams, useful for breaking barred doors."
+    },
+    {
+      "ref": "item:basket",
+      "type": "item",
+      "name": "Basket",
+      "description": "Reward: 50 baskets, a gift of the village for carrying flour."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:cellar-spirits",
+      "name": "The spirits in the cellar",
+      "place": "place:mill",
+      "participants": [
+        { "target": "creature:Specter", "count": 2 },
+        { "target": "creature:Will-o’-Wisp", "count": 1 }
+      ],
+      "difficulty": "medium",
+      "notes": "Moderate encounter, 900 XP. The spirits are fleeing something worse and are held by the chalk circle. They can be talked to: if the heroes break the circle, they flee rather than fight. If the cult is present, add Sister Vesna and cultists."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Silent Mill",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": { "text": "Heroes of level 2 to 3, arriving in Ashford by the marsh road." },
+        "opening": { "text": "Fog lies thick on the reeds. Ahead, the roofs of Ashford. Something is missing: the steady creak and splash of the mill wheel.", "links": ["place:ashford"] },
+        "scenes": { "text": "1. Meet Cait Dunmore, who asks for help.\n2. Talk to Corr, Jory Stoneford and the smith.\n3. Find Cait Feargdotter and the hidden miller.\n4. Descend into the mill cellar.", "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter"] },
+        "secrets": { "text": "The miller is hidden at the lodge. The cult holds the cellar.", "links": ["secret:hidden-miller", "secret:cult-in-the-cellar"] },
+        "places": { "text": "Ashford, the mill, the shrine, the smithy and the well.", "links": ["place:ashford", "place:mill", "place:shrine", "place:smithy", "place:well"] },
+        "npcs": { "text": "Cait Dunmore, Corr, Jory Stoneford, Cait Feargdotter, Orin Millwright, Sister Vesna.", "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter", "npc:orin-millwright", "npc:sister-vesna"] },
+        "encounters": { "text": "The spirits in the cellar: 2 Specters and 1 Will-o'-Wisp, 900 XP.", "links": ["enc:cellar-spirits"] },
+        "rewards": { "text": "1 Potion of Healing, 5 portable rams, 50 baskets, 397 silver pieces, 14 electrum pieces and 1330 copper pieces.", "links": ["item:potion-of-healing", "item:portable-ram", "item:basket"] }
+      }
+    }
+  ]
+}

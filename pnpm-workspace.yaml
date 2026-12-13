@@ -1,0 +1,19 @@
+packages:
+  - packages/*
+  - rulesets/*
+  - ui/*
+  - pocs/*
+  - apps/*
+allowBuilds:
+  esbuild: false
+  '@parcel/watcher': false
+  '@tailwindcss/oxide': false
+  unrs-resolver: false
+  vue-demi: false
+minimumReleaseAgeExclude:
+  - '@sfxcode/*'
+  - '@nuxt/*'
+  - nuxt
+overrides:
+  # unbuild and mkdist (the Nuxt module builder) need the TypeScript 6 compiler API; TypeScript 7 removed it
+  typescript: ~6.0.3

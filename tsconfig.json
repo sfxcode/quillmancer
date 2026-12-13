@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "types": ["node"]
+  },
+  "include": ["packages/*/src", "packages/*/test", "packages/*/scripts", "rulesets/*/src", "rulesets/*/test", "rulesets/*/scripts", "pocs/*/src", "pocs/*/test", "pocs/*/scripts", "test"]
+}

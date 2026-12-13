@@ -1,0 +1,45 @@
+{
+  "name": "rpg-ai-workspace",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Workspace of the rpg-ai packages: a system-neutral story format, generator engine and prompt kit for AI-written roleplaying campaigns, plus rulesets, a Nuxt UI module and proofs of concept.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.15.1",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "guard": "vitest run test/guards",
+    "build": "pnpm -r --filter './packages/*' --filter './rulesets/*' --filter './ui/*' run build",
+    "check:packages": "node scripts/check-packages.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release": "pnpm build && pnpm check:packages && changeset publish",
+    "docs:sync": "node scripts/docs-sync.mjs",
+    "docs:dev": "pnpm docs:sync && pnpm docs:api && vitepress dev docs",
+    "docs:build": "pnpm docs:sync && pnpm docs:api && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:api": "typedoc"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.2.0",
+    "@nuxt/eslint-config": "^1.17.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "jiti": "^2.7.0",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.10",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typedoc-vitepress-theme": "^1.1.4",
+    "typescript": "^6.0.3",
+    "vitepress": "2.0.0-alpha.21",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
+  }
+}

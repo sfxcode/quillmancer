@@ -1,0 +1,609 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A short campaign for characters of level 2 to 3. The water mill of the marsh village Ashford has stopped turning. The miller, Edda Millward, has turned the mill cellar into the shrine of a small cult, the Still Water, which believes that the drowned dead of the Black Fen can be called back if the water is held still for nine nights. The cult has blocked the mill race to make a still pool under the floor. Their rite stirs the restless dead of the fen: specters and a will-o'-wisp now drift through the village at night, fleeing from what the rite is waking. The priest Jory Stoneford knows about the cult and keeps quiet in exchange for favours. The hunter Cait Feargdotter hides the miller's apprentice Wenna, who escaped the cellar. The farmer Corr waits for his son Tam, who went to the mill and never came back - Tam is held in the cellar as the rite's final offering.",
+    "playerDescription": "Ashford is a quiet village on the edge of the Black Fen. For three generations its water mill has ground the grain of the whole marsh. Now the wheel stands still, the miller keeps her door shut, and at night pale lights drift between the reed huts. The village elder is looking for capable people who can find out what is wrong - before the grain runs out."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["investigation", "cult", "undead", "marsh"],
+      "links": [
+        { "target": "place:ashford", "role": "seat" },
+        { "target": "quest:turn-the-wheel", "role": "hook" },
+        { "target": "quest:find-tam", "role": "hook" }
+      ],
+      "description": "Two sessions. Session 1: arrival in Ashford, investigation, the night of the lights. Session 2: into the mill cellar, stopping the rite and freeing Tam. The heroes can solve the adventure by force, by sneaking in through the blocked mill race, or by turning the cult's doubting members.",
+      "playerInfo": "The mill of Ashford has stopped turning. Find out why."
+    },
+    {
+      "ref": "place:black-fen",
+      "type": "place",
+      "name": "The Black Fen",
+      "tags": ["marsh", "wilderness"],
+      "description": "A wide marsh of black water, reed and sunken alder. For centuries the people of the fen have sunk their dead in the deep pools. The drowned are restless now: the cult's rite pulls at them, and the weaker spirits flee towards the village.",
+      "playerInfo": "Endless reed, black water and fog. The locals do not go out after dark."
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "parent": "place:black-fen",
+      "fields": { "size": "village" },
+      "tags": ["village", "marsh"],
+      "links": [
+        { "target": "npc:cait-dunmore", "role": "leader" }
+      ],
+      "description": "A marsh village of 114 people on a low island of firm ground, connected to the fen by plank walks. Its heart is a small square with the well, the shrine, the smithy and - at the stream on the edge of the village - the mill. Since the mill stopped, the people grind grain by hand and grumble. Nobody dares to go to the mill: the miller drove off the last visitor with a cudgel.",
+      "playerInfo": "Reed-thatched houses on stilts and firm ground, plank walks over the water, smoke from peat fires. The mill wheel at the stream stands still.",
+      "rumors": [
+        {
+          "text": "At night you can hear singing from under the mill. Low, like a lot of people humming.",
+          "truth": "true",
+          "source": "secret:cult-in-cellar",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "The miller has gone mad with grief since her husband drowned in the fen.",
+          "truth": "half",
+          "source": "npc:edda-millward",
+          "carrier": "npc:cait-dunmore"
+        },
+        {
+          "text": "Brother Jory goes to the mill at night. He says he prays for the miller, but he always comes back with a full sack.",
+          "truth": "true",
+          "source": "secret:jory-pact",
+          "carrier": "npc:cait-dunmore"
+        },
+        {
+          "text": "The miller's girl, Wenna, ran into the fen and drowned. Cait Feargdotter has been buying twice as much bread since.",
+          "truth": "half",
+          "source": "secret:wenna-hidden",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "The lights in the fen are the drowned coming to take the children.",
+          "truth": "false",
+          "source": "event:night-of-the-lights",
+          "carrier": "npc:jory-stoneford"
+        }
+      ]
+    },
+    {
+      "ref": "place:ashford-well",
+      "type": "place",
+      "name": "The Well",
+      "parent": "place:ashford",
+      "tags": ["square"],
+      "description": "The village well on the square, where the villagers meet and gossip. The heroes can hear the rumors of Ashford here. Since the mill race was blocked, the water in the well has a faint smell of standing water.",
+      "playerInfo": "A stone well with a wooden roof. The water tastes stale."
+    },
+    {
+      "ref": "place:ashford-shrine",
+      "type": "place",
+      "name": "The Shrine",
+      "parent": "place:ashford",
+      "tags": ["shrine"],
+      "links": [
+        { "target": "npc:jory-stoneford", "role": "host" },
+        { "target": "secret:jory-pact", "role": "clue" }
+      ],
+      "description": "A small shrine of grey stone, kept by Jory Stoneford. Behind the altar stand three sacks of fresh flour - although the mill has not ground for weeks. Jory claims they are old stock. A careful look (Wisdom (Perception) or Intelligence (Investigation), DC 12) finds a drop of black wax with a wave sign on one sack, the seal of the Still Water.",
+      "playerInfo": "A simple shrine with a candle-lit altar and a few wooden benches."
+    },
+    {
+      "ref": "place:ashford-smithy",
+      "type": "place",
+      "name": "The Smithy",
+      "parent": "place:ashford",
+      "tags": ["craft"],
+      "description": "The smithy of Ashford. The smith can tell the heroes that the miller ordered an iron grate for the mill race four weeks ago - 'to keep the eels out', she said. The grate is now what blocks the race.",
+      "playerInfo": "A soot-blackened smithy with an open forge and the smell of hot iron."
+    },
+    {
+      "ref": "place:feargdotter-hut",
+      "type": "place",
+      "name": "Feargdotter's Hut",
+      "parent": "place:ashford",
+      "tags": ["home"],
+      "links": [
+        { "target": "npc:cait-feargdotter", "role": "owner" },
+        { "target": "secret:wenna-hidden", "role": "clue" }
+      ],
+      "description": "A hunter's hut on stilts at the edge of the village. Two bowls on the table, a second blanket by the fire, and small wet footprints on the plank walk that do not belong to Cait. Wenna hides in the loft under the reed roof.",
+      "playerInfo": "A hunter's hut, hung with traps, eel baskets and drying furs."
+    },
+    {
+      "ref": "place:ashford-mill",
+      "type": "place",
+      "name": "The Mill",
+      "parent": "place:ashford",
+      "tags": ["mill", "dungeon"],
+      "links": [
+        { "target": "npc:edda-millward", "role": "owner" },
+        { "target": "faction:the-still-water", "role": "seat" },
+        { "target": "secret:cult-in-cellar", "role": "clue" }
+      ],
+      "description": "A two-storey water mill at the stream. The wheel stands still; an iron grate and a wall of sandbags block the mill race, so that a still, black pool has formed under the mill floor. The ground floor looks abandoned. A trapdoor under the millstone leads to the cellar, where the cult meets. Through the blocked race, a hero can reach the cellar from the water side (Strength (Athletics) DC 12 to pull the grate loose).",
+      "playerInfo": "An old timber mill on a stone base. The great wheel is still and green with algae.",
+      "rooms": [
+        {
+          "key": "1",
+          "name": "Grinding Room",
+          "readAloud": "Flour dust lies thick on everything, untouched for weeks. The great millstone stands still. In the dust you see many footprints - all leading to the millstone and none away from it.",
+          "notes": "The trapdoor is under the millstone's wooden platform. It can be found with Wisdom (Perception) DC 11 or by following the footprints."
+        },
+        {
+          "key": "2",
+          "name": "Miller's Room",
+          "readAloud": "A narrow room with a bed, a chest and a small shrine of river stones. A wreath of dried reed hangs over a man's coat.",
+          "notes": "Edda's diary in the chest tells of her husband's death in the fen and of the 'voice in the still water' that promised to give him back. Clue for the cult and the rite."
+        },
+        {
+          "key": "3",
+          "name": "Cellar of Still Water",
+          "readAloud": "Steps lead down into a vault that smells of rot and wet stone. Half the floor is a black pool, perfectly still. Around it stand figures in grey, humming. Candles of black wax burn on stones in the water. At the far end, a young man is tied to a post, his feet already in the water.",
+          "notes": "The cult's shrine. Encounter @[enc:cellar-rite]. Tam is tied to the post. If the rite is not stopped before the clock runs out, something stirs in the pool (see @[clock:the-drowning-rite])."
+        },
+        {
+          "key": "4",
+          "name": "Mill Race",
+          "readAloud": "Cold water up to your waist, slimy stones, and ahead an iron grate covered with reed and sandbags. Through the gaps you see candlelight.",
+          "notes": "Secret way into room 3. Pulling the grate free makes the pool start to flow - that alone breaks the rite."
+        }
+      ]
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "fields": { "statBlock": "ref:creature:Noble" },
+      "tags": ["elder", "ashford"],
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "quest:turn-the-wheel", "role": "hook" }
+      ],
+      "description": "The elder of Ashford, a broad, grey-haired woman in her sixties who has led the village for twenty years. Practical, impatient, worried about the winter stores. She hires the heroes and pays the reward from the village chest.",
+      "playerInfo": "The elder of Ashford. She wants the mill to turn again.",
+      "conversations": [
+        {
+          "title": "The Elder's Offer",
+          "session": 1,
+          "place": "place:ashford-well",
+          "occasion": "The heroes arrive in Ashford.",
+          "goal": "Hire the heroes to get the mill working again.",
+          "opening": "\"You look like folk who can swing more than a flail. Good. Our mill is dead, and so will we be by Midwinter if it doesn't turn.\"",
+          "topics": [
+            {
+              "topic": "The mill",
+              "answer": "It stopped four weeks ago. Edda Millward won't open her door to anyone. She chased off the last man who knocked.",
+              "withholds": "Nothing - she knows little more."
+            },
+            {
+              "topic": "The lights",
+              "answer": "Pale lights in the fen at night, and cold things that pass through walls. Started about the same time as the mill stopped.",
+              "withholds": ""
+            },
+            {
+              "topic": "Brother Jory",
+              "answer": "A good man, mostly. He goes to the mill at night to pray for Edda - or so he says.",
+              "withholds": "She suspects Jory is getting flour from somewhere, but does not want to accuse the priest."
+            },
+            {
+              "topic": "Payment",
+              "answer": "Silver and copper from the village chest, a healing draught the shrine has kept for bad days, and whatever the smith and the basket weavers can spare.",
+              "withholds": ""
+            }
+          ],
+          "ending": "\"Bring the wheel back. And if Edda's gone mad - bring her back too, if you can.\"",
+          "playerText": "The elder Cait Dunmore asks you to find out why the mill has stopped and to get it turning again. She offers a reward from the village chest."
+        }
+      ]
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "tags": ["farmer", "ashford"],
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "npc:tam", "role": "father" },
+        { "target": "quest:find-tam", "role": "hook" },
+        { "target": "secret:cult-in-cellar", "role": "clue" }
+      ],
+      "description": "A farmer, timid and miserly. He wants to keep his family safe. He is waiting for his son Tam, who is late - three days ago Tam took the family's grain to the mill to trade, and has not come back. Corr is too scared to go to the mill himself and too stingy to pay anyone, but he will offer the heroes a sack of dried eel and his best basket if they find Tam. He has heard the singing under the mill.",
+      "playerInfo": "A thin, nervous farmer who keeps looking down the road towards the mill.",
+      "conversations": [
+        {
+          "title": "The Waiting Father",
+          "session": 1,
+          "place": "place:ashford-well",
+          "occasion": "The heroes see Corr staring down the road to the mill.",
+          "goal": "Get someone to look for Tam without having to pay much.",
+          "opening": "\"You're not from here. Did you... come past the mill? Did you see a lad with a sack of barley? Tall, red-haired?\"",
+          "topics": [
+            {
+              "topic": "Tam",
+              "answer": "My boy. He took our barley to Edda to trade three days ago. He should have been back by supper.",
+              "withholds": "He told Tam to go, though he knew something was wrong at the mill - he feels guilty."
+            },
+            {
+              "topic": "The mill",
+              "answer": "I heard humming from under it. At night. Lots of voices, low. I didn't stay to listen.",
+              "withholds": ""
+            },
+            {
+              "topic": "Payment",
+              "answer": "I'm a poor man... a sack of dried eel? And a basket. A good basket.",
+              "withholds": "He has a small purse of silver hidden under his floor."
+            }
+          ],
+          "ending": "\"Bring him home. Please. I'll... I'll find something.\"",
+          "playerText": "The farmer Corr is waiting for his son Tam, who went to the mill three days ago and has not come back."
+        }
+      ]
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "fields": { "statBlock": "ref:creature:Priest" },
+      "tags": ["priest", "ashford"],
+      "links": [
+        { "target": "place:ashford-shrine", "role": "works" },
+        { "target": "faction:the-still-water", "role": "pact" }
+      ],
+      "description": "The village priest, generous and deceitful. He wants to keep the peace at any price. He found out about the cult early on, but feared a panic and bloodshed. So he struck a deal with Edda: he keeps silent and spreads calming lies ('the lights are only marsh gas'), and she secretly grinds flour for him, which he gives to the poorest families. He does not know that Tam is meant as an offering - if he learns it, he breaks. He would trade a favour for a favour: he tells the heroes about the secret way through the mill race if they promise to spare Edda's life.",
+      "playerInfo": "A friendly, round-faced priest who shares bread with everyone who comes to the shrine.",
+      "conversations": [
+        {
+          "title": "A Favour for a Favour",
+          "session": 1,
+          "place": "place:ashford-shrine",
+          "occasion": "The heroes visit the shrine or confront Jory about his nightly walks.",
+          "goal": "Keep the peace, protect Edda, hide his own part.",
+          "opening": "\"Welcome, travellers. Bread? There's always bread for guests at this shrine - the gods provide.\"",
+          "topics": [
+            {
+              "topic": "The lights",
+              "answer": "Marsh gas, nothing more. Nothing to fear if you stay indoors.",
+              "withholds": "He knows the spirits are real and that they started with the cult's rite."
+            },
+            {
+              "topic": "The flour",
+              "answer": "Old stock, from before the mill stopped.",
+              "withholds": "Edda grinds it for him by hand in exchange for his silence."
+            },
+            {
+              "topic": "Edda",
+              "answer": "A grieving widow. She needs prayers, not swords.",
+              "withholds": "He knows she leads a cult in the cellar."
+            },
+            {
+              "topic": "Tam (if the heroes tell him)",
+              "answer": "He goes pale. \"An offering? No. No, she swore no one would be harmed.\"",
+              "withholds": "Once he learns of Tam, he offers a trade: the secret way through the mill race for the promise that Edda lives."
+            }
+          ],
+          "ending": "\"Do me this kindness, and I'll do you one. That's how a village lives.\"",
+          "playerText": "Brother Jory, the priest of Ashford, is friendly and generous - but he seems to know more about the mill than he says."
+        }
+      ]
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "fields": { "statBlock": "ref:creature:Scout" },
+      "tags": ["hunter", "ashford"],
+      "links": [
+        { "target": "place:feargdotter-hut", "role": "lives" },
+        { "target": "npc:wenna", "role": "protects" },
+        { "target": "secret:wenna-hidden", "role": "clue" }
+      ],
+      "description": "A hunter and eel-catcher, honest and bold. She wants to keep her family safe - her younger sister was Wenna's best friend before she died of fever, and Cait has taken Wenna in like family. She hides Wenna, the miller's apprentice who escaped the cellar and is being looked for by the cult. She knows more than she says: she has seen grey-robed figures on the plank walks at night, searching. She will not lie outright, but she will refuse to answer until she trusts the heroes. She knows the fen and can guide the heroes safely at night.",
+      "playerInfo": "A tall, weather-beaten hunter with a bow on her back and a direct look.",
+      "conversations": [
+        {
+          "title": "The Hunter's Trust",
+          "session": 1,
+          "place": "place:feargdotter-hut",
+          "occasion": "The heroes follow the rumor about the bread or the footprints to her hut.",
+          "goal": "Protect Wenna; find out whether the heroes can be trusted.",
+          "opening": "\"You've been asking about the mill. Why? Who pays you - the elder, or someone else?\"",
+          "topics": [
+            {
+              "topic": "The mill",
+              "answer": "Something rotten is going on there. I've seen grey cloaks on the walks at night. They're looking for something.",
+              "withholds": "They are looking for Wenna, who is in her loft."
+            },
+            {
+              "topic": "The second bowl",
+              "answer": "None of your business.",
+              "withholds": "Wenna. If the heroes have shown they are against the cult, Cait calls her down."
+            },
+            {
+              "topic": "The fen",
+              "answer": "I know every path. If you need to cross at night, I'll take you - the lights won't harm you if you keep moving.",
+              "withholds": ""
+            }
+          ],
+          "ending": "\"If you're lying to me, the fen will hear about it.\"",
+          "playerText": "Cait Feargdotter, a hunter, has seen grey-cloaked figures searching the village at night."
+        }
+      ]
+    },
+    {
+      "ref": "npc:wenna",
+      "type": "npc",
+      "name": "Wenna",
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "tags": ["apprentice", "witness"],
+      "links": [
+        { "target": "place:feargdotter-hut", "role": "lives" },
+        { "target": "secret:cult-in-cellar", "role": "clue" },
+        { "target": "secret:jory-pact", "role": "clue" }
+      ],
+      "description": "The miller's apprentice, fifteen years old, quick and frightened. She was drawn into the cult by Edda, whom she loves like a mother, but fled when she heard that Tam would be 'given to the water' on the ninth night. She knows the layout of the mill, the trapdoor under the millstone, the number of cultists, and that Brother Jory comes to fetch flour. The cult is searching for her because she could betray them.",
+      "playerInfo": "A thin girl with flour-white hands and red eyes from crying.",
+      "conversations": [
+        {
+          "title": "What Wenna Saw",
+          "session": 1,
+          "place": "place:feargdotter-hut",
+          "occasion": "Cait Feargdotter trusts the heroes and calls Wenna down.",
+          "goal": "Save Tam without Edda being killed.",
+          "opening": "\"She isn't evil. Mistress Edda. She just wants him back. But the water wants Tam, and I couldn't...\"",
+          "topics": [
+            {
+              "topic": "The cult",
+              "answer": "They call themselves the Still Water. Five of them, and Mistress Edda. They meet in the cellar every night and hum to the pool.",
+              "withholds": ""
+            },
+            {
+              "topic": "The rite",
+              "answer": "Nine nights of still water, and on the ninth the drowned come back. But the water needs someone. Tam.",
+              "withholds": ""
+            },
+            {
+              "topic": "The way in",
+              "answer": "The trapdoor under the millstone. Or the race, if you can get the grate off - that's how I got out.",
+              "withholds": ""
+            },
+            {
+              "topic": "Brother Jory",
+              "answer": "He comes for flour. Mistress Edda says he's 'a friend of the water'.",
+              "withholds": ""
+            }
+          ],
+          "ending": "\"Please. Don't hurt her if you don't have to.\"",
+          "playerText": "Wenna, the miller's apprentice, escaped the mill cellar. A cult called the Still Water meets there, and they plan to give Tam to the water on the ninth night."
+        }
+      ]
+    },
+    {
+      "ref": "npc:edda-millward",
+      "type": "npc",
+      "name": "Edda Millward",
+      "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "tags": ["miller", "cult-leader", "villain"],
+      "links": [
+        { "target": "faction:the-still-water", "role": "leader" },
+        { "target": "place:ashford-mill", "role": "lives" }
+      ],
+      "description": "The miller, a strong woman in her forties. Her husband Aldo drowned in the fen last spring. In her grief she heard a 'voice in the still water' promising to give him back. She founded the Still Water with four other grieving villagers. She is not cruel by nature and can be talked down (Charisma (Persuasion) DC 15, or DC 10 if Wenna or Jory speaks to her, or if the heroes show her that the spirits are fleeing in terror rather than returning). If the rite is broken, she collapses and surrenders.",
+      "playerInfo": "The miller of Ashford. Nobody has seen her for weeks."
+    },
+    {
+      "ref": "npc:tam",
+      "type": "npc",
+      "name": "Tam",
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "tags": ["captive"],
+      "links": [
+        { "target": "place:ashford-mill", "role": "prisoner" }
+      ],
+      "description": "Corr's son, seventeen, red-haired and stubborn. He came to the mill with barley and stumbled on the cult. Now he is tied to a post in the cellar as the offering for the ninth night. He is cold, weak and frightened, but unharmed - if the heroes are in time.",
+      "playerInfo": "Corr's son, who went to the mill and did not come back."
+    },
+    {
+      "ref": "faction:the-still-water",
+      "type": "faction",
+      "name": "The Still Water",
+      "tags": ["cult"],
+      "links": [
+        { "target": "creature:Cultist", "role": "member" }
+      ],
+      "description": "A small cult of five grieving villagers led by Edda Millward. They believe that if water is held still for nine nights and an offering is given, the drowned of the Black Fen will return. In truth the rite wakes something old and hungry in the deep pools, and the weaker spirits of the fen flee before it. The members are not hardened villains: an eel fisher, a weaver, two farmhands and an old widow. Their seal is a wave drawn in black wax.",
+      "playerInfo": "Grey cloaks seen on the plank walks at night."
+    },
+    {
+      "ref": "quest:turn-the-wheel",
+      "type": "quest",
+      "name": "Turn the Wheel",
+      "links": [
+        { "target": "place:ashford-mill", "role": "goal" },
+        { "target": "npc:cait-dunmore", "role": "giver" }
+      ],
+      "description": "The elder wants the mill working again. To succeed, the heroes must clear the blocked mill race and end the cult's rite. Reward from the village chest (see session 2, rewards).",
+      "playerInfo": "Find out why the mill has stopped and make it turn again."
+    },
+    {
+      "ref": "quest:find-tam",
+      "type": "quest",
+      "name": "Find Tam",
+      "links": [
+        { "target": "npc:tam", "role": "goal" },
+        { "target": "npc:corr", "role": "giver" }
+      ],
+      "description": "Corr wants his son back. Tam is held in the mill cellar as the cult's offering. If the heroes free him alive, Corr grudgingly gives them his hidden silver and a basket.",
+      "playerInfo": "Corr's son Tam went to the mill three days ago and has not come back."
+    },
+    {
+      "ref": "secret:cult-in-cellar",
+      "type": "secret",
+      "name": "The Cult in the Cellar",
+      "description": "The miller Edda leads a cult, the Still Water, in the mill cellar. They have blocked the mill race to make a still pool for their rite, and they hold Tam as an offering for the ninth night.",
+      "playerInfo": "A cult meets in the cellar of the mill."
+    },
+    {
+      "ref": "secret:jory-pact",
+      "type": "secret",
+      "name": "Jory's Pact",
+      "description": "Brother Jory knows about the cult. He keeps silent and spreads calming lies; in exchange Edda grinds flour for him in secret, which he gives to the poor. He did not know about the offering.",
+      "playerInfo": "Brother Jory has a deal with the miller."
+    },
+    {
+      "ref": "secret:wenna-hidden",
+      "type": "secret",
+      "name": "Wenna in Hiding",
+      "description": "Wenna, the miller's apprentice, fled the cult and hides in Cait Feargdotter's loft. The cult searches for her at night.",
+      "playerInfo": "The miller's apprentice is alive and in hiding."
+    },
+    {
+      "ref": "clock:the-drowning-rite",
+      "type": "clock",
+      "name": "The Drowning Rite",
+      "tags": ["countdown"],
+      "description": "The rite lasts nine nights; six have passed when the heroes arrive. Mark one segment each night (3 segments). 1: the lights and spirits grow bolder, a villager is chilled to the bone. 2: the well water turns black; Edda's cultists search the village openly for Wenna. 3: the ninth night - Tam is pushed into the pool. Something huge and cold moves beneath the surface; the GM can make the cellar fight much harder (add a Specter rising from the pool) and Tam drowns unless saved in 2 rounds. Breaking the stillness of the water at any time (pulling the grate, breaking the dam) ends the rite."
+    },
+    {
+      "ref": "event:night-of-the-lights",
+      "type": "event",
+      "name": "The Night of the Lights",
+      "links": [
+        { "target": "secret:cult-in-cellar", "role": "clue" },
+        { "target": "place:ashford", "role": "place" }
+      ],
+      "description": "On the heroes' first night in Ashford, two specters and a will-o'-wisp drift out of the fen into the village. They are not hunting: they are fleeing from the mill, where the rite is pulling at the dead. They attack whoever blocks their way. A hero who watches them (Wisdom (Insight) or Intelligence (Religion) DC 12) notices that they move away from the mill and shy from its direction. A specter that is spoken to before it is destroyed can whisper: \"The still water... it calls... something under it is hungry.\"",
+      "playerInfo": "Pale lights and cold shapes drift through Ashford at night."
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "fields": { "rarity": "common" },
+      "tags": ["reward", "potion"],
+      "description": "A healing draught that the shrine has kept for bad days. Part of the elder's reward.",
+      "playerInfo": "A small clay flask with a red liquid."
+    },
+    {
+      "ref": "item:portable-ram",
+      "type": "item",
+      "name": "Ram, Portable",
+      "tags": ["reward", "gear"],
+      "description": "Five portable rams from the smithy, made to break the ice on the fen in winter. The smith gives them as her part of the reward. One can also be used to break the dam in the mill race.",
+      "playerInfo": "A heavy iron-capped wooden beam with handles."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:fleeing-spirits",
+      "name": "Fleeing Spirits",
+      "place": "place:ashford",
+      "participants": [
+        { "target": "creature:Specter", "count": 2 },
+        { "target": "creature:Will-o’-Wisp", "count": 1 }
+      ],
+      "difficulty": "medium",
+      "notes": "Moderate encounter (900 XP). The spirits are fleeing something worse in the mill. They are not hunting the heroes and try to pass through the village towards the fen beyond; they attack those who block their way or carry light towards the mill. A spirit reduced to half its hit points flees. If the heroes step aside, the spirits pass by and a villager's hut is chilled instead - a clue that the spirits flee the mill (see @[event:night-of-the-lights])."
+    },
+    {
+      "ref": "enc:cellar-rite",
+      "name": "The Cellar Rite",
+      "place": "place:ashford-mill",
+      "participants": [
+        { "target": "npc:edda-millward" },
+        { "target": "creature:Cultist", "count": 4, "name": "Grieving villagers of the Still Water" }
+      ],
+      "difficulty": "medium",
+      "notes": "The cultists are grieving villagers; each flees or surrenders when reduced to half its hit points or when Edda falls or surrenders. Edda fights to protect the rite but can be talked down (see @[npc:edda-millward]). Pulling the grate in the mill race makes the pool flow and breaks the rite at once; the cultists cry out and lose heart (disadvantage on attacks for one round). If @[clock:the-drowning-rite] has run out, add a Specter rising from the pool."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Still Wheel",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The heroes are travellers passing through the Black Fen, or were sent for by the elder. Ask each player why their hero wants to help a poor marsh village, and what they fear in the dark.",
+          "links": []
+        },
+        "opening": {
+          "text": "Fog over black water, a plank walk under your boots, and at the end of it the reed roofs of Ashford. The first thing you notice is the silence: at the stream, the great mill wheel stands still. The second is a broad, grey-haired woman marching towards you. \"You look like folk who can swing more than a flail,\" she says.",
+          "links": ["npc:cait-dunmore", "place:ashford"]
+        },
+        "scenes": {
+          "text": "- The elder's offer at the well; rumors from the villagers.\n- Corr, waiting for his son on the road to the mill.\n- A visit to the shrine: Brother Jory's bread and the sacks of fresh flour.\n- The smithy: the iron grate for the mill race.\n- Feargdotter's hut: two bowls, wet footprints, and a hunter who will not answer.\n- Night: the spirits drift through the village.\n- If the heroes gain Cait's trust: Wenna tells what she saw.\n- Optional: a first look at the mill from outside; footprints, humming under the floor.",
+          "links": ["place:ashford-well", "npc:corr", "place:ashford-shrine", "place:ashford-smithy", "place:feargdotter-hut", "event:night-of-the-lights", "npc:wenna"]
+        },
+        "secrets": {
+          "text": "- The miller leads a cult in the mill cellar.\n- The cult blocked the mill race to make a still pool.\n- Tam is held in the cellar as an offering.\n- Brother Jory keeps silent in exchange for flour.\n- Wenna hides in Cait Feargdotter's loft.\n- The spirits are fleeing the rite, not hunting the living.\n- The rite ends on the ninth night - three nights from now.\n- Breaking the stillness of the water ends the rite.",
+          "links": ["secret:cult-in-cellar", "secret:jory-pact", "secret:wenna-hidden", "clock:the-drowning-rite"]
+        },
+        "places": {
+          "text": "Ashford with the well, the shrine, the smithy and the hunter's hut; the mill seen from outside.",
+          "links": ["place:ashford", "place:ashford-well", "place:ashford-shrine", "place:ashford-smithy", "place:feargdotter-hut", "place:ashford-mill"]
+        },
+        "npcs": {
+          "text": "Cait Dunmore, Corr, Jory Stoneford, Cait Feargdotter, Wenna.",
+          "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter", "npc:wenna"]
+        },
+        "encounters": {
+          "text": "The fleeing spirits on the first night.",
+          "links": ["enc:fleeing-spirits"]
+        },
+        "rewards": {
+          "text": "None yet. Corr promises dried eel and a basket for Tam.",
+          "links": []
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "The Still Water",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Ask the players how their heroes plan to get into the mill, and whether they have promised anything to Jory or Wenna.",
+          "links": []
+        },
+        "opening": {
+          "text": "The night is cold and still. From under the mill comes a low humming, many voices together. Somewhere in the fog a light drifts away from the mill, as fast as it can.",
+          "links": ["place:ashford-mill"]
+        },
+        "scenes": {
+          "text": "- Approach: through the front door and the trapdoor under the millstone, or through the cold mill race.\n- The grinding room and Edda's diary.\n- The cellar of still water: the rite, Tam at the post, Edda and her cultists.\n- Breaking the rite: pulling the grate, breaking the dam with a portable ram, or talking Edda down.\n- Aftermath: the wheel turns again, Tam returns to Corr, the village decides what to do with Edda and Jory.",
+          "links": ["place:ashford-mill", "npc:edda-millward", "npc:tam"]
+        },
+        "secrets": {
+          "text": "- Edda's husband drowned last spring; she wants him back.\n- The cultists are grieving villagers, not hardened villains.\n- Something old and hungry lives in the deep pools of the fen.\n- Jory did not know about the offering.",
+          "links": ["faction:the-still-water", "secret:jory-pact"]
+        },
+        "places": {
+          "text": "The mill: grinding room, miller's room, cellar of still water, mill race.",
+          "links": ["place:ashford-mill"]
+        },
+        "npcs": {
+          "text": "Edda Millward, Tam; Jory Stoneford and Wenna if they come along.",
+          "links": ["npc:edda-millward", "npc:tam", "npc:jory-stoneford", "npc:wenna"]
+        },
+        "encounters": {
+          "text": "The cellar rite.",
+          "links": ["enc:cellar-rite"]
+        },
+        "rewards": {
+          "text": "From the elder and the village: 1 Potion of Healing, 5 portable rams (from the smithy), 50 baskets (from the basket weavers, to sell or trade), 397 silver pieces, 14 electrum pieces and 1,330 copper pieces from the village chest. Corr adds a sack of dried eel if Tam comes home alive.",
+          "links": ["item:potion-of-healing", "item:portable-ram"]
+        }
+      }
+    }
+  ]
+}

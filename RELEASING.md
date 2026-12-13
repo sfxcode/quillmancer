@@ -1,0 +1,40 @@
+# Releasing
+
+## Versions
+
+| Packages | Version |
+| --- | --- |
+| `story-format`, `generators`, `prompt-kit` (core) | one shared version, always bumped together (Changesets `fixed` group) |
+| `ruleset-srd`, `ruleset-oracles` | each its own version |
+| `workshop-ui` | its own version |
+| `foundry`, `manuscript` (proofs of concept) | each its own version, private, never published |
+
+Rulesets and the UI module list the core packages as peer dependencies with the range `>=0.5.0 <1.0.0`, so a core
+release does not force a release of them. While the core is below 1.0 a minor release may break; when it breaks a
+ruleset or the UI, add a changeset for that package too, and raise its peer range if it needs the new core.
+
+## Day to day
+
+1. Work on `develop`. Every change to a published package needs a changeset: `pnpm changeset`.
+2. CI (`pnpm guard`, lint, typecheck, test, build, `pnpm check:packages`) must be green.
+3. Merge `develop` into `main` and start the release workflow by hand (Actions, "Release", Run workflow). It opens a
+   "version packages" pull request (versions, changelogs).
+4. Merge that pull request and start the workflow again. It builds, checks the tarballs again and publishes to npm with
+   provenance. A push never releases on its own.
+
+## First publish
+
+Trusted publishing can only be set up for a package that already exists on npm, so the first release of each package
+uses a token:
+
+1. Create an npm automation token for the `@sfxcode` scope and store it as the repository secret `NPM_TOKEN`.
+2. Merge `develop` into `main` and start the release workflow by hand. With no changeset pending it runs
+   `pnpm release`, which publishes every package whose version is not on npm yet (core 0.5.0, rulesets and UI 0.1.0).
+3. On npmjs.com, add a trusted publisher (this repository, workflow `release.yml`) to each package, then delete the
+   token secret and the `NODE_AUTH_TOKEN` line of the workflow.
+
+## Checks before a release
+
+`pnpm build && pnpm check:packages` packs every package, runs `publint` and are-the-types-wrong on the tarballs and
+imports every entry point from a clean install. The guards (`pnpm guard`) keep the workspace free of the forbidden
+name, written in English and inside its package boundaries.

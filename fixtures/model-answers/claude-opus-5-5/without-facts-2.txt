@@ -1,0 +1,656 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A short campaign for characters of level 2 to 3, played over two or three sessions.\n\nThe watermill of the marsh village of Reedwater has stopped turning. The villagers think the wheel is broken and the miller has run off. In truth the miller's apprentice and the reeve's widow, Mara Fennick, lead a small cult, the **Children of the Sedge**. They serve a green hag, Mother Sedge, who lives in the fen above the village. The cult closed the sluice gate, drained the millrace and dug from the dry channel into the mill cellar. There, in an old flooded well, they hold rites for the hag. The miller found out, and now he is chained in the cellar. At the next new moon the cult will drown him in the well as an offering. In return the hag promises Mara that her drowned husband will come back.\n\nThe heroes can free the miller, break the cult, open the sluice and set the wheel turning again. If they want, they can follow the cult to Mother Sedge's pool and confront the hag herself.",
+    "playerDescription": "Reedwater is a small village of stilt houses and plank walks at the edge of a great marsh. Its watermill grinds the grain for every farm around. A week ago the wheel stopped, and the miller has not been seen since. Bread is getting scarce, and the reeve's office is offering coin to anyone who can get the mill working again."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "investigation", "dungeon"],
+      "description": "The heroes come to Reedwater and look into the silent mill. They find the drained millrace and the tunnel, and in the end the cult in the cellar. The climax is the new-moon rite at the well, with an optional ending at the hag's pool.",
+      "playerInfo": "The mill of Reedwater has stopped turning and the miller is missing.",
+      "links": [
+        { "target": "place:reedwater", "role": "seat" },
+        { "target": "quest:restart-the-mill", "role": "hook" },
+        { "target": "faction:children-of-the-sedge", "role": "enemy" }
+      ]
+    },
+    {
+      "ref": "place:reedwater",
+      "type": "place",
+      "name": "Reedwater",
+      "tags": ["village", "marsh"],
+      "fields": { "size": "village" },
+      "description": "About forty families live in stilt houses joined by plank walks. They fish, cut reeds and farm a few raised fields. A shrine to a river saint stands at the landing. The mill sits on a stream that comes down from the fen, just upstream of the village. The sluice gate that feeds the millrace is a quarter mile further up, at the edge of the fen.",
+      "playerInfo": "A damp, friendly village on stilts. Everyone talks about the silent mill and the missing miller, Osric Dunmere.",
+      "rumors": [
+        {
+          "text": "Osric ran off with the money from the grain he ground last autumn.",
+          "truth": "false",
+          "source": "npc:osric-dunmere",
+          "carrier": "npc:tobin-reed"
+        },
+        {
+          "text": "Lights move in the reeds near the old sluice at night, and there is singing.",
+          "truth": "true",
+          "source": "secret:the-sluice-tunnel",
+          "carrier": "npc:hilde-marrow"
+        },
+        {
+          "text": "Widow Fennick walks out into the fen alone, on the nights when there is no moon.",
+          "truth": "true",
+          "source": "secret:mara-leads-the-cult",
+          "carrier": "npc:sister-ysolde"
+        },
+        {
+          "text": "There is a hag in the fen who grants wishes to people who give her what they love most.",
+          "truth": "half",
+          "source": "secret:mother-sedge",
+          "carrier": "npc:hilde-marrow"
+        },
+        {
+          "text": "Something lives under the mill. Children have heard knocking from the cellar.",
+          "truth": "true",
+          "source": "secret:cult-in-the-cellar",
+          "carrier": "npc:hilde-marrow"
+        }
+      ],
+      "links": [
+        { "target": "faction:reedwater-villagers", "role": "seat" }
+      ]
+    },
+    {
+      "ref": "place:the-wet-heron",
+      "type": "place",
+      "name": "The Wet Heron",
+      "parent": "place:reedwater",
+      "tags": ["tavern"],
+      "description": "The village taproom, on a wide platform over the water. It serves eel stew, thin beer and gossip. Hilde Marrow runs it. Travellers can sleep in the loft.",
+      "playerInfo": "A warm taproom over the water, and the best place to hear village talk."
+    },
+    {
+      "ref": "place:river-shrine",
+      "type": "place",
+      "name": "Shrine at the Landing",
+      "parent": "place:reedwater",
+      "tags": ["shrine"],
+      "description": "A small wooden shrine where Sister Ysolde tends candles and keeps the parish book. The book lists the drownings in the marsh, Mara's husband Edric among them, eight months ago.",
+      "playerInfo": "A quiet shrine to a river saint, kept by Sister Ysolde.",
+      "links": [
+        { "target": "secret:mara-leads-the-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:the-mill",
+      "type": "place",
+      "name": "Dunmere Mill",
+      "parent": "place:reedwater",
+      "tags": ["mill", "dungeon"],
+      "description": "A two-storey timber mill with a large undershot wheel. The wheel is not broken. It stands still because the millrace is dry. The door is locked, and Tobin has the key. Rats have moved into the grain loft. A trapdoor under the millstones leads down to the cellar.",
+      "playerInfo": "The great wheel stands still above a dry, muddy channel.",
+      "rooms": [
+        {
+          "key": "m1",
+          "name": "Wheel and Millrace",
+          "readAloud": "The great wheel hangs silent over a channel of cracked mud. Green slime dries on its paddles. Further along the channel a dark gap opens in the bank, half hidden by cut reeds.",
+          "notes": "The tunnel mouth into the cellar is here (see @[secret:the-sluice-tunnel]). Boot prints in the mud, many of them, all leading to the gap. DC 12 Wisdom (Survival) shows that they are a few days old at most."
+        },
+        {
+          "key": "m2",
+          "name": "Grinding Floor",
+          "readAloud": "Flour dust lies thick on everything. The millstones are still, and a sack of half-ground barley has spilled beside them.",
+          "notes": "The trapdoor to the cellar is under a pile of empty sacks (DC 13 Wisdom (Perception) to notice it). The ledger of the cult is hidden in the miller's desk (@[item:cult-ledger])."
+        },
+        {
+          "key": "m3",
+          "name": "Grain Loft",
+          "readAloud": "Squeaking fills the dark loft, and the grain sacks move as if they were breathing.",
+          "notes": "Swarms of rats (@[enc:mill-rats]). Under a loose board: Osric's purse with 30 gp, which proves he did not run away with his money."
+        }
+      ],
+      "links": [
+        { "target": "npc:osric-dunmere", "role": "owner" },
+        { "target": "secret:the-sluice-tunnel", "role": "clue" },
+        { "target": "secret:cult-in-the-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "The Mill Cellar",
+      "parent": "place:the-mill",
+      "tags": ["dungeon", "cult"],
+      "description": "An old stone cellar, older than the mill itself. It was built around a drowned well that the first settlers sealed. The cult has opened the well, painted reed spirals on the walls and dug through to the dry millrace.",
+      "rooms": [
+        {
+          "key": "c1",
+          "name": "Storeroom",
+          "readAloud": "Barrels of flour and pickled eel stand along the walls. Someone has scratched spirals into the barrel lids.",
+          "notes": "Two cultists keep watch here when the cult is present (part of @[enc:cellar-cultists])."
+        },
+        {
+          "key": "c2",
+          "name": "The Drowned Well",
+          "readAloud": "A round well, wide as a cart, is filled to the brim with black water. Reeds have been woven into a crown and laid on its stone edge. The air smells of rot and mint.",
+          "notes": "The rite takes place here (@[enc:the-new-moon-rite]). Two drowned villagers rise from the well as zombies when Mara calls them. The water connects underground to Mother Sedge's pool, and she can watch through it."
+        },
+        {
+          "key": "c3",
+          "name": "Cell",
+          "readAloud": "In a low side room a man in a floury apron sits chained to an iron ring. He looks up, blinking at your light.",
+          "notes": "@[npc:osric-dunmere] is held here. The chain can be opened with the key Mara carries or forced with a DC 15 Strength check."
+        }
+      ],
+      "links": [
+        { "target": "faction:children-of-the-sedge", "role": "seat" },
+        { "target": "secret:cult-in-the-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:the-sluice",
+      "type": "place",
+      "name": "The Old Sluice",
+      "parent": "place:reedwater",
+      "tags": ["marsh"],
+      "description": "A wooden sluice gate where the fen stream is turned into the millrace. The cult has closed it and wedged it shut with a stone. Opening it takes a DC 13 Strength (Athletics) check or a crowbar. Once it is open, the millrace fills within an hour and the wheel turns again. The rising water also floods the tunnel.",
+      "playerInfo": "An old gate in the reeds that controls the water for the mill.",
+      "links": [
+        { "target": "secret:the-sluice-tunnel", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:sedge-pool",
+      "type": "place",
+      "name": "Mother Sedge's Pool",
+      "tags": ["marsh", "lair"],
+      "description": "A deep green pool in the heart of the fen, ringed by dead willows hung with reed dolls. Mother Sedge lives in a hut of mud and bone on a hummock in its middle. Each doll stands for a promise someone has made to her.",
+      "playerInfo": "Deep in the fen there is said to be a pool where no birds sing.",
+      "links": [
+        { "target": "npc:mother-sedge", "role": "lives" }
+      ]
+    },
+    {
+      "ref": "npc:osric-dunmere",
+      "type": "npc",
+      "name": "Osric Dunmere",
+      "tags": ["miller", "captive"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The miller, a stout, stubborn man in his fifties. He followed Tobin down into the cellar one night and was caught. He is weak and hungry but unhurt. If he is rescued, he will gladly pay the reward himself and gives the heroes free flour for life.",
+      "playerInfo": "The missing miller of Reedwater.",
+      "links": [
+        { "target": "place:the-mill", "role": "works" },
+        { "target": "secret:mara-leads-the-cult", "role": "clue" }
+      ],
+      "conversations": [
+        {
+          "title": "Freed from the chain",
+          "session": 2,
+          "place": "place:mill-cellar",
+          "occasion": "The heroes free Osric in the cell.",
+          "goal": "Get out alive, and make sure Tobin is not hanged.",
+          "opening": "Thank the river saint. Is it the new moon yet? Tell me it's not the new moon.",
+          "topics": [
+            {
+              "topic": "Who chained him",
+              "answer": "Tobin, my own apprentice, and three others in hoods. And a woman who gave the orders. I know that voice: it's Mara Fennick.",
+              "withholds": "He lent Mara money for Edric's funeral and pressed her for it, and he feels guilty that she has nobody left."
+            },
+            {
+              "topic": "What the cult wants",
+              "answer": "They talk about Mother Sedge. They say if they give her the miller at the new moon, she'll give Mara her husband back out of the water.",
+              "withholds": ""
+            },
+            {
+              "topic": "The mill",
+              "answer": "Nothing's wrong with my wheel. They shut the sluice so they could dig in through the race. Open the gate and she'll turn again.",
+              "withholds": ""
+            }
+          ],
+          "ending": "He asks the heroes to take Tobin alive if they can: the boy is a fool, not a murderer.",
+          "playerText": "Osric names Mara Fennick as the leader, and tells you the cult closed the sluice on purpose."
+        }
+      ]
+    },
+    {
+      "ref": "npc:tobin-reed",
+      "type": "npc",
+      "name": "Tobin Reed",
+      "tags": ["apprentice", "cultist"],
+      "fields": { "statBlock": "ref:creature:Cultist" },
+      "description": "Osric's apprentice, nineteen, clever and resentful. Mara promised him the mill once Osric is gone. He spreads the story that Osric ran off and acts helpful and worried. He holds the mill key and will offer to show the heroes the wheel by day, steering them away from the cellar.",
+      "playerInfo": "The miller's young apprentice, worried and eager to help.",
+      "links": [
+        { "target": "faction:children-of-the-sedge", "role": "member" },
+        { "target": "place:the-mill", "role": "works" },
+        { "target": "secret:cult-in-the-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:mara-fennick",
+      "type": "npc",
+      "name": "Mara Fennick",
+      "tags": ["widow", "cult-leader"],
+      "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "description": "The widow of the late reeve Edric, who drowned in the marsh eight months ago. Grief drove her to Mother Sedge, who promised to give Edric back for a life given to the well. Mara is calm, polite and still respected in the village. She sincerely believes she is doing nothing evil, only trading. If she sees that the hag lied (Edric would only return as a zombie), she can break and surrender.",
+      "playerInfo": "The reeve's widow, quiet and dressed in grey. People in the village feel sorry for her.",
+      "links": [
+        { "target": "faction:children-of-the-sedge", "role": "leader" },
+        { "target": "npc:mother-sedge", "role": "ally" }
+      ],
+      "conversations": [
+        {
+          "title": "Tea with the widow",
+          "session": 1,
+          "place": "place:reedwater",
+          "occasion": "Mara invites the heroes to her house, as the reeve's widow she still handles the reeve's affairs and the reward.",
+          "goal": "Find out what the heroes know and send them looking for Osric in the wrong place.",
+          "opening": "You've come about the mill. Sit, please. Edric would have known what to do; I can only offer tea and the reward.",
+          "topics": [
+            {
+              "topic": "The reward",
+              "answer": "Fifty gold from the village chest when the wheel turns again, and more if you find Osric.",
+              "withholds": "She has no intention of paying it."
+            },
+            {
+              "topic": "Where Osric might be",
+              "answer": "He had debts in the market town downriver. Perhaps he went there. Or the marsh took him, as it took my Edric.",
+              "withholds": "Osric is in her cellar, chained."
+            },
+            {
+              "topic": "The lights in the fen",
+              "answer": "Marsh lights. Gas from the rot. Children make up stories.",
+              "withholds": "She carries the lantern herself."
+            }
+          ],
+          "ending": "She thanks them warmly and asks them to report to her first. Afterwards she warns Tobin.",
+          "playerText": "The widow offers 50 gp for getting the mill working and suggests Osric fled from his debts."
+        }
+      ]
+    },
+    {
+      "ref": "npc:mother-sedge",
+      "type": "npc",
+      "name": "Mother Sedge",
+      "tags": ["hag", "patron"],
+      "fields": { "statBlock": "ref:creature:Green Hag" },
+      "description": "A green hag who has lived in the fen for a century. She feeds on grief and broken promises. She has no power to return the dead, only to raise them as walking corpses, and she enjoys the despair this causes. She avoids fair fights and will flee into the pool if badly hurt. A confrontation with her is optional and dangerous for level 2.",
+      "playerInfo": "A name the old folk of Reedwater only whisper.",
+      "links": [
+        { "target": "place:sedge-pool", "role": "lives" }
+      ]
+    },
+    {
+      "ref": "npc:hilde-marrow",
+      "type": "npc",
+      "name": "Hilde Marrow",
+      "tags": ["innkeeper"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The broad, cheerful owner of the Wet Heron. She knows every rumour in Reedwater and repeats all of them, true or not.",
+      "playerInfo": "The talkative innkeeper of the Wet Heron.",
+      "links": [
+        { "target": "place:the-wet-heron", "role": "owner" }
+      ],
+      "conversations": [
+        {
+          "title": "Talk in the taproom",
+          "session": 1,
+          "place": "place:the-wet-heron",
+          "occasion": "The heroes arrive in Reedwater and take a table.",
+          "goal": "Sell stew and beer, and hear news from outside in exchange for village gossip.",
+          "opening": "Strangers! You'll want the eel stew. Bread's short, mind, with the mill stopped.",
+          "topics": [
+            {
+              "topic": "The mill",
+              "answer": "Stopped a week ago, the same night Osric went. Young Tobin says he ran off. Osric? He'd sooner leave his own skin.",
+              "withholds": ""
+            },
+            {
+              "topic": "Strange things lately",
+              "answer": "Lights by the old sluice, and singing. And my nephew swears he heard knocking under the mill.",
+              "withholds": ""
+            },
+            {
+              "topic": "The fen",
+              "answer": "Stay out of the deep fen. There's a pool there with dolls in the trees. My granny said a hag lives there.",
+              "withholds": ""
+            }
+          ],
+          "ending": "She points them to the reeve's widow for the reward.",
+          "playerText": "Hilde doubts that Osric ran away and mentions lights at the sluice and knocking under the mill."
+        }
+      ]
+    },
+    {
+      "ref": "npc:sister-ysolde",
+      "type": "npc",
+      "name": "Sister Ysolde",
+      "tags": ["priest", "ally"],
+      "fields": { "statBlock": "ref:creature:Priest Acolyte" },
+      "description": "The young keeper of the shrine. She has noticed Mara stop coming to the shrine and seen her walk into the fen on moonless nights. She is afraid to accuse the reeve's widow without proof. She can heal the heroes and gives them a potion of healing if they share what they have found.",
+      "playerInfo": "The keeper of the village shrine.",
+      "links": [
+        { "target": "place:river-shrine", "role": "works" },
+        { "target": "item:potion-of-healing", "role": "owner" },
+        { "target": "secret:mara-leads-the-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "faction:children-of-the-sedge",
+      "type": "faction",
+      "name": "Children of the Sedge",
+      "tags": ["cult"],
+      "description": "A cult of six: Mara, Tobin and four villagers she drew in with promises (a dead child back, a debt forgiven, a lost love). They wear hoods woven from reeds and mark their things with spirals. Most of them are frightened people and surrender once Mara falls.",
+      "links": [
+        { "target": "npc:mother-sedge", "role": "ally" }
+      ]
+    },
+    {
+      "ref": "faction:reedwater-villagers",
+      "type": "faction",
+      "name": "Villagers of Reedwater",
+      "tags": ["village"],
+      "description": "Fishers and reed cutters, suspicious of outsiders at first but grateful to anyone who brings back their bread.",
+      "playerInfo": "The people of Reedwater."
+    },
+    {
+      "ref": "quest:restart-the-mill",
+      "type": "quest",
+      "name": "Get the Wheel Turning",
+      "tags": ["main"],
+      "description": "Mara offers 50 gp on behalf of the village for getting the mill working. The real fix is to open the sluice gate.",
+      "playerInfo": "The village pays 50 gp for getting the mill working again.",
+      "links": [
+        { "target": "place:the-sluice", "role": "clue" },
+        { "target": "npc:mara-fennick", "role": "host" }
+      ]
+    },
+    {
+      "ref": "quest:find-the-miller",
+      "type": "quest",
+      "name": "Find Osric",
+      "tags": ["main"],
+      "description": "Osric is chained in the mill cellar and will be drowned at the new moon.",
+      "playerInfo": "Nobody knows where the miller went.",
+      "links": [
+        { "target": "npc:osric-dunmere", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "quest:the-hags-bargain",
+      "type": "quest",
+      "name": "The Hag's Bargain",
+      "tags": ["optional"],
+      "description": "Optional: after the cult is broken, the heroes can go to Mother Sedge's pool. Destroying the reed dolls frees the villagers from their promises. Sister Ysolde asks them to do it.",
+      "links": [
+        { "target": "place:sedge-pool", "role": "hook" },
+        { "target": "npc:sister-ysolde", "role": "host" }
+      ]
+    },
+    {
+      "ref": "secret:cult-in-the-cellar",
+      "type": "secret",
+      "name": "The cult meets in the mill cellar",
+      "description": "The Children of the Sedge hold their rites at the drowned well under the mill, and Osric is chained there."
+    },
+    {
+      "ref": "secret:the-sluice-tunnel",
+      "type": "secret",
+      "name": "The wheel was stopped on purpose",
+      "description": "The cult closed the sluice to drain the millrace and dug a tunnel from the dry channel into the cellar. Opening the sluice restarts the mill and floods the tunnel."
+    },
+    {
+      "ref": "secret:mara-leads-the-cult",
+      "type": "secret",
+      "name": "Mara Fennick leads the cult",
+      "description": "The grieving widow is the leader of the Children of the Sedge and wants to buy back her drowned husband with Osric's life."
+    },
+    {
+      "ref": "secret:mother-sedge",
+      "type": "secret",
+      "name": "Mother Sedge lies",
+      "description": "The hag cannot bring Edric back. At most she will raise him as a zombie from the well. The cult serves a liar.",
+      "links": [
+        { "target": "item:cult-ledger", "role": "clue" },
+        { "target": "item:reed-doll", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:cult-ledger",
+      "type": "item",
+      "name": "Tobin's Notebook",
+      "tags": ["clue"],
+      "description": "Hidden in Osric's desk. Tobin's careful handwriting lists the members only by their wishes (\"the widow - her husband\", \"the cooper - his boy\"), the dates of the rites and the note \"new moon: the miller to the well\". On the last page someone has drawn a figure rising from water with no face.",
+      "playerInfo": "A small notebook full of spirals and dates.",
+      "links": [
+        { "target": "secret:cult-in-the-cellar", "role": "clue" },
+        { "target": "secret:mara-leads-the-cult", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:reed-doll",
+      "type": "item",
+      "name": "Reed Doll",
+      "tags": ["clue", "cult"],
+      "description": "Every cultist carries a small doll woven from reeds, with a hair of a loved one tied into it. Mara's doll holds a hair from Edric and smells of the well. Sister Ysolde recognizes such dolls from old stories about the hag of the fen: they mark a bargain, and the bargain is always a trick.",
+      "playerInfo": "A small doll woven from reeds, with a lock of hair tied into it.",
+      "links": [
+        { "target": "secret:mother-sedge", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "tags": ["reward"],
+      "fields": { "rarity": "common" },
+      "description": "Sister Ysolde gives it to the heroes once they trust her."
+    },
+    {
+      "ref": "clock:the-new-moon",
+      "type": "clock",
+      "name": "Until the New Moon",
+      "description": "Six segments; fill one each night (the heroes arrive with four nights left, so start with two filled). When the heroes alert the cult (talking openly about the cellar, being seen at the sluice), fill an extra segment: Mara brings the rite forward. When the clock is full, the rite begins (@[event:the-drowning-rite])."
+    },
+    {
+      "ref": "event:the-drowning-rite",
+      "type": "event",
+      "name": "The Drowning Rite",
+      "description": "At midnight of the new moon the cult gathers at the drowned well. Mara calls the drowned dead from the water and the cultists lower Osric into the well. If the heroes do not stop it, Osric drowns, a zombie in Edric's clothes climbs out, and Mara goes mad with grief. The mill stays silent until someone opens the sluice.",
+      "links": [
+        { "target": "place:mill-cellar", "role": "seat" }
+      ]
+    },
+    {
+      "ref": "note:running-the-adventure",
+      "type": "note",
+      "name": "Running the Adventure",
+      "description": "- Let the heroes investigate freely in the village in session 1. The three paths into the cellar are the trapdoor in the mill, the tunnel from the dry millrace, and following Mara or Tobin at night.\n- Opening the sluice before the cellar is cleared floods the tunnel: the cultists flee up through the trapdoor, straight into the heroes, and Osric's cell takes on water (a race against time).\n- Most cultists are scared villagers. Let them surrender or flee when Mara is down; killing them all has consequences in the village.\n- Mother Sedge is a hard fight for level 2. Play her as a bargainer first, and let the heroes earn level 3 before they face her."
+    },
+    {
+      "ref": "table:marsh-encounters",
+      "type": "table",
+      "name": "Marsh Encounters (d6)",
+      "description": "Roll when the heroes cross the fen at night.\n\n1. Two giant frogs lurking in the shallows (@[enc:marsh-frogs]).\n2. A will-o'-wisp's light far off; it does not approach unless someone follows it.\n3. A reed doll hanging from a dead willow, with a child's hair in it.\n4. Stirges rising from the reeds (1d4).\n5. A cultist in a reed hood, hurrying towards the mill with a lantern.\n6. Silence: all the frogs stop croaking at once, and something large slides into the water."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:marsh-frogs",
+      "name": "Frogs in the Shallows",
+      "place": "place:the-sluice",
+      "participants": [
+        { "target": "creature:Giant Frog", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "The frogs lurk where the stream meets the sluice and try to swallow a hero who wades in."
+    },
+    {
+      "ref": "enc:mill-rats",
+      "name": "Rats in the Loft",
+      "place": "place:the-mill",
+      "participants": [
+        { "target": "creature:Swarm of Rats", "count": 2 }
+      ],
+      "difficulty": "easy",
+      "notes": "Fed by the spilled grain. Fire or loud noise drives them down the stairs and out."
+    },
+    {
+      "ref": "enc:cellar-cultists",
+      "name": "Guards in the Cellar",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:tobin-reed" },
+        { "target": "creature:Cultist", "count": 3, "name": "Hooded villagers" }
+      ],
+      "difficulty": "medium",
+      "notes": "Only present on rite nights, or when Mara has been warned. The villagers surrender when two of them fall; Tobin fights until he is cornered, then begs."
+    },
+    {
+      "ref": "enc:the-new-moon-rite",
+      "name": "The New-Moon Rite",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:mara-fennick" },
+        { "target": "creature:Cultist", "count": 3 },
+        { "target": "creature:Zombie", "count": 2, "name": "Drowned villagers" }
+      ],
+      "difficulty": "hard",
+      "notes": "Two cultists are busy lowering Osric into the well; every round they are not stopped, he goes deeper (he drowns after 3 rounds under water). The zombies rise from the well in round 2. If the heroes show Mara that the risen dead are mindless, she may stop the rite (DC 14 Charisma (Persuasion))."
+    },
+    {
+      "ref": "enc:mother-sedge",
+      "name": "Mother Sedge",
+      "place": "place:sedge-pool",
+      "participants": [
+        { "target": "npc:mother-sedge" }
+      ],
+      "difficulty": "hard",
+      "notes": "Optional. The hag uses illusions and invisibility and attacks from the water. She flees into the pool when reduced to half her hit points, and swears revenge."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "Bread and Rumours",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The heroes travel through the marsh country, hear of the reward or bring a grain delivery to Reedwater. Ask each player why their character cares about a village with no bread.",
+          "links": []
+        },
+        "opening": {
+          "text": "Rain on the plank walks. The heroes reach Reedwater at dusk, and the first thing they notice is the silence: no clatter of the mill wheel that every traveller hears from a mile away.",
+          "links": ["place:reedwater"]
+        },
+        "scenes": {
+          "text": "- Gossip at the Wet Heron with @[npc:hilde-marrow].\n- Tea and the reward with @[npc:mara-fennick].\n- Tobin shows them the silent wheel and the locked mill.\n- The dry millrace and the boot prints.\n- A night walk to the sluice, with lights and singing in the reeds.",
+          "links": ["place:the-wet-heron", "place:the-mill", "place:the-sluice"]
+        },
+        "secrets": {
+          "text": "Reveal what the heroes earn: Osric did not run away, the millrace was drained on purpose, people go in and out of the mill at night, Mara walks into the fen.",
+          "links": ["secret:the-sluice-tunnel", "secret:cult-in-the-cellar", "secret:mara-leads-the-cult"]
+        },
+        "places": {
+          "text": "Reedwater, the Wet Heron, Dunmere Mill, the old sluice.",
+          "links": ["place:reedwater", "place:the-wet-heron", "place:the-mill", "place:the-sluice"]
+        },
+        "npcs": {
+          "text": "Hilde, Mara, Tobin, Sister Ysolde.",
+          "links": ["npc:hilde-marrow", "npc:mara-fennick", "npc:tobin-reed", "npc:sister-ysolde"]
+        },
+        "encounters": {
+          "text": "Rats in the loft if they enter the mill; frogs at the sluice.",
+          "links": ["enc:mill-rats", "enc:marsh-frogs"]
+        },
+        "rewards": {
+          "text": "Osric's hidden purse (30 gp) in the loft; Sister Ysolde's potion if they confide in her.",
+          "links": ["item:potion-of-healing"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "The Well Beneath the Mill",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The heroes now know or suspect that something is in the cellar. Check the clock: how many nights are left until the new moon?",
+          "links": ["clock:the-new-moon"]
+        },
+        "opening": {
+          "text": "Either the heroes go down on their own terms, through the trapdoor or the tunnel, or they arrive as the rite begins and hear chanting rising from below the millstones.",
+          "links": ["place:mill-cellar"]
+        },
+        "scenes": {
+          "text": "- Into the cellar: the storeroom and the guards.\n- Freeing Osric, who names Mara.\n- The rite at the drowned well, if the clock has run out.\n- Opening the sluice: the wheel creaks and turns, and the whole village comes out to cheer.\n- Dealing with Mara and the captured cultists.",
+          "links": ["place:mill-cellar", "place:the-sluice", "event:the-drowning-rite"]
+        },
+        "secrets": {
+          "text": "Mara's leadership is confirmed. Her reed doll and Tobin's notebook hint that Mother Sedge cannot give back what she promises.",
+          "links": ["secret:mara-leads-the-cult", "secret:cult-in-the-cellar", "secret:mother-sedge"]
+        },
+        "places": {
+          "text": "The mill cellar with the drowned well; the old sluice.",
+          "links": ["place:mill-cellar", "place:the-sluice"]
+        },
+        "npcs": {
+          "text": "Osric, Tobin, Mara.",
+          "links": ["npc:osric-dunmere", "npc:tobin-reed", "npc:mara-fennick"]
+        },
+        "encounters": {
+          "text": "The guards in the cellar, or the full rite.",
+          "links": ["enc:cellar-cultists", "enc:the-new-moon-rite"]
+        },
+        "rewards": {
+          "text": "50 gp from the village chest (Osric pays it if Mara will not), free flour for life, the gratitude of Reedwater. The heroes should reach level 3.",
+          "links": ["quest:restart-the-mill", "quest:find-the-miller", "item:cult-ledger", "item:reed-doll"]
+        }
+      }
+    },
+    {
+      "number": 3,
+      "title": "The Pool of Dolls",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Optional session for level 3 heroes who want to finish what the cult started.",
+          "links": []
+        },
+        "opening": {
+          "text": "Sister Ysolde asks the heroes to burn the reed dolls at the hag's pool, so that the villagers who made promises are free of them.",
+          "links": ["npc:sister-ysolde", "quest:the-hags-bargain"]
+        },
+        "scenes": {
+          "text": "- Crossing the fen at night (roll on the marsh table).\n- The dead willows and the dolls.\n- Mother Sedge offers a bargain before she fights.",
+          "links": ["table:marsh-encounters", "place:sedge-pool"]
+        },
+        "secrets": {
+          "text": "Mother Sedge's lie is out in the open: she admits, laughing, that the dead only come back as corpses.",
+          "links": ["secret:mother-sedge"]
+        },
+        "places": {
+          "text": "The deep fen and Mother Sedge's pool.",
+          "links": ["place:sedge-pool"]
+        },
+        "npcs": {
+          "text": "Mother Sedge.",
+          "links": ["npc:mother-sedge"]
+        },
+        "encounters": {
+          "text": "Marsh encounters on the way, then the hag.",
+          "links": ["enc:marsh-frogs", "enc:mother-sedge"]
+        },
+        "rewards": {
+          "text": "Burning the dolls frees the villagers from their bargains. In the hag's hut: 80 gp in old coins and whatever trinkets the game master wants to add.",
+          "links": []
+        }
+      }
+    }
+  ]
+}

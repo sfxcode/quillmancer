@@ -1,0 +1,10 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  // the campaign
+  "campaign": { "name": "Lanterns" },
+  "entries": [
+    /* the only place */
+    { "ref": "place:mill", "type": "place", "name": "The Old Mill" }
+  ]
+}

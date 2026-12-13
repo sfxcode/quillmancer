@@ -1,0 +1,283 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "Level 2 to 3. The mill of the marsh village Reedmere has stopped turning for the first time in living memory. The miller's family has gone quiet, and the village reeve wants the mill running again before the autumn flood. The truth: the Circle of the Drowned has taken the mill cellar as a shrine. They grind the grain into a bitter paste for a ritual that calls a flood spirit at the next full moon. The mill wheel is stopped by the cult to hide the sluice they opened under the cellar.",
+    "playerDescription": "The mill of the marsh village of Reedmere has stopped turning. The villagers are uneasy, the miller has not been seen in days, and the reeve asks the adventurers to find out why before the autumn floods arrive."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["cult", "marsh", "mystery"],
+      "description": "Investigation and dungeon crawl for characters of level 2 to 3. The players uncover the Circle of the Drowned in the mill cellar and must stop the full-moon ritual.",
+      "playerInfo": "A quiet marsh village, a stopped mill and a missing miller."
+    },
+    {
+      "ref": "place:reedmere",
+      "type": "place",
+      "name": "Reedmere",
+      "fields": { "size": "village" },
+      "tags": ["marsh", "village"],
+      "description": "A village of reed-roofed houses on stilts above the marsh. Its people live from eels, peat and the grain the mill grinds.",
+      "playerInfo": "A small village on the edge of the marsh. Its mill has stopped.",
+      "rumors": [
+        {
+          "text": "The miller was seen walking into the marsh at night.",
+          "truth": "half",
+          "source": "npc:miller-hanna",
+          "carrier": "npc:reeve-aldric"
+        },
+        {
+          "text": "The mill wheel stopped because the millstones are cursed.",
+          "truth": "false",
+          "source": "place:the-mill",
+          "carrier": "place:reedmere"
+        }
+      ]
+    },
+    {
+      "ref": "place:the-mill",
+      "type": "place",
+      "name": "The Old Mill",
+      "parent": "place:reedmere",
+      "fields": { "size": "hamlet" },
+      "tags": ["mill", "grain"],
+      "description": "A two-storey stone mill with a wooden wheel on the river sluice. The wheel has been locked by a wooden pin from the outside. The family lives in the upper floor. The cellar door is hidden behind the flour sacks.",
+      "playerInfo": "The mill of Reedmere. The wheel is stopped and the door to the cellar is hidden under the flour sacks.",
+      "links": [
+        { "target": "secret:mill-cult-ritual", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "Mill Cellar",
+      "parent": "place:the-mill",
+      "fields": { "size": "hamlet" },
+      "tags": ["cellar", "cult", "dungeon"],
+      "description": "A flooded cellar under the mill, cut into the riverbank. The sluice gate has been opened, and water seeps in from the marsh. The cultists have built an altar of driftwood and stone.",
+      "playerInfo": "A damp cellar under the mill. Water runs across the floor and there is a strange altar at the far end.",
+      "links": [
+        { "target": "secret:mill-cult-ritual", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:miller-hanna",
+      "type": "npc",
+      "name": "Hanna Sedge",
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "tags": ["miller", "missing"],
+      "description": "The miller. She has been working with the cult because they threatened her daughter. She is hiding in the upper floor of the mill and wants help, but she is afraid of the cult.",
+      "playerInfo": "A tired miller with flour on her hands. She is frightened and speaks in short sentences.",
+      "links": [
+        { "target": "place:the-mill", "role": "lives" },
+        { "target": "secret:mill-cult-ritual", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:reeve-aldric",
+      "type": "npc",
+      "name": "Reeve Aldric",
+      "fields": { "statBlock": "ref:creature:Noble" },
+      "tags": ["reeve", "authority"],
+      "description": "The reeve of Reedmere. He wants the mill running again, because the village depends on the flour before winter. He does not know about the cult.",
+      "playerInfo": "The village reeve. He wants the mill running again before the autumn floods.",
+      "links": [
+        { "target": "place:reedmere", "role": "lives" },
+        { "target": "quest:restart-the-wheel", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "npc:morwen-ash",
+      "type": "npc",
+      "name": "Morwen Ash",
+      "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "tags": ["cult", "leader"],
+      "description": "The leader of the Circle of the Drowned in Reedmere. She believes the flood spirit will reward the village. She wears a drowned amulet and will fight in the cellar if she is cornered.",
+      "playerInfo": "A calm woman with wet hands and a shell amulet around her neck.",
+      "links": [
+        { "target": "faction:circle-of-the-drowned", "role": "leader" },
+        { "target": "place:mill-cellar", "role": "lives" },
+        { "target": "item:drowned-amulet", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "faction:circle-of-the-drowned",
+      "type": "faction",
+      "name": "Circle of the Drowned",
+      "tags": ["cult", "water"],
+      "description": "A small cult that worships a flood spirit of the marsh. It has a few dozen members in the villages around the marsh, most of them farmers who were promised a good harvest.",
+      "playerInfo": "A cult that is said to worship the water of the marsh."
+    },
+    {
+      "ref": "item:drowned-amulet",
+      "type": "item",
+      "name": "Drowned Amulet",
+      "fields": { "rarity": "uncommon" },
+      "tags": ["amulet", "cult"],
+      "description": "A carved shell on a cord. While worn, the wearer can breathe water for ten minutes once per day. The cult gives one to each initiate.",
+      "playerInfo": "A carved shell on a cord that the cultists wear."
+    },
+    {
+      "ref": "quest:restart-the-wheel",
+      "type": "quest",
+      "name": "Restart the Wheel",
+      "tags": ["mill", "reward"],
+      "description": "The reeve asks the players to find out why the mill stopped and to get the wheel turning again. Solving the cult ritual stops the flood spirit and gets the wheel moving.",
+      "playerInfo": "The reeve needs the mill working again before the autumn floods.",
+      "links": [
+        { "target": "npc:reeve-aldric", "role": "hook" },
+        { "target": "place:the-mill", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "secret:mill-cult-ritual",
+      "type": "secret",
+      "name": "The Ritual of the Drowned Moon",
+      "tags": ["cult", "ritual"],
+      "description": "The cult opened the sluice under the cellar and locked the wheel so the water could rise. On the next full moon, Morwen Ash plans to call a flood spirit that will cover the marsh villages. The pins and the stopped wheel are part of the ritual.",
+      "playerInfo": "Something in the cellar is connected to the stopped wheel."
+    },
+    {
+      "ref": "note:grain-ledger",
+      "type": "note",
+      "name": "Grain Ledger",
+      "tags": ["clue", "mill"],
+      "description": "The miller's ledger. The last entries show flour sent to the marsh, not to the village. The sacks were delivered to the cellar, and the entries stop two days before the wheel stopped.",
+      "playerInfo": "The miller's ledger. The last entries are strange.",
+      "links": [
+        { "target": "secret:mill-cult-ritual", "role": "clue" },
+        { "target": "place:the-mill", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "clock:full-moon",
+      "type": "clock",
+      "name": "Road to the Full Moon",
+      "tags": ["clock", "ritual"],
+      "description": "Six segments. Each segment is one day until the full moon. When the clock is full, the flood spirit arrives and the marsh villages flood.",
+      "links": [
+        { "target": "faction:circle-of-the-drowned", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "event:moonrise-ritual",
+      "type": "event",
+      "name": "Moonrise Ritual",
+      "tags": ["ritual", "deadline"],
+      "description": "On the night of the full moon, the cult performs the ritual in the cellar. If the players have not stopped it, the sluice opens fully and the water rises over the lower houses of Reedmere.",
+      "links": [
+        { "target": "place:mill-cellar", "role": "host" },
+        { "target": "clock:full-moon", "role": "owner" }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:mill-door-guards",
+      "name": "Cultists at the Mill Door",
+      "place": "place:the-mill",
+      "participants": [
+        { "target": "creature:Cultist", "count": 3, "name": "Cultist guards" }
+      ],
+      "difficulty": "easy",
+      "notes": "Two cultists watch the cellar door from the flour store. The third one is outside by the wheel."
+    },
+    {
+      "ref": "enc:cellar-ritual",
+      "name": "The Drowned Shrine",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "npc:morwen-ash" },
+        { "target": "creature:Cultist Fanatic", "count": 1, "name": "Cultist Fanatic" },
+        { "target": "creature:Swarm of Rats", "count": 1, "name": "Rats from the flooded cellar" }
+      ],
+      "difficulty": "hard",
+      "notes": "Morwen Ash fights from the altar. The rats come out of the water when the fight starts. If the players stop the ritual early, the rats are the only threat."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Stopped Wheel",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Characters of level 2 to 3. A reason to be in Reedmere works best, for example a family link or a job at the mill.",
+          "links": []
+        },
+        "opening": {
+          "text": "The players arrive in Reedmere. The reeve asks them to get the wheel turning again.",
+          "links": ["place:reedmere", "npc:reeve-aldric", "quest:restart-the-wheel"]
+        },
+        "scenes": {
+          "text": "The players visit the mill. The wheel is locked from outside. Hanna Sedge hides upstairs and gives them a short, frightened account. The ledger shows the flour going to the marsh.",
+          "links": ["place:the-mill", "npc:miller-hanna", "note:grain-ledger"]
+        },
+        "secrets": {
+          "text": "The players can find out that the sluice under the cellar is open.",
+          "links": ["secret:mill-cult-ritual"]
+        },
+        "places": {
+          "text": "The mill and the marsh village of Reedmere.",
+          "links": ["place:the-mill", "place:reedmere"]
+        },
+        "npcs": {
+          "text": "Hanna Sedge, Reeve Aldric.",
+          "links": ["npc:miller-hanna", "npc:reeve-aldric"]
+        },
+        "encounters": {
+          "text": "The cultists guard the cellar door.",
+          "links": ["enc:mill-door-guards"]
+        },
+        "rewards": {
+          "text": "Thanks from the reeve, and the flour for the village.",
+          "links": []
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "The Drowned Moon",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The same characters, now aware of the cult.",
+          "links": []
+        },
+        "opening": {
+          "text": "The full moon is close. The water in the cellar is rising.",
+          "links": ["clock:full-moon", "event:moonrise-ritual"]
+        },
+        "scenes": {
+          "text": "The players go down into the flooded cellar and stop the ritual at the altar.",
+          "links": ["place:mill-cellar"]
+        },
+        "secrets": {
+          "text": "Morwen Ash explains the flood spirit and the sluice.",
+          "links": ["secret:mill-cult-ritual"]
+        },
+        "places": {
+          "text": "The mill cellar.",
+          "links": ["place:mill-cellar"]
+        },
+        "npcs": {
+          "text": "Morwen Ash leads the cult.",
+          "links": ["npc:morwen-ash"]
+        },
+        "encounters": {
+          "text": "The drowned shrine fight.",
+          "links": ["enc:cellar-ritual"]
+        },
+        "rewards": {
+          "text": "The drowned amulet and the thanks of Reedmere.",
+          "links": ["item:drowned-amulet"]
+        }
+      }
+    }
+  ]
+}

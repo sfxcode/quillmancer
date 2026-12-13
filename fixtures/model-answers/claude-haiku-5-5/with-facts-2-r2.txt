@@ -1,0 +1,275 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "For the game master: Ashford is a marsh village of 114 people led by Cait Dunmore. Its mill stopped turning because a cult, the Silent Circle, hides in the mill cellar. Two specters and a Will-o’-Wisp fled into the cellar from something worse. The cult keeps the village quiet with favours, and several villagers know more than they say. Level 2 to 3.",
+    "playerDescription": "The mill of the marsh village Ashford has stopped turning, and nobody will say why. Talk to the villagers, notice who is afraid, and find out what is hiding under the mill."
+  },
+  "entries": [
+    {
+      "ref": "adventure:the-silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "level-2-3"],
+      "description": "The mill of Ashford has stopped. The Silent Circle hides in its cellar, and three spirits have fled into the same cellar. The players learn the truth from the villagers and must decide what to do with it.",
+      "playerInfo": "A marsh village, a silent mill and a cellar that nobody wants to enter."
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "tags": ["marsh", "village"],
+      "fields": { "size": "village" },
+      "description": "A marsh village of 114 people. Its well, shrine, mill and smithy are the centre of village life. Cait Dunmore leads the village.",
+      "playerInfo": "A small, quiet village in the marsh. People speak softly and look at the mill.",
+      "rumors": [
+        {
+          "text": "Since the mill stopped, a grinding noise comes from under the floor at night.",
+          "truth": "half",
+          "source": "secret:cult-in-the-cellar",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "Something in the mill pond glows when the bell rings.",
+          "truth": "true",
+          "source": "secret:cult-in-the-cellar",
+          "carrier": "npc:jory-stoneford"
+        },
+        {
+          "text": "Cait Feargdotter takes bread to the hunter's hut twice a day.",
+          "truth": "true",
+          "source": "secret:hidden-fugitive",
+          "carrier": "npc:jory-stoneford"
+        },
+        {
+          "text": "Cait Feargdotter is hiding a stranger from the north.",
+          "truth": "half",
+          "source": "secret:hidden-fugitive",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "Cait Feargdotter once fled from the king's guard.",
+          "truth": "false",
+          "source": "secret:hidden-fugitive",
+          "carrier": "npc:jory-stoneford"
+        }
+      ]
+    },
+    {
+      "ref": "place:ashford-well",
+      "type": "place",
+      "name": "Village Well",
+      "parent": "place:ashford",
+      "tags": ["water"],
+      "description": "The only well of Ashford. Women gather here in the morning and talk about the mill.",
+      "playerInfo": "The well at the centre of the village."
+    },
+    {
+      "ref": "place:ashford-shrine",
+      "type": "place",
+      "name": "Shrine",
+      "parent": "place:ashford",
+      "tags": ["religion"],
+      "description": "A small shrine kept by the village priest Jory Stoneford. It is the place where the villagers go for peace.",
+      "playerInfo": "A small shrine with a bell."
+    },
+    {
+      "ref": "place:ashford-mill",
+      "type": "place",
+      "name": "Mill",
+      "parent": "place:ashford",
+      "tags": ["mill"],
+      "description": "The mill stands at the edge of the marsh pond. Its wheel has not turned for many days. The cellar door is locked from below.",
+      "playerInfo": "The mill is silent. Its wheel is still and its door is shut."
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "Mill Cellar",
+      "parent": "place:ashford-mill",
+      "tags": ["cult", "dungeon"],
+      "description": "The cult hides here, and the spirits have fled here too. The cellar is cold and wet.",
+      "playerInfo": "A cold cellar under the mill, full of wet stone and strange lights.",
+      "rooms": [
+        {
+          "key": "cellar",
+          "name": "Cellar",
+          "readAloud": "Cold water drips from the stone ceiling. Pale lights drift between the old sacks of grain, and somewhere a low chant stops as soon as you step inside.",
+          "notes": "The specters and the Will-o’-Wisp are here. The cult members hide behind the sacks."
+        }
+      ]
+    },
+    {
+      "ref": "place:ashford-smithy",
+      "type": "place",
+      "name": "Smithy",
+      "parent": "place:ashford",
+      "tags": ["craft"],
+      "description": "The village smithy. The smith works hard and has heard the same rumours as everyone else.",
+      "playerInfo": "The hammering stops whenever somebody talks about the mill."
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "fields": { "statBlock": "ref:creature:Noble" },
+      "tags": ["leader"],
+      "description": "The leader of Ashford. She wants the mill to turn again and does not want the cult exposed.",
+      "playerInfo": "The village leader. She is polite and tired.",
+      "links": [
+        { "target": "place:ashford", "role": "leader" }
+      ]
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "tags": ["farmer"],
+      "description": "A farmer who is timid and miserly. Corr wants to keep their family safe. They are waiting for someone who is late, and they are afraid of what comes from the mill.",
+      "playerInfo": "A nervous farmer who keeps looking at the road.",
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:cult-in-the-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "fields": { "statBlock": "ref:creature:Priest" },
+      "tags": ["priest"],
+      "description": "The priest of the shrine. Jory is generous and deceitful and wants to keep the peace at any price. Jory would trade a favour for a favour.",
+      "playerInfo": "A friendly priest who always has time for a chat. Favours are his currency.",
+      "links": [
+        { "target": "place:ashford-shrine", "role": "works" },
+        { "target": "secret:cult-in-the-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "fields": { "statBlock": "ref:creature:Scout" },
+      "tags": ["hunter"],
+      "description": "A hunter who is honest and bold. Cait wants to keep their family safe. Cait hides a person who is being looked for, and Cait knows more about the mill than Cait says.",
+      "playerInfo": "A brave hunter who speaks plainly but not always fully.",
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:cult-in-the-cellar", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "faction:silent-circle",
+      "type": "faction",
+      "name": "The Silent Circle",
+      "tags": ["cult"],
+      "description": "A small cult that worships something under the marsh. It has taken the mill cellar as its hiding place. Its members work quietly and leave no trace in the village.",
+      "playerInfo": "A secret group that the village does not want to name.",
+      "links": [
+        { "target": "place:mill-cellar", "role": "seat" }
+      ]
+    },
+    {
+      "ref": "secret:cult-in-the-cellar",
+      "type": "secret",
+      "name": "The cult in the cellar",
+      "description": "The Silent Circle hides in the mill cellar. The mill stopped because the cult stopped the wheel to keep the cellar hidden. Three spirits fled into the cellar from something worse.",
+      "playerInfo": "Something is wrong in the mill cellar."
+    },
+    {
+      "ref": "secret:hidden-fugitive",
+      "type": "secret",
+      "name": "The hidden fugitive",
+      "description": "Cait Feargdotter hides a person who is being looked for. The fugitive stays in the hunter's hut and is fed by Cait.",
+      "playerInfo": "Somebody is being hidden in the village."
+    },
+    {
+      "ref": "quest:why-the-mill-stopped",
+      "type": "quest",
+      "name": "Why the mill stopped",
+      "description": "The village wants to know why the mill has stopped. The players can investigate the villagers, the mill and the cellar.",
+      "playerInfo": "Find out why the mill stopped and what is hidden under it.",
+      "links": [
+        { "target": "place:ashford-mill", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "description": "A reward for finishing the cellar."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:cellar-spirits",
+      "name": "Spirits in the Cellar",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Specter", "count": 2 },
+        { "target": "creature:Will-o’-Wisp", "count": 1 }
+      ],
+      "difficulty": "medium",
+      "notes": "The spirits are fleeing something worse and do not want to fight at first. Moderate difficulty, 900 XP."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Stopped Wheel",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The players arrive in Ashford at level 2 to 3. They have heard that the mill has stopped.",
+          "links": []
+        },
+        "opening": {
+          "text": "The village is quiet. The bell rings at the shrine, and the mill stands still at the edge of the pond.",
+          "links": ["place:ashford", "place:ashford-mill"]
+        },
+        "scenes": {
+          "text": "The players talk to the villagers at the well, the smithy and the shrine. Each conversation shows a different fear.",
+          "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter"]
+        },
+        "secrets": {
+          "text": "Clues about the cult and the hidden fugitive are spread through the rumours of Ashford.",
+          "links": ["secret:cult-in-the-cellar", "secret:hidden-fugitive"]
+        },
+        "places": {
+          "text": "The well, the shrine, the smithy and the mill are the main places of the first session.",
+          "links": ["place:ashford-well", "place:ashford-shrine", "place:ashford-smithy", "place:ashford-mill"]
+        },
+        "npcs": {
+          "text": "Corr is waiting for someone who is late. Jory would trade a favour for a favour. Cait Feargdotter knows more than they say.",
+          "links": ["npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Under the Mill",
+      "adventure": "adventure:the-silent-mill",
+      "sections": {
+        "scenes": {
+          "text": "The players open the locked cellar door of the mill and find the Silent Circle hiding among the sacks of grain.",
+          "links": ["place:mill-cellar", "faction:silent-circle"]
+        },
+        "secrets": {
+          "text": "The cult and the spirits are the core secret of the adventure. The players may also learn who the hidden fugitive is.",
+          "links": ["secret:cult-in-the-cellar", "secret:hidden-fugitive"]
+        },
+        "encounters": {
+          "text": "The players fight the spirits in the cellar. The spirits flee from something worse, and the cult may try to use them.",
+          "links": ["enc:cellar-spirits"]
+        },
+        "rewards": {
+          "text": "1 × Potion of Healing, 5 × Ram, Portable, 50 × Basket, 397 × Silver Piece, 14 × Electrum Piece, 1330 × Copper Piece.",
+          "links": ["item:potion-of-healing"]
+        }
+      }
+    }
+  ]
+}

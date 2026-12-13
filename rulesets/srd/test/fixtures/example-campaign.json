@@ -1,0 +1,69 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill of Ashford",
+    "description": "A cult hides under the old mill of Ashford and feeds the drowned dead in the marsh.",
+    "playerDescription": "The mill of Ashford has stopped turning, and the miller has not been seen for a week."
+  },
+  "entries": [
+    { "ref": "adventure:silent-mill", "type": "adventure", "name": "The Silent Mill of Ashford", "description": "An adventure for 3 to 5 characters of level 2." },
+    {
+      "ref": "place:ashford", "type": "place", "name": "Ashford", "fields": { "size": "village" },
+      "description": "A village of reed roofs at the edge of a marsh.",
+      "rumors": [
+        { "text": "Lights dance on the marsh at night.", "truth": "true", "source": "secret:cult", "carrier": "npc:hilde" },
+        { "text": "The miller ran off with the tax money.", "truth": "false", "source": "npc:miller" }
+      ]
+    },
+    { "ref": "place:mill", "type": "place", "name": "The Old Mill", "parent": "place:ashford", "description": "A water mill whose wheel stands still. A trapdoor leads to the cellar." },
+    { "ref": "place:marsh", "type": "place", "name": "The Grey Marsh", "description": "Reeds, fog and the sunken stones of an old shrine." },
+    {
+      "ref": "npc:miller", "type": "npc", "name": "Oswin the Miller", "fields": { "statBlock": "ref:creature:Commoner" },
+      "links": [{ "target": "place:mill", "role": "works" }, { "target": "faction:cult", "role": "enemy" }],
+      "description": "Held captive in the mill cellar by @[npc:greta]."
+    },
+    {
+      "ref": "npc:hilde", "type": "npc", "name": "Mother Hilde", "fields": { "statBlock": "ref:creature:Priest" },
+      "links": [{ "target": "place:ashford", "role": "lives" }, { "target": "secret:cult", "role": "clue" }],
+      "description": "The village priest. She has seen robed figures going to the mill."
+    },
+    {
+      "ref": "npc:greta", "type": "npc", "name": "Greta Vane", "fields": { "statBlock": "ref:creature:Cultist Fanatic" },
+      "links": [{ "target": "faction:cult", "role": "leader" }, { "target": "place:mill", "role": "seat" }],
+      "description": "Leads the cult. She raises the drowned with the help of a @[creature:Will-o’-Wisp]."
+    },
+    { "ref": "faction:cult", "type": "faction", "name": "The Drowned Choir", "links": [{ "target": "place:marsh", "role": "seat" }], "description": "Six cultists who worship what lies under the marsh." },
+    { "ref": "quest:find-miller", "type": "quest", "name": "Find the miller", "links": [{ "target": "npc:miller" }, { "target": "adventure:silent-mill", "role": "hook" }] },
+    { "ref": "secret:cult", "type": "secret", "name": "The cult under the mill", "description": "The cellar of the mill leads to a flooded tunnel to the marsh shrine." },
+    {
+      "ref": "item:amulet", "type": "item", "name": "Amulet of the Drowned", "fields": { "rarity": "uncommon" },
+      "links": [{ "target": "secret:cult", "role": "clue" }, { "target": "npc:greta", "role": "owner" }],
+      "description": "A green amulet that lets its wearer breathe under water."
+    },
+    { "ref": "clock:ritual", "type": "clock", "name": "The drowned rise", "description": "4 segments; when full, the drowned walk into Ashford." }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:cellar", "name": "Rats in the cellar", "place": "place:mill",
+      "participants": [{ "target": "creature:Swarm of Rats", "role": "enemy" }, { "target": "creature:Cultist", "role": "enemy" }],
+      "notes": "Two cultists guard @[npc:miller]."
+    },
+    {
+      "ref": "enc:shrine", "name": "The marsh shrine", "place": "place:marsh",
+      "participants": [{ "target": "npc:greta", "role": "enemy" }, { "target": "creature:Zombie", "role": "enemy" }, { "target": "creature:Will-o’-Wisp", "role": "enemy" }]
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The silent mill",
+      "sections": {
+        "opening": { "text": "@[npc:hilde] asks the group to look for the miller.", "links": ["npc:hilde", "quest:find-miller"] },
+        "encounters": { "text": "", "links": ["enc:cellar", "enc:shrine"] },
+        "secrets": { "text": "", "links": ["secret:cult"] }
+      }
+    }
+  ]
+}

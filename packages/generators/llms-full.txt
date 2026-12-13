@@ -1,0 +1,651 @@
+# @sfxcode/rpg-ai-generators: full reference
+
+The README and the docs of the package in one file, for pasting into a chat.
+
+---
+
+# @sfxcode/rpg-ai-generators
+
+A system-neutral generator engine for roleplaying tools: seeded randomness, dice, weighted draws and tables, plus
+generators that take their rules and data from a **ruleset**. The same code builds a village for any game system –
+the system only supplies its names, catalogues, chances and texts.
+
+```ts
+import { NEUTRAL, runGenerator, settlementGenerator } from '@sfxcode/rpg-ai-generators'
+
+runGenerator(settlementGenerator, { type: 'village', home: 'riverland' }, { ruleset: NEUTRAL, seed: 'Ashby' })
+// { name: 'Ashwick', type: 'village', population: 362,
+//   features: [{ key: 'well', label: 'well', description: 'A stone well with a creaking winch.' }, …],
+//   leader: { name: 'Fina Millwell', gender: 'f', style: 'riverland' } }
+```
+
+Same seed, same input, same ruleset version → the same village, every time.
+
+> **Status:** version `0.5.0`, part of the core packages of `sfxcode/rpg-ai`. ES module with bundled type declarations.
+> In the workspace the source is plain TypeScript (relative imports carry `.ts`, only erasable syntax), so Node with built-in
+> type stripping runs it directly. Licence: MIT (see `LICENSE`).
+
+## Concepts
+
+- **Rng** – `() => number` in [0, 1). `createRng(seed)` gives a seeded one (mulberry32; text seeds via FNV-1a).
+  Every draw goes through the rng a function receives; nothing uses `Math.random`.
+- **Ruleset** – `{ id, version, dice?, provides }`. `provides` holds data and hooks by **capability** name
+  (`names`, `catalog.items`, `shop.kinds` …). `version` changes whenever results for the same seed change.
+- **Generator** – `{ id, needs, generate(input, context) }`. It declares the capabilities it `needs` and reads them
+  with `context.use(name)`; using an undeclared one throws.
+- **runGenerator** – checks the capabilities, creates the rng (from `seed`, or yours to chain generators on one
+  stream) and the id source, and runs the generator.
+- **Registry** – generators by id: which ones a ruleset can run, and `run(id, input, options)` by name.
+- **Building blocks** – the draws behind the generators (foraging, weather, traps, loot, shop stock, attributes,
+  chained tables, hearsay, …) take their rules as an argument, for rulesets that wrap them as generators of their own.
+
+## Quick start
+
+```ts
+import { createRegistry, NEUTRAL, PLACE_GENERATORS, personNameGenerator } from '@sfxcode/rpg-ai-generators'
+
+const generators = createRegistry([personNameGenerator, ...PLACE_GENERATORS])
+generators.runnable(NEUTRAL)        // ['names.person', 'place.settlement', 'place.shop', 'place.inn']
+generators.run('place.inn', { guests: 2 }, { ruleset: NEUTRAL, seed: 7 })
+// { name: 'The Golden Stag', keeper: { name: 'Dara Corrdotter', … }, guests: [], served: [{ name: 'stew', price: 3 }, …] }
+```
+
+Your own generator:
+
+```ts
+import { defineGenerator, pickOne, runGenerator } from '@sfxcode/rpg-ai-generators'
+
+const omen = defineGenerator<{ mood: 'good' | 'bad' }, string>({
+  id: 'omen',
+  needs: ['omens'],
+  generate: (input, { rng, use }) => pickOne((use('omens') as Record<string, string[]>)[input.mood]!, rng)
+})
+
+const myRuleset = { id: 'my-system', version: '1', provides: { omens: { good: ['A white stag'], bad: ['A raven at noon'] } } }
+runGenerator(omen, { mood: 'bad' }, { ruleset: myRuleset, seed: 42 })   // 'A raven at noon'
+```
+
+Run it with a ruleset that lacks `omens` and you get a `MissingCapabilityError` naming what is missing.
+
+## Modules
+
+| Module | Contents |
+|---|---|
+| `random` | `createRng`, `seedFrom`, `intBetween`, `between`, `chance`, `pick`, `pickOne`, `weighted`, `weightedBy`, `drawWeighted`, `drawWeightedDistinct`, `shuffle`, `sample` |
+| `dice` | `parseDice` (`2d6+1`, `d100`, `d%`, own letters such as `W`), `formatDice`, `rollDice`, `diceRange`, `diceDistribution` |
+| `table` | `rowFor`, `rollTable`, `checkRows` (gaps, overlaps, range), `rowChance`, `rangePerResult`, `rangesByWeight` |
+| `ids` | `randomIds`, `seededIds`, `nextId`, `withIds`, `currentIds` |
+| `generator`, `registry` | `defineGenerator`, `runGenerator`, `missingCapabilities`, `MissingCapabilityError`, `createRegistry`, `UnknownGeneratorError` |
+| `names` | `personName`, `familyName`, `placeCore`, `distinctSuggestions`, `personNameGenerator` |
+| `places` | `settlementGenerator`, `shopGenerator`, `innGenerator`, `PLACE_GENERATORS` |
+| `neutral` | `NEUTRAL`, `NEUTRAL_DATA`, `NEUTRAL_NAMES`, `NEUTRAL_STYLES` – a small ruleset of our own design |
+| `conformance` | `checkRulesetData`, `checkGenerators`, `checkConformance` |
+| building blocks | `forage`, `rollWeather`, `createTrap(s)`, `fillBudget`, `drawSingles`, `rollFeatures`, `splitByShares`, `drawToBudget`, `retryWhile`, `rollStock`, `bestOf`, `assignByPriority`, `meetBounds`, `chainRoller`, `gatherHearsay`, `rollTruth`, `pickTeller`, `layersFrom`, `placeInRows`, `rollEncounter`, `rerollEncounterPart`, `encounterGenerator`, `rollNpc`, `rollNpcs`, `rerollNpcPart`, `npcGenerator`, `checkNpcRules` |
+
+## Documentation
+
+- [docs/architecture.md](docs/architecture.md) – the engine: rng, seed contract, context, capabilities, ids, registry.
+- [docs/rulesets.md](docs/rulesets.md) – writing a ruleset: capabilities per generator, the neutral ruleset, conformance.
+- [docs/building-blocks.md](docs/building-blocks.md) – every building block with its rules and an example.
+- [docs/encounters.md](docs/encounters.md) – the encounter pipeline: steps, rerolls, three rulesets side by side, writing the rules.
+- [docs/testing.md](docs/testing.md) – determinism, golden tests and conformance checks.
+- [ruleset-srd](../../rulesets/srd/README.md) – a complete ruleset built on the engine: the SRD 5.2.1 in English and German.
+- [ruleset-oracles](../../rulesets/oracles/README.md) – a ruleset of chained tables: the Ironsworn oracles, with rerolls from any step.
+
+## For language models
+[`llms.txt`](llms.txt) is the index; [`llms-full.txt`](llms-full.txt) holds this README and all docs in one file to paste
+into a chat. It is generated: `pnpm exec jiti packages/generators/scripts/llms.ts` (a test fails when it is stale).
+
+## Design rules
+
+- System-neutral and own design: no game-system rules, world names, data or book text.
+- No imports from outside the package and no dependencies; a boundary test in the host enforces this.
+- Code, comments, tests and docs in English.
+- Deterministic: every draw from the given rng, in a fixed order; a move or refactoring never changes a result.
+
+## Development
+
+Tests live in `test/` and run with Vitest (`pnpm vitest run packages/generators`). The examples in `docs/encounters.md` run as a test (`test/docs.test.ts`).
+
+---
+
+# Architecture
+
+The package has two layers:
+
+1. **The engine** – randomness, dice, tables, ids, and the contract between a generator and a ruleset.
+2. **Generators and building blocks** – the draws of names, places, weather, traps, loot and more. Generators read
+   their data from a ruleset by capability; building blocks take their rules as an argument.
+
+A game system lives entirely in its ruleset: names, catalogues, chances, tables and texts. The package knows none.
+
+## Randomness (`random.ts`)
+
+- `type Rng = () => number` – a number in [0, 1), like `Math.random`.
+- `createRng(seed)` – mulberry32; a text seed goes through `seedFrom` (FNV-1a), so `'Ashby'` is a seed too.
+- Every function takes the rng as a parameter and draws in a documented, fixed order. Some draw on purpose even
+  when the result is already decided (`rollFeatures` with `drawAlways`), so that a user's choice does not shift the
+  draws that follow.
+- Nothing in the package calls `Math.random`, except `randomIds` and `nextId` outside a seeded run (ids only).
+
+### The seed contract
+
+> Same seed + same input + same ruleset version → same output.
+
+- A ruleset's `version` is part of the contract: change it when data or rules change results for the same seed.
+- Refactorings never change results. The host keeps golden snapshots of every generator (see
+  [testing.md](testing.md)), recorded **before** any code moves.
+
+## Dice and tables (`dice.ts`, `table.ts`)
+
+- `parseDice('2d6+1')` → `{ count: 2, sides: 6, bonus: 1 }`; `d%` is `d100`; a ruleset adds die letters through
+  `dice: { letters: ['w'] }` (`3W6`). Limits: `DICE_LIMITS` (20 dice, 1000 sides).
+- `diceDistribution` gives exact probabilities (used by `rowChance` to show "17 %" next to a row).
+- Tables are rows with `from`–`to`. `checkRows` reports findings as codes – `notInteger`, `reversed`, `outOfRange`,
+  `overlap`, `gaps` – that the caller words in its language. `rangesByWeight` builds rows from weights.
+
+## Generators and rulesets (`generator.ts`)
+
+```ts
+interface Ruleset<P = Record<string, unknown>> { id: string, version: string, dice?: DiceOptions, provides: P }
+
+interface Generator<I, O> {
+  id: string
+  needs: readonly string[]                              // capabilities the ruleset must provide
+  generate: (input: I, context: GeneratorContext) => O
+}
+
+interface GeneratorContext { rng: Rng, ids: IdSource, ruleset: Ruleset, use: (capability) => value }
+```
+
+`runGenerator(generator, input, { ruleset, seed?, rng?, ids? })`:
+
+1. Checks `generator.needs` against `ruleset.provides`; anything missing throws `MissingCapabilityError`
+   (generator id, ruleset id, the missing names).
+2. Uses the caller's `rng` (to chain generators on one stream) or creates one from `seed` (random seed if neither).
+3. Sets up ids (below) and calls `generate`. `use(name)` returns `ruleset.provides[name]` – only for declared
+   capabilities, so `needs` is always complete.
+
+Capabilities are plain names with dots (`catalog.items`, `settlement.types`). The shapes this package knows are
+listed in [rulesets.md](rulesets.md); a ruleset may provide any others for its own generators.
+
+## Ids (`ids.ts`)
+
+Generated things carry ids (a room, a trap, an item). They must be stable when a seed is: a preview and what is
+saved later should be identical.
+
+- `seededIds(rng)` and `randomIds()` are id sources (8 characters of `0-9a-z`).
+- `runGenerator` gives each run an id source: the one passed in, or one seeded from `seed` **on its own stream**
+  (`seed#ids`), so taking ids never shifts the draws of the result; a nested run without a seed inherits the outer
+  run's ids.
+- `nextId()` returns an id from the run in progress (`withIds` scopes it; runs are synchronous, so one scope at a
+  time is enough). Host code deep inside a generator calls `nextId()` instead of threading an id source through
+  every function. Outside a seeded run it falls back to one `Math.random` draw per id.
+
+## The registry (`registry.ts`)
+
+```ts
+const registry = createRegistry([personNameGenerator, ...PLACE_GENERATORS])
+registry.register(myGenerator)            // chainable; a duplicate id throws
+registry.list()                           // ids in registration order
+registry.runnable(ruleset)                // ids whose needs the ruleset provides
+registry.run<O>('place.shop', input, { ruleset, seed })   // UnknownGeneratorError for an unknown id
+```
+
+A composite generator (a whole campaign, "what is in this place?") calls the generators it combines by name and
+passes its own `rng`, so its results stay exactly what direct calls would give. Hosts that care about bundle size
+can keep several small registries (one per area of their application) instead of one with everything.
+
+## Built-in generators
+
+| Id | Needs | Output |
+|---|---|---|
+| `names.person` | `names` | `{ name, gender, style }` |
+| `place.settlement` | `names`, `settlement.types`, `settlement.features` | name, population, features with descriptions, leader |
+| `place.shop` | `names`, `catalog.items`, `shop.kinds` | keeper and the day's stock with prices |
+| `place.inn` | `names`, `inn.signs`, `catalog.items` | sign, keeper, guests, what is served |
+
+They are deliberately small: a real system composes far more (buildings, people with attributes, possessions).
+Those compositions belong to the system; the package gives them the mechanisms (see
+[building-blocks.md](building-blocks.md)).
+
+## Conformance (`conformance.ts`)
+
+`checkConformance(ruleset, generators, samples)` checks a ruleset's data for the known capabilities and runs every
+generator with sample inputs under several seeds. Details in [rulesets.md](rulesets.md#conformance).
+
+## What stays out
+
+- **System rules as code** – how a castle is garrisoned, which goods a country trades. Moving them would only
+  relocate one system's rules into a neutral package.
+- **Language handling** – sentence surgery, inflections, wording. Hosts build texts; the package decides which ones.
+- **Async and I/O** – generators are synchronous, pure functions of input, ruleset and rng.
+
+---
+
+# Writing a ruleset
+
+A ruleset is a plain object:
+
+```ts
+import type { Ruleset } from '@sfxcode/rpg-ai-generators'
+
+export const MY_SYSTEM: Ruleset = {
+  id: 'my-system',
+  version: '1',                         // raise it whenever results for the same seed change
+  dice: { letters: ['w'] },             // optional: extra die letters for parseDice
+  provides: { names: MY_NAMES, 'catalog.items': MY_ITEMS /* … */ }
+}
+```
+
+Provide the capabilities the generators you want need. `createRegistry(...).runnable(MY_SYSTEM)` lists what your
+ruleset can run.
+
+## Capabilities of the built-in generators
+
+### `names` – `NameRules`
+
+```ts
+interface NameRules {
+  styleFor: (origin: { people?: string, home?: string }, rng: Rng) => NameStyle   // may draw (several styles)
+  epithet?: (archetype: string | undefined, gender: 'm' | 'f', rng: Rng) => string | undefined
+  feminineNoble?: (template: string) => string          // "Lord of" → "Lady of"
+  epithetAfterFamily?: (epithet: string) => string      // default: after a space
+}
+
+interface NameStyle {
+  id: string
+  given: { m: string[], f: string[] }
+  family: string[] | { parts: [string[], string[]] }    // whole names, or first + second part
+  patronym?: { m: string, f: string }                   // '{father}son'
+  noble: string                                         // '{given} {family} of {seat}'
+  place: { start: string[], end: string[], separate?: boolean }
+}
+```
+
+Social ranks (default `common`):
+
+| Rank | Name |
+|---|---|
+| `unfree` | the given name, sometimes with an epithet |
+| `common` | the given name with a patronym (where the style has one), else sometimes an epithet |
+| `middle` | given and family name, sometimes followed by an epithet (`epithetAfterFamily`) |
+| `noble` | the `noble` template, with a place name of the same style as `{seat}` |
+
+### `catalog.items` – `CatalogItem[]`
+
+```ts
+{ name: string, price: number, priceTo?: number, chance: number /* % in a shop today */, soldBy: string[], rare?: boolean }
+```
+
+Prices are in your smallest coin; `priceTo` makes a range. Items sold by `inn` are what an inn serves.
+
+### `shop.kinds` – `ShopKind[]`
+
+`{ key, label, stock: [min, max] }` – how many goods a shop of this kind shows. Rare items: at most one.
+
+### `settlement.types` and `settlement.features`
+
+```ts
+SettlementType: { key, label, population: [min, max], features: { [featureKey]: chance 0–1 } }
+Feature:        { key, label, descriptions: string[] }
+```
+
+### `inn.signs` – `InnSigns`
+
+`{ pattern: 'The {adjective} {noun}', adjectives: string[], nouns: string[] }` – in your ruleset's language.
+
+## The neutral ruleset
+
+`NEUTRAL` is a small ruleset of our own design and the reference for all of the above: two cultures (`riverland`
+with two-part family names, `highland` with patronyms and separate place names), 14 goods, three shop kinds, three
+settlement sizes with six features, and inn signs. Read `src/neutral.ts` as a template; `NEUTRAL_DATA` is the
+`provides` object, `NEUTRAL_NAMES` the name rules.
+
+## Wrapping building blocks as generators
+
+Building blocks take rules as arguments. A ruleset turns them into generators of its own, with its data inside:
+
+```ts
+import { createRegistry, defineGenerator, rollWeather } from '@sfxcode/rpg-ai-generators'
+
+const weatherDay = defineGenerator<{ zone: Zone, season: Season, yesterday?: Weather }, Weather>({
+  id: 'weather.day',
+  needs: [],
+  generate: (input, { rng }) => rollWeather(input.zone, input.season, input.yesterday, MY_WEATHER_RULES, rng)
+})
+
+export const MY_GENERATORS = createRegistry([weatherDay /* , … */])
+```
+
+Keep system-specific data out of `provides` when only your own generator uses it; `provides` is for data that
+generic generators read.
+
+## Conformance
+
+Run the checks in your tests:
+
+```ts
+import { checkConformance, personNameGenerator, PLACE_GENERATORS } from '@sfxcode/rpg-ai-generators'
+
+const findings = checkConformance(MY_SYSTEM, [personNameGenerator, ...PLACE_GENERATORS, ...myGenerators], {
+  'names.person': [{}, { rank: 'noble', gender: 'f' }],
+  'place.settlement': [{ type: 'village' }],
+  'weather.day': [{ zone: 'temperate', season: 'winter' }]
+})
+expect(findings).toEqual([])
+```
+
+**Data checks** (`checkRulesetData`), for the capabilities above:
+
+| Code | Meaning |
+|---|---|
+| `emptyList` | a name style without given or place names, a feature without descriptions, a shop kind nothing is sold by, inn signs without words |
+| `badTemplate` | a `noble` template without `{given}`, a patronym without `{father}`, an inn pattern without `{adjective}` and `{noun}` |
+| `outOfRange` | negative or reversed prices, ranges or stock sizes; an item chance outside 0–100; a feature chance outside 0–1 |
+| `unknownFeature` | a settlement type names a feature that does not exist |
+
+**Run checks** (`checkGenerators`), for every generator with samples, under the seeds `1`, `2` and `'conformance'`:
+
+| Code | Meaning |
+|---|---|
+| `missingCapability` | the ruleset does not provide what the generator needs |
+| `threw` | the generator threw on a sample input |
+| `notDeterministic` | two runs with the same seed gave different results (ids included) |
+| `unseededRandom` | something called `Math.random` during the run – a draw or an id outside the rng |
+
+Generators without samples are skipped, so pass samples for everything you register.
+
+---
+
+# Building blocks
+
+The draws behind generators, with their rules passed in. Each one draws from the rng it is given, in a fixed order;
+the data, chances and texts are the caller's. All examples run as written (`rng = createRng('demo')`).
+
+## Random helpers (`random.ts`)
+
+| Function | What it does |
+|---|---|
+| `intBetween(rng, min, max)` / `between(min, max, rng)` | a whole number in [min, max] |
+| `chance(p, rng)` | true with probability p |
+| `pick(list, rng)` / `pickOne(list, rng)` | one element; `pick` gives undefined for an empty list, `pickOne` throws |
+| `weighted(list, rng)` / `weightedBy(list, rng, weightOf)` | one element by weight (`weight`, default 1) |
+| `drawWeighted(list, rng)` | a value of `{ value, weight }`; weights ≤ 0 never win; no positive weight → even pick |
+| `drawWeightedDistinct(list, n, rng)` | up to n different values by weight, without putting back |
+| `shuffle(list, rng)` / `sample(list, n, rng)` | a shuffled copy / n different elements |
+
+## Tables (`table.ts`)
+
+```ts
+const rows = rangesByWeight([3, 1, 1])                  // [{ from: 1, to: 60 }, { from: 61, to: 80 }, { from: 81, to: 100 }]
+rangesByWeight(weights, { size: 20, minimum: 2 })       // a d20 table, every row at least 2 wide
+rollTable(myRows, parseDice('d100')!, rng)              // { result, row }
+checkRows([{ from: 1, to: 50 }, { from: 60, to: 100 }], parseDice('d100'))
+// [{ code: 'gaps', gaps: [{ from: 51, to: 59 }] }]
+```
+
+## Composition (`composition.ts`)
+
+- `rollFeatures(keys, chanceOf, rng, { only, skip, drawAlways })` – which features a place has, one chance each.
+  `only` forces a choice, `skip` excludes what is there; `drawAlways` keeps drawing for decided keys so the draws
+  after it do not depend on the choice.
+- `splitByShares(total, parts, rng, { jitter = 0.2, minUnit = 2 })` – a total split into units by `share`, each
+  share varied by ±jitter; units below `minUnit` join the largest.
+- `drawToBudget(sources, options, rng)` – fills things up to a budget from weighted sources. Stops within
+  `tolerance` below the budget, never goes more than `tolerance` above, at most `maxItems` and `attempts` draws;
+  `accept` rejects duplicates, `onTake` marks a taken one.
+- `retryWhile(value, taken, again, attempts)` – tries again while a value is taken (a name already used).
+
+## Shop stock (`stock.ts`)
+
+```ts
+rollStock(candidates, { chanceOf: c => c.chance, target: 6, minimum: 2, capped: c => !!c.rare, cap: 1 }, rng)
+```
+
+Every candidate is rolled against its chance (d100 at or under it), the hits are shuffled, the capped class keeps
+at most `cap` pieces, the shop shows up to `target`; below `minimum` it is filled with the likeliest of the rest
+(never with capped ones). `locked` counts places already taken.
+
+## Attributes (`attributes.ts`)
+
+- `bestOf(roll, n, rng)` – the best of n rolls.
+- `assignByPriority(values, priority, maxOf)` – the rolls best first onto the attributes in priority order, each
+  under its maximum.
+- `meetBounds(values, keys, boundsOf, roll, rng, { attempts, locked })` – values below their minimum are rolled again a few
+  times, then lifted; returns `{ values, adjusted }` (`locked` keys are left alone).
+
+## Names (`names.ts`)
+
+`personName(input, rules, rng)`, `familyName(style, rng)`, `placeCore(style, rng)` and
+`distinctSuggestions(create, count)` (several different suggestions at once). See [rulesets.md](rulesets.md) for
+`NameRules` and `NameStyle`.
+
+## Foraging (`foraging.ts`)
+
+```ts
+forage(candidates, outcome, hours, { yieldDie, poisonous, topChance: { great, critical }, maxHours }, rng)
+// { kind: 'nothingHere' | 'failure' | 'fumbled' | 'found', hours, finds: [{ item, amount, mistakenFor? }] }
+```
+
+One draw per hour among `candidates` (`{ item, weight, chance, topTier }`); a critical success searches twice per
+hour and doubles the yield; a fumble may bring home a poisonous look-alike (`mistakenFor`); top-tier items are only
+found by one extra draw after a great or critical success. `outcome` is the result of the searcher's skill roll in
+your system: `fumble`, `failure`, `success`, `great`, `critical`.
+
+## Weather (`weather.ts`)
+
+```ts
+rollWeather(zone, season, yesterday, { aspects, band, modifier, adjust }, rng)
+```
+
+One d100 per aspect in `aspects` order, looked up in a percentile band (`[['cold', 30], ['mild', 80], ['warm', 100]]`,
+see `lookupPercent`). `modifier` shifts a roll by yesterday's weather, `adjust` corrects a value by the aspects rolled
+so far today – so days follow each other plausibly.
+
+## Traps (`traps.ts`)
+
+```ts
+createTrap(input, rules, rng, type?)    // createTraps(input, rules, rng, count)
+```
+
+Steps: a type that fits the input (`candidates`, by weight), a trigger (`triggers`), values scaled to the input
+(`scale`), a hint – always for a deadly trap, else at `hintShare` (default 0.5), a warning at `warningShare` (0.6)
+or a way out – and a last touch (`finish`, e.g. an old trap that may fail). The trap's shape is entirely yours
+(`TrapRules<T, I, K, G>`: trap, input, type key, trigger).
+
+## Loot (`loot.ts`)
+
+- `priceOf(item, rng)` – a price, or a draw within `price`–`priceTo`.
+- `fillBudget(candidates, budget, maxFinds, rng, make)` – things laid out over a budget, several of one kind.
+- `drawSingles(candidates, budget, maxFinds, rng, make)` – single pieces (magic items) within a budget.
+
+How large the budget is and how it splits over goods, gear, magic and coins is the ruleset's.
+
+## Chained tables (`chains.ts`)
+
+```ts
+const roller = chainRoller(tables, rng, { dice: { letters: ['w'] }, maxDepth: 8, fixed })
+roller.rollNamed(tables.street)
+roller.steps     // [{ title, dice, result, text, count?, source }]
+roller.actions   // what the rows asked for (start a fight, show a person …), in order
+```
+
+A row may point to a follow-up table (inline, or `{ table: 'key' }`), carry a count (`'1d6'`) and actions. Named
+tables may have `before` tables rolled first. `fixed` replays results of the first steps from an earlier roll
+(`keptBefore(steps, index)` collects them), so the user can reroll only the end of a chain.
+
+## Hearsay (`hearsay.ts`)
+
+```ts
+gatherHearsay(count, { sources, weightOf, local, fromSource, fromLocal, textOf, told, onTake, sourceShare }, rng)
+rollTruth({ true: 0.5, half: 0.3 }, rng)                     // 'true' | 'half' | 'false'
+pickTeller(people, p => p.hearsALot, p => used.get(p) ?? 0, rng, { silence: 0.2, penalty: 2 })
+```
+
+Texts come from story sources by weight (about 3 in 4 while both pools have some) or from local colour evenly, each
+used once, never a text twice. The teller is chosen by weight, divided by `1 + penalty × times told`, and sometimes
+nobody. The host builds the texts in `fromSource` / `fromLocal`.
+
+## Graph layers (`graph.ts`)
+
+```ts
+layersFrom(['a', 'b', 'c', 'd'], ['a'], node => edges[node])   // Map { a → 0, b → 1, c → 1, d → 2 }
+placeInRows(nodes, n => layer.get(n.id)!)                       // { columns, rows, width }
+```
+
+Breadth-first layers from the start nodes for a schematic map (rooms, roads); nodes not reached go one layer below
+the deepest. No randomness.
+
+## Encounters (`encounters.ts`)
+
+```ts
+const encounter = runGenerator(encounterGenerator, { level: 3, danger: 'moderate', partySize: 4, place: 'woods' }, { ruleset: NEUTRAL, seed: 'x' })
+// { id, creatures: [{ id, name, count, cost? }], budget?, spent?, reasons: ['level-window'], hook? }
+rerollEncounterPart(encounter, 'creature', input, NEUTRAL_ENCOUNTERS, rng)   // 'creature' | 'count' | 'hook'
+```
+
+Who the party meets. The ruleset provides `encounter.rules` (`EncounterRules<C>`): the candidates for the input, a
+weight, optionally a `cost` per creature and a `budget` per input (both or neither), the `count` (a group dice or what
+fits the room left), an optional `role` (`leader` brings followers only, `solo` comes alone and never follows) and hooks. The engine
+owns the order: the lead by weight among the affordable, its count, followers through `drawToBudget` for what is left
+(with a budget) or one kind of follower for a leader (without), then one draw for the hook, also without hooks.
+`danger` is `low`, `moderate` or `high`; what each means is the ruleset's. An empty result has the reason `none-fit`
+or `over-budget`. A reroll changes one part and keeps the rest; a lone creature never goes beyond the budget plus the
+tolerance (default 15 %). `checkEncounterRules` checks the rules on sample inputs (`checkConformance` runs it for the
+samples of `encounter.roll`).
+
+## NPCs (`npcs.ts`)
+
+```ts
+const npc = runGenerator(npcGenerator, { place: 'town', traitCount: 2 }, { ruleset: NEUTRAL, seed: 'x' })
+// { id, name, gender, style, role: { id, text }, traits: [{ id, text }], want, secret?, hook?, statBlock?, reasons }
+rollNpcs(input, NEUTRAL_NPCS, NEUTRAL_NAMES, rng, 5, nextId)        // distinct names, spread roles
+rerollNpcPart(npc, 'want', input, NEUTRAL_NPCS, NEUTRAL_NAMES, rng) // 'name' | 'role' | 'traits' | 'want' | 'secret' | 'hook' | 'statBlock'
+```
+
+A person the party meets. The ruleset provides `npc.rules` (`NpcRules`) and `names`. Roles, traits, wants and secrets are
+entries: an `id` the checker and the prompt can use, the `text` a person reads (a ruleset words them per language),
+an optional `weight`, `tags` and `excludes` (ids or tags the entry cannot go with: "generous" excludes "miserly"). The
+engine owns the order of the draws: gender, role (one draw also when `input.role` fixes it), name from `names` with the
+role's rank and archetype, distinct traits (default two, one to three; a contradicting one is set aside, so a small pool
+gives fewer traits and the reason `traits-short` rather than a contradiction), want, one draw for the chance of a secret
+(default 0.4) and then the secret, the stat block (an opaque reference the ruleset makes), one draw for the hook.
+`input.tags` keeps the entries that carry all of them; when none does, the filter is dropped (`tags-ignored`).
+`rollNpcs` keeps names distinct (a name already used is drawn again, up to 8 times) and a used role weighs
+`1 / (1 + times used)`. A reroll keeps the rest; a new role redraws the want and the stat block and keeps name, traits
+and secret. `checkNpcRules` checks the rules on sample inputs (`checkConformance` runs it for the samples of `npc.roll`).
+
+---
+
+# Encounters
+
+`encounter.roll` answers "who does the party meet here?" for any ruleset that provides `encounter.rules`. The engine owns
+the order of the steps and the draws; the ruleset owns what a candidate is, what it weighs, what it costs and how many
+come. The building block is described in [building-blocks.md](building-blocks.md#encounters-encountersts); this page shows
+how the pieces fit and how three real rulesets use them.
+
+```ts
+import { createRng, encounterGenerator, NEUTRAL, rerollEncounterPart, rollEncounter, NEUTRAL_ENCOUNTERS, runGenerator } from '@sfxcode/rpg-ai-generators'
+
+const input = { level: 3, danger: 'moderate', partySize: 4, place: 'woods' } as const
+
+// As a generator of a run: ids come from the run, the seed fixes everything
+const encounter = runGenerator(encounterGenerator, input, { ruleset: NEUTRAL, seed: 'ash-road' })
+// { id, creatures: [{ id, name, count, cost }, …], budget: 120, spent: 118, reasons: ['level-match'], hook: '…' }
+
+if (encounter.spent! > encounter.budget! * 1.15) throw new Error('over budget')
+if (JSON.stringify(runGenerator(encounterGenerator, input, { ruleset: NEUTRAL, seed: 'ash-road' })) !== JSON.stringify(encounter)) throw new Error('same seed, same encounter')
+
+// As a plain function on your own rng; rerolls keep the other parts
+const own = rollEncounter(input, NEUTRAL_ENCOUNTERS, createRng(7), { id: 'e1' })
+const other = rerollEncounterPart(own, 'creature', input, NEUTRAL_ENCOUNTERS, createRng(8))
+if (other.id !== own.id || other.creatures.slice(1).map(c => c.id).join() !== own.creatures.slice(1).map(c => c.id).join()) throw new Error('a reroll keeps the rest')
+```
+
+## What the pipeline does
+
+1. **Candidates:** `rules.candidates(input)`. Empty means an empty encounter with the reason `none-fit`; with a budget,
+   candidates that cost more than the budget plus the tolerance are dropped, and none left means `over-budget`.
+2. **Lead:** one candidate by `weight`.
+3. **Count:** `rules.count`, at least one, and with a budget at most what fits (default tolerance 15 %).
+4. **Followers:** with a budget, up to three more kinds through `drawToBudget` for what is left, never the same kind twice;
+   a `solo` never follows and has no followers, a `leader` brings `follower` kinds only. Without a budget only a leader
+   brings one kind of follower.
+5. **Hook:** one draw, also when there are no hooks (the creatures of two rulesets with and without hooks stay the same).
+
+Rerolls (`'creature'`, `'count'`, `'hook'`) keep the id, the other parts and the budget; a creature that is not among the
+candidates any more (another input) leaves the encounter as it is. Everything is plain data: `reasons` are codes, not
+sentences, for hints and prompts.
+
+## Three rulesets, three ways to say "how many"
+
+| | Neutral (own design) | SRD 5.2.1 | Dice system (private) |
+|---|---|---|---|
+| Creature unit | invented threat points (10 × level) | XP of the stat block | none |
+| Budget | party size × level × 10 × danger share | the SRD's XP budget per character (p. 201) × party size | none |
+| Count | dice of the creature's group, clamped to the room | 35–70 % of the room, as many as that buys (at most 20) | the group dice of the creature's category (`1W6+1` packs, `1W6` herds, one for big beasts) |
+| Place | places of the creature | ignored: the SRD has no habitat; `tags` filter by type, size and own tags | terrain words of the bestiary, widening grade window, natives of a country three times as likely |
+| Danger | share of the budget (0.5, 1, 1.5) | the SRD's low, moderate and high column | moves the target grade (−1, 0, +2) |
+| Roles | leader, follower, solo | huge creatures and swarms are solo | none |
+| Typical result (level 5, moderate, party of four) | about four kinds, ten creatures | about three kinds, six creatures | one kind, about three creatures |
+
+The last row is measured on 200 seeds of each rule object (the neutral and the dice-system fixture catalogue are small; the
+SRD has 179 candidates for this input). The oracles ruleset does not take part: it has no creatures and no levels, and its
+character and turning-point tables already answer "something happens" (`oracles.character`, `oracles.roll`).
+
+## Writing the rules of your own system
+
+- A budget system gives `cost` and `budget`; a dice system gives `count` and leaves both out. Give both or neither: `cost`
+  without `budget` is ignored.
+- Keep `weight` positive for what may be drawn; a weight of zero removes a candidate.
+- Widen the window in `candidates` when too few fit (a grade-based dice system does); the engine never widens it.
+- Return codes in `reasons` (`native`, `level-window`), not text, so the host words them in its language.
+- Let `describe` return the id your catalogue uses for a `creature:` ref; the ruleset's story extension turns the result into
+  a draft entry (see the SRD ruleset's `encounterToStory`).
+- `checkConformance(ruleset, [encounterGenerator], { 'encounter.roll': inputs })` checks the rules on your sample inputs: whole
+  counts of at least one, creatures from the candidates, the budget kept, the same seed the same result.
+
+---
+
+# Testing
+
+Generators are only useful when they are reproducible: a game master shares a seed, a preview must equal what is
+saved, and a refactoring must not change a single result. Three kinds of tests keep it that way.
+
+## 1. Unit tests of the package
+
+`test/` holds tests per module, run with Vitest (`pnpm vitest run packages/generators`). They use
+`createRng(seed)` or a fixed sequence (`() => 0.3`) for exact expectations, and many seeds for statistical ones
+("heavy values win in more than 90 % of 200 seeds").
+
+## 2. Conformance
+
+Every ruleset – the neutral one in this package, and each host's own – runs `checkConformance` with sample inputs
+(see [rulesets.md](rulesets.md#conformance)). It catches empty lists, broken templates, values out of range, a
+generator that throws, results that differ for the same seed, and draws or ids from `Math.random`.
+
+To prove the check works, break it once on purpose (for example, make an id source random) and see it report
+`notDeterministic` and `unseededRandom`.
+
+## 3. Golden snapshots in the host
+
+Before any generator code moves or changes shape, the host records its current output as snapshots:
+
+1. Write cases that reach every branch (options, edge inputs, rerolls) with fixed seeds and a fixed clock.
+2. Record them against the **unchanged** code and commit them on their own.
+3. Move or refactor the code.
+4. All snapshots must stay unchanged. A changed snapshot means the draws changed: find out why before going on.
+
+Large outputs are stored as a hash of sorted JSON plus the character count, so the snapshot file stays small. Ids
+are left out where they are random.
+
+## Rules that keep results stable
+
+- Every draw comes from the rng passed in, in a fixed order. Never call `Math.random` in a generator.
+- Draw even when a choice decides the result, if later draws would otherwise shift (`rollFeatures` with
+  `drawAlways`).
+- Ids come from the context (`ids`) or `nextId()`, on their own stream, never from the result's rng.
+- A composite passes its own rng to the generators it calls, so calling them by name gives the same results as
+  calling them directly.
+- When results for a seed change on purpose (new data, a fixed rule), raise the ruleset's `version`.

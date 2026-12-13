@@ -1,0 +1,14 @@
+Here is your campaign, ready to import!
+
+```json
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "campaign": { "name": "Lanterns" },
+  "entries": [
+    { "ref": "place:mill", "type": "place", "name": "The Old Mill" }
+  ]
+}
+```
+
+Let me know if you want me to add more places.

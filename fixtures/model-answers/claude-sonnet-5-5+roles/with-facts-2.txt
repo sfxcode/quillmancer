@@ -1,0 +1,288 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A level 2 to 3 adventure. The mill of Ashford has stopped turning because a cult, the Hushed Wheel, has taken over its cellar to feed a ritual with the village's grain and fear. The miller's cellar is now haunted by spirits that fled something worse below. The party must find out why the wheel is still, win the trust of a closed-mouthed village, and stop the ritual before the last segment fills.",
+    "playerDescription": "The marsh village of Ashford has gone quiet. The mill wheel, whose creak once carried across the fens, has stood still for nine days, and the flour is running out. Cait Dunmore, the village leader, is asking for outsiders who are not afraid of the dark."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "cult", "level-2", "level-3"],
+      "description": "Session 1 is investigation in Ashford: the party learns the mill has been still for nine days and that nobody will go near it after dark. Session 2 is the descent into the mill cellar, the fight with the fleeing spirits and the confrontation with the Hushed Wheel.",
+      "playerInfo": "Find out why the mill of Ashford has stopped turning."
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "tags": ["marsh", "village"],
+      "fields": { "size": "village" },
+      "links": [
+        { "target": "npc:cait-dunmore", "role": "leader" },
+        { "target": "faction:hushed-wheel", "role": "enemy" }
+      ],
+      "rumors": [
+        { "text": "The mill stopped the night the marsh lights came in off the fen.", "truth": "true", "source": "secret:cellar-ritual", "carrier": "npc:corr" },
+        { "text": "Old Jory has been paying the miller's boy to keep quiet.", "truth": "half", "source": "secret:cellar-ritual", "carrier": "npc:jory-stoneford" },
+        { "text": "Someone is hiding in the reeds behind the hunter's hut, and it is not a deer.", "truth": "true", "source": "secret:hidden-fugitive", "carrier": "npc:corr" }
+      ],
+      "description": "Ashford is a marsh village of 114 people, led by Cait Dunmore. It has a well, a shrine, a mill and a smithy. The mill is the only reason the village is not poor, and its silence is slowly ruining everyone. People are frightened and keep their doors barred after dusk.",
+      "playerInfo": "A damp village of 114 people on raised ground in the fens. It has a well, a shrine, a mill and a smithy."
+    },
+    {
+      "ref": "place:well",
+      "type": "place",
+      "name": "The Village Well",
+      "parent": "place:ashford",
+      "links": [{ "target": "secret:cellar-ritual", "role": "clue" }],
+      "description": "The water has taken on a faint taste of cold ash since the mill stopped. A child has drawn chalk circles around the stones, copying marks she saw on the mill door.",
+      "playerInfo": "The village well, where people gather to talk in low voices."
+    },
+    {
+      "ref": "place:shrine",
+      "type": "place",
+      "name": "The Shrine of the Quiet Hours",
+      "parent": "place:ashford",
+      "links": [
+        { "target": "npc:jory-stoneford", "role": "works" },
+        { "target": "secret:hidden-fugitive", "role": "clue" }
+      ],
+      "description": "A small stone shrine. Someone has been taking more bread and candles from the offering box than Jory admits, and a second blanket is missing from the pilgrims' bench.",
+      "playerInfo": "A small stone shrine kept by Jory Stoneford."
+    },
+    {
+      "ref": "place:smithy",
+      "type": "place",
+      "name": "The Smithy",
+      "parent": "place:ashford",
+      "description": "The smith has no work because the mill gears need no repair, and she is happy to sell tools and talk. She saw hooded figures carry sacks of grain into the mill by night.",
+      "playerInfo": "The village smithy, cold since the mill stopped."
+    },
+    {
+      "ref": "place:mill",
+      "type": "place",
+      "name": "The Mill",
+      "parent": "place:ashford",
+      "links": [{ "target": "secret:cellar-ritual", "role": "clue" }],
+      "description": "A three-storey timber mill on the stream. The great wheel is jammed with a lattice of black reeds tied in knots. The front door is chained from the outside; the back hatch to the grain store is not.",
+      "playerInfo": "The village mill. Its wheel is completely still and tangled with reeds."
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "The Mill Cellar",
+      "parent": "place:mill",
+      "rooms": [
+        { "key": "A", "name": "Grain Stairs", "readAloud": "The stairs are slick with damp. Cold air rises from below, and with it a smell of wet flour and old smoke. Far down, something is humming a single note.", "notes": "Chalk wheel marks on every step. Corr has dropped his lantern here." },
+        { "key": "B", "name": "Flooded Store", "readAloud": "Ankle-deep black water covers the floor. Pale lights drift between rotting grain sacks, and the air feels as if it is holding its breath.", "notes": "The Will-o'-Wisp hovers here. The two specters hang near the north wall, watching the passage that leads deeper." },
+        { "key": "C", "name": "The Still Wheel", "readAloud": "A wheel of grey stone as wide as a cart lies flat on the floor, ringed with candles that burn without flickering. Hooded figures kneel around it and do not turn their heads.", "notes": "The cult's ritual circle. The clock advances here." }
+      ],
+      "description": "A low cellar that runs deeper than the mill above it. The spirits in the flooded store are not guarding the cult. They fled into the grain store from the ritual chamber and will fight only to keep the party from driving them back down.",
+      "playerInfo": "A cold cellar beneath the mill."
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "tags": ["leader", "village"],
+      "links": [
+        { "target": "place:ashford", "role": "leader" },
+        { "target": "quest:restart-the-mill", "role": "hook" }
+      ],
+      "description": "Weathered and practical leader of Ashford. She wants the mill running before the first frost and will pay from the village purse. She does not know about the cult, only that her people are scared.",
+      "playerInfo": "Cait Dunmore, the village leader, asks the party to find out what is wrong with the mill."
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "tags": ["farmer", "timid", "miserly"],
+      "fields": { "statBlock": "creature:Commoner" },
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:cellar-ritual", "role": "clue" },
+        { "target": "secret:hidden-fugitive", "role": "clue" }
+      ],
+      "description": "Corr is a timid, miserly farmer who wants only to keep his family safe. He is waiting at the edge of the village for someone who is late: a cousin from the next village who promised to bring a cart. He haggles over every coin and flinches at every sound. He saw the marsh lights come in the night the mill stopped, and he saw smoke from the reeds behind the hunter's hut.",
+      "playerInfo": "A nervous farmer who keeps glancing down the road."
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "tags": ["priest", "generous", "deceitful"],
+      "fields": { "statBlock": "creature:Priest" },
+      "links": [
+        { "target": "place:shrine", "role": "works" },
+        { "target": "secret:cellar-ritual", "role": "clue" }
+      ],
+      "description": "Jory is a generous priest and a practised liar who wants to keep the peace at any price. He knows something is wrong with the mill and has said nothing. He will trade a favour for a favour and always remembers the debt.",
+      "playerInfo": "The kindly priest of the village shrine.",
+      "conversations": [
+        {
+          "title": "A quiet word at the shrine",
+          "session": 1,
+          "place": "place:shrine",
+          "occasion": "The party visits the shrine after talking to Cait Dunmore.",
+          "goal": "Learn what Jory knows about the mill without breaking his peace.",
+          "opening": "Peace be on you. Sit, eat, and tell me nothing that will keep me awake tonight.",
+          "topics": [
+            { "topic": "The mill", "answer": "A broken pin, I am sure. Mills stop all the time.", "withholds": "He heard chanting from the cellar through the floor drain nine nights ago." },
+            { "topic": "The missing candles", "answer": "The pilgrims are hungry this year.", "withholds": "He is feeding someone hidden in the reeds." }
+          ],
+          "ending": "If you help me with a small thing, I will remember it.",
+          "playerText": "Jory is friendly but evasive, and he offers help in return for help."
+        }
+      ]
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "tags": ["hunter", "honest", "bold"],
+      "fields": { "statBlock": "creature:Scout" },
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:hidden-fugitive", "role": "clue" },
+        { "target": "secret:cellar-ritual", "role": "clue" }
+      ],
+      "description": "Cait Feargdotter is an honest and bold hunter who wants to keep her family safe. She hides the former miller's apprentice, who fled the cult and is being hunted by them. She knows more than she says and will not lie, only refuse to answer. She can guide the party through the marsh to the back hatch of the mill.",
+      "playerInfo": "A blunt hunter who knows the marsh paths better than anyone."
+    },
+    {
+      "ref": "faction:hushed-wheel",
+      "type": "faction",
+      "name": "The Hushed Wheel",
+      "tags": ["cult"],
+      "links": [{ "target": "place:mill-cellar", "role": "seat" }],
+      "description": "A small cult that believes a still wheel will stop the turning of time and keep the dead from leaving. They have tied the mill wheel with black reeds and are binding spirits into their ritual stone. Their leader is hooded and unnamed."
+    },
+    {
+      "ref": "quest:restart-the-mill",
+      "type": "quest",
+      "name": "Restart the Mill",
+      "links": [
+        { "target": "npc:cait-dunmore", "role": "patron" },
+        { "target": "place:mill", "role": "target" }
+      ],
+      "description": "Cait Dunmore asks the party to find out why the mill has stopped and to get it turning again. Payment is the reward listed in session 2, collected from the village purse.",
+      "playerInfo": "Get the mill of Ashford turning again."
+    },
+    {
+      "ref": "secret:cellar-ritual",
+      "type": "secret",
+      "name": "The Ritual Under the Mill",
+      "links": [{ "target": "faction:hushed-wheel", "role": "target" }],
+      "description": "The Hushed Wheel is using the mill cellar to bind the spirits of the marsh into a still wheel. The ritual needs the village's fear and the mill's stopped wheel. When the clock fills, the spirits are bound and the cult gains a haunted army."
+    },
+    {
+      "ref": "secret:hidden-fugitive",
+      "type": "secret",
+      "name": "The Hidden Apprentice",
+      "description": "Cait Feargdotter shelters the miller's apprentice, who escaped from the cellar and is sought by the cult. The apprentice can describe the ritual and the layout of the cellar."
+    },
+    {
+      "ref": "clock:ritual",
+      "type": "clock",
+      "name": "The Ritual Completes",
+      "fields": { "segments": 6, "filled": 1 },
+      "links": [{ "target": "place:mill-cellar", "role": "at" }],
+      "description": "Advance one segment for each night the party delays, or when they fail a scene in the mill. At six, the spirits are bound and the village falls under the cult's hold."
+    },
+    {
+      "ref": "event:wheel-stops",
+      "type": "event",
+      "name": "The Wheel Stops",
+      "fields": { "when": "Nine nights before the party arrives" },
+      "links": [{ "target": "place:mill", "role": "at" }],
+      "description": "On a night of marsh lights, the mill wheel stopped mid-turn. The village has not heard it since."
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "fields": { "rarity": "common" },
+      "tags": ["reward"],
+      "description": "Part of the village's payment, kept by Cait Dunmore."
+    },
+    {
+      "ref": "item:ram-portable",
+      "type": "item",
+      "name": "Ram, Portable",
+      "tags": ["reward", "gear"],
+      "description": "Five portable rams, left over from the village's old defence stores. Useful for chained doors."
+    },
+    {
+      "ref": "item:basket",
+      "type": "item",
+      "name": "Basket",
+      "tags": ["reward", "gear"],
+      "description": "Fifty baskets, a bulk gift from the mill's storeroom."
+    },
+    {
+      "ref": "item:coin-purse",
+      "type": "item",
+      "name": "Village Purse",
+      "tags": ["reward", "coins"],
+      "description": "397 silver pieces, 14 electrum pieces and 1330 copper pieces, collected by the village."
+    },
+    {
+      "ref": "table:marsh-sounds",
+      "type": "table",
+      "name": "Sounds in the Marsh at Night",
+      "fields": { "die": "d6" },
+      "rows": [
+        { "roll": "1", "text": "A single low hum rises from the direction of the mill." },
+        { "roll": "2", "text": "Frogs fall silent all at once." },
+        { "roll": "3", "text": "A pale light drifts between the reeds and vanishes." },
+        { "roll": "4", "text": "A door bar drops somewhere in the village." },
+        { "roll": "5", "text": "Wet footsteps follow the party, then stop." },
+        { "roll": "6", "text": "Faint chanting seems to come up through the ground." }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:fleeing-spirits",
+      "name": "The Spirits That Fled",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Specter", "count": 2 },
+        { "target": "creature:Will-o'-Wisp", "count": 1 }
+      ],
+      "difficulty": "medium",
+      "notes": "Moderate encounter worth 900 XP. These spirits are fleeing something worse in the cellar below. They attack in panic and will break off if the party shows them a way out or if the ritual stone is broken."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "A Village Without a Sound",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": { "text": "Level 2 characters arriving in Ashford. Cait Dunmore offers them the job of finding out why the mill stopped.", "links": ["npc:cait-dunmore"] },
+        "opening": { "text": "The party hears nothing as they near Ashford: no wheel, no water, no dogs. Cait Dunmore meets them at the well.", "links": ["place:ashford", "place:well"] },
+        "scenes": { "text": "Talk to Corr, who waits at the road for someone who is late. Visit Jory Stoneford at the shrine. Meet Cait Feargdotter, who knows the marsh paths. Inspect the mill from outside.", "links": ["npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter", "place:mill"] },
+        "secrets": { "text": "The party should gather at least three clues about the ritual under the mill and discover that someone is hidden in the reeds.", "links": ["secret:cellar-ritual", "secret:hidden-fugitive"] },
+        "places": { "text": "Ashford, the well, the shrine, the smithy and the mill.", "links": ["place:ashford", "place:shrine", "place:smithy", "place:mill"] },
+        "npcs": { "text": "Cait Dunmore, Corr, Jory Stoneford and Cait Feargdotter.", "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter"] }
+      }
+    },
+    {
+      "number": 2,
+      "title": "The Still Wheel",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "opening": { "text": "The party enters through the back hatch and descends the grain stairs into the cellar.", "links": ["place:mill-cellar"] },
+        "scenes": { "text": "Cross the flooded store, face the fleeing spirits, then confront the Hushed Wheel at the ritual stone. Breaking the stone stops the clock and frees the wheel.", "links": ["place:mill-cellar", "faction:hushed-wheel", "clock:ritual"] },
+        "encounters": { "text": "The spirits in the flooded store are fleeing something worse and fight in panic.", "links": ["enc:fleeing-spirits"] },
+        "rewards": { "text": "Cait Dunmore pays with a Potion of Healing, 5 portable rams, 50 baskets, 397 silver pieces, 14 electrum pieces and 1330 copper pieces.", "links": ["item:potion-of-healing", "item:ram-portable", "item:basket", "item:coin-purse"] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "format": "rpg-ai/story",
+  "version": 1,
+  "extensions": ["srd-5.2.1"],
+  "campaign": {
+    "name": "The Silent Mill",
+    "description": "A short marsh-village mystery for characters of level 2 to 3. The mill of Ashford has stopped turning because a cult, the Hollow Chorus, has taken over its cellar for a rite. Two specters and a will-o'-wisp have fled into the village from whatever the cult is waking. The cult wants the miller, Brenna Millward, who knows the rite's counter-chant and is hidden by the hunter Cait Feargdotter. The party must find out what is under the mill, decide whom to trust, and stop the rite before the wheel turns again.",
+    "playerDescription": "The wheel of the mill at Ashford has stood still for nine days. The marsh village is quiet, the bread is running short, and people say they hear something grinding below the water at night. Someone must find out why."
+  },
+  "entries": [
+    {
+      "ref": "adventure:silent-mill",
+      "type": "adventure",
+      "name": "The Silent Mill",
+      "tags": ["marsh", "mystery", "cult", "level-2-3"],
+      "description": "Three acts. 1) Arrive in Ashford, learn that the mill has stopped and that people are frightened. 2) Investigate: the villagers each hold a piece of the truth, and the hidden miller is the key. 3) Descend into the mill cellar, face the restless spirits that are fleeing the rite, and break the cult's ritual before the countdown ends.",
+      "playerInfo": "The mill of Ashford has fallen silent and the village asks for help.",
+      "links": [
+        { "target": "place:ashford", "role": "at" },
+        { "target": "quest:wake-the-mill", "role": "hook" },
+        { "target": "faction:hollow-chorus", "role": "enemy" }
+      ]
+    },
+    {
+      "ref": "place:ashford",
+      "type": "place",
+      "name": "Ashford",
+      "tags": ["marsh", "village"],
+      "fields": { "size": "village" },
+      "description": "A village of 114 people on raised ground in the marsh, led by Cait Dunmore. It has a well, a shrine, a mill and a smithy. Everyone relies on the mill for flour, and nine days without it have made people short-tempered.",
+      "playerInfo": "Ashford is a small marsh village of about 114 people with a well, a shrine, a mill and a smithy.",
+      "rumors": [
+        {
+          "text": "Lights move in the mill cellar at night, and the wheel grinds although the water does not run.",
+          "truth": "true",
+          "source": "secret:cellar-rite",
+          "carrier": "npc:corr"
+        },
+        {
+          "text": "The miller ran off with the grain money.",
+          "truth": "false",
+          "source": "secret:hidden-miller",
+          "carrier": "npc:jory-stoneford"
+        },
+        {
+          "text": "Cait the hunter has been buying far more bread than one person eats.",
+          "truth": "true",
+          "source": "secret:hidden-miller",
+          "carrier": "npc:corr"
+        }
+      ]
+    },
+    {
+      "ref": "place:mill",
+      "type": "place",
+      "name": "The Mill",
+      "parent": "place:ashford",
+      "tags": ["mill", "landmark"],
+      "description": "A tall timber mill on the edge of the village. The wheel is motionless and the sluice is shut. The door to the cellar has been nailed from the inside.",
+      "playerInfo": "The wheel is still, the sluice is shut and the cellar door is nailed fast."
+    },
+    {
+      "ref": "place:mill-cellar",
+      "type": "place",
+      "name": "The Mill Cellar",
+      "parent": "place:mill",
+      "tags": ["dungeon", "cult"],
+      "description": "A damp stone cellar where the cult performs its rite. The spirits that haunt the marsh have been drawn here and now try to flee upward.",
+      "rooms": [
+        {
+          "key": "1",
+          "name": "Cellar Stairs",
+          "readAloud": "Wet stone steps lead down into the dark. The air smells of flour and cold mud, and somewhere below, stone grinds slowly on stone.",
+          "notes": "The nailed door can be forced with a DC 12 Strength check or opened quietly from the sluice side."
+        },
+        {
+          "key": "2",
+          "name": "Grain Store",
+          "readAloud": "Rotting sacks line the walls. Chalk symbols of an open eye cover the floor, and a faint pale light drifts between the sacks.",
+          "notes": "The will-o'-wisp and the specters are here, pressed against the far wall. They attack out of panic, not malice."
+        },
+        {
+          "key": "3",
+          "name": "The Grinding Room",
+          "readAloud": "Two great millstones turn by themselves in the dark, and the chalk eye on the floor between them seems to watch you.",
+          "notes": "The rite is performed here. Breaking the chalk circle or speaking the counter-chant ends it."
+        }
+      ]
+    },
+    {
+      "ref": "place:well",
+      "type": "place",
+      "name": "The Well",
+      "parent": "place:ashford",
+      "tags": ["village"],
+      "description": "The village well. The water has begun to taste of iron, which is a side effect of the rite.",
+      "playerInfo": "The well is the meeting place of the village, though the water tastes strange lately."
+    },
+    {
+      "ref": "place:shrine",
+      "type": "place",
+      "name": "The Shrine",
+      "parent": "place:ashford",
+      "tags": ["village", "religion"],
+      "description": "A small shrine where Jory Stoneford keeps the village calm and quietly avoids any open conflict.",
+      "playerInfo": "A modest shrine tended by the priest Jory Stoneford."
+    },
+    {
+      "ref": "place:smithy",
+      "type": "place",
+      "name": "The Smithy",
+      "parent": "place:ashford",
+      "tags": ["village"],
+      "description": "The village smithy. The smith has no work to do without flour and fuel deliveries and will gladly talk.",
+      "playerInfo": "The smith mends tools and gossips freely."
+    },
+    {
+      "ref": "place:hunters-lodge",
+      "type": "place",
+      "name": "The Hunter's Lodge",
+      "parent": "place:ashford",
+      "tags": ["village", "hideout"],
+      "description": "Cait Feargdotter's lodge at the edge of the reeds. Brenna Millward is hidden in the loft.",
+      "playerInfo": "A low lodge at the edge of the reeds, home to the hunter Cait Feargdotter.",
+      "links": [
+        { "target": "secret:hidden-miller", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:cait-dunmore",
+      "type": "npc",
+      "name": "Cait Dunmore",
+      "tags": ["leader", "village"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The village leader. She is tired, worried about the bread supply, and asks the party to look into the mill.",
+      "playerInfo": "Cait Dunmore leads Ashford and asks for help.",
+      "links": [
+        { "target": "place:ashford", "role": "leader" },
+        { "target": "quest:wake-the-mill", "role": "hook" }
+      ]
+    },
+    {
+      "ref": "npc:corr",
+      "type": "npc",
+      "name": "Corr",
+      "tags": ["farmer", "timid", "miserly"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "A timid, miserly farmer who wants to keep his family safe. He is waiting at the well for someone who is late: his brother, who went to the mill three nights ago to ask about grain and has not returned. He will trade what he has seen for coin, but haggles.",
+      "playerInfo": "Corr is a nervous farmer waiting for a relative.",
+      "conversations": [
+        {
+          "title": "Waiting at the well",
+          "session": 1,
+          "place": "place:well",
+          "occasion": "The party meets Corr while he watches the road.",
+          "goal": "Learn about the lights in the cellar and Cait's bread purchases.",
+          "opening": "\"You are not him. I thought you were him. He is late.\"",
+          "topics": [
+            {
+              "topic": "The mill",
+              "answer": "He saw lights in the cellar window and heard grinding with no water in the race.",
+              "withholds": "His brother entered the cellar and has not come back."
+            },
+            {
+              "topic": "Cait the hunter",
+              "answer": "She buys bread for far more than one mouth.",
+              "withholds": "He followed her and saw a woman at the loft window."
+            }
+          ],
+          "ending": "He asks the party to bring his brother back and does not want to say more in the open.",
+          "playerText": "Corr is waiting for someone and is eager for news."
+        }
+      ],
+      "links": [
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "secret:hidden-miller", "role": "clue" },
+        { "target": "secret:cellar-rite", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "npc:jory-stoneford",
+      "type": "npc",
+      "name": "Jory Stoneford",
+      "tags": ["priest", "generous", "deceitful"],
+      "fields": { "statBlock": "ref:creature:Priest" },
+      "description": "The village priest. He is generous and gentle on the surface, but he wants peace at any price. He knows the cult exists and has quietly looked away, because they promised no harm to the village. He will trade a favour for a favour and will not reveal what he knows for free.",
+      "playerInfo": "Jory Stoneford is the priest of the village shrine.",
+      "links": [
+        { "target": "place:shrine", "role": "works" },
+        { "target": "place:ashford", "role": "lives" },
+        { "target": "faction:hollow-chorus", "role": "ally" }
+      ]
+    },
+    {
+      "ref": "npc:cait-feargdotter",
+      "type": "npc",
+      "name": "Cait Feargdotter",
+      "tags": ["hunter", "honest", "bold"],
+      "fields": { "statBlock": "ref:creature:Scout" },
+      "description": "An honest and bold hunter who wants to keep her family safe. She is hiding Brenna Millward, the miller, whom the cult is searching for. She knows more than she says and will not give Brenna up unless she is convinced the party is not working for the cult.",
+      "playerInfo": "Cait Feargdotter is a hunter who lives at the edge of the reeds.",
+      "links": [
+        { "target": "place:hunters-lodge", "role": "lives" },
+        { "target": "npc:brenna-millward", "role": "ally" },
+        { "target": "secret:hidden-miller", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "npc:brenna-millward",
+      "type": "npc",
+      "name": "Brenna Millward",
+      "tags": ["miller", "fugitive"],
+      "fields": { "statBlock": "ref:creature:Commoner" },
+      "description": "The miller. She discovered the cult in her cellar and fled. She knows the counter-chant carved on the old millstone and can end the rite.",
+      "playerInfo": "Brenna Millward is the missing miller of Ashford.",
+      "links": [
+        { "target": "place:hunters-lodge", "role": "at" },
+        { "target": "place:mill", "role": "owner" },
+        { "target": "faction:hollow-chorus", "role": "enemy" }
+      ]
+    },
+    {
+      "ref": "faction:hollow-chorus",
+      "type": "faction",
+      "name": "The Hollow Chorus",
+      "tags": ["cult"],
+      "description": "A small cult of marsh folk and outsiders who chant beneath the mill to wake something under the marsh. They have drawn restless spirits into the cellar, and these spirits are now trying to escape.",
+      "links": [
+        { "target": "place:mill-cellar", "role": "seat" },
+        { "target": "secret:cellar-rite", "role": "owner" },
+        { "target": "clock:the-grinding", "role": "owner" }
+      ]
+    },
+    {
+      "ref": "quest:wake-the-mill",
+      "type": "quest",
+      "name": "Wake the Mill",
+      "tags": ["main"],
+      "description": "Find out why the mill has stopped, find Brenna, and end the cult's rite. Reward: a Potion of Healing, five portable rams, fifty baskets, 397 silver pieces, 14 electrum pieces and 1330 copper pieces from the village's pooled savings.",
+      "playerInfo": "Find out why the mill has stopped and put it right.",
+      "links": [
+        { "target": "npc:cait-dunmore", "role": "patron" },
+        { "target": "place:mill", "role": "target" }
+      ]
+    },
+    {
+      "ref": "secret:cellar-rite",
+      "type": "secret",
+      "name": "The Rite in the Cellar",
+      "description": "The Hollow Chorus performs a rite beneath the mill to wake something in the marsh. The spirits that were bound to the marsh flee from it. Ending the rite requires breaking the chalk circle in the Grinding Room or speaking the counter-chant.",
+      "links": [
+        { "target": "place:mill-cellar", "role": "at" }
+      ]
+    },
+    {
+      "ref": "secret:hidden-miller",
+      "type": "secret",
+      "name": "The Hidden Miller",
+      "description": "Cait Feargdotter is hiding Brenna Millward in the loft of her lodge. Brenna knows the counter-chant for the rite and is sought by the cult.",
+      "links": [
+        { "target": "npc:brenna-millward", "role": "target" }
+      ]
+    },
+    {
+      "ref": "clock:the-grinding",
+      "type": "clock",
+      "name": "The Grinding",
+      "fields": { "segments": 6, "filled": 0 },
+      "description": "Each day without action, or each failed attempt at the cellar, fills one segment. When it is full the rite is complete and the thing under the marsh wakes."
+    },
+    {
+      "ref": "event:mill-stops",
+      "type": "event",
+      "name": "The Wheel Stops",
+      "fields": { "when": "Nine days before the party arrives" },
+      "description": "The wheel stopped on the night the cult nailed the cellar door shut and started the rite.",
+      "playerInfo": "The mill wheel stopped nine days ago.",
+      "links": [
+        { "target": "secret:cellar-rite", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "table:marsh-sounds",
+      "type": "table",
+      "name": "Sounds at Night",
+      "fields": { "die": "d6" },
+      "description": "Roll when the party spends a night in Ashford.",
+      "rows": [
+        { "roll": "1", "text": "Stone grinding slowly under the ground." },
+        { "roll": "2", "text": "A faint chant in many voices, rising from the mill." },
+        { "roll": "3", "text": "Frogs fall silent all at once." },
+        { "roll": "4", "text": "A pale light drifts across the reeds and sinks into the mill." },
+        { "roll": "5", "text": "A dog howls at the hunter's lodge." },
+        { "roll": "6", "text": "Nothing, which is the most unsettling of all." }
+      ],
+      "links": [
+        { "target": "secret:cellar-rite", "role": "clue" }
+      ]
+    },
+    {
+      "ref": "item:potion-of-healing",
+      "type": "item",
+      "name": "Potion of Healing",
+      "fields": { "rarity": "common" },
+      "description": "Part of the reward. One potion."
+    },
+    {
+      "ref": "item:portable-ram",
+      "type": "item",
+      "name": "Portable Ram",
+      "description": "Part of the reward: five portable rams from the village's stores."
+    },
+    {
+      "ref": "item:basket",
+      "type": "item",
+      "name": "Basket",
+      "description": "Part of the reward: fifty baskets from the mill's storehouse."
+    },
+    {
+      "ref": "note:reward-coins",
+      "type": "note",
+      "name": "Reward Coins",
+      "description": "The village pays 397 silver pieces, 14 electrum pieces and 1330 copper pieces, in addition to the items."
+    }
+  ],
+  "encounters": [
+    {
+      "ref": "enc:fleeing-spirits",
+      "name": "The Fleeing Spirits",
+      "place": "place:mill-cellar",
+      "participants": [
+        { "target": "creature:Specter", "count": 2 },
+        { "target": "creature:Will-o’-Wisp", "count": 1 }
+      ],
+      "difficulty": "medium",
+      "notes": "Moderate encounter worth 900 XP. The spirits are fleeing something worse in the Grinding Room and attack out of fear. A calm approach or the counter-chant lets the party avoid or end the fight."
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "The Silent Wheel",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "Level 2 characters arrive in Ashford, hired by @[npc:cait-dunmore].",
+          "links": ["npc:cait-dunmore"]
+        },
+        "opening": {
+          "text": "The party reaches Ashford at dusk. The wheel does not turn and the village is silent.",
+          "links": ["place:ashford", "place:mill"]
+        },
+        "scenes": {
+          "text": "- Meet @[npc:cait-dunmore] and hear the problem.\n- Talk to @[npc:corr] at the well.\n- Question @[npc:jory-stoneford] at the shrine.\n- Find @[npc:cait-feargdotter] and, with persuasion, @[npc:brenna-millward].",
+          "links": ["npc:cait-dunmore", "npc:corr", "npc:jory-stoneford", "npc:cait-feargdotter", "npc:brenna-millward"]
+        },
+        "secrets": {
+          "text": "Clues point to @[secret:hidden-miller] and @[secret:cellar-rite].",
+          "links": ["secret:hidden-miller", "secret:cellar-rite"]
+        },
+        "places": {
+          "text": "The village, the shrine, the well, the smithy and the hunter's lodge.",
+          "links": ["place:ashford", "place:shrine", "place:well", "place:smithy", "place:hunters-lodge"]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "title": "Below the Mill",
+      "adventure": "adventure:silent-mill",
+      "sections": {
+        "characters": {
+          "text": "The characters are level 3 or close to it.",
+          "links": []
+        },
+        "opening": {
+          "text": "Brenna Millward gives the party the counter-chant and leads them to the nailed cellar door.",
+          "links": ["npc:brenna-millward", "place:mill"]
+        },
+        "scenes": {
+          "text": "- Force or sneak past the cellar door.\n- Face the fleeing spirits in the Grain Store.\n- Break the rite in the Grinding Room before @[clock:the-grinding] fills.",
+          "links": ["place:mill-cellar", "clock:the-grinding"]
+        },
+        "encounters": {
+          "text": "The spirits in the grain store.",
+          "links": ["enc:fleeing-spirits"]
+        },
+        "rewards": {
+          "text": "The village gives a Potion of Healing, 5 portable rams, 50 baskets, 397 silver pieces, 14 electrum pieces and 1330 copper pieces.",
+          "links": ["item:potion-of-healing", "item:portable-ram", "item:basket", "note:reward-coins"]
+        }
+      }
+    }
+  ]
+}
