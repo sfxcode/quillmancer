@@ -13,6 +13,12 @@ hero:
       text: What is rpg-ai?
       link: /guide/
     - theme: alt
+      text: Demo - SRD 5.2.1
+      link: https://sfxcode.github.io/rpg-ai/demo-srd/
+    - theme: alt
+      text: Demo - oracles
+      link: https://sfxcode.github.io/rpg-ai/demo-oracles/
+    - theme: alt
       text: GitHub
       link: https://github.com/sfxcode/rpg-ai
 

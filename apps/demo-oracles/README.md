@@ -4,6 +4,7 @@ Demo app of the campaign workshop with the Ironsworn oracles ruleset (private, v
 shared layer `@sfxcode/rpg-ai-shell` and adds three pages of its own.
 
 > **Status:** version `0.1.0`. A static, client-side Nuxt 4 + Nuxt UI app.
+> Live: https://sfxcode.github.io/rpg-ai/demo-oracles/ (published with the docs by the `Docs` workflow).
 
 ## Pages
 

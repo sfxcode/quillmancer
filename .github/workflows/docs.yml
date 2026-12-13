@@ -28,6 +28,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs:build
+      # Pages holds one site, so the demo apps are built here too and published under the docs (/demo-srd/, /demo-oracles/)
+      - name: Build the demo apps
+        run: |
+          NUXT_APP_BASE_URL=/rpg-ai/demo-srd/ pnpm --filter @sfxcode/rpg-ai-demo-srd run build
+          NUXT_APP_BASE_URL=/rpg-ai/demo-oracles/ pnpm --filter @sfxcode/rpg-ai-demo-oracles run build
+          cp -R apps/demo-srd/.output/public docs/.vitepress/dist/demo-srd
+          cp -R apps/demo-oracles/.output/public docs/.vitepress/dist/demo-oracles
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

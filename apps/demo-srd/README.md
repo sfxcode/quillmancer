@@ -4,6 +4,7 @@ Demo app of the campaign workshop with one game system: the SRD 5.2.1 ruleset. I
 versions on its own.
 
 > **Status:** version `0.1.0`. A static, client-side Nuxt 4 + Nuxt UI app; nothing runs on a server.
+> Live: https://sfxcode.github.io/rpg-ai/demo-srd/ (published with the docs by the `Docs` workflow).
 
 ## Pages
 
