@@ -1,2 +1,4 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+/* The workshop module lives outside the app folder, so Tailwind would not see its classes (e.g. the completeness bar) */
+@source "../../../../../ui/workshop-ui/src/runtime";

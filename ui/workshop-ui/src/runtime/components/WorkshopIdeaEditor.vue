@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
 import { DETAIL_LEVELS, findingLine, LETHALITIES, localized, REWARD_LEVELS, workshopIdeaOptions } from '@sfxcode/rpg-ai-story-format'
-import { computed, onBeforeUnmount, onMounted, ref, toRaw, useId, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import {
   addCustomBlock, addWantedCreature, blockOutline, blockRows, finishIdea, removeBlock, removeWantedCreature, renameBlock, sameIdea,
   setBlockGmOnly, setBlockText, setSetting, settingsOf
@@ -26,9 +26,12 @@ const { rulesets: registered } = useWorkshop()
 const rulesets = computed<readonly WorkshopRuleset[]>(() => props.rulesetIds ? registered.value.filter(r => props.rulesetIds!.includes(r.id)) : registered.value)
 const t = (key: WorkshopTextKey, params?: Record<string, string | number>) => workshopText(key, props.locale, params)
 
-const draft = ref<StoryIdea>(structuredClone(props.idea))
+// structuredClone throws on Vue reactive proxies; a JSON round trip reads through them.
+const cloneIdea = (idea: StoryIdea): StoryIdea => JSON.parse(JSON.stringify(idea))
+
+const draft = ref<StoryIdea>(cloneIdea(props.idea))
 watch(() => props.idea, (idea) => {
-  draft.value = structuredClone(idea)
+  draft.value = cloneIdea(idea)
 })
 const rows = computed(() => blockRows(draft.value, rulesets.value, props.locale))
 const levels = computed(() => workshopIdeaOptions(rulesets.value).levels ?? [0, 50] as const)
@@ -41,9 +44,9 @@ watch(dirty, value => emit('dirty', value), { immediate: true })
 // The block editors are remounted by `replace`, so they show the new texts
 const replaced = ref(0)
 defineExpose({
-  current: (): StoryIdea => structuredClone(toRaw(draft.value)),
+  current: (): StoryIdea => cloneIdea(draft.value),
   replace: (idea: StoryIdea) => {
-    draft.value = structuredClone(idea)
+    draft.value = cloneIdea(idea)
     replaced.value++
   }
 })
