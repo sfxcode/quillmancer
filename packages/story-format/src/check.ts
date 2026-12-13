@@ -157,6 +157,22 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
         if (rumor.carrier !== undefined) checkRef(`${at}.carrier`, rumor.carrier)
       })
     }
+    if (entry.conversations !== undefined) {
+      if (!Array.isArray(entry.conversations)) findings.error(`${path}.conversations`, 'notAList')
+      else entry.conversations.forEach((talk, j) => {
+        const at = `${path}.conversations[${j}]`
+        if (!isObject(talk)) return findings.error(at, 'notAnObject')
+        if (talk.place !== undefined) checkRef(`${at}.place`, talk.place)
+        if (talk.quest !== undefined) checkRef(`${at}.quest`, talk.quest)
+        for (const key of ['occasion', 'goal', 'opening', 'ending', 'playerText']) checkMentions(`${at}.${key}`, talk[key])
+        if (Array.isArray(talk.topics)) {
+          talk.topics.forEach((topic, k) => {
+            if (!isObject(topic)) return
+            for (const key of ['topic', 'answer', 'withholds']) checkMentions(`${at}.topics[${k}].${key}`, topic[key])
+          })
+        }
+      })
+    }
   })
 
   // Core fields of clock (`segments`, `filled`) and the `rows` of a table (see section 5 of the spec)
@@ -209,6 +225,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
     else if (numbers.has(session.number)) findings.error(`${path}.number`, 'duplicateSessionNumber', { value: session.number })
     else numbers.add(session.number)
     if (typeof session.title !== 'string' || !session.title.trim()) findings.error(`${path}.title`, 'missingName')
+    if (session.adventure !== undefined) checkRef(`${path}.adventure`, session.adventure)
     if (isObject(session.sections)) {
       for (const [key, section] of Object.entries(session.sections)) {
         if (!isObject(section)) continue

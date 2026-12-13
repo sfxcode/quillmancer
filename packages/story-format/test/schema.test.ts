@@ -39,3 +39,12 @@ describe('storySchema', () => {
     ]))
   })
 })
+
+describe('entry ref pattern', () => {
+  it('is as strict as the checker: a ref with spaces or capitals in the key is not valid', () => {
+    const props = storySchema().properties as Record<string, { items: { properties: { ref: { pattern: string } } } }>
+    const re = new RegExp(props.entries!.items.properties.ref.pattern)
+    expect(re.test('npc:old-man')).toBe(true)
+    expect(re.test('npc:Old Man')).toBe(false)
+  })
+})

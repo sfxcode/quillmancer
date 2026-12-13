@@ -211,3 +211,15 @@ describe('workshopOptionPrompt and optionsSectionTitle', () => {
     expect(workshopPromptSections(idea, [{ ...ruleset, optionsSectionTitle: undefined }])).toEqual([])
   })
 })
+
+describe('conditions on multi-choice settings and empty translations', () => {
+  it('holds when any chosen value is wanted', () => {
+    expect(workshopConditionHolds({ setting: 'peoples', is: ['elf'] }, { peoples: ['human', 'elf'] })).toBe(true)
+    expect(workshopConditionHolds({ setting: 'peoples', is: ['elf'] }, { peoples: ['human'] })).toBe(false)
+    expect(workshopConditionHolds({ setting: 'mode', is: ['a'] }, { mode: 'a' })).toBe(true)
+  })
+
+  it('falls back to English for an empty translation', () => {
+    expect(localized({ en: 'Plot', de: '' }, 'de')).toBe('Plot')
+  })
+})

@@ -16,7 +16,7 @@ export type Localized = string | Readonly<Partial<Record<Locale, string>>>
 export function localized(text: Localized | undefined, locale: Locale = 'en'): string {
   if (text === undefined) return ''
   if (typeof text === 'string') return text
-  return text[locale] ?? text.en ?? Object.values(text).find(Boolean) ?? ''
+  return text[locale] || text.en || Object.values(text).find(Boolean) || ''
 }
 
 export interface WorkshopOption {
@@ -233,7 +233,10 @@ export function checkWorkshopIdea(input: unknown, rulesets: readonly WorkshopRul
 export function workshopConditionHolds(condition: WorkshopCondition | undefined, settings: Loose): boolean {
   if (!condition) return true
   const value = settings[condition.setting]
-  if (condition.is) return condition.is.includes(value as string | number | boolean)
+  if (condition.is) {
+    // A multi-choice setting holds a list: the condition holds when any of its values is wanted
+    return Array.isArray(value) ? value.some(v => condition.is!.includes(v)) : condition.is.includes(value as string | number | boolean)
+  }
   return Array.isArray(value) ? value.length > 0 : !!value
 }
 

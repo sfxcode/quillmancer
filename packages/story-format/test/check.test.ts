@@ -147,3 +147,30 @@ describe('clue counting', () => {
     expect(hints(secretDraft([[clueTo], [clueTo], [clueTo]]))).toEqual([])
   })
 })
+
+describe('refs the spec promises', () => {
+  const entry = (ref: string, type: string, extra: object = {}) => ({ ref: `${type}:${ref}`, type, name: ref, ...extra })
+  const base = (extra: Record<string, unknown>) => ({
+    campaign: { name: 'x' },
+    entries: [entry('main', 'adventure'), entry('a', 'npc', { conversations: [{ title: 't', place: 'place:nowhere', quest: 'quest:nope' }] })],
+    ...extra
+  })
+
+  it('reports a session adventure that does not exist', () => {
+    expect(errors(base({ sessions: [{ number: 1, title: 's', adventure: 'adventure:missing' }] }))).toContain('sessions[0].adventure unknownRef')
+    expect(errors(base({ sessions: [{ number: 1, title: 's', adventure: 'adventure:main' }] }))).not.toContain('sessions[0].adventure unknownRef')
+  })
+
+  it('reports a conversation place and quest that do not exist', () => {
+    expect(errors(base({}))).toEqual(expect.arrayContaining(['entries[1].conversations[0].place unknownRef', 'entries[1].conversations[0].quest unknownRef']))
+  })
+
+  it('checks mentions in conversation texts and the shape of the list', () => {
+    const talk = { title: 't', opening: 'See @[npc:ghost]', topics: [{ topic: 'x', answer: 'Ask @[place:void]' }] }
+    expect(errors({ campaign: { name: 'x' }, entries: [entry('a', 'npc', { conversations: [talk] })] })).toEqual([
+      'entries[0].conversations[0].opening unknownMention',
+      'entries[0].conversations[0].topics[0].answer unknownMention'
+    ])
+    expect(errors({ campaign: { name: 'x' }, entries: [entry('a', 'npc', { conversations: 'no' })] })).toEqual(['entries[0].conversations notAList'])
+  })
+})

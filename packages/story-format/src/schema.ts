@@ -35,7 +35,8 @@ export function storySchema(options: SpecOptions = {}): Schema {
 
   const entry = {
     ...object({
-      ref,
+      // The same shape as REF_PATTERN, without its groups
+      ref: { type: 'string', pattern: '^[a-z][a-zA-Z0-9]*:[a-z0-9][a-z0-9-]*$' },
       type: { enum: types },
       name: text,
       parent: ref,

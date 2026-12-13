@@ -158,7 +158,8 @@ spreads it. Both must resolve.
 
 **Conversations** on an npc: `[{ "title", "session", "place", "quest", "occasion", "goal", "opening", "topics", "ending",
 "playerText" }]`, with `title` required and `topics` a list of `{ "topic", "answer", "withholds" }` (`topic` required).
-`session` is a whole number from 1; `place` and `quest` are refs.
+`session` is a whole number from 1; `place` and `quest` are refs and must resolve (`unknownRef`); `@[…]` mentions in the
+texts of a conversation are checked like any other mention.
 
 ## 8. Encounters
 
@@ -186,7 +187,7 @@ An encounter is not an entry, but it can be the target of a mention and of a ses
 ```
 
 `number` is a whole number from 1, unique (`invalidSessionNumber`, `duplicateSessionNumber`); `title` is required. `adventure`
-is a ref. `sections` holds the preparation of one evening; each section is `{ "text", "links" }`, the links are refs of
+is a ref and must resolve (`unknownRef`). `sections` holds the preparation of one evening; each section is `{ "text", "links" }`, the links are refs of
 entries or encounters, and the text may mention. The core knows these eight sections, a method for preparing one evening;
 any other section name is allowed and kept, and its text and links are checked like those of the known ones:
 
@@ -211,7 +212,7 @@ These go beyond the shape; a JSON Schema cannot say them.
 - A **secret** should have at least three clues: links with role `clue` pointing to it, and rumors with the secret as
   `source`. Fewer is a hint (`fewClues`), not an error. The number is an option of the checker.
 - A ref that is not valid is not registered: everything that points to it is unknown as well (each is its own finding).
-- An entry whose `links` or `rumors` is not a list is `notAList`; an item of such a list that is not an object is
+- An entry whose `links`, `rumors` or `conversations` is not a list is `notAList`; an item of such a list that is not an object is
   `notAnObject`.
 
 ## 11. Findings
