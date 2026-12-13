@@ -1,0 +1,25 @@
+{
+  "name": "@sfxcode/rpg-ai-demo-fantasy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo app: the campaign workshop used as an idea board for a fantasy book, with the system-neutral blocks only.",
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "preview": "nuxt preview",
+    "nuxt:prepare": "nuxt prepare",
+    "typecheck:vue": "nuxt prepare && vue-tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "dependencies": {
+    "@pinia/colada": "^1.4.9",
+    "@sfxcode/rpg-ai-shell": "workspace:*",
+    "@sfxcode/rpg-ai-story-format": "workspace:*",
+    "@sfxcode/rpg-ai-workshop-ui": "workspace:*",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47"
+  }
+}

@@ -19,6 +19,9 @@ hero:
       text: Demo - oracles
       link: https://sfxcode.github.io/rpg-ai/demo-oracles/
     - theme: alt
+      text: Demo - fantasy book
+      link: https://sfxcode.github.io/rpg-ai/demo-fantasy/
+    - theme: alt
       text: GitHub
       link: https://github.com/sfxcode/rpg-ai
 
