@@ -1,5 +1,15 @@
 # @sfxcode/rpg-ai-workshop-ui
 
+## 0.2.0
+
+### Minor Changes
+
+- 2da42be: New `WorkshopDraftPanel` shows the story that passed the check (save it with its idea, copy, download) and works on any page. `WorkshopPromptPanel` keeps a valid story for it (`useWorkshopDraft`), takes an optional `ideaId` and emits `checked` after every check. New `WorkshopStoryViewer` shows every item of the story with its links. `WorkshopIdeaList` shows a Story button for an idea with a saved story and emits `draft` (the story is kept for the draft panel).
+
+### Patch Changes
+
+- 935edb5: Saving a snapshot no longer fails with "structuredClone ... could not be cloned": the idea is copied with a JSON round trip, which also works on Vue reactive state. Starting an idea from an example copies the same way.
+
 ## 0.1.1
 
 ### Patch Changes

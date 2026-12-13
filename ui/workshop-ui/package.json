@@ -1,6 +1,6 @@
 {
   "name": "@sfxcode/rpg-ai-workshop-ui",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Nuxt UI module for the campaign workshop of the rpg-ai packages: collect an idea, keep versions, build a prompt from the installed rulesets.",
   "author": {
     "name": "sfxcode",
