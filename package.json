@@ -19,7 +19,7 @@
     "lint": "eslint .",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm install --lockfile-only",
-    "release": "pnpm build && pnpm check:packages && changeset publish",
+    "release": "pnpm build && pnpm check:packages && node scripts/publish.mjs",
     "docs:sync": "node scripts/docs-sync.mjs",
     "docs:dev": "pnpm docs:sync && pnpm docs:api && vitepress dev docs",
     "docs:build": "pnpm docs:sync && pnpm docs:api && vitepress build docs",
