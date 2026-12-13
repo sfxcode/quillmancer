@@ -60,7 +60,7 @@ const hint = computed(() => {
     data-completeness
     :data-level="result.level"
   >
-    <div class="flex items-center justify-between gap-2 text-xs">
+    <div class="flex flex-wrap items-center justify-between gap-x-2 text-xs">
       <span class="text-muted">{{ t('complete.title') }}</span>
       <span class="flex items-center gap-2">
         <span class="font-semibold">{{ t(`complete.${result.level}` as WorkshopTextKey) }}</span>

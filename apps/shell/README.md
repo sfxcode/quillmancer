@@ -1,7 +1,7 @@
 # @sfxcode/rpg-ai-shell
 
 Nuxt layer shared by the demo apps (private, never published). It brings the module and Nuxt UI setup, the page frame
-(title, navigation, language switch, credit footer), the **workshop** page (`/`) and the **export** page (`/export`).
+(title, navigation, language switch, credit footer), the **workshop** page (`/`). Each idea opens with the tabs Idea, Prompt, Draft and Story (once a story is checked or saved), Export and Snapshots.
 
 An app extends it and fills the frame through `app.config.ts`:
 

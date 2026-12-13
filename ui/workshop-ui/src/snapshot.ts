@@ -56,7 +56,8 @@ export function newSnapshot(idea: StoryIdea, options: { name?: unknown, automati
     ...(name ? { name } : {}),
     automatic: options.automatic === true,
     summary: summarizeIdea(idea),
-    idea: structuredClone(idea)
+    // A JSON round trip, not structuredClone: the idea often comes from Vue state, and structuredClone throws on reactive proxies
+    idea: JSON.parse(JSON.stringify(idea)) as StoryIdea
   }
 }
 

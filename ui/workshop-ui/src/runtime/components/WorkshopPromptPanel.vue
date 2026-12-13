@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { promptSize } from '@sfxcode/rpg-ai-prompt-kit'
 import type { Locale, StoryDraft, StoryIdea, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
-import { useToast } from '#imports'
+import { useToast, useWorkshopDraft } from '#imports'
 import { computed, ref } from 'vue'
 import { readWorkshopAnswer } from '../../answer'
 import type { WorkshopAnswer } from '../../answer'
@@ -20,11 +20,15 @@ const props = withDefaults(defineProps<{
   rulesetIds?: string[]
   locale?: Locale
   runner?: PromptRunner
-}>(), { rulesetIds: undefined, locale: 'en', runner: undefined })
-const emit = defineEmits<{ draft: [draft: StoryDraft] }>()
+  // The saved idea the prompt belongs to; a checked story is kept for it (see `WorkshopDraftPanel`)
+  ideaId?: string
+}>(), { rulesetIds: undefined, locale: 'en', runner: undefined, ideaId: undefined })
+// `checked` follows every check, valid or not; `draft` is the button that takes a valid story on
+const emit = defineEmits<{ draft: [draft: StoryDraft], checked: [answer: WorkshopAnswer] }>()
 
 const { rulesets: registered } = useWorkshop()
 const toast = useToast()
+const shared = useWorkshopDraft()
 const rulesets = computed<readonly WorkshopRuleset[]>(() => props.rulesetIds ? registered.value.filter(r => props.rulesetIds!.includes(r.id)) : registered.value)
 const t = (key: WorkshopTextKey, params?: Record<string, string | number>) => workshopText(key, props.locale, params)
 
@@ -48,6 +52,9 @@ function download(text: string, name: string, type: string) {
 
 function check() {
   result.value = readWorkshopAnswer(answerText.value, rulesets.value, props.locale)
+  // The panel hands a valid story on by itself, so the draft panel works wherever the application puts it
+  if (result.value.draft) shared.value = { draft: result.value.draft, hints: result.value.hints, ideaId: props.ideaId }
+  emit('checked', result.value)
 }
 
 async function run() {
