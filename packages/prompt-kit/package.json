@@ -1,6 +1,6 @@
 {
   "name": "@sfxcode/rpg-ai-prompt-kit",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "System-neutral building blocks for AI prompts in roleplaying tools: taking a chat AI's answer back into a field.",
   "author": {
     "name": "sfxcode",

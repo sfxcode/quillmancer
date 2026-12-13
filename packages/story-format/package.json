@@ -1,6 +1,6 @@
 {
   "name": "@sfxcode/rpg-ai-story-format",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "System-neutral story format for AI-written roleplaying campaigns: tolerant reader, reference and link checks, findings with JSON paths.",
   "author": {
     "name": "sfxcode",
