@@ -5,7 +5,7 @@
 | Packages | Version |
 | --- | --- |
 | `story-format`, `generators`, `prompt-kit` (core) | one shared version, always bumped together (Changesets `fixed` group) |
-| `ruleset-srd`, `ruleset-oracles` | each its own version |
+| `ruleset-srd`, `ruleset-oracles` | each its own version; `private: true` until their first release (remove it then) |
 | `workshop-ui` | its own version |
 | `foundry`, `manuscript` (proofs of concept) | each its own version, private, never published |
 
@@ -29,7 +29,9 @@ uses a token:
 
 1. Create an npm automation token for the `@sfxcode` scope and store it as the repository secret `NPM_TOKEN`.
 2. Merge `develop` into `main` and start the release workflow by hand. With no changeset pending it runs
-   `pnpm release`, which publishes every package whose version is not on npm yet (core 0.5.0, rulesets and UI 0.1.0).
+   `pnpm release`, which publishes every package whose version is not on npm yet (core 0.5.0 and UI 0.1.0; the rulesets are private for now and stay out).
+   The workflow runs with `NPM_CONFIG_PROVENANCE: 'false'` while the repository is private; set it to `'true'` once the
+   repository is public.
 3. On npmjs.com, add a trusted publisher (this repository, workflow `release.yml`) to each package, then delete the
    token secret and the `NODE_AUTH_TOKEN` line of the workflow.
 

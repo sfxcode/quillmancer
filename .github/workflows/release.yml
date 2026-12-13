@@ -38,4 +38,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: 'true'
+          # Off while the repository is private: provenance needs a public one. Turn it on when it is public.
+          NPM_CONFIG_PROVENANCE: 'false'
