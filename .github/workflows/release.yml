@@ -28,6 +28,14 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm guard
+      # Temporary: what the trusted publishing step will see (no secret is printed)
+      - name: Diagnose publishing
+        run: |
+          echo "node $(node --version), npm $(npm --version), pnpm $(pnpm --version)"
+          echo "OIDC token request available: ${ACTIONS_ID_TOKEN_REQUEST_URL:+yes}"
+          echo "NODE_AUTH_TOKEN set: ${NODE_AUTH_TOKEN:+yes}"
+          echo "--- npmrc (tokens masked)"
+          sed -E 's/(_authToken=).*/\1<masked>/' "$NPM_CONFIG_USERCONFIG" || true
       # Opens or updates the "version packages" pull request; when that one is merged, publishes to npm.
       - uses: changesets/action@v2
         with:
@@ -38,3 +46,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
+          # Temporary: npm's own log of the publish, to see how it authenticates
+          NPM_CONFIG_LOGLEVEL: verbose
