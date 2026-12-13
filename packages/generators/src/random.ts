@@ -25,15 +25,15 @@ export function createRng(seed: number | string): Rng {
   }
 }
 
-// A whole number from min to max, both included
-export function intBetween(rng: Rng, min: number, max: number): number {
-  return min + Math.floor(rng() * (max - min + 1))
-}
-
-// Like intBetween, in either order of the bounds and never past the upper one
+// A whole number from min to max, both included, in either order of the bounds and never past the upper one
 export function between(min: number, max: number, rng: Rng): number {
   const [low, high] = min <= max ? [min, max] : [max, min]
   return low + Math.min(high - low, Math.floor(rng() * (high - low + 1)))
+}
+
+// A die: 1 to 100
+export function d100(rng: Rng): number {
+  return between(1, 100, rng)
 }
 
 // True with probability p (one draw)
@@ -41,7 +41,7 @@ export function chance(p: number, rng: Rng): boolean {
   return rng() < p
 }
 
-// One element, every element equally likely; undefined for an empty list
+// One element, every element equally likely; undefined for an empty list (use pickOne when the list can't be empty)
 export function pick<T>(list: readonly T[], rng: Rng): T | undefined {
   return list.length ? list[Math.min(list.length - 1, Math.floor(rng() * list.length))] : undefined
 }
@@ -52,6 +52,26 @@ export function pickOne<T>(list: readonly T[], rng: Rng): T {
   return list[Math.min(list.length - 1, Math.floor(rng() * list.length))]!
 }
 
+// A weight as it counts in a draw: anything that isn't a positive finite number is 0
+const effective = (weight: number): number => (Number.isFinite(weight) && weight > 0 ? weight : 0)
+
+// One element by the weight the function reads; a weight of 0 (or negative, or not a number) is never drawn unless no
+// element has a weight left: then the last one is taken. The list must not be empty.
+export function weightedBy<T>(list: readonly T[], weightOf: (item: T) => number, rng: Rng): T {
+  const total = list.reduce((sum, item) => sum + effective(weightOf(item)), 0)
+  let roll = rng() * total
+  for (const item of list) {
+    roll -= effective(weightOf(item))
+    if (roll < 0) return item
+  }
+  return list[list.length - 1]!
+}
+
+// One element by its `weight` (default 1). The list must not be empty.
+export function weighted<T extends { weight?: number }>(list: readonly T[], rng: Rng): T {
+  return weightedBy(list, item => item.weight ?? 1, rng)
+}
+
 export interface WeightedValue<T> {
   value: T
   weight: number
@@ -59,41 +79,21 @@ export interface WeightedValue<T> {
 
 // A value by weight; a weight of 0 or less is never drawn, and a list without a positive weight falls back to an even
 // pick (one draw either way)
-export function drawWeighted<T>(list: readonly WeightedValue<T>[], rng: Rng): T {
-  const valid = list.filter(e => e.weight > 0)
+export function weightedValue<T>(list: readonly WeightedValue<T>[], rng: Rng): T {
+  const valid = list.filter(e => effective(e.weight) > 0)
   if (!valid.length) return pickOne(list.map(e => e.value), rng)
-  return weightedBy(valid, rng, e => e.weight).value
-}
-
-// One element by its weight (default 1); the last one when rounding leaves a rest. The list must not be empty.
-export function weighted<T extends { weight?: number }>(list: readonly T[], rng: Rng): T {
-  return weightedBy(list, rng, item => item.weight ?? 1)
-}
-
-// Like weighted, with the weight read by a function (for items whose weight has another name)
-export function weightedBy<T>(list: readonly T[], rng: Rng, weightOf: (item: T) => number): T {
-  const total = list.reduce((sum, item) => sum + weightOf(item), 0)
-  let roll = rng() * total
-  for (const item of list) {
-    roll -= weightOf(item)
-    if (roll < 0) return item
-  }
-  return list[list.length - 1]!
+  return weightedBy(valid, e => e.weight, rng).value
 }
 
 // Up to `n` different values by weight, without putting back: one draw per value, each against the weights still in
-// the list (when rounding leaves a rest, or no weight is left, the last one is taken)
-export function drawWeightedDistinct<T>(list: readonly WeightedValue<T>[], n: number, rng: Rng): T[] {
+// the list (when no weight is left, the last one is taken)
+export function weightedDistinct<T>(list: readonly WeightedValue<T>[], n: number, rng: Rng): T[] {
   const rest = [...list]
   const drawn: T[] = []
   while (drawn.length < n && rest.length) {
-    const total = rest.reduce((sum, e) => sum + Math.max(0, e.weight), 0)
-    let roll = rng() * total
-    const i = rest.findIndex((e) => {
-      roll -= Math.max(0, e.weight)
-      return roll < 0
-    })
-    drawn.push(rest.splice(i < 0 ? rest.length - 1 : i, 1)[0]!.value)
+    const item = weightedBy(rest, e => e.weight, rng)
+    rest.splice(rest.indexOf(item), 1)
+    drawn.push(item.value)
   }
   return drawn
 }

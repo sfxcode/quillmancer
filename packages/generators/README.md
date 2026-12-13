@@ -65,7 +65,7 @@ Run it with a ruleset that lacks `omens` and you get a `MissingCapabilityError` 
 
 | Module | Contents |
 |---|---|
-| `random` | `createRng`, `seedFrom`, `intBetween`, `between`, `chance`, `pick`, `pickOne`, `weighted`, `weightedBy`, `drawWeighted`, `drawWeightedDistinct`, `shuffle`, `sample` |
+| `random` | `createRng`, `seedFrom`, `between`, `d100`, `chance`, `pick`, `pickOne`, `weighted`, `weightedBy`, `weightedValue`, `weightedDistinct`, `shuffle`, `sample` |
 | `dice` | `parseDice` (`2d6+1`, `d100`, `d%`, own letters such as `W`), `formatDice`, `rollDice`, `diceRange`, `diceDistribution` |
 | `table` | `rowFor`, `rollTable`, `checkRows` (gaps, overlaps, range), `rowChance`, `rangePerResult`, `rangesByWeight` |
 | `ids` | `randomIds`, `seededIds`, `nextId`, `withIds`, `currentIds` |

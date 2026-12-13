@@ -38,7 +38,10 @@ export function withIds<T>(ids: IdSource, run: () => T): T {
   const outer = current
   current = ids
   try {
-    return run()
+    const result = run()
+    // The scope ends when `run` returns: an async run would draw its ids from the outer scope after that
+    if (typeof (result as { then?: unknown } | null)?.then === 'function') throw new TypeError('withIds: run must be synchronous')
+    return result
   } finally {
     current = outer
   }

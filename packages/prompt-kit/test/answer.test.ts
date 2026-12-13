@@ -43,6 +43,7 @@ describe('withAnswer', () => {
   it('replaces or appends HTML', () => {
     expect(htmlWithAnswer('<p>old</p>', '<p>new</p>', 'replace')).toBe('<p>new</p>')
     expect(htmlWithAnswer('<p>old</p>', '<p>new</p>', 'append')).toBe('<p>old</p><p>new</p>')
+    expect(htmlWithAnswer('<p><img src="a.png"></p>', '<p>new</p>', 'append')).toBe('<p><img src="a.png"></p><p>new</p>')
     expect(htmlWithAnswer('<p></p>', '<p>new</p>', 'append')).toBe('<p>new</p>')
   })
 

@@ -1,7 +1,7 @@
 // Encounter tables by challenge rating: creatures of the SRD within a few steps of the wanted rating, the nearer the
-// likelier (drawWeightedDistinct), laid out as d100 rows in proportion to their weight (rangesByWeight). The weighting
+// likelier (weightedDistinct), laid out as d100 rows in proportion to their weight (rangesByWeight). The weighting
 // is our own design; the creatures and ratings are the SRD's.
-import { defineGenerator, drawWeightedDistinct, intBetween, rangesByWeight, rowFor } from '@sfxcode/rpg-ai-generators'
+import { between, defineGenerator, rangesByWeight, rowFor, weightedDistinct } from '@sfxcode/rpg-ai-generators'
 import type { GeneratorContext, Rng } from '@sfxcode/rpg-ai-generators'
 import type { SrdCreature } from './data.ts'
 
@@ -53,7 +53,7 @@ export function encounterTable(creatures: readonly NamedCreature[], input: Encou
     .map(c => ({ value: c, weight: spread + 1 - Math.abs(CHALLENGE_RATINGS.indexOf(c.cr) - target) }))
     .filter(c => c.weight > 0)
   if (!candidates.length) throw new Error(`No creature of challenge rating ${input.cr}${input.type ? ` and type "${input.type}"` : ''} (within ${spread} steps).`)
-  const drawn = drawWeightedDistinct(candidates, input.rows ?? 8, rng)
+  const drawn = weightedDistinct(candidates, input.rows ?? 8, rng)
   const weights = drawn.map(c => candidates.find(x => x.value === c)!.weight)
   const ranges = rangesByWeight(weights)
   return { dice: '1d100', rows: drawn.map((c, i) => ({ ...ranges[i]!, id: c.id, name: c.name, cr: c.cr, xp: c.xp })) }
@@ -80,7 +80,7 @@ export const encounterGenerator = defineGenerator<EncounterInput, Encounter>({
   needs: ['creatures'],
   generate: (input, c) => {
     const table = encounterTable(creaturesOf(c), input, c.rng)
-    const roll = intBetween(c.rng, 1, 100)
+    const roll = between(1, 100, c.rng)
     return { roll, creature: rowFor(table.rows, roll)!, table }
   }
 })

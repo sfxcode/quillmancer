@@ -50,7 +50,7 @@ export function drawSingles<T extends Priced, F>(candidates: readonly T[], budge
   const taken = new Set<string>()
   let rest = budget
   for (let i = 0; i < maxFinds && rest > 0; i++) {
-    const free = candidates.filter(c => c.price <= rest && !taken.has(c.name))
+    const free = candidates.filter(c => c.price > 0 && c.price <= rest && !taken.has(c.name))
     const item = pick(free, rng)
     if (!item) break
     const value = priceOf(item, rng)

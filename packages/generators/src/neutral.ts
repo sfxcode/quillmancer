@@ -111,7 +111,11 @@ export const NEUTRAL_ENCOUNTERS: EncounterRules<NeutralCreature> = {
   },
   weight: (c, input) => 1 / (1 + Math.abs(c.level - input.level)),
   cost: c => c.level * NEUTRAL_COST_UNIT,
-  budget: input => Math.round(input.partySize * input.level * NEUTRAL_COST_UNIT * DANGER_SHARE[input.danger]),
+  budget: (input) => {
+    const share = DANGER_SHARE[input.danger]
+    if (share === undefined) throw new Error(`Unknown danger "${String(input.danger)}"; known: ${Object.keys(DANGER_SHARE).join(', ')}.`)
+    return Math.round(input.partySize * input.level * NEUTRAL_COST_UNIT * share)
+  },
   count: (c, _input, rng) => c.group[0] + Math.floor(rng() * (c.group[1] - c.group[0] + 1)),
   role: c => c.role,
   describe: c => ({ id: c.id, name: c.name }),

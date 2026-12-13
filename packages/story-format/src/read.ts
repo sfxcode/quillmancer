@@ -31,15 +31,19 @@ function scan(text: string, start: number): Scan {
   let depth = 0
   let inString = false
   let escaped = false
-  let cleaned = ''
+  // One entry per character, so the last significant character is found without flattening a growing string
+  const out: string[] = []
   const origin: number[] = []
   let comments = 0
   let commas = 0
+  const keep = (c: string, at: number): void => {
+    out.push(c)
+    origin.push(at)
+  }
   for (let i = start; i < text.length; i++) {
     const c = text[i]!
     if (inString) {
-      cleaned += c
-      origin.push(i)
+      keep(c, i)
       if (escaped) escaped = false
       else if (c === '\\') escaped = true
       else if (c === '"') inString = false
@@ -47,8 +51,7 @@ function scan(text: string, start: number): Scan {
     }
     if (c === '"') {
       inString = true
-      cleaned += c
-      origin.push(i)
+      keep(c, i)
       continue
     }
     if (c === '/' && text[i + 1] === '/') {
@@ -64,22 +67,22 @@ function scan(text: string, start: number): Scan {
       continue
     }
     if (c === '}' || c === ']') {
-      const trimmed = cleaned.trimEnd()
-      if (trimmed.endsWith(',')) {
-        cleaned = trimmed.slice(0, -1)
-        origin.length = cleaned.length
+      let last = out.length - 1
+      while (last >= 0 && /\s/.test(out[last]!)) last--
+      if (last >= 0 && out[last] === ',') {
+        out.length = last
+        origin.length = last
         commas++
       }
     }
-    cleaned += c
-    origin.push(i)
+    keep(c, i)
     if (c === '{' || c === '[') depth++
     else if (c === '}' || c === ']') {
       depth--
-      if (depth === 0) return { end: i, cleaned, origin, comments, commas }
+      if (depth === 0) return { end: i, cleaned: out.join(''), origin, comments, commas }
     }
   }
-  return { end: -1, cleaned, origin, comments, commas }
+  return { end: -1, cleaned: out.join(''), origin, comments, commas }
 }
 
 // Line and column (1-based) of a position in the text
@@ -199,9 +202,26 @@ export function readDraft(answer: string): ReadResult {
   return first
 }
 
+// The keys that make a JSON object look like a story draft
+const DRAFT_KEYS = ['campaign', 'entries', 'encounters', 'sessions', 'format', 'part'] as const
+
+// Where the draft starts: the first complete object that reads as JSON and has a draft key, so braces in a sentence
+// before it (`Here is {your} story: {...}`) don't count. Without such an object: the first `{`, as ever.
+function draftStart(text: string): number {
+  for (const { start } of objects(text)) {
+    try {
+      const value = JSON.parse(scan(text, start).cleaned) as unknown
+      if (isRecord(value) && DRAFT_KEYS.some(key => key in value)) return start
+    } catch {
+      // Not JSON: a brace in the prose
+    }
+  }
+  return text.indexOf('{')
+}
+
 function readOne(text: string): ReadResult {
   const findings = new Findings()
-  const start = text.indexOf('{')
+  const start = draftStart(text)
   if (start === -1) {
     findings.error('', 'noJsonObject')
     return { findings: findings.list, truncated: false }

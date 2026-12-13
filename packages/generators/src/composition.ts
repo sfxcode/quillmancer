@@ -42,7 +42,7 @@ export function splitByShares<T extends { share: number }>(total: number, parts:
   const sum = units.reduce((s, u) => s + u.count, 0)
   units.sort((a, b) => b.count - a.count)
   if (!units.length) return units
-  units[0]!.count += total - sum
+  units[0]!.count = Math.max(0, units[0]!.count + total - sum)
   for (const unit of units.slice(1)) {
     if (unit.count >= minUnit) continue
     units[0]!.count += unit.count
@@ -81,7 +81,7 @@ export function drawToBudget<D>(sources: readonly BudgetSource<D>[], options: Bu
   const upper = options.budget * (1 + options.tolerance)
   const attempts = options.attempts ?? 40
   for (let attempt = 0; attempt < attempts && taken.length + (options.startCount ?? 0) < options.maxItems && sum < options.budget * (1 - options.tolerance); attempt++) {
-    const drawn = (weightedBy(sources, rng, s => s.weight) as BudgetSource<D> | undefined)?.draw()
+    const drawn = (weightedBy(sources, s => s.weight, rng) as BudgetSource<D> | undefined)?.draw()
     if (drawn === undefined || sum + options.valueOf(drawn) > upper) continue
     if (!options.accept(drawn)) continue
     sum += options.valueOf(drawn)

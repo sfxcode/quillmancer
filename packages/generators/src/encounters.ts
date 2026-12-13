@@ -130,7 +130,7 @@ class Context<C> {
       if (this.rules.role?.(lead.c) !== 'leader') return []
       const kinds = pool.filter(c => !taken.has(this.idOf(c)) && this.weightOf(c) > 0)
       if (!kinds.length) return []
-      const c = weightedBy(kinds, this.rng, this.weightOf)
+      const c = weightedBy(kinds, this.weightOf, this.rng)
       return [{ c, n: this.countFor(c, undefined) }]
     }
     let left = this.budget - this.value(lead)
@@ -139,7 +139,7 @@ class Context<C> {
       draw: (): Chosen<C> | undefined => {
         const kinds = this.affordable(pool, left).filter(c => !taken.has(this.idOf(c)))
         if (!kinds.length) return undefined
-        const c = weightedBy(kinds, this.rng, this.weightOf)
+        const c = weightedBy(kinds, this.weightOf, this.rng)
         return { c, n: this.countFor(c, left) }
       }
     }]
@@ -196,7 +196,7 @@ export function rollEncounter<C>(input: EncounterInput, rules: EncounterRules<C>
     const hook = x.hook()
     return x.build(options.id, [], hook, [all.length ? 'over-budget' : 'none-fit'])
   }
-  const lead = weightedBy(pool, rng, x.weightOf)
+  const lead = weightedBy(pool, x.weightOf, rng)
   const first: Chosen<C> = { c: lead, n: x.countFor(lead, x.budget) }
   const taken = new Set([x.idOf(lead)])
   const followers = x.follow(first, x.followersOf(lead, all), taken)
@@ -224,7 +224,7 @@ export function rerollEncounterPart<C>(encounter: Encounter, part: EncounterPart
   const taken = new Set(picks.map(p => x.idOf(p.c)))
   const options2 = x.affordable(all, room).filter(c => !taken.has(x.idOf(c)))
   if (!options2.length) return encounter
-  const c = weightedBy(options2, rng, x.weightOf)
+  const c = weightedBy(options2, x.weightOf, rng)
   return x.build(encounter.id, [{ c, n: x.countFor(c, room) }, ...rest], encounter.hook)
 }
 

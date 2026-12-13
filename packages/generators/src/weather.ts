@@ -2,6 +2,7 @@
 // them), in the ruleset's order. Yesterday may shift a roll (a modifier) and the aspects rolled so far may correct a
 // result (an adjustment), so days follow each other plausibly. Bands, modifiers and adjustments come from the ruleset.
 import type { Rng } from './random.ts'
+import { d100 } from './random.ts'
 
 // Value and the highest d100 result that gives it, ascending: [['cold', 30], ['mild', 80], ['warm', 100]]
 export type PercentBand<V extends string = string> = ReadonlyArray<readonly [V, number]>
@@ -10,10 +11,6 @@ export type PercentBand<V extends string = string> = ReadonlyArray<readonly [V, 
 export function lookupPercent<V extends string>(band: PercentBand<V>, roll: number): V {
   const r = Math.min(100, Math.max(1, roll))
   return (band.find(([, upTo]) => r <= upTo) ?? band[band.length - 1]!)[0]
-}
-
-export function d100(rng: Rng): number {
-  return Math.floor(rng() * 100) + 1
 }
 
 export interface WeatherContext<W, Z> {

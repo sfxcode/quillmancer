@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkRows, createRng, drawWeightedDistinct, rangesByWeight } from '../src'
+import { checkRows, createRng, weightedDistinct, rangesByWeight } from '../src'
 
 describe('rangesByWeight', () => {
   it('covers 1..size in proportion, without gaps', () => {
@@ -33,20 +33,20 @@ describe('rangesByWeight with unusable input', () => {
   })
 })
 
-describe('drawWeightedDistinct', () => {
+describe('weightedDistinct', () => {
   it('draws different values, at most as many as there are', () => {
     const list = ['a', 'b', 'c'].map((value, i) => ({ value, weight: i + 1 }))
-    const drawn = drawWeightedDistinct(list, 5, createRng(1))
+    const drawn = weightedDistinct(list, 5, createRng(1))
     expect([...drawn].sort()).toEqual(['a', 'b', 'c'])
-    expect(drawWeightedDistinct(list, 2, createRng(1))).toEqual(drawn.slice(0, 2))
+    expect(weightedDistinct(list, 2, createRng(1))).toEqual(drawn.slice(0, 2))
   })
 
   it('favours heavy values and takes the last when no weight is left', () => {
     const heavy = { value: 'heavy', weight: 99 }
     let first = 0
-    for (let seed = 1; seed <= 200; seed++) if (drawWeightedDistinct([{ value: 'light', weight: 1 }, heavy], 1, createRng(seed))[0] === 'heavy') first++
+    for (let seed = 1; seed <= 200; seed++) if (weightedDistinct([{ value: 'light', weight: 1 }, heavy], 1, createRng(seed))[0] === 'heavy') first++
     expect(first).toBeGreaterThan(180)
-    expect(drawWeightedDistinct([{ value: 'x', weight: 0 }, { value: 'y', weight: 0 }], 1, () => 0.3)).toEqual(['y'])
+    expect(weightedDistinct([{ value: 'x', weight: 0 }, { value: 'y', weight: 0 }], 1, () => 0.3)).toEqual(['y'])
   })
 })
 
@@ -63,8 +63,8 @@ describe('checkRows overlap', () => {
     expect(checkRows([{ from: 1, to: 5 }, { from: 6, to: 9 }], undefined)).toEqual([])
   })
 
-  it('does not let a negative weight skew drawWeightedDistinct', () => {
+  it('does not let a negative weight skew weightedDistinct', () => {
     const list = [{ value: 'a', weight: -50 }, { value: 'b', weight: 1 }]
-    for (let seed = 0; seed < 20; seed++) expect(drawWeightedDistinct(list, 1, createRng(seed))).toEqual(['b'])
+    for (let seed = 0; seed < 20; seed++) expect(weightedDistinct(list, 1, createRng(seed))).toEqual(['b'])
   })
 })

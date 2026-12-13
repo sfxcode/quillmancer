@@ -3,7 +3,7 @@
 // poisonous look-alike; the top tier is never found by the hourly draws, only by one extra draw after a great or
 // critical success. Which candidates grow where, their weights and chances, and every text come from the ruleset.
 import type { Rng } from './random.ts'
-import { chance, drawWeighted, intBetween } from './random.ts'
+import { between, chance, weightedValue } from './random.ts'
 
 export type SearchOutcome = 'fumble' | 'failure' | 'success' | 'great' | 'critical'
 
@@ -44,7 +44,7 @@ export type ForageResult<T>
 export function forage<T>(candidates: readonly ForageCandidate<T>[], outcome: SearchOutcome, hoursWanted: number | undefined, rules: ForageRules<T>, rng: Rng): ForageResult<T> {
   const hourly = candidates.filter(c => !c.topTier)
   const top = outcome === 'great' || outcome === 'critical' ? candidates.filter(c => c.topTier) : []
-  const hours = Math.min(rules.maxHours ?? 12, Math.max(1, Math.round(hoursWanted ?? 1)))
+  const hours = Math.min(rules.maxHours ?? 12, Math.max(1, Math.round(Number.isFinite(hoursWanted) ? hoursWanted! : 1)))
   if (!hourly.length && !top.length) return { kind: 'nothingHere', hours, finds: [] }
   if (outcome === 'failure') return { kind: 'failure', hours, finds: [] }
 
@@ -53,9 +53,9 @@ export function forage<T>(candidates: readonly ForageCandidate<T>[], outcome: Se
     const poisonous = hourly.filter(c => rules.poisonous(c.item))
     const harmless = hourly.filter(c => !rules.poisonous(c.item))
     if (poisonous.length && harmless.length && chance(0.5, rng)) {
-      const real = drawWeighted(poisonous.map(c => ({ value: c, weight: c.weight })), rng)
-      const believed = drawWeighted(harmless.map(c => ({ value: c, weight: c.weight })), rng)
-      return { kind: 'fumbled', hours, finds: [{ item: real.item, amount: intBetween(rng, 1, rules.yieldDie(real.item)), mistakenFor: believed.item }] }
+      const real = weightedValue(poisonous.map(c => ({ value: c, weight: c.weight })), rng)
+      const believed = weightedValue(harmless.map(c => ({ value: c, weight: c.weight })), rng)
+      return { kind: 'fumbled', hours, finds: [{ item: real.item, amount: between(1, rules.yieldDie(real.item), rng), mistakenFor: believed.item }] }
     }
     return { kind: 'fumbled', hours, finds: [] }
   }
@@ -63,13 +63,13 @@ export function forage<T>(candidates: readonly ForageCandidate<T>[], outcome: Se
   const draws = hourly.length ? hours * (outcome === 'critical' ? 2 : 1) : 0
   const found = new Map<T, ForageFind<T>>()
   if (top.length && chance(rules.topChance[outcome as 'great' | 'critical'], rng)) {
-    const c = drawWeighted(top.map(x => ({ value: x, weight: x.weight })), rng)
+    const c = weightedValue(top.map(x => ({ value: x, weight: x.weight })), rng)
     found.set(c.item, { item: c.item, amount: 1 })
   }
   for (let i = 0; i < draws; i++) {
-    const c = drawWeighted(hourly.map(x => ({ value: x, weight: x.weight })), rng)
+    const c = weightedValue(hourly.map(x => ({ value: x, weight: x.weight })), rng)
     if (!chance(c.chance, rng)) continue
-    const amount = intBetween(rng, 1, rules.yieldDie(c.item)) * (outcome === 'critical' ? 2 : 1)
+    const amount = between(1, rules.yieldDie(c.item), rng) * (outcome === 'critical' ? 2 : 1)
     found.set(c.item, { item: c.item, amount: (found.get(c.item)?.amount ?? 0) + amount })
   }
   return { kind: 'found', hours, finds: [...found.values()] }

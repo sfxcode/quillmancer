@@ -76,8 +76,9 @@ export function markdownToText(markdown: string): string {
   ).join('\n').replace(/\n{3,}/g, '\n\n').trim()
 }
 
+// Text, or a medium (an image) that would be lost if the field were replaced
 function htmlHasText(html: string): boolean {
-  return html.replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;|\u00A0/g, ' ').trim().length > 0
+  return html.replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;|\u00A0/g, ' ').trim().length > 0 || /<(?:img|video|audio|iframe|svg)\b/i.test(html)
 }
 
 // The new HTML of an editor field: the answer replaces the old text or follows it.

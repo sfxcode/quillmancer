@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  addTrapHint, createRng, createTraps, distinctSuggestions, drawSingles, drawWeighted, fillBudget, forage, lookupPercent,
+  addTrapHint, createRng, createTraps, distinctSuggestions, drawSingles, weightedValue, fillBudget, forage, lookupPercent,
   personName, personNameGenerator, placeCore, rollWeather, runGenerator, sample, between, pickOne
 } from '../src'
 import type { ForageRules, NameRules, NameStyle, Ruleset, TrapRules, WeatherRules } from '../src'
@@ -19,8 +19,8 @@ const names: NameRules = { styleFor: () => style, epithet: (a, g) => (a === 'smi
 describe('random helpers', () => {
   it('draws within bounds and by weight', () => {
     expect(between(5, 2, () => 0.999)).toBe(5)
-    expect(drawWeighted([{ value: 'a', weight: 0 }, { value: 'b', weight: 2 }], () => 0)).toBe('b')
-    expect(drawWeighted([{ value: 'a', weight: 0 }, { value: 'b', weight: 0 }], () => 0.9)).toBe('b')
+    expect(weightedValue([{ value: 'a', weight: 0 }, { value: 'b', weight: 2 }], () => 0)).toBe('b')
+    expect(weightedValue([{ value: 'a', weight: 0 }, { value: 'b', weight: 0 }], () => 0.9)).toBe('b')
     expect(sample([1, 2, 3], 5, createRng(1))).toHaveLength(3)
     expect(() => pickOne([], Math.random)).toThrow()
   })

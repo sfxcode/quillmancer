@@ -5,6 +5,7 @@ import type { Rng } from './random.ts'
 
 // The best of `n` rolls, rolled in order
 export function bestOf(roll: (rng: Rng) => number, n: number, rng: Rng): number {
+  if (!(n >= 1)) throw new RangeError('bestOf: n must be at least 1')
   let best = -Infinity
   for (let i = 0; i < n; i++) best = Math.max(best, roll(rng))
   return best
@@ -36,7 +37,10 @@ export function meetBounds<K extends string>(values: Partial<Record<K, number>>,
   const result = { ...values } as Record<K, number>
   const adjusted: K[] = []
   for (const key of keys) {
-    if (options.locked?.includes(key)) continue
+    if (options.locked?.includes(key)) {
+      if (result[key] === undefined) throw new Error(`meetBounds: locked key "${key}" has no value`)
+      continue
+    }
     const { min, max } = boundsOf(key)
     let value = result[key] ?? roll(rng)
     for (let i = 0; value < min && i < (options.attempts ?? 20); i++) value = Math.max(value, roll(rng))

@@ -43,14 +43,19 @@ export interface Matcher {
   match: (input: string, clues?: { tags?: readonly string[] }) => MatchResult
 }
 
-// Lower case, accents and umlaut dots removed (e acute → e, o umlaut → o), sharp s → ss, ligatures split,
+// The longest input a match looks at: the edit distance costs the product of two lengths
+const MAX_NAME = 120
+
+// Lower case, accents and umlaut dots removed from Latin, Greek and Cyrillic letters (e acute → e, o umlaut → o; the
+// marks of other scripts carry meaning, as the voicing marks of kana, and stay), sharp s → ss, ligatures split,
 // punctuation as spaces, spaces collapsed
 export function normalizeName(text: string): string {
   return text.normalize('NFKD')
-    .replace(/\p{M}/gu, '')
+    .replace(/([\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}])\p{M}+/gu, '$1')
     .toLowerCase()
     .replace(/\u00DF/g, 'ss').replace(/\u00E6/g, 'ae').replace(/\u0153/g, 'oe').replace(/\u00F8/g, 'o').replace(/\u0142/g, 'l')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ')
+    .normalize('NFC')
     .trim()
 }
 
@@ -108,7 +113,7 @@ export function createMatcher(items: ReadonlyArray<string | CatalogItem>, option
 
   return {
     match(input, clues = {}) {
-      const key = normalizeName(input)
+      const key = normalizeName(input).slice(0, MAX_NAME)
       const inputs = [key, ...(options.variants?.(key) ?? [])].filter(Boolean)
       for (const form of inputs) {
         const name = remembered.get(form) ?? exact.get(form)

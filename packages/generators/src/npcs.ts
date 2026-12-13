@@ -138,7 +138,7 @@ class Context {
   // One draw, also when the role is fixed
   role(scale: ((role: NpcRole) => number) | undefined): NpcRole {
     const list = this.roleList()
-    const drawn = weightedBy(list, this.rng, e => weightOf(e) * (scale?.(e) ?? 1))
+    const drawn = weightedBy(list, e => weightOf(e) * (scale?.(e) ?? 1), this.rng)
     const wanted = this.input.role
     if (wanted === undefined) return drawn
     const fixed = this.rules.roles(this.input).find(e => e.id === wanted)
@@ -161,7 +161,7 @@ class Context {
       for (let attempt = 0; attempt < TRAIT_ATTEMPTS && !found; attempt++) {
         const rest = pool.filter(e => !taken.includes(e) && !rejected.has(e))
         if (!rest.length) break
-        const entry = weightedBy(rest, this.rng, weightOf)
+        const entry = weightedBy(rest, weightOf, this.rng)
         if (taken.some(t => npcConflict(t, entry))) rejected.add(entry)
         else found = entry
       }
@@ -177,12 +177,12 @@ class Context {
     const list = all.filter(e => e.id !== not && weightOf(e) > 0)
     const use = list.length ? list : all.filter(e => weightOf(e) > 0)
     if (!use.length) throw new Error(`npc.rules: wants() gave nothing for ${role.id}`)
-    return weightedBy(use, this.rng, weightOf)
+    return weightedBy(use, weightOf, this.rng)
   }
 
   secretFor(role: NpcRole): NpcEntry | undefined {
     const list = (this.rules.secrets?.(role, this.input) ?? []).filter(e => weightOf(e) > 0)
-    return list.length ? weightedBy(list, this.rng, weightOf) : undefined
+    return list.length ? weightedBy(list, weightOf, this.rng) : undefined
   }
 
   // One draw also without hooks: a ruleset without hooks keeps the stream of the others
@@ -193,7 +193,8 @@ class Context {
   }
 
   traitCount(): number {
-    return Math.max(1, Math.min(MAX_TRAITS, Math.floor(this.input.traitCount ?? DEFAULT_TRAITS)))
+    const wanted = Math.floor(this.input.traitCount ?? DEFAULT_TRAITS)
+    return Math.max(1, Math.min(MAX_TRAITS, Number.isFinite(wanted) ? wanted : DEFAULT_TRAITS))
   }
 }
 
@@ -245,7 +246,7 @@ export function rerollNpcPart(npc: Npc, part: NpcPart, input: NpcInput, rules: N
   } else if (part === 'role') {
     const others = x.roleList().filter(e => e.id !== current.id)
     if (!others.length) return npc
-    const role = weightedBy(others, rng, weightOf)
+    const role = weightedBy(others, weightOf, rng)
     next.role = ref(role)
     next.want = ref(x.want(role))
     const statBlock = rules.statBlock?.(role, input, rng)
@@ -268,6 +269,7 @@ export function rerollNpcPart(npc: Npc, part: NpcPart, input: NpcInput, rules: N
     if (statBlock === undefined) delete next.statBlock
     else next.statBlock = statBlock
   }
+  for (const code of x.reasons) if (!next.reasons.includes(code)) next.reasons.push(code)
   return next
 }
 

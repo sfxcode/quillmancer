@@ -58,8 +58,14 @@ export function placeCore(style: NameStyle, rng: Rng): string {
   return name.charAt(0).toUpperCase() + name.slice(1)
 }
 
+// The `{key}` places of a template filled in one pass: a value is never read as a template or as a `$` pattern
+function fill(template: string, values: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (whole, key: string) => values[key] ?? whole)
+}
+
 function patronym(style: NameStyle, gender: Gender, rng: Rng): string | undefined {
-  return style.patronym?.[gender].replace('{father}', pickOne(style.given.m, rng))
+  const template = style.patronym?.[gender]
+  return template === undefined ? undefined : fill(template, { father: pickOne(style.given.m, rng) })
 }
 
 // A person's name by rank: unfree people have only a given name, common folk a patronym or an epithet, the middle
@@ -73,7 +79,7 @@ export function personName(input: PersonNameInput, rules: NameRules, rng: Rng): 
   let name: string
   if (rank === 'noble') {
     const template = gender === 'f' && rules.feminineNoble ? rules.feminineNoble(style.noble) : style.noble
-    name = template.replace('{given}', given).replace('{family}', familyName(style, rng)).replace('{seat}', placeCore(style, rng))
+    name = fill(template, { given, family: familyName(style, rng), seat: placeCore(style, rng) })
   } else if (rank === 'middle') {
     name = `${given} ${familyName(style, rng)}`
     if (epithet && rng() < 0.3) name += rules.epithetAfterFamily ? rules.epithetAfterFamily(epithet) : ` ${epithet}`

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createRng, intBetween, pick, sample, seedFrom, shuffle, weighted, weightedBy } from '../src'
+import { between, createRng, pick, sample, seedFrom, shuffle, weighted, weightedBy } from '../src'
 
 describe('seeded randomness', () => {
   it('gives the same numbers for the same seed, text or number', () => {
@@ -25,11 +25,11 @@ describe('draws', () => {
   it('picks evenly, by weight and whole numbers', () => {
     expect(pick(['a', 'b', 'c'], fixed(0.5))).toBe('b')
     expect(pick([], fixed(0.5))).toBeUndefined()
-    expect(intBetween(fixed(0.999), 1, 6)).toBe(6)
+    expect(between(1, 6, fixed(0.999))).toBe(6)
     const list = [{ id: 'common', weight: 3 }, { id: 'rare' }]
     expect(weighted(list, fixed(0.74)).id).toBe('common')
     expect(weighted(list, fixed(0.76)).id).toBe('rare')
-    expect(weightedBy([{ w: 0 }, { w: 2 }], fixed(0), x => x.w)).toEqual({ w: 2 })
+    expect(weightedBy([{ w: 0 }, { w: 2 }], x => x.w, fixed(0))).toEqual({ w: 2 })
   })
 
   it('shuffles a copy and samples without repeats', () => {

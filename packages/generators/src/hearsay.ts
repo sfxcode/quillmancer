@@ -51,7 +51,7 @@ export function gatherHearsay<S, L, R>(count: number, pools: HearsayPools<S, L, 
   for (let i = 0; i < (pools.attempts ?? count * 4) && result.length < count; i++) {
     let told: R | undefined
     if (sources.length && (!local.length || rng() < share)) {
-      const s = weightedBy(sources, rng, pools.weightOf)
+      const s = weightedBy(sources, pools.weightOf, rng)
       sources = sources.filter(x => x !== s)
       told = pools.fromSource(s, rng)
     } else if (local.length) {
@@ -78,5 +78,5 @@ export interface TellerOptions {
 export function pickTeller<T>(people: readonly T[], weightOf: (person: T) => number, timesTold: (person: T) => number, rng: Rng, options: TellerOptions = {}): T | undefined {
   if (!people.length || rng() < (options.silence ?? 0.2)) return undefined
   const weight = (p: T) => weightOf(p) / (1 + (options.penalty ?? 2) * timesTold(p))
-  return people.reduce((sum, p) => sum + weight(p), 0) > 0 ? weightedBy(people, rng, weight) : undefined
+  return people.reduce((sum, p) => sum + weight(p), 0) > 0 ? weightedBy(people, weight, rng) : undefined
 }

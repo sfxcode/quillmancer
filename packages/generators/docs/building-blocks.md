@@ -7,12 +7,13 @@ the data, chances and texts are the caller's. All examples run as written (`rng 
 
 | Function | What it does |
 |---|---|
-| `intBetween(rng, min, max)` / `between(min, max, rng)` | a whole number in [min, max] |
+| `between(min, max, rng)` | a whole number in [min, max], either order of the bounds |
+| `d100(rng)` | 1 to 100 |
 | `chance(p, rng)` | true with probability p |
 | `pick(list, rng)` / `pickOne(list, rng)` | one element; `pick` gives undefined for an empty list, `pickOne` throws |
-| `weighted(list, rng)` / `weightedBy(list, rng, weightOf)` | one element by weight (`weight`, default 1) |
-| `drawWeighted(list, rng)` | a value of `{ value, weight }`; weights ≤ 0 never win; no positive weight → even pick |
-| `drawWeightedDistinct(list, n, rng)` | up to n different values by weight, without putting back |
+| `weighted(list, rng)` / `weightedBy(list, weightOf, rng)` | one element by weight (`weight`, default 1); weights ≤ 0 or not a number never win |
+| `weightedValue(list, rng)` | a value of `{ value, weight }`; weights ≤ 0 never win; no positive weight → even pick |
+| `weightedDistinct(list, n, rng)` | up to n different values by weight, without putting back |
 | `shuffle(list, rng)` / `sample(list, n, rng)` | a shuffled copy / n different elements |
 
 ## Tables (`table.ts`)

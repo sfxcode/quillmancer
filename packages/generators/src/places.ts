@@ -9,7 +9,7 @@ import { priceOf } from './loot.ts'
 import type { Priced } from './loot.ts'
 import { personName, placeCore } from './names.ts'
 import type { NameRules, PersonName } from './names.ts'
-import { intBetween, pickOne } from './random.ts'
+import { between, pickOne } from './random.ts'
 import { rollStock } from './stock.ts'
 
 // --- What a ruleset provides
@@ -88,7 +88,7 @@ export const settlementGenerator = defineGenerator<SettlementInput, Settlement>(
     if (!type) throw new Error(`Unknown settlement type "${input.type}"; known: ${types.map(t => t.key).join(', ')}.`)
     const names = need(c, 'names')
     const name = input.name ?? placeCore(names.styleFor({ home: input.home }, c.rng), c.rng)
-    const population = intBetween(c.rng, type.population[0], type.population[1])
+    const population = between(type.population[0], type.population[1], c.rng)
     const catalogue = need(c, 'settlement.features')
     const keys = rollFeatures(catalogue.map(f => f.key), key => type.features[key] ?? 0, c.rng, { drawAlways: true })
     const features = keys.map((key) => {
@@ -122,7 +122,7 @@ export const shopGenerator = defineGenerator<ShopInput, Shop>({
     if (!kind) throw new Error(`Unknown shop kind "${input.kind}"; known: ${kinds.map(k => k.key).join(', ')}.`)
     const keeper = personName({ home: input.home, rank: 'middle' }, need(c, 'names'), c.rng)
     const goods = need(c, 'catalog.items').filter(i => i.soldBy.includes(kind.key))
-    const target = intBetween(c.rng, kind.stock[0], kind.stock[1])
+    const target = between(kind.stock[0], kind.stock[1], c.rng)
     const chosen = rollStock(goods, { chanceOf: i => i.chance, target, minimum: kind.stock[0], capped: i => Boolean(i.rare), cap: 1 }, c.rng)
     return { kind: kind.key, keeper, stock: chosen.map(i => ({ name: i.name, price: priceOf(i, c.rng) })) }
   }
@@ -148,10 +148,12 @@ export const innGenerator = defineGenerator<InnInput, Inn>({
   needs: ['names', 'inn.signs', 'catalog.items'],
   generate: (input, c) => {
     const signs = need(c, 'inn.signs')
-    const name = signs.pattern.replace('{adjective}', pickOne(signs.adjectives, c.rng)).replace('{noun}', pickOne(signs.nouns, c.rng))
+    const adjective = pickOne(signs.adjectives, c.rng)
+    const noun = pickOne(signs.nouns, c.rng)
+    const name = signs.pattern.replace(/\{(adjective|noun)\}/g, (_, key: string) => (key === 'noun' ? noun : adjective))
     const names = need(c, 'names')
     const keeper = personName({ home: input.home, rank: 'common' }, names, c.rng)
-    const guests = Array.from({ length: intBetween(c.rng, 0, input.guests ?? 4) }, () => personName({ home: input.home }, names, c.rng))
+    const guests = Array.from({ length: between(0, Math.max(0, Math.floor(input.guests ?? 4)), c.rng) }, () => personName({ home: input.home }, names, c.rng))
     const food = need(c, 'catalog.items').filter(i => i.soldBy.includes('inn'))
     const served = rollStock(food, { chanceOf: i => i.chance, target: 4, minimum: 1 }, c.rng).map(i => ({ name: i.name, price: priceOf(i, c.rng) }))
     return { name, keeper, guests, served }

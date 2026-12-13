@@ -2,8 +2,7 @@
 // shuffled, a capped class (the rarest goods) keeps at most `cap` pieces, the shop shows up to its target, and a shop
 // below its minimum is filled with the likeliest of the rest. Candidates, chances and sizes come from the ruleset.
 import type { Rng } from './random.ts'
-import { shuffle } from './random.ts'
-import { d100 } from './weather.ts'
+import { d100, shuffle } from './random.ts'
 
 export interface StockOptions<C> {
   // Chance in percent (1–100) of a candidate to be there today

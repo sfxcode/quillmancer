@@ -29,7 +29,8 @@ export interface TrapRules<T, I, K, G> {
 const choose = <T>(list: readonly T[], rng: Rng): T | undefined => list[Math.min(list.length - 1, Math.floor(rng() * list.length))]
 
 export function pickTrapType<K>(candidates: readonly WeightedValue<K>[], rng: Rng): K {
-  return weightedBy(candidates, rng, c => c.weight).value
+  if (!candidates.length) throw new Error('pickTrapType: no trap type to choose from')
+  return weightedBy(candidates, c => c.weight, rng).value
 }
 
 // A warning or a way out: forced, for a deadly trap, or at the hint share
