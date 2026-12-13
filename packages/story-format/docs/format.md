@@ -246,8 +246,8 @@ Every finding has a code. The codes are the contract; the wording of a message i
 | `invalidEncounterRef` | error | an encounter's ref is not `enc:key` |
 | `refTypeMismatch` | error | a ref's prefix is not the entry's type |
 | `duplicateRef` | error | a ref is used twice |
-| `unknownRef` | error | a ref points to nothing |
-| `unknownMention` | error | an `@[…]` mention points to nothing |
+| `unknownRef` | error | a ref points to nothing; the params may carry `nearest`, the closest ref of the draft, and the message then asks "Did you mean …?" |
+| `unknownMention` | error | an `@[…]` mention points to nothing (`nearest` as for `unknownRef`) |
 | `unknownRole` | hint | a link role is not a core role |
 | `parentTypeMismatch` | error | a parent has another type |
 | `parentSelf` | error | an entry is its own parent |

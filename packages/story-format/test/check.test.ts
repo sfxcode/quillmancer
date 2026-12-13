@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { checkDraft, readDraft } from '../src'
+import { checkDraft, findingText, readDraft } from '../src'
 import type { CheckOptions, Loose } from '../src'
 
 const small = () => JSON.parse(readFileSync(new URL('./fixtures/small-draft.json', import.meta.url), 'utf8')) as Loose
@@ -172,5 +172,27 @@ describe('refs the spec promises', () => {
       'entries[0].conversations[0].topics[0].answer unknownMention'
     ])
     expect(errors({ campaign: { name: 'x' }, entries: [entry('a', 'npc', { conversations: 'no' })] })).toEqual(['entries[0].conversations notAList'])
+  })
+})
+
+describe('nearest ref in findings', () => {
+  const entry = (ref: string, type: string, extra: object = {}) => ({ ref: `${type}:${ref}`, type, name: ref, ...extra })
+  const draft = {
+    campaign: { name: 'x' },
+    entries: [entry('old-mill', 'place'), entry('miller', 'npc', { links: [{ target: 'place:old-mil' }, { target: 'place:harbour-tower' }], description: 'Works at @[place:old-mill-x]' })]
+  }
+  const result = checkDraft(draft).findings
+
+  it('names the closest ref of the draft for a typo, and none for a ref that is far from all', () => {
+    const [typo, far] = result.filter(f => f.code === 'unknownRef')
+    expect(typo?.params).toEqual({ ref: 'place:old-mil', nearest: 'place:old-mill' })
+    expect(far?.params).toEqual({ ref: 'place:harbour-tower' })
+    expect(result.find(f => f.code === 'unknownMention')?.params).toMatchObject({ nearest: 'place:old-mill' })
+  })
+
+  it('words it in the message, in both languages', () => {
+    const typo = result.find(f => f.code === 'unknownRef')!
+    expect(findingText(typo)).toBe('Unknown ref "place:old-mil". Did you mean "place:old-mill"?')
+    expect(findingText(typo, 'de')).toMatch(/Meinst du .place:old-mill.\?/)
   })
 })

@@ -4,6 +4,7 @@ import { CORE_ROLES, CORE_TYPES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, ME
 import type { Loose, MentionOwner, RefOwner, StoryDraft } from './format'
 import { draftVersion, upgradeDraft } from './migrate'
 import type { Migration } from './migrate'
+import { createMatcher } from './match'
 import { Findings } from './findings'
 import type { Finding } from './findings'
 
@@ -95,8 +96,15 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
     const prefix = ref.split(':')[0]!
     return external.has(prefix) && ref.length > prefix.length + 1
   }
+  // The ref of the draft that is closest to one that points to nothing (a typo, a changed key), for the finding
+  let matcher: ReturnType<typeof createMatcher> | undefined
+  const nearest = (ref: string): { nearest?: string } => {
+    matcher ??= createMatcher([...entryTypes.keys(), ...encounterRefs], { minScore: 0.7 })
+    const best = matcher.match(ref).candidates[0]
+    return best && best.score >= 0.7 ? { nearest: best.name } : {}
+  }
   const checkRef = (path: string, ref: unknown, allowEncounter = false): void => {
-    if (typeof ref !== 'string' || !resolves(ref, allowEncounter)) findings.error(path, 'unknownRef', { ref: String(ref) })
+    if (typeof ref !== 'string' || !resolves(ref, allowEncounter)) findings.error(path, 'unknownRef', { ref: String(ref), ...(typeof ref === 'string' ? nearest(ref) : {}) })
   }
   const checkRefKeys = (owner: RefOwner, at: string, object: Loose): void => {
     for (const key of REF_KEYS[owner]) if (object[key] !== undefined) checkRef(`${at}.${key}`, object[key])
@@ -107,7 +115,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
   const checkMentions = (path: string, text: unknown): void => {
     if (typeof text !== 'string') return
     for (const m of text.matchAll(MENTION)) {
-      if (!resolves(m[1]!, true)) findings.error(path, 'unknownMention', { ref: m[1]! })
+      if (!resolves(m[1]!, true)) findings.error(path, 'unknownMention', { ref: m[1]!, ...nearest(m[1]!) })
     }
   }
   // Clues per secret: links with role `clue` pointing to it and rumors naming it as their source
