@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Locale, StoryIdea } from '@sfxcode/rpg-ai-story-format'
-import { blankIdea } from '../../src/editor'
-import type { IdeaRecord } from '../../src/storage'
+import { blankIdea } from '@sfxcode/rpg-ai-workshop-ui/editor'
+import type { IdeaRecord } from '@sfxcode/rpg-ai-workshop-ui/storage'
 
 const { rulesets } = useWorkshop()
 const { save } = useIdeaMutations()

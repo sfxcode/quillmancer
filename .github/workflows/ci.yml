@@ -37,6 +37,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm check:packages
+      - run: pnpm verify:pack
       - run: pnpm docs:build
       # every change to a published package needs a changeset (not on the release pull request itself)
       - name: Changeset present

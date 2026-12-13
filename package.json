@@ -16,6 +16,7 @@
     "check:packages": "node scripts/check-packages.mjs",
     "typecheck": "tsc --noEmit",
     "typecheck:vue": "pnpm --filter @sfxcode/rpg-ai-workshop-ui run typecheck:vue",
+    "verify:pack": "pnpm --filter @sfxcode/rpg-ai-workshop-ui run verify:pack",
     "lint": "eslint .",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm install --lockfile-only",
