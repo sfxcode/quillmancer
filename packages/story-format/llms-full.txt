@@ -34,7 +34,9 @@ An answer comes as text. A reader finds the draft in it like this:
 2. If the text holds several objects with a number `part` (and `parts`, the total), they are **parts**: sorted by `part`,
    the first brings the envelope and the campaign, and the lists `entries`, `encounters` and `sessions` are joined.
    A missing part is an error (`missingParts`); a merge is a hint (`partsMerged`).
-3. Otherwise the object starts at the first `{`. Text before it (a sentence, a code fence line) is skipped with a hint
+3. Otherwise the object is the first complete one that holds a draft key (`campaign`, `entries`, `encounters`,
+   `sessions`, `format` or `part`), so braces in a sentence before it do not count; without one it starts at the first
+   `{`. If the answer holds more such objects, only the first is read (`severalObjects`). Text before it (a sentence, a code fence line) is skipped with a hint
    (`textBeforeJson`); the object ends at its closing bracket, found by tracking strings and nesting, and text after it
    is skipped with a hint (`textAfterJson`).
 4. An object that never closes is a **cut-off** answer (`truncated`, error): the AI ran out of room.
@@ -230,6 +232,7 @@ Every finding has a code. The codes are the contract; the wording of a message i
 |---|---|---|
 | `noJsonObject` | error | no `{` in the answer |
 | `textBeforeJson` | hint | text before the object was skipped |
+| `severalObjects` | hint | the answer holds more than one story object; only the first was read |
 | `textAfterJson` | hint | text after the object was skipped |
 | `truncated` | error | the object never closes |
 | `trailingCommasRemoved` | hint | commas before a closing bracket were removed |

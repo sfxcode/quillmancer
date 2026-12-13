@@ -4,6 +4,7 @@ import type { MessageParams } from './index'
 export const de = {
   noJsonObject: () => 'Kein JSON-Objekt gefunden: Die Antwort enthält keine öffnende geschweifte Klammer „{“.',
   textBeforeJson: (p: MessageParams) => `Text vor dem JSON übergangen: „${p.excerpt}“`,
+  severalObjects: (p: MessageParams) => `Die Antwort enthält ${p.count} weitere(s) Story-Objekt(e); gelesen wurde nur das erste.`,
   textAfterJson: (p: MessageParams) => `Text nach dem JSON übergangen: „${p.excerpt}“`,
   truncated: () => 'Antwort abgeschnitten: Das JSON endet mitten im Objekt. Schreib der KI „weiter“ und füge die Fortsetzung direkt an die Antwort an.',
   trailingCommasRemoved: (p: MessageParams) => `${p.count} Komma${p.count === 1 ? '' : 's'} vor einer schließenden Klammer entfernt.`,

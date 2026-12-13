@@ -206,28 +206,32 @@ export function readDraft(answer: string): ReadResult {
 const DRAFT_KEYS = ['campaign', 'entries', 'encounters', 'sessions', 'format', 'part'] as const
 
 // Where the draft starts: the first complete object that reads as JSON and has a draft key, so braces in a sentence
-// before it (`Here is {your} story: {...}`) don't count. Without such an object: the first `{`, as ever.
-function draftStart(text: string): number {
+// before it (`Here is {your} story: {...}`) don't count. Without such an object: the first `{`, as ever. `others` is
+// the number of further objects that look like a draft: the AI may have answered twice, and only the first is read.
+function draftStart(text: string): { start: number, others: number } {
+  const starts: number[] = []
   for (const { start } of objects(text)) {
     try {
       const value = JSON.parse(scan(text, start).cleaned) as unknown
-      if (isRecord(value) && DRAFT_KEYS.some(key => key in value)) return start
+      if (isRecord(value) && DRAFT_KEYS.some(key => key in value)) starts.push(start)
     } catch {
       // Not JSON: a brace in the prose
     }
   }
-  return text.indexOf('{')
+  return starts.length ? { start: starts[0]!, others: starts.length - 1 } : { start: text.indexOf('{'), others: 0 }
 }
 
 function readOne(text: string): ReadResult {
   const findings = new Findings()
-  const start = draftStart(text)
+  const { start, others } = draftStart(text)
   if (start === -1) {
     findings.error('', 'noJsonObject')
     return { findings: findings.list, truncated: false }
   }
   const before = text.slice(0, start).replace(/^`{3,}[\w-]*\s*$/m, '').trim()
   if (before) findings.hint('', 'textBeforeJson', { excerpt: excerpt(before) })
+
+  if (others) findings.hint('', 'severalObjects', { count: others })
 
   const result = scan(text, start)
   if (result.end === -1) {

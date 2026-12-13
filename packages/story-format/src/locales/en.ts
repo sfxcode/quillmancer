@@ -4,6 +4,7 @@ import type { MessageParams } from './index'
 export const en = {
   noJsonObject: () => 'No JSON object found: the answer contains no opening brace "{".',
   textBeforeJson: (p: MessageParams) => `Skipped text before the JSON: "${p.excerpt}"`,
+  severalObjects: (p: MessageParams) => `The answer holds ${p.count} more story object(s); only the first was read.`,
   textAfterJson: (p: MessageParams) => `Skipped text after the JSON: "${p.excerpt}"`,
   truncated: () => 'Answer cut off: the JSON ends in the middle of the object. Ask the AI to "continue" and append the continuation directly to the answer.',
   trailingCommasRemoved: (p: MessageParams) => `Removed ${p.count} comma(s) before a closing bracket.`,

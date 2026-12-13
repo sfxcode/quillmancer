@@ -54,3 +54,17 @@ describe('readDraft', () => {
     expect(readDraft('﻿{\r\n"a": 1\r\n}').data).toEqual({ a: 1 })
   })
 })
+
+describe('an answer with several story objects', () => {
+  it('reads the first and says so', () => {
+    const one = '{"campaign":{"name":"First"},"entries":[]}'
+    const two = '{"campaign":{"name":"Second"},"entries":[]}'
+    const result = readDraft(`${one}\n\nOr perhaps this:\n\n${two}`)
+    expect(result.data).toMatchObject({ campaign: { name: 'First' } })
+    expect(result.findings.find(f => f.code === 'severalObjects')?.params).toEqual({ count: 1 })
+  })
+
+  it('says nothing for a single object', () => {
+    expect(readDraft('{"campaign":{"name":"One"},"entries":[]}').findings.map(f => f.code)).not.toContain('severalObjects')
+  })
+})
