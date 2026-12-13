@@ -35,6 +35,8 @@ import { workshopCachePersister } from '@sfxcode/rpg-ai-workshop-ui/persist'
 export default { plugins: [workshopCachePersister()] }
 ```
 
+Applications that share an origin (two demos on one host) give each its own database: `workshopCachePersister({ database: 'my-app' })`.
+
 The cache is the store here, so a cleared cache is a lost workshop: for data that must last, call
 `useWorkshop().setStorage(...)` with a store of your own (a server, a database). An application's own persister leaves
 the workshop out with `isWorkshopEntry`. Use the module client-side only (`ssr: false`).
