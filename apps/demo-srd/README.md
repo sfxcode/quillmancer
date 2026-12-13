@@ -1,0 +1,27 @@
+# @sfxcode/rpg-ai-demo-srd
+
+Demo app of the campaign workshop with one game system: the SRD 5.2.1 ruleset. It is private (never published) and
+versions on its own.
+
+> **Status:** version `0.1.0`. A static, client-side Nuxt 4 + Nuxt UI app; nothing runs on a server.
+
+## Pages
+
+- **Workshop** (`/`): the components of `@sfxcode/rpg-ai-workshop-ui` with `@sfxcode/rpg-ai-ruleset-srd` registered
+  (and the module's system-neutral building blocks): collect an idea, keep versions, build the prompt.
+- **SRD reference** (`/reference`): a read-only browser for the imported SRD data (creatures, weapons, armor, magic
+  items, gear) with search, names in English or German.
+- **Export** (`/export`): a saved idea as story idea JSON and as the prompt text for a chat AI, with copy and download.
+
+The language switch in the header changes the workshop and the reference browser; the page texts are English.
+The SRD attribution statement is shown in the footer of every page.
+
+## Run
+
+```sh
+pnpm --filter @sfxcode/rpg-ai-demo-srd dev        # development server
+pnpm --filter @sfxcode/rpg-ai-demo-srd build      # static site in apps/demo-srd/.output/public
+```
+
+Ideas are kept in the browser (IndexedDB through the workshop's cache persister), so a cleared browser is a lost
+workshop. Set `NUXT_APP_BASE_URL` (for example `/rpg-ai/demo-srd/`) to build for a sub-path.
