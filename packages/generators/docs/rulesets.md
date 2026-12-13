@@ -125,8 +125,13 @@ expect(findings).toEqual([])
 | Code | Meaning |
 |---|---|
 | `missingCapability` | the ruleset does not provide what the generator needs |
-| `threw` | the generator threw on a sample input |
+| `threw` | the generator threw on a sample input (each different message is reported; the other inputs and seeds still run) |
 | `notDeterministic` | two runs with the same seed gave different results (ids included) |
 | `unseededRandom` | something called `Math.random` during the run – a draw or an id outside the rng |
+| `badValue` | a result holds `NaN`, an infinite number or an `undefined` inside a list; the detail names the path |
 
 Generators without samples are skipped, so pass samples for everything you register.
+
+**Options.** Every check takes an options object as its last argument (`checkConformance` passes it on):
+`seeds` (default `1`, `2`, `'conformance'`), `tolerance` (how far an encounter may go over its budget, default 0.15) and
+`nameSeeds` (how many seeds look for name styles, default 32, so a ruleset with several styles has each one checked).

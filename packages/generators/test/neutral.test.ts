@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { checkConformance, checkRulesetData, createRegistry, innGenerator, NEUTRAL, NEUTRAL_DATA, personNameGenerator, PLACE_GENERATORS, runGenerator, settlementGenerator, shopGenerator } from '../src'
-import type { Ruleset } from '../src'
+import { checkConformance, checkEncounterRules, checkGenerators, checkRulesetData, createRegistry, createRng, innGenerator, NEUTRAL_NAMES, NEUTRAL, NEUTRAL_DATA, personNameGenerator, PLACE_GENERATORS, runGenerator, settlementGenerator, shopGenerator } from '../src'
+import type { NameRules, Ruleset } from '../src'
 
 const SAMPLES = {
   'names.person': [{}, { home: 'highland', rank: 'noble', gender: 'f' }, { rank: 'middle', archetype: 'warrior' }],
@@ -57,5 +57,40 @@ describe('conformance finds a broken ruleset', () => {
     const thin = { id: 'thin', needs: ['dragons'], generate: () => 1 }
     const findings = checkConformance({ id: 'x', version: '1', provides: {} }, [unstable, sneaky, thin], { unstable: [{}], sneaky: [{}], thin: [{}] })
     expect(findings.map(f => `${f.code}:${f.where}`)).toEqual(['notDeterministic:unstable', 'unseededRandom:sneaky', 'missingCapability:thin'])
+  })
+})
+
+describe('conformance options and reports', () => {
+  it('reports every thrown error and every bad value, not only the first', () => {
+    const messages = ['', 'first', 'second']
+    const boom = {
+      id: 'boom',
+      needs: [],
+      generate: (input: { n: number }) => {
+        if (messages[input.n]) throw new Error(messages[input.n])
+        return 1
+      }
+    }
+    const nan = { id: 'nan', needs: [], generate: () => ({ list: [1, undefined], value: Number.NaN }) }
+    const findings = checkGenerators({ id: 'x', version: '1', provides: {} }, [boom, nan], { boom: [{ n: 1 }, { n: 2 }, { n: 3 }], nan: [{}] }, { seeds: [1] })
+    expect(findings.map(f => `${f.code}:${f.where}:${f.detail}`)).toEqual([
+      'threw:boom:first',
+      'threw:boom:second',
+      'badValue:nan:list[1] (seed 1)'
+    ])
+  })
+
+  it('looks at more name styles by default and takes the seeds as an option', () => {
+    // A style that only some seeds reach: its empty list must be found
+    const good = NEUTRAL_NAMES.styleFor({}, createRng(1))
+    const rare: NameRules = { ...NEUTRAL_NAMES, styleFor: (_, rng) => (rng() < 0.05 ? { ...good, id: 'rare', given: { m: [], f: [] } } : good) }
+    const ruleset = { id: 'r', version: '1', provides: { ...NEUTRAL.provides, names: rare } }
+    expect(checkRulesetData(ruleset).some(f => f.where === 'names:rare')).toBe(true)
+    expect(checkRulesetData(ruleset, { nameSeeds: 1 }).some(f => f.where === 'names:rare')).toBe(false)
+  })
+
+  it('runs the encounter check with the tolerance and seeds it is given', () => {
+    const inputs = [{ level: 3, danger: 'moderate' as const, partySize: 4 }]
+    expect(checkEncounterRules(NEUTRAL, inputs, { tolerance: 0.5, seeds: [1, 2, 3, 4, 5, 6] })).toEqual([])
   })
 })

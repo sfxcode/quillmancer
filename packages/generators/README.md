@@ -73,7 +73,7 @@ Run it with a ruleset that lacks `omens` and you get a `MissingCapabilityError` 
 | `names` | `personName`, `familyName`, `placeCore`, `distinctSuggestions`, `personNameGenerator` |
 | `places` | `settlementGenerator`, `shopGenerator`, `innGenerator`, `PLACE_GENERATORS` |
 | `neutral` | `NEUTRAL`, `NEUTRAL_DATA`, `NEUTRAL_NAMES`, `NEUTRAL_STYLES` – a small ruleset of our own design |
-| `conformance` | `checkRulesetData`, `checkGenerators`, `checkConformance` |
+| `conformance` | `checkRulesetData`, `checkGenerators`, `checkEncounterRules`, `checkNpcRules`, `checkConformance` |
 | building blocks | `forage`, `rollWeather`, `createTrap(s)`, `fillBudget`, `drawSingles`, `rollFeatures`, `splitByShares`, `drawToBudget`, `retryWhile`, `rollStock`, `bestOf`, `assignByPriority`, `meetBounds`, `chainRoller`, `gatherHearsay`, `rollTruth`, `pickTeller`, `layersFrom`, `placeInRows`, `rollEncounter`, `rerollEncounterPart`, `encounterGenerator`, `rollNpc`, `rollNpcs`, `rerollNpcPart`, `npcGenerator`, `checkNpcRules` |
 
 ## Documentation
