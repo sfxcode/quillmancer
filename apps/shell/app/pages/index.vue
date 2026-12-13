@@ -7,7 +7,7 @@ import type { IdeaRecord } from '@sfxcode/rpg-ai-workshop-ui/storage'
 const locale = useAppLocale()
 const { rulesets } = useWorkshop()
 const { save } = useIdeaMutations()
-const chosen = ref<string[]>(['neutral', 'srd'])
+const chosen = ref<string[]>([...useAppConfig().shell.rulesetIds])
 const editing = ref<{ id?: string, idea: StoryIdea, record?: IdeaRecord }>()
 const tab = ref<'idea' | 'prompt' | 'snapshots'>('idea')
 

@@ -1,9 +1,5 @@
-// The workshop keeps its data in the browser (IndexedDB), so the app is a static, client-side site
+// Everything shared (modules, frame, workshop and export pages) comes from the shell layer
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui', '@pinia/nuxt', '@pinia/colada-nuxt', '@sfxcode/rpg-ai-workshop-ui'],
-  ssr: false,
-  devtools: { enabled: false },
-  app: { baseURL: process.env.NUXT_APP_BASE_URL || '/' },
-  css: ['~/assets/css/main.css'],
+  extends: ['../shell'],
   compatibilityDate: '2026-12-01'
 })

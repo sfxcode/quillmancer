@@ -7,11 +7,11 @@ versions on its own.
 
 ## Pages
 
-- **Workshop** (`/`): the components of `@sfxcode/rpg-ai-workshop-ui` with `@sfxcode/rpg-ai-ruleset-srd` registered
+- **Workshop** (`/`, from the shell layer): the components of `@sfxcode/rpg-ai-workshop-ui` with `@sfxcode/rpg-ai-ruleset-srd` registered
   (and the module's system-neutral building blocks): collect an idea, keep versions, build the prompt.
 - **SRD reference** (`/reference`): a read-only browser for the imported SRD data (creatures, weapons, armor, magic
   items, gear) with search, names in English or German.
-- **Export** (`/export`): a saved idea as story idea JSON and as the prompt text for a chat AI, with copy and download.
+- **Export** (`/export`, from the shell layer): a saved idea as story idea JSON and as the prompt text for a chat AI, with copy and download.
 
 The language switch in the header changes the workshop and the reference browser; the page texts are English.
 The SRD attribution statement is shown in the footer of every page.

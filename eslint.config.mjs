@@ -3,7 +3,7 @@ import { createConfigForNuxt } from '@nuxt/eslint-config/flat'
 
 export default createConfigForNuxt({
   features: { stylistic: { commaDangle: 'never', braceStyle: '1tbs' }, tooling: true },
-  dirs: { src: ['./ui/workshop-ui/playground', './apps/demo-srd'] }
+  dirs: { src: ['./ui/workshop-ui/playground', './apps/demo-srd', './apps/demo-oracles', './apps/shell'] }
 }).append(
   { ignores: ['**/dist/**', '**/.nuxt/**', '**/.output/**', 'fixtures/**', '**/sources/**', '**/llms-full.txt', 'docs/.generated/**', '.changeset/**'] },
   // route files are named after their URL
