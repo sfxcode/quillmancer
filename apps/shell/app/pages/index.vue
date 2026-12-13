@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StoryIdea } from '@sfxcode/rpg-ai-story-format'
+import type { StoryDraft, StoryIdea } from '@sfxcode/rpg-ai-story-format'
 import { blankIdea } from '@sfxcode/rpg-ai-workshop-ui/editor'
 import type { IdeaRecord } from '@sfxcode/rpg-ai-workshop-ui/storage'
 
@@ -8,13 +8,27 @@ const locale = useAppLocale()
 const { rulesets } = useWorkshop()
 const { save } = useIdeaMutations()
 const chosen = ref<string[]>([...useAppConfig().shell.rulesetIds])
-const editing = ref<{ id?: string, idea: StoryIdea, record?: IdeaRecord }>()
-const tab = ref<'idea' | 'prompt' | 'snapshots'>('idea')
+const { editing, tab, close } = useWorkshopView()
+const { data: records } = useIdeas()
+const shared = useWorkshopDraft()
+// The checked story of the open idea: the one just checked, else the one saved with the idea
+const ideaDraft = computed(() => {
+  const id = editing.value?.id
+  if (shared.value && shared.value.ideaId === id) return shared.value
+  const saved = records.value?.find(r => r.id === id)?.meta?.draft as StoryDraft | undefined
+  return saved ? { draft: saved, hints: 0, ideaId: id } : undefined
+})
+const tabs = computed(() => [
+  { label: 'Idea', value: 'idea' },
+  { label: 'Prompt', value: 'prompt' },
+  ...(ideaDraft.value ? [{ label: 'Draft', value: 'draft' }, { label: 'Story', value: 'story' }] : []),
+  { label: 'Export', value: 'export' },
+  ...(editing.value?.record ? [{ label: 'Snapshots', value: 'snapshots' }] : [])
+])
 
-const demo = useAppConfig().shell.demoIdea
-
-async function saveDemo() {
-  if (!demo) return
+const shell = useAppConfig().shell
+const demos = [shell.demoIdea, ...shell.demoIdeas].filter(d => !!d)
+async function saveDemo(demo: (typeof demos)[number]) {
   const idea = blankIdea(rulesets.value.filter(r => chosen.value.includes(r.id)), locale.value)
   Object.assign(idea, demo.patch)
   for (const block of demo.blocks) {
@@ -22,17 +36,21 @@ async function saveDemo() {
     if (known) Object.assign(known, block)
     else idea.blocks.push({ ...block })
   }
-  await save.mutateAsync({ idea })
+  const story = await demo.story?.()
+  await save.mutateAsync({ idea, ...(story ? { meta: { draft: story } } : {}) })
 }
-
-// The first visit of an application saves its demo idea; deleting it later does not bring it back (the button does)
+async function restoreDemos() {
+  for (const demo of demos) await saveDemo(demo)
+}
+// The first visit of an application saves its demo ideas, each once; deleting one later does not bring it back (the button does)
 onMounted(async () => {
-  const flag = `rpg-ai-demo-seeded:${demo?.id}`
-  if (!demo || localStorage.getItem(flag)) return
-  localStorage.setItem(flag, '1')
-  await saveDemo()
+  for (const demo of demos) {
+    const flag = `rpg-ai-demo-seeded:${demo.id}`
+    if (localStorage.getItem(flag)) continue
+    localStorage.setItem(flag, '1')
+    await saveDemo(demo)
+  }
 })
-
 function create() {
   editing.value = { idea: blankIdea(rulesets.value.filter(r => chosen.value.includes(r.id)), locale.value) }
 }
@@ -43,9 +61,10 @@ async function store(idea: StoryIdea) {
   await save.mutateAsync({ idea, id: editing.value?.id })
   editing.value = undefined
 }
-function close() {
-  editing.value = undefined
-  tab.value = 'idea'
+// The story saved with an idea opens its idea on the Story tab
+function openStory(record: IdeaRecord) {
+  open(record)
+  tab.value = 'story'
 }
 </script>
 
@@ -54,7 +73,7 @@ function close() {
     <WorkshopRulesetPicker v-model="chosen" :locale="locale" />
     <template v-if="editing">
       <UTabs
-        :items="[{ label: 'Idea', value: 'idea' }, { label: 'Prompt', value: 'prompt' }, ...(editing.record ? [{ label: 'Snapshots', value: 'snapshots' }] : [])]"
+        :items="tabs"
         :model-value="tab"
         :content="false"
         @update:model-value="tab = $event as typeof tab"
@@ -70,7 +89,30 @@ function close() {
         :idea="editing.idea"
         :ruleset-ids="chosen"
         :locale="locale"
+        :idea-id="editing.id"
+        @checked="(answer: { draft?: StoryDraft }) => answer.draft && (tab = 'draft')"
+        @draft="tab = 'draft'"
       />
+      <WorkshopDraftPanel
+        v-else-if="tab === 'draft' && ideaDraft"
+        :checked="ideaDraft"
+        :locale="locale"
+      >
+        <template #actions>
+          <UButton
+            variant="soft"
+            icon="i-lucide-book-open-text"
+            label="View story"
+            @click="tab = 'story'"
+          />
+        </template>
+      </WorkshopDraftPanel>
+      <WorkshopStoryViewer
+        v-else-if="tab === 'story' && ideaDraft"
+        :draft="ideaDraft.draft"
+        :locale="locale"
+      />
+      <IdeaExport v-else-if="tab === 'export'" :idea="editing.idea" />
       <WorkshopIdeaEditor
         v-else
         :idea="editing.idea"
@@ -88,21 +130,22 @@ function close() {
         title="Your ideas stay in this browser"
         description="The demo idea and everything you save are stored per user in this browser (IndexedDB). Nothing is stored on a server or shared centrally."
       />
-      <div v-if="demo" class="flex justify-end">
+      <div v-if="demos.length" class="flex justify-end">
         <UButton
           icon="i-lucide-rotate-ccw"
           color="neutral"
           variant="outline"
           size="sm"
           :loading="save.isLoading.value"
-          @click="saveDemo"
+          @click="restoreDemos"
         >
-          Restore demo idea
+          Restore demo ideas
         </UButton>
       </div>
       <WorkshopIdeaList
         :locale="locale"
         @create="create"
+        @draft="openStory"
         @open="open"
       />
     </template>

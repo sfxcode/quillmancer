@@ -1,10 +1,11 @@
 <script setup lang="ts">
 const locale = useAppLocale()
 const { shell } = useAppConfig()
+const view = useWorkshopView()
 const items = [
-  { label: 'Workshop', to: '/', icon: 'i-lucide-notebook-pen' },
-  ...shell.navigation,
-  { label: 'Export', to: '/export', icon: 'i-lucide-download' }
+  // The Workshop link always shows the list: it closes the open idea, also when the page is already the workshop
+  { label: 'Workshop', to: '/', icon: 'i-lucide-notebook-pen', onSelect: () => view.close() },
+  ...shell.navigation
 ]
 </script>
 
