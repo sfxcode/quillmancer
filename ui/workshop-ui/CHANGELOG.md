@@ -1,5 +1,12 @@
 # @sfxcode/rpg-ai-workshop-ui
 
+## 0.2.1
+
+### Patch Changes
+
+- 9aafe1a: Fix the crash of the workshop components in setup ("useState is not defined"): `useWorkshopDraft` now imports `useState` from `#imports`, so the module works without an `imports.transform.include` entry in the application. A new test checks that every runtime file imports the Nuxt and Vue APIs it calls.
+- 1d70ccc: `describeFormat(options, locale)` takes a locale (`'en'` by default, or `'de'`) and translates the explanations of the format section; keys, values and JSON shapes stay English. The workshop prompt passes its locale, so a German prompt no longer has an English "Format" block.
+
 ## 0.2.0
 
 ### Minor Changes
