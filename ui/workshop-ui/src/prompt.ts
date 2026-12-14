@@ -52,7 +52,7 @@ export function buildPrompt(source: StoryIdea, rulesets: readonly WorkshopRulese
     section(t('prompt.blocks'), blocks.filter(b => !b.gmOnly).map(block).join('\n\n')),
     section(t('prompt.gmBlocks'), blocks.filter(b => b.gmOnly).map(block).join('\n\n')),
     ...workshopPromptSections(idea, rulesets, locale).map(s => section(s.title, s.body)),
-    describeFormat(story.spec),
+    describeFormat(story.spec, locale),
     section(t('prompt.skeleton'), `${t('prompt.skeletonHint')}\n\`\`\`json\n${JSON.stringify(ideaSkeleton(idea), null, 1)}\n\`\`\``),
     open.length > 0 && section(t('prompt.open'), `${t('prompt.openHint')}\n${bullets(open.map(key => t(key)))}`),
     t('prompt.end')

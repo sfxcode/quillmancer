@@ -1,3 +1,4 @@
+import type { FormatTexts } from '../spec'
 import type { MessageParams } from './index'
 
 // German texts of all findings (the only place in the package where German is allowed).
@@ -64,3 +65,34 @@ export const NEUTRAL_WORKSHOP_DE = {
   rewards: { title: 'Belohnung', hint: 'Was die Gruppe gewinnen kann, nicht nur Geld.' },
   playerKnowledge: { title: 'Was die Gruppe weiß', hint: 'Das Wissen, mit dem die Gruppe startet.' }
 } as const
+
+// The explanations of the format description for an AI (`describeFormat`); keys, values and shapes stay English
+const code = (s: string) => `\`${s}\``
+
+export const FORMAT_DE: FormatTexts = {
+  except: 'außer',
+  oneObject: 'Ein JSON-Objekt',
+  campaignName: '(Pflicht)',
+  campaignDescription: '(nur für die Spielleiter:in)',
+  campaignPlayerDescription: '(ohne Spoiler, für die Spieler:innen)',
+  entryIntro: c => `Jeder Eintrag: ${c('ref')} (Pflicht, ${c('type:key')}, Schlüssel aus Kleinbuchstaben, Ziffern und Bindestrichen, eindeutig), ${c('type')} (Pflicht), ${c('name')} (Pflicht), optional ${c('parent')} (Ref eines Eintrags desselben Typs, z. B. ein Gasthaus in einem Dorf), ${c('tags')} (Liste von Wörtern), ${c('fields')} (siehe unten), ${c('links')}, ${c('description')} (für die Spielleiter:in), ${c('playerInfo')} (was die Spieler:innen erfahren dürfen).`,
+  typesAndFields: 'Typen und ihre Felder:',
+  fieldsLabel: 'Felder',
+  required: 'Pflicht',
+  extraKeys: (truths, core) => `Zusätzliche Schlüssel: Orte können ${code('rumors')} haben (${code('[{ "text", "truth", "source", "carrier" }]')}, ${code('truth')} eines von ${truths}, ${code('source')} der Ref dessen, worum es im Gerücht geht, ${code('carrier')} der Ref dessen, der es verbreitet) und ${code('rooms')} (nur Schlüsselräume: ${code('[{ "key", "name", "readAloud", "notes" }]')}); NSCs können ${code('conversations')} haben (${code('[{ "title", "session" (Zahl), "place" (Ref), "quest" (Ref), "occasion", "goal", "opening", "topics": [{ "topic", "answer", "withholds" }], "ending", "playerText" }]')}).${core}`,
+  coreFields: parts => ` Basisfelder (innerhalb von ${code('fields')}): ${parts.join('; ')}.`,
+  coreClock: `${code('clock')}: Felder ${code('segments')} (ganze Zahl ab 1) und ${code('filled')} (0 bis segments)`,
+  coreEvent: `${code('event')}: Feld ${code('when')} (freier Text)`,
+  coreTable: `${code('table')}: Feld ${code('die')} (Text wie "d6") und der Schlüssel ${code('rows')} (${code('[{ "roll", "text" }]')}, ${code('text')} ist Pflicht)`,
+  linksText: roles => ` – eine Richtung genügt. Rollen: ${roles}; andere Rollen bleiben als freier Text erhalten.`,
+  targetsMay: 'Ziele können auch sein',
+  encounters: external => `; ein Teilnehmer ist ${code('{ "target": "npc:key" }')}${external ? ' oder ' : ''}`,
+  sessions: (sections, prefix) => `; Abschnitte: ${sections} (andere Namen sind erlaubt), jeder ${code('{ "text", "links": ["type:key", ...] }')} (${code('encounters')} verlinkt Refs mit ${code(`${prefix}:`)}).`,
+  rules: 'Regeln',
+  onlyJson: 'Nur das JSON: kein Text davor oder danach, keine Kommentare, keine überzähligen Kommas am Ende.',
+  refsExist: except => `Jeder Ref, den du verwendest, muss im Entwurf existieren${except}; ${code('parent')} nur innerhalb desselben Typs.`,
+  clues: min => `Jedes Geheimnis hat mindestens ${min} Hinweise: Links mit der Rolle ${code('clue')}, die auf das Geheimnis zeigen, oder Gerüchte mit dem Geheimnis als ${code('source')}.`,
+  mentions: `In Texten verweist ${code('@[type:key]')} über seinen Ref auf einen Eintrag.`,
+  plainText: 'Texte sind einfacher Text oder leichtes Markdown (Absätze, Listen, **fett**, *kursiv*); kein HTML.',
+  leaveOut: 'Lass lieber weg, wessen du dir nicht sicher bist, statt Schlüssel oder Werte zu erfinden.'
+}
