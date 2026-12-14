@@ -1,3 +1,5 @@
+import { oraclesWorkshop } from '@sfxcode/rpg-ai-ruleset-oracles'
+import { srdWorkshop } from '@sfxcode/rpg-ai-ruleset-srd'
 import type { WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
 import { NEUTRAL_WORKSHOP } from '@sfxcode/rpg-ai-story-format'
 import { describe, expect, it } from 'vitest'
@@ -19,6 +21,29 @@ describe('blankIdea', () => {
     expect(blankIdea([NEUTRAL_WORKSHOP]).extensions).toEqual({})
     expect(blankIdea([NEUTRAL_WORKSHOP, glass]).extensions.glass).toEqual({ region: 'marsh' })
   })
+})
+
+describe('a blank idea is not changed', () => {
+  // The editor compares its draft (a JSON copy of the idea) with the idea as finished; for an untouched blank idea the
+  // two must be the same, or the host asks about changes nobody made
+  const sets: Array<[string, WorkshopRuleset[]]> = [
+    ['neutral', [NEUTRAL_WORKSHOP]],
+    ['glass', [NEUTRAL_WORKSHOP, glass]],
+    ['srd', [NEUTRAL_WORKSHOP, srdWorkshop()]],
+    ['oracles', [NEUTRAL_WORKSHOP, oraclesWorkshop()]]
+  ]
+  for (const [name, rulesets] of sets) {
+    for (const locale of ['en', 'de'] as const) {
+      it(`${name} (${locale})`, () => {
+        const blank = blankIdea(rulesets, locale)
+        const draft = JSON.parse(JSON.stringify(blank))
+        const finished = finishIdea(draft, rulesets).idea!
+        expect(sameIdea(finished, finishIdea(blank, rulesets).idea!)).toBe(true)
+        // finishing again changes nothing
+        expect(sameIdea(finishIdea(finished, rulesets).idea!, finished)).toBe(true)
+      })
+    }
+  }
 })
 
 describe('blockRows', () => {

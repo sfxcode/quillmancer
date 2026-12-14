@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
 import { DETAIL_LEVELS, findingLine, LETHALITIES, localized, REWARD_LEVELS, workshopIdeaOptions } from '@sfxcode/rpg-ai-story-format'
-import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import {
   addCustomBlock, addWantedCreature, blockOutline, blockRows, finishIdea, removeBlock, removeWantedCreature, renameBlock, sameIdea,
   setBlockGmOnly, setBlockText, setSetting, settingsOf
@@ -37,7 +37,21 @@ const rows = computed(() => blockRows(draft.value, rulesets.value, props.locale)
 const levels = computed(() => workshopIdeaOptions(rulesets.value).levels ?? [0, 50] as const)
 const result = computed(() => finishIdea(draft.value, rulesets.value))
 const hints = computed(() => result.value.findings.map(f => findingLine(f, props.locale)))
-const dirty = computed(() => !!result.value.idea && !sameIdea(result.value.idea, finishIdea(props.idea, rulesets.value).idea ?? props.idea))
+// The draft counts as changed when it differs from the idea as the editor first shows it. Controls may adjust a value
+// while they mount (a number clamped into its range), which is not a change by the user, so the starting point is taken
+// again once the editor has settled. A draft put in by `replace` is compared with that starting point, so it stays unsaved.
+const start = ref<StoryIdea | undefined>(finishIdea(props.idea, rulesets.value).idea)
+async function settle() {
+  await nextTick()
+  await nextTick()
+  start.value = finishIdea(draft.value, rulesets.value).idea ?? start.value
+}
+onMounted(settle)
+watch(() => props.idea, () => {
+  start.value = finishIdea(props.idea, rulesets.value).idea
+  settle()
+})
+const dirty = computed(() => !!result.value.idea && !!start.value && !sameIdea(result.value.idea, start.value))
 watch(dirty, value => emit('dirty', value), { immediate: true })
 // The host may change the draft (e.g. a rolled suggestion): `current` is the draft as it stands, `replace` puts another
 // idea into it; either way the idea counts as unsaved until it is saved
