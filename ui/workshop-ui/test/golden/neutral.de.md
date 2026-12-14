@@ -29,15 +29,15 @@ The group follows the lights to the old causeway.
 The wraith is the village founder.
 
 ## Format
-One JSON object: `{ "format": "rpg-ai/story", "version": 1, "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
+Ein JSON-Objekt: `{ "format": "rpg-ai/story", "version": 1, "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
 
 ### campaign
-- `name` (required), `description` (for the game master only), `playerDescription` (spoiler-free, for the players)
+- `name` (Pflicht), `description` (nur für die Spielleiter:in), `playerDescription` (ohne Spoiler, für die Spieler:innen)
 
 ### entries
-Every entry: `ref` (required, `type:key`, key in lower-case letters, digits and dashes, unique), `type` (required), `name` (required), optional `parent` (ref of an entry of the same type, e.g. a tavern inside a village), `tags` (list of words), `fields` (see below), `links`, `description` (for the game master), `playerInfo` (what the players may learn).
+Jeder Eintrag: `ref` (Pflicht, `type:key`, Schlüssel aus Kleinbuchstaben, Ziffern und Bindestrichen, eindeutig), `type` (Pflicht), `name` (Pflicht), optional `parent` (Ref eines Eintrags desselben Typs, z. B. ein Gasthaus in einem Dorf), `tags` (Liste von Wörtern), `fields` (siehe unten), `links`, `description` (für die Spielleiter:in), `playerInfo` (was die Spieler:innen erfahren dürfen).
 
-Types and their fields:
+Typen und ihre Felder:
 - `adventure`
 - `place`
 - `npc`
@@ -50,24 +50,24 @@ Types and their fields:
 - `note`
 - `table`
 
-Extra keys: places may have `rumors` (`[{ "text", "truth", "source", "carrier" }]`, `truth` one of true, half, false, `source` the ref of what the rumor is about, `carrier` the ref of who spreads it) and `rooms` (key rooms only: `[{ "key", "name", "readAloud", "notes" }]`); npcs may have `conversations` (`[{ "title", "session" (number), "place" (ref), "quest" (ref), "occasion", "goal", "opening", "topics": [{ "topic", "answer", "withholds" }], "ending", "playerText" }]`). Core fields (inside `fields`): `clock` fields `segments` (whole number from 1) and `filled` (0 up to segments); `event` field `when` (free text); `table` field `die` (text such as "d6") and the key `rows` (`[{ "roll", "text" }]`, `text` required).
+Zusätzliche Schlüssel: Orte können `rumors` haben (`[{ "text", "truth", "source", "carrier" }]`, `truth` eines von true, half, false, `source` der Ref dessen, worum es im Gerücht geht, `carrier` der Ref dessen, der es verbreitet) und `rooms` (nur Schlüsselräume: `[{ "key", "name", "readAloud", "notes" }]`); NSCs können `conversations` haben (`[{ "title", "session" (Zahl), "place" (Ref), "quest" (Ref), "occasion", "goal", "opening", "topics": [{ "topic", "answer", "withholds" }], "ending", "playerText" }]`). Basisfelder (innerhalb von `fields`): `clock`: Felder `segments` (ganze Zahl ab 1) und `filled` (0 bis segments); `event`: Feld `when` (freier Text); `table`: Feld `die` (Text wie "d6") und der Schlüssel `rows` (`[{ "roll", "text" }]`, `text` ist Pflicht).
 
 ### links
-`links: [{ "target": "type:key", "role": "..." }]` – one direction is enough. Roles: lives, works, member, leader, host, owner, hook, clue, seat, enemy, ally, at, target, patron; other roles are kept as free text.
+`links: [{ "target": "type:key", "role": "..." }]` – eine Richtung genügt. Rollen: lives, works, member, leader, host, owner, hook, clue, seat, enemy, ally, at, target, patron; andere Rollen bleiben als freier Text erhalten.
 
 ### encounters
-`{ "ref": "enc:key", "name", "place" (ref), "participants": [...], "difficulty" (easy, medium, hard or deadly), "notes" }`; a participant is `{ "target": "npc:key" }`.
+`{ "ref": "enc:key", "name", "place" (ref), "participants": [...], "difficulty" (easy, medium, hard or deadly), "notes" }`; ein Teilnehmer ist `{ "target": "npc:key" }`.
 
 ### sessions
-`{ "number": 1, "title", "adventure" (ref), "sections": { ... } }`; sections: `characters`, `opening`, `scenes`, `secrets`, `places`, `npcs`, `encounters`, `rewards` (other names are allowed), each `{ "text", "links": ["type:key", ...] }` (`encounters` links `enc:` refs).
+`{ "number": 1, "title", "adventure" (ref), "sections": { ... } }`; Abschnitte: `characters`, `opening`, `scenes`, `secrets`, `places`, `npcs`, `encounters`, `rewards` (andere Namen sind erlaubt), jeder `{ "text", "links": ["type:key", ...] }` (`encounters` verlinkt Refs mit `enc:`).
 
-### Rules
-- Only the JSON: no text before or after it, no comments, no trailing commas.
-- Every ref you use must exist in the draft; `parent` only within the same type.
-- Every secret has at least 3 clues: links with role `clue` pointing to the secret, or rumors with the secret as `source`.
-- In texts, `@[type:key]` mentions an entry by its ref.
-- Texts are plain text or light Markdown (paragraphs, lists, **bold**, *italics*); no HTML.
-- Leave out what you are unsure about rather than inventing keys or values.
+### Regeln
+- Nur das JSON: kein Text davor oder danach, keine Kommentare, keine überzähligen Kommas am Ende.
+- Jeder Ref, den du verwendest, muss im Entwurf existieren; `parent` nur innerhalb desselben Typs.
+- Jedes Geheimnis hat mindestens 3 Hinweise: Links mit der Rolle `clue`, die auf das Geheimnis zeigen, oder Gerüchte mit dem Geheimnis als `source`.
+- In Texten verweist `@[type:key]` über seinen Ref auf einen Eintrag.
+- Texte sind einfacher Text oder leichtes Markdown (Absätze, Listen, **fett**, *kursiv*); kein HTML.
+- Lass lieber weg, wessen du dir nicht sicher bist, statt Schlüssel oder Werte zu erfinden.
 
 ## Das Gerüst zum Ausfüllen
 Geh von diesem Gerüst aus: Umschlag behalten, Kampagne, Einträge, Begegnungen und Sitzungen ausfüllen.

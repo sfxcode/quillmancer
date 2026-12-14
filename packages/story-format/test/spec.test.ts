@@ -26,3 +26,25 @@ describe('describeFormat', () => {
     expect(text).toContain('at least 2 clues')
   })
 })
+
+describe('describeFormat in another locale', () => {
+  const options = { externalPrefixes: { monster: 'a monster' }, extensions: ['fantasy'], minClues: 2 }
+  const de = describeFormat(options, 'de')
+  const en = describeFormat(options)
+
+  it('translates the explanations and keeps keys, values and shapes', () => {
+    expect(de).not.toBe(en)
+    expect(de).not.toContain('Only the JSON')
+    expect(de).not.toContain('Leave out')
+    expect(de).toContain('2 ')
+    for (const kept of ['"format": "rpg-ai/story", "version": 1', '"extensions": ["fantasy"]', '{ "target": "monster:Name", "count": 3', '`@[type:key]`', '[{ "text", "truth", "source", "carrier" }]']) {
+      expect(de).toContain(kept)
+    }
+  })
+
+  it('has the same structure as the English text', () => {
+    const shape = (text: string) => text.split('\n').map(line => (/^(?:#+ |- )/.exec(line) ?? [''])[0])
+    expect(shape(de)).toEqual(shape(en))
+    expect(describeFormat(options, 'en')).toBe(en)
+  })
+})
