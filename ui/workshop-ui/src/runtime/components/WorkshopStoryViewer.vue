@@ -77,7 +77,7 @@ function linksOf(item: Item): { target: string, role?: string }[] {
     ]
   }
   if (item.kind === 'session') {
-    return Object.values(raw.sections ?? {}).flatMap((s: Loose) => (s.links ?? []).map((target: string) => ({ target })))
+    return (Object.values(raw.sections ?? {}) as Loose[]).flatMap(s => (s.links ?? []).map((target: string) => ({ target })))
   }
   return [...(raw.parent ? [{ target: raw.parent, role: 'parent' }] : []), ...(raw.links ?? [])]
 }
