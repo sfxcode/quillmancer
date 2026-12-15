@@ -1,5 +1,11 @@
 # @sfxcode/rpg-ai-workshop-ui
 
+## 0.2.3
+
+### Patch Changes
+
+- 06fba51: Clearer package descriptions and keywords (TTRPG, tabletop RPG, game master, campaign generator) so the packages can be found on npm. No code changes.
+
 ## 0.2.2
 
 ### Patch Changes

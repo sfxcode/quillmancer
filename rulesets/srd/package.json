@@ -1,6 +1,6 @@
 {
   "name": "@sfxcode/rpg-ai-ruleset-srd",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "D&D-compatible SRD 5.2.1 ruleset for the rpg-ai TTRPG campaign tools: creatures, equipment, magic items and prices, in English and German.",
   "author": {
     "name": "sfxcode",
