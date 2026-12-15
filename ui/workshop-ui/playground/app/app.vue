@@ -9,8 +9,11 @@ const locale = ref<Locale>('en')
 const chosen = ref<string[]>(['neutral'])
 const editing = ref<{ id?: string, idea: StoryIdea, record?: IdeaRecord }>()
 const tab = ref<'idea' | 'prompt' | 'snapshots'>('idea')
+// What the editor reports through `dirty`; shown so the browser test can read it
+const dirty = ref(false)
 
 function create() {
+  dirty.value = false
   editing.value = { idea: blankIdea(rulesets.value.filter(r => chosen.value.includes(r.id)), locale.value) }
 }
 function open(record: IdeaRecord) {
@@ -21,6 +24,7 @@ async function store(idea: StoryIdea) {
   editing.value = undefined
 }
 function close() {
+  dirty.value = false
   editing.value = undefined
   tab.value = 'idea'
 }
@@ -62,7 +66,11 @@ function close() {
           :locale="locale"
           @save="store"
           @cancel="close"
+          @dirty="dirty = $event"
         />
+        <p v-if="tab === 'idea'" data-testid="dirty" class="text-sm text-muted">
+          {{ dirty ? 'unsaved changes' : 'no changes' }}
+        </p>
       </template>
       <WorkshopIdeaList
         v-else

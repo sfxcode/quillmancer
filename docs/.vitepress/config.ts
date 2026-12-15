@@ -26,8 +26,8 @@ if (!existsSync(apiSidebarFile)) throw new Error('docs/api is missing: run `pnpm
 const apiSidebar = JSON.parse(readFileSync(apiSidebarFile, 'utf8')) as DefaultTheme.SidebarItem[]
 
 const siteUrl = 'https://sfxcode.github.io/rpg-ai'
-const siteTitle = 'rpg-ai'
-const siteDescription = 'System-neutral building blocks for AI-written roleplaying campaigns: a story format, a generator engine, a prompt kit, rulesets and a Nuxt UI module.'
+const siteTitle = 'rpg-ai: write tabletop RPG campaigns with any chat AI'
+const siteDescription = 'Open-source TypeScript toolkit for writing tabletop RPG (TTRPG) campaigns with any chat AI: a JSON story format, generators, prompt building blocks, free rulesets (SRD 5.2.1, Ironsworn oracles) and a Nuxt workshop UI. Works with any game system.'
 
 const guide: DefaultTheme.SidebarItem[] = [
   {
@@ -91,7 +91,8 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#5b6cf0' }],
     ['meta', { name: 'og:type', content: 'website' }],
     ['meta', { name: 'og:site_name', content: siteTitle }],
-    ['meta', { name: 'og:title', content: 'rpg-ai' }],
+    ['meta', { name: 'og:title', content: siteTitle }],
+    ['meta', { name: 'keywords', content: 'ttrpg, tabletop rpg, campaign generator, game master, ai, llm, story format, nuxt module, dnd, srd, worldbuilding' }],
     ['meta', { name: 'og:description', content: siteDescription }]
   ],
 

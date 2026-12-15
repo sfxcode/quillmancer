@@ -40,3 +40,10 @@ docs/api
 docs/.vitepress/generated.json
 docs/.vitepress/cache
 docs/.vitepress/dist
+
+# Playwright
+test-results/
+playwright-report/
+
+# Prompt evaluation results (local runs)
+evals/results/

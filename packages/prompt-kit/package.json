@@ -1,7 +1,7 @@
 {
   "name": "@sfxcode/rpg-ai-prompt-kit",
   "version": "0.7.0",
-  "description": "System-neutral building blocks for AI prompts in roleplaying tools: taking a chat AI's answer back into a field.",
+  "description": "Prompt building blocks for chat AI tools: assemble a prompt from parts, read the AI's JSON answer back, ask it to correct or continue. Made for writing TTRPG campaigns.",
   "author": {
     "name": "sfxcode",
     "url": "https://github.com/sfxcode"
@@ -23,7 +23,13 @@
     "tabletop",
     "prompt",
     "prompt-engineering",
-    "chat-ai"
+    "chat-ai",
+    "ttrpg",
+    "tabletop-rpg",
+    "game-master",
+    "llm",
+    "campaign-generator",
+    "typescript"
   ],
   "type": "module",
   "sideEffects": false,

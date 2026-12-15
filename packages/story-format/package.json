@@ -1,7 +1,7 @@
 {
   "name": "@sfxcode/rpg-ai-story-format",
   "version": "0.7.0",
-  "description": "System-neutral story format for AI-written roleplaying campaigns: tolerant reader, reference and link checks, findings with JSON paths.",
+  "description": "JSON story format for AI-written tabletop RPG campaigns: turns a chat AI's answer into a checked, importable campaign (tolerant reader, reference and link checks, JSON Schema).",
   "author": {
     "name": "sfxcode",
     "url": "https://github.com/sfxcode"
@@ -24,7 +24,14 @@
     "story-format",
     "campaign",
     "schema",
-    "validation"
+    "validation",
+    "ttrpg",
+    "tabletop-rpg",
+    "game-master",
+    "campaign-generator",
+    "llm",
+    "json-schema",
+    "typescript"
   ],
   "type": "module",
   "sideEffects": false,

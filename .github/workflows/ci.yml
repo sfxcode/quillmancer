@@ -38,6 +38,17 @@ jobs:
       - run: pnpm build
       - run: pnpm check:packages
       - run: pnpm verify:pack
+      # the playground in a real browser (the Chrome of the runner), on one Node version only
+      - name: Browser smoke test
+        if: matrix.node == 24
+        run: pnpm test:e2e
+      - name: Browser test report
+        if: failure() && matrix.node == 24
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: ui/workshop-ui/test-results
+          if-no-files-found: ignore
       - run: pnpm docs:build
       # every change to a published package needs a changeset (not on the release pull request itself)
       - name: Changeset present
