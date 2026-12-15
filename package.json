@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit",
     "typecheck:vue": "pnpm --filter @sfxcode/rpg-ai-workshop-ui --filter @sfxcode/rpg-ai-demo-srd --filter @sfxcode/rpg-ai-demo-oracles run typecheck:vue",
     "verify:pack": "pnpm --filter @sfxcode/rpg-ai-workshop-ui run verify:pack",
+    "test:e2e": "pnpm --filter @sfxcode/rpg-ai-workshop-ui run test:e2e",
     "lint": "eslint .",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm install --lockfile-only",
