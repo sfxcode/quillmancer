@@ -1,6 +1,6 @@
 {
   "name": "@sfxcode/rpg-ai-prompt-kit",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Prompt building blocks for chat AI tools: assemble a prompt from parts, read the AI's JSON answer back, ask it to correct or continue. Made for writing TTRPG campaigns.",
   "author": {
     "name": "sfxcode",
