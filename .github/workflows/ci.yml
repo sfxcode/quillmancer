@@ -44,7 +44,7 @@ jobs:
         run: pnpm test:e2e
       - name: Browser test report
         if: failure() && matrix.node == 24
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-traces
           path: ui/workshop-ui/test-results
