@@ -1,9 +1,15 @@
 # rpg-ai
 
-Building blocks for AI-written roleplaying campaigns: a system-neutral story format, a generator engine and a prompt kit,
-plus free rulesets, a Nuxt UI module and proofs of concept. Everything is plain TypeScript, English throughout.
+**Write tabletop RPG (TTRPG) campaigns with any chat AI.** An open-source TypeScript toolkit for game masters and tool
+builders: a JSON story format that turns a chat AI's answer into a checked, importable campaign, generators (dice,
+random tables, villages, encounters), prompt building blocks, free rulesets (D&D-compatible SRD 5.2.1 and Ironsworn
+oracles) and a Nuxt module with a campaign workshop (idea editor, versions, prompt builder, story viewer). It works with
+any game system: a ruleset supplies the names, catalogues and rules. Everything is plain TypeScript, English throughout.
 
-> **Status:** work in progress, nothing is published to npm yet.
+> **Status:** early (0.x). The packages are on npm under `@sfxcode/rpg-ai-*`; the core is at 0.7, so a minor release may
+> still break.
+
+[Documentation and demos](https://sfxcode.github.io/rpg-ai) · [Getting started](https://sfxcode.github.io/rpg-ai/guide/getting-started)
 
 ## Layout
 

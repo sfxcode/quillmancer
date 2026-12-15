@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: rpg-ai
-  text: Building blocks for AI-written roleplaying campaigns
-  tagline: A story format, a generator engine and a prompt kit that work with any game system, plus free rulesets and a Nuxt UI module.
+  text: Write tabletop RPG campaigns with any chat AI
+  tagline: A story format, generators and prompt building blocks that work with any game system, plus free rulesets and a Nuxt workshop UI. Open source, plain TypeScript.
   actions:
     - theme: brand
       text: Get started

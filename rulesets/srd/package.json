@@ -1,7 +1,7 @@
 {
   "name": "@sfxcode/rpg-ai-ruleset-srd",
   "version": "0.1.0",
-  "description": "Reference ruleset for the rpg-ai packages, built from the System Reference Document 5.2.1 (SRD 5.2.1) in its English and German editions: creatures, equipment, goods with prices and magic items.",
+  "description": "D&D-compatible SRD 5.2.1 ruleset for the rpg-ai TTRPG campaign tools: creatures, equipment, magic items and prices, in English and German.",
   "author": {
     "name": "sfxcode",
     "url": "https://github.com/sfxcode"
@@ -24,7 +24,14 @@
     "srd",
     "ruleset",
     "creatures",
-    "equipment"
+    "equipment",
+    "ttrpg",
+    "tabletop-rpg",
+    "dnd",
+    "5e",
+    "srd-5-2-1",
+    "game-master",
+    "typescript"
   ],
   "type": "module",
   "sideEffects": false,
