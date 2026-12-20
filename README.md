@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="Quillmancer logo" width="96"></p>
+
 # Quillmancer
 
 **Write tabletop RPG (TTRPG) campaigns with any chat AI.** An open-source TypeScript toolkit for game masters and tool

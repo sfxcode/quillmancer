@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title">
+  <title id="title">Quillmancer</title>
+  <!-- Favicon: the icon mark simplified for 16 to 32 px; a bold quill with its nib and one spark. -->
+  <path d="M32 5 L55 18.5 L55 45.5 L32 59 L9 45.5 L9 18.5 Z" fill="#5B3FD9" stroke="#5B3FD9" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M32 5 L9 18.5 L9 45.5 L55 18.5 Z" fill="#6649E0"/>
+  <path d="M55 18.5 L55 45.5 L32 59 L9 45.5 Z" fill="#4F35C8"/>
+  <!-- One spark, where the story path would end. -->
+  <path d="M46 35 Q47.4 40.6 53 42 Q47.4 43.4 46 49 Q44.6 43.4 39 42 Q44.6 40.6 46 35 Z" fill="#FFB547"/>
+  <!-- The quill, tilted 35 degrees: a broad vane and a large nib. -->
+  <g transform="translate(29.5 30.5) rotate(35)">
+    <path d="M2 -26 C-1 -21 -7 -17 -10 -10 L-3 -6 L-12 -4 C-13 3 -9 8 -3 10 L3 10 C6 4 6 -8 5 -16 C4.5 -20 3.5 -23 2 -26 Z" fill="#F4F1FF"/>
+    <path d="M-4.5 11.5 H4.5 L4 16 L0 25 L-4 16 Z" fill="#F4F1FF"/>
+  </g>
+</svg>

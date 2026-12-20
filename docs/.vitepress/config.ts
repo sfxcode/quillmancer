@@ -88,6 +88,8 @@ export default defineConfig({
   },
 
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/quillmancer/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/quillmancer/favicon-32.png' }],
     ['meta', { name: 'theme-color', content: '#5b6cf0' }],
     ['meta', { name: 'og:type', content: 'website' }],
     ['meta', { name: 'og:site_name', content: siteTitle }],
