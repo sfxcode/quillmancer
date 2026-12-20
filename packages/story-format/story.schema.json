@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:rpg-ai:story:v1",
+  "$id": "urn:quillmancer:story:v1",
   "title": "Story draft",
   "type": "object",
   "properties": {
     "format": {
-      "const": "rpg-ai/story"
+      "const": "quillmancer/story"
     },
     "version": {
       "const": 1

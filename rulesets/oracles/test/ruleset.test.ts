@@ -1,5 +1,5 @@
 // C1: the oracle ruleset on the engine
-import { checkConformance, createRegistry, keptBefore, runGenerator } from '@sfxcode/rpg-ai-generators'
+import { checkConformance, createRegistry, keptBefore, runGenerator } from '@sfxcode/quillmancer-generators'
 import { describe, expect, it } from 'vitest'
 import { ALL_ORACLE_GENERATORS, characterOracleGenerator, createOraclesRuleset, NAME_STYLES, ODDS, ORACLE_CHAIN_TABLES, ORACLE_TABLES, oracleRollGenerator, PEOPLES, placeOracleGenerator, settlementOracleGenerator, sparkGenerator, askGenerator, twiceKey } from '../src/index.ts'
 

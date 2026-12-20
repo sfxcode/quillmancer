@@ -1,6 +1,6 @@
 // B2: the SRD ruleset passes the engine's conformance checks in both languages, and its own generators work
-import { checkConformance, createRegistry, createRng, encounterGenerator as engineEncounterGenerator, innGenerator, rerollEncounterPart, runGenerator, settlementGenerator, shopGenerator } from '@sfxcode/rpg-ai-generators'
-import type { EncounterInput, EncounterRules } from '@sfxcode/rpg-ai-generators'
+import { checkConformance, createRegistry, createRng, encounterGenerator as engineEncounterGenerator, innGenerator, rerollEncounterPart, runGenerator, settlementGenerator, shopGenerator } from '@sfxcode/quillmancer-generators'
+import type { EncounterInput, EncounterRules } from '@sfxcode/quillmancer-generators'
 import { describe, expect, it } from 'vitest'
 import { ALL_SRD_GENERATORS, challengeRating, createSrdRuleset, encounterGenerator, encounterTableGenerator, lootGenerator, magicItemPrice, SHOP_STOCK, SRD_DATA, SRD_LOCALES, srdCapabilities, srdEncounterBudget, srdName, XP_BUDGET, xpBudgetPerCharacter } from '../src/index.ts'
 import type { Loot, NamedCreature } from '../src/index.ts'

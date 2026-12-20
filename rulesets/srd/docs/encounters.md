@@ -5,8 +5,8 @@ SRD's XP budget. The budget is the SRD's own table ("Combat Encounters", p. 201)
 difficulty, times the party's size. The creatures and their XP are the SRD's.
 
 ```ts
-import { createRng, encounterGenerator, runGenerator } from '@sfxcode/rpg-ai-generators'
-import { createSrdRuleset, srdEncounterBudget, xpBudgetPerCharacter } from '@sfxcode/rpg-ai-ruleset-srd'
+import { createRng, encounterGenerator, runGenerator } from '@sfxcode/quillmancer-generators'
+import { createSrdRuleset, srdEncounterBudget, xpBudgetPerCharacter } from '@sfxcode/quillmancer-ruleset-srd'
 
 // The SRD's example: a low-difficulty encounter for four level 1 characters has 50 x 4 = 200 XP
 const budget = srdEncounterBudget({ level: 1, danger: 'low', partySize: 4 })

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { localized } from '@sfxcode/rpg-ai-story-format'
-import type { Locale } from '@sfxcode/rpg-ai-story-format'
+import { localized } from '@sfxcode/quillmancer-story-format'
+import type { Locale } from '@sfxcode/quillmancer-story-format'
 import { computed } from 'vue'
 import { useWorkshop } from '../composables/useWorkshop'
 

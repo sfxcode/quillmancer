@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { createRng, npcGenerator, runGenerator } from '@sfxcode/rpg-ai-generators'
-import { joinBlocks, section, storyOnlySection } from '@sfxcode/rpg-ai-prompt-kit'
-import { attachCredits, checkStoryOnlyDraft, describeStoryOnly, readDraft } from '@sfxcode/rpg-ai-story-format'
-import { createOraclesRuleset, ORACLES_CREDIT, placeOracleGenerator, settlementOracleGenerator, sparkGenerator } from '@sfxcode/rpg-ai-ruleset-oracles'
+import { createRng, npcGenerator, runGenerator } from '@sfxcode/quillmancer-generators'
+import { joinBlocks, section, storyOnlySection } from '@sfxcode/quillmancer-prompt-kit'
+import { attachCredits, checkStoryOnlyDraft, describeStoryOnly, readDraft } from '@sfxcode/quillmancer-story-format'
+import { createOraclesRuleset, ORACLES_CREDIT, placeOracleGenerator, settlementOracleGenerator, sparkGenerator } from '@sfxcode/quillmancer-ruleset-oracles'
 
 // The story-only profile: facts rolled on the oracles, a prompt a chat AI answers with a campaign that uses only the
 // core story format, and the check of the pasted answer (what lies outside the profile, the findings, the credits)

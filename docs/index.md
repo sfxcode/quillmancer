@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: rpg-ai
+  name: Quillmancer
   text: Write tabletop RPG campaigns with any chat AI
   tagline: A story format, generators and prompt building blocks that work with any game system, plus free rulesets and a Nuxt workshop UI. Open source, plain TypeScript.
   actions:
@@ -10,20 +10,20 @@ hero:
       text: Get started
       link: /guide/getting-started
     - theme: alt
-      text: What is rpg-ai?
+      text: What is Quillmancer?
       link: /guide/
     - theme: alt
       text: Demo - SRD 5.2.1
-      link: https://sfxcode.github.io/rpg-ai/demo-srd/
+      link: https://sfxcode.github.io/quillmancer/demo-srd/
     - theme: alt
       text: Demo - oracles
-      link: https://sfxcode.github.io/rpg-ai/demo-oracles/
+      link: https://sfxcode.github.io/quillmancer/demo-oracles/
     - theme: alt
       text: Demo - fantasy book
-      link: https://sfxcode.github.io/rpg-ai/demo-fantasy/
+      link: https://sfxcode.github.io/quillmancer/demo-fantasy/
     - theme: alt
       text: GitHub
-      link: https://github.com/sfxcode/rpg-ai
+      link: https://github.com/sfxcode/quillmancer
 
 features:
   - title: Story format

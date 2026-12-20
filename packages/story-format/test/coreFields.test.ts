@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { checkDraft, checkStoryOnlyDraft, describeFormat } from '../src'
 
 const draft = (extra: Record<string, unknown> = {}) => ({
-  format: 'rpg-ai/story',
+  format: 'quillmancer/story',
   version: 1,
   campaign: { name: 'Core fields' },
   entries: [

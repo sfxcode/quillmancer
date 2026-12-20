@@ -1,5 +1,5 @@
 {
-  "name": "@sfxcode/rpg-ai-demo-srd",
+  "name": "@sfxcode/quillmancer-demo-srd",
   "version": "0.1.0",
   "private": true,
   "description": "Demo app: the campaign workshop with the SRD 5.2.1 ruleset, a reference browser and an export page.",
@@ -16,14 +16,14 @@
   },
   "dependencies": {
     "@pinia/colada": "^1.4.9",
-    "@sfxcode/rpg-ai-ruleset-srd": "workspace:*",
-    "@sfxcode/rpg-ai-shell": "workspace:*",
-    "@sfxcode/rpg-ai-story-format": "workspace:*",
-    "@sfxcode/rpg-ai-workshop-ui": "workspace:*",
+    "@sfxcode/quillmancer-ruleset-srd": "workspace:*",
+    "@sfxcode/quillmancer-shell": "workspace:*",
+    "@sfxcode/quillmancer-story-format": "workspace:*",
+    "@sfxcode/quillmancer-workshop-ui": "workspace:*",
     "nuxt": "^4.7.1",
     "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@sfxcode/rpg-ai-generators": "workspace:*"
+    "@sfxcode/quillmancer-generators": "workspace:*"
   }
 }

@@ -1,6 +1,6 @@
 // What the ruleset words in a language besides the SRD's own names: our own design where the SRD has nothing (name
 // templates, shop kinds, settlement types and features, inn signs). The texts are in locales/en.ts and locales/de.ts.
-import type { Gender, InnSigns } from '@sfxcode/rpg-ai-generators'
+import type { Gender, InnSigns } from '@sfxcode/quillmancer-generators'
 import type { SrdNpcWords } from './npcRules.ts'
 
 export type ShopKey = 'general' | 'weaponsmith' | 'armorer' | 'alchemist' | 'stable' | 'artisan'

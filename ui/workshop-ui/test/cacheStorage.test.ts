@@ -1,6 +1,6 @@
 import { PiniaColada, useQueryCache } from '@pinia/colada'
 import { createPinia } from 'pinia'
-import { normalizeIdea } from '@sfxcode/rpg-ai-story-format'
+import { normalizeIdea } from '@sfxcode/quillmancer-story-format'
 import { createApp } from 'vue'
 import { describe, expect, it } from 'vitest'
 import { createCacheIdeaStorage } from '../src/cacheStorage'

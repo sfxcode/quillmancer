@@ -7,13 +7,13 @@ All packages are ES modules with bundled type declarations and need Node.js 22 o
 The core packages are independent of each other; take what you need.
 
 ```sh
-pnpm add @sfxcode/rpg-ai-story-format @sfxcode/rpg-ai-generators @sfxcode/rpg-ai-prompt-kit
+pnpm add @sfxcode/quillmancer-story-format @sfxcode/quillmancer-generators @sfxcode/quillmancer-prompt-kit
 ```
 
 A ruleset lists the engine and the story format as peer dependencies, so install them next to it:
 
 ```sh
-pnpm add @sfxcode/rpg-ai-ruleset-srd @sfxcode/rpg-ai-generators @sfxcode/rpg-ai-story-format
+pnpm add @sfxcode/quillmancer-ruleset-srd @sfxcode/quillmancer-generators @sfxcode/quillmancer-story-format
 ```
 
 ## Roll a village
@@ -21,7 +21,7 @@ pnpm add @sfxcode/rpg-ai-ruleset-srd @sfxcode/rpg-ai-generators @sfxcode/rpg-ai-
 The same code builds a village for any game system. The seed makes the roll reproducible; store it with the campaign.
 
 ```ts
-import { NEUTRAL, runGenerator, settlementGenerator } from '@sfxcode/rpg-ai-generators'
+import { NEUTRAL, runGenerator, settlementGenerator } from '@sfxcode/quillmancer-generators'
 
 runGenerator(settlementGenerator, { type: 'village', home: 'riverland' }, { ruleset: NEUTRAL, seed: 'Ashby' })
 // { name: 'Ashwick', type: 'village', population: 362,
@@ -32,7 +32,7 @@ runGenerator(settlementGenerator, { type: 'village', home: 'riverland' }, { rule
 ## Build a prompt
 
 ```ts
-import { bullets, joinBlocks, promptSize, section } from '@sfxcode/rpg-ai-prompt-kit'
+import { bullets, joinBlocks, promptSize, section } from '@sfxcode/quillmancer-prompt-kit'
 
 const prompt = joinBlocks([
   section('Task', 'Write a short village description.'),
@@ -45,7 +45,7 @@ promptSize(prompt) // { characters, words } - show it before the user copies a l
 ## Read and check the answer
 
 ```ts
-import { checkDraft, findingLine, readDraft } from '@sfxcode/rpg-ai-story-format'
+import { checkDraft, findingLine, readDraft } from '@sfxcode/quillmancer-story-format'
 
 const read = readDraft(answer)
 if (read.truncated) {

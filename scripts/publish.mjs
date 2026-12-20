@@ -31,7 +31,7 @@ function onNpm(name, version) {
   }
 }
 
-const packs = mkdtempSync(join(tmpdir(), 'rpg-ai-publish-'))
+const packs = mkdtempSync(join(tmpdir(), 'quillmancer-publish-'))
 const published = []
 for (const { dir, manifest } of packages) {
   const { name, version } = manifest

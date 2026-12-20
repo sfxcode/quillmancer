@@ -1,5 +1,5 @@
 import { isCacheReady } from '@pinia/colada-plugin-cache-persister'
-import { NEUTRAL_WORKSHOP } from '@sfxcode/rpg-ai-story-format'
+import { NEUTRAL_WORKSHOP } from '@sfxcode/quillmancer-story-format'
 import { useQueryCache } from '@pinia/colada'
 import { defineNuxtPlugin, useRuntimeConfig } from '#app'
 import { createCacheIdeaStorage } from '../../cacheStorage'
@@ -16,7 +16,7 @@ declare module '#app' {
 // Provides the registry with the cache-backed idea store; an application plugin (listed after this one) calls
 // `useWorkshop().register(...)`, and `setStorage(...)` for a store of its own.
 export default defineNuxtPlugin({
-  name: 'rpg-ai-workshop',
+  name: 'quillmancer-workshop',
   dependsOn: ['Pinia Colada'],
   async setup() {
     const { neutral } = useRuntimeConfig().public.workshopUi as { neutral: boolean }

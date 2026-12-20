@@ -1,7 +1,7 @@
 // Generators over the oracle tables. Every roll goes through one `chainRoller`, so a result lists its steps (table,
 // roll, text) and can be rolled again from any step with the earlier results kept (`fixed`).
-import type { ChainStep, FixedResult, GeneratorContext, NameRules, PersonName } from '@sfxcode/rpg-ai-generators'
-import { chainRoller, defineGenerator, personName } from '@sfxcode/rpg-ai-generators'
+import type { ChainStep, FixedResult, GeneratorContext, NameRules, PersonName } from '@sfxcode/quillmancer-generators'
+import { chainRoller, defineGenerator, personName } from '@sfxcode/quillmancer-generators'
 import type { OracleChainTables } from './tables.ts'
 import { resultsOf } from './tables.ts'
 import type { People } from './names.ts'

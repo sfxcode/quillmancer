@@ -1,5 +1,5 @@
-import { checkNpcRules, createRng, npcConflict, rerollNpcPart, rollNpc, rollNpcs } from '@sfxcode/rpg-ai-generators'
-import type { NpcInput, NpcRules } from '@sfxcode/rpg-ai-generators'
+import { checkNpcRules, createRng, npcConflict, rerollNpcPart, rollNpc, rollNpcs } from '@sfxcode/quillmancer-generators'
+import type { NpcInput, NpcRules } from '@sfxcode/quillmancer-generators'
 import { describe, expect, it } from 'vitest'
 import { createSrdRuleset, NPC_ROLES, NPC_SECRETS, NPC_STAT_PREFIX, NPC_TRAITS, NPC_WANTS, npcStatBlockId, SRD_DATA, SRD_LOCALES, srdCapabilities, srdNames } from '../src'
 import type { SrdLanguage } from '../src'

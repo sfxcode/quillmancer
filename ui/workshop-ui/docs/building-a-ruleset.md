@@ -1,11 +1,11 @@
 # Building a workshop ruleset
 
 The workshop knows no game system. A system joins it by handing over a `WorkshopRuleset` (the contract lives in
-`@sfxcode/rpg-ai-story-format`, `src/workshop.ts`). Everything is optional except `id` and `label`: a ruleset that only
+`@sfxcode/quillmancer-story-format`, `src/workshop.ts`). Everything is optional except `id` and `label`: a ruleset that only
 adds a few settings is as valid as one that adds a catalogue, a prompt and a check.
 
 ```ts
-import type { WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
+import type { WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 
 export const tinyQuest: WorkshopRuleset = {
   id: 'tiny-quest',            // key in idea.extensions and the extension name in the story envelope
@@ -69,5 +69,5 @@ keeps it next to the idea.
 - Run an idea through `checkWorkshopIdea(input, [ruleset])`: the result is the normalized idea and the findings.
 - Build the prompt with `workshopPromptSections(idea, [ruleset], locale)` and compare it to a fixture.
 - Run a story draft through `checkStory` for each kind of name the system knows.
-- Do not rewrite the common parts. `@sfxcode/rpg-ai-story-format` has helpers for them: `checkCatalogueRefs` checks the names of a draft (refs and `@[kind:name]` mentions) against your lists and builds the `checkStory` result, `workshopScope` turns sessions and detail into short, medium or long, and `entriesForLevels` picks the catalogue entries that fit the group (with a limit and a filter of your own).
-- Try the whole thing in `playground/` (`pnpm --filter @sfxcode/rpg-ai-workshop-ui playground:build` builds it).
+- Do not rewrite the common parts. `@sfxcode/quillmancer-story-format` has helpers for them: `checkCatalogueRefs` checks the names of a draft (refs and `@[kind:name]` mentions) against your lists and builds the `checkStory` result, `workshopScope` turns sessions and detail into short, medium or long, and `entriesForLevels` picks the catalogue entries that fit the group (with a limit and a filter of your own).
+- Try the whole thing in `playground/` (`pnpm --filter @sfxcode/quillmancer-workshop-ui playground:build` builds it).

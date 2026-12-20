@@ -3,7 +3,7 @@
 // of the dice. The goal oracle's "Roll twice" row is left out (an NPC has one want). There are no secrets, no hooks and
 // no stat block: the oracles have nothing of that kind. Descriptors that say the opposite of each other (our own list
 // over the table's words) never meet in one NPC. The people for the name style come from the input (`people`).
-import type { NpcEntry, NpcRole, NpcRules, SocialRank } from '@sfxcode/rpg-ai-generators'
+import type { NpcEntry, NpcRole, NpcRules, SocialRank } from '@sfxcode/quillmancer-generators'
 import { ORACLE_TABLES } from './data.ts'
 
 export const npcSlug = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')

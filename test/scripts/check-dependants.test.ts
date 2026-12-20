@@ -27,7 +27,7 @@ describe('check-dependants', () => {
 
   it('finds the real dependants of the workspace', () => {
     const manifests: { name: string, peerDependencies?: Record<string, string> }[] = workspaceManifests()
-    const names = manifests.filter(m => m.peerDependencies?.['@sfxcode/rpg-ai-generators']).map(m => m.name)
-    expect(names).toContain('@sfxcode/rpg-ai-ruleset-srd')
+    const names = manifests.filter(m => m.peerDependencies?.['@sfxcode/quillmancer-generators']).map(m => m.name)
+    expect(names).toContain('@sfxcode/quillmancer-ruleset-srd')
   })
 })

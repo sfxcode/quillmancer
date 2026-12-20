@@ -1,11 +1,11 @@
-# @sfxcode/rpg-ai-generators
+# @sfxcode/quillmancer-generators
 
 A system-neutral generator engine for roleplaying tools: seeded randomness, dice, weighted draws and tables, plus
 generators that take their rules and data from a **ruleset**. The same code builds a village for any game system –
 the system only supplies its names, catalogues, chances and texts.
 
 ```ts
-import { NEUTRAL, runGenerator, settlementGenerator } from '@sfxcode/rpg-ai-generators'
+import { NEUTRAL, runGenerator, settlementGenerator } from '@sfxcode/quillmancer-generators'
 
 runGenerator(settlementGenerator, { type: 'village', home: 'riverland' }, { ruleset: NEUTRAL, seed: 'Ashby' })
 // { name: 'Ashwick', type: 'village', population: 362,
@@ -15,7 +15,7 @@ runGenerator(settlementGenerator, { type: 'village', home: 'riverland' }, { rule
 
 Same seed, same input, same ruleset version → the same village, every time.
 
-> **Status:** version `0.5.0`, part of the core packages of `sfxcode/rpg-ai`. ES module with bundled type declarations.
+> **Status:** version `0.5.0`, part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
 > In the workspace the source is plain TypeScript (relative imports carry `.ts`, only erasable syntax), so Node with built-in
 > type stripping runs it directly. Licence: MIT (see `LICENSE`).
 
@@ -36,7 +36,7 @@ Same seed, same input, same ruleset version → the same village, every time.
 ## Quick start
 
 ```ts
-import { createRegistry, NEUTRAL, PLACE_GENERATORS, personNameGenerator } from '@sfxcode/rpg-ai-generators'
+import { createRegistry, NEUTRAL, PLACE_GENERATORS, personNameGenerator } from '@sfxcode/quillmancer-generators'
 
 const generators = createRegistry([personNameGenerator, ...PLACE_GENERATORS])
 generators.runnable(NEUTRAL)        // ['names.person', 'place.settlement', 'place.shop', 'place.inn']
@@ -47,7 +47,7 @@ generators.run('place.inn', { guests: 2 }, { ruleset: NEUTRAL, seed: 7 })
 Your own generator:
 
 ```ts
-import { defineGenerator, pickOne, runGenerator } from '@sfxcode/rpg-ai-generators'
+import { defineGenerator, pickOne, runGenerator } from '@sfxcode/quillmancer-generators'
 
 const omen = defineGenerator<{ mood: 'good' | 'bad' }, string>({
   id: 'omen',

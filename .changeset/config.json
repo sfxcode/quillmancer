@@ -7,9 +7,9 @@
   "updateInternalDependencies": "patch",
   "fixed": [
     [
-      "@sfxcode/rpg-ai-story-format",
-      "@sfxcode/rpg-ai-generators",
-      "@sfxcode/rpg-ai-prompt-kit"
+      "@sfxcode/quillmancer-story-format",
+      "@sfxcode/quillmancer-generators",
+      "@sfxcode/quillmancer-prompt-kit"
     ]
   ],
   "ignore": [],

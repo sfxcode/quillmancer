@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-generators
+# @sfxcode/quillmancer-generators
 
 > A system-neutral generator engine for roleplaying tools: seeded randomness, dice, weighted draws and tables, plus
 > generators (names, places, encounters, weather, traps and more) that take their rules and data from a ruleset. Same

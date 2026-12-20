@@ -1,4 +1,4 @@
-import { checkNpcRules, createRng, npcConflict, rerollNpcPart, rollNpc, rollNpcs } from '@sfxcode/rpg-ai-generators'
+import { checkNpcRules, createRng, npcConflict, rerollNpcPart, rollNpc, rollNpcs } from '@sfxcode/quillmancer-generators'
 import { describe, expect, it } from 'vitest'
 import { createOraclesRuleset, NAME_STYLES, ORACLE_NAMES, ORACLE_NPCS, ORACLE_TABLES, OPPOSED_DESCRIPTORS, npcSlug, PEOPLES } from '../src'
 

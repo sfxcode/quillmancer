@@ -25,15 +25,15 @@ const apiSidebarFile = new URL('../api/typedoc-sidebar.json', import.meta.url)
 if (!existsSync(apiSidebarFile)) throw new Error('docs/api is missing: run `pnpm docs:api` first')
 const apiSidebar = JSON.parse(readFileSync(apiSidebarFile, 'utf8')) as DefaultTheme.SidebarItem[]
 
-const siteUrl = 'https://sfxcode.github.io/rpg-ai'
-const siteTitle = 'rpg-ai: write tabletop RPG campaigns with any chat AI'
+const siteUrl = 'https://sfxcode.github.io/quillmancer'
+const siteTitle = 'Quillmancer: write tabletop RPG campaigns with any chat AI'
 const siteDescription = 'Open-source TypeScript toolkit for writing tabletop RPG (TTRPG) campaigns with any chat AI: a JSON story format, generators, prompt building blocks, free rulesets (SRD 5.2.1, Ironsworn oracles) and a Nuxt workshop UI. Works with any game system.'
 
 const guide: DefaultTheme.SidebarItem[] = [
   {
     text: 'Guide',
     items: [
-      { text: 'What is rpg-ai?', link: '/guide/' },
+      { text: 'What is Quillmancer?', link: '/guide/' },
       { text: 'Getting started', link: '/guide/getting-started' },
       { text: 'How the packages fit', link: '/guide/packages' },
       { text: 'The demo apps', link: '/guide/demos' },
@@ -76,7 +76,7 @@ export default defineConfig({
   title: siteTitle,
   description: siteDescription,
   lang: 'en-US',
-  base: '/rpg-ai/',
+  base: '/quillmancer/',
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: false,
@@ -88,6 +88,8 @@ export default defineConfig({
   },
 
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/quillmancer/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/quillmancer/favicon-32.png' }],
     ['meta', { name: 'theme-color', content: '#5b6cf0' }],
     ['meta', { name: 'og:type', content: 'website' }],
     ['meta', { name: 'og:site_name', content: siteTitle }],
@@ -118,7 +120,7 @@ export default defineConfig({
       { text: 'npm', link: 'https://www.npmjs.com/org/sfxcode' }
     ],
     sidebar,
-    socialLinks: [{ icon: 'github', link: 'https://github.com/sfxcode/rpg-ai' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/sfxcode/quillmancer' }],
     search: { provider: 'local' },
     outline: { level: [2, 3] },
     footer: {

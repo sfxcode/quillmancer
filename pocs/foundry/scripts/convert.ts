@@ -7,8 +7,8 @@
 // included) and prints the warnings. Pack them with the Foundry CLI (`fvtt package pack`).
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { readDraft } from '@sfxcode/rpg-ai-story-format'
-import type { StoryDraft } from '@sfxcode/rpg-ai-story-format'
+import { readDraft } from '@sfxcode/quillmancer-story-format'
+import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { convertToFoundry } from '../src/index'
 import type { FoundryPack } from '../src/index'
 

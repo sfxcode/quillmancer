@@ -23,6 +23,6 @@ describe('files for language models', () => {
     expect(full).toContain('# The story format: specification')
     expect(full).toContain('# Story-only profile')
     const example = /# Example: a valid draft\n\n```json\n([\s\S]+?)\n```\s*$/.exec(full)![1]!
-    expect(JSON.parse(example).format).toBe('rpg-ai/story')
+    expect(JSON.parse(example).format).toBe('quillmancer/story')
   })
 })

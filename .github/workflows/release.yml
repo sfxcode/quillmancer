@@ -37,4 +37,5 @@ jobs:
           pr-title: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }} # first publish of the new package names only; remove after adding trusted publishers
           NPM_CONFIG_PROVENANCE: 'true'

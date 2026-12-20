@@ -2,7 +2,7 @@
 // tested on its own.
 import type { Ref, ShallowRef } from 'vue'
 import { shallowRef } from 'vue'
-import type { WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
+import type { WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 import type { IdeaStorage } from '../../storage'
 
 export interface WorkshopRegistry {

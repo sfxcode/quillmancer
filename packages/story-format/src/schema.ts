@@ -85,7 +85,7 @@ export function storySchema(options: SpecOptions = {}): Schema {
 
   return {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
-    $id: `urn:rpg-ai:story:v${FORMAT_VERSION}`,
+    $id: `urn:quillmancer:story:v${FORMAT_VERSION}`,
     title: 'Story draft',
     ...object({
       format: { const: FORMAT_ID },

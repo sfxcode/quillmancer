@@ -7,14 +7,14 @@ import type { Kind } from './lib'
 // Guard: which package may use which. Core packages stand alone; a ruleset may use the engine and the story format as
 // peers; the UI module may use the core; a proof of concept may use the story format and the prompt kit; an app may use
 // any package of this workspace plus Nuxt, Nuxt UI and Pinia. No package may use an app.
-const CORE = ['@sfxcode/rpg-ai-story-format', '@sfxcode/rpg-ai-prompt-kit', '@sfxcode/rpg-ai-generators']
-const RULESET_PEERS = ['@sfxcode/rpg-ai-generators', '@sfxcode/rpg-ai-story-format']
-const POC_PEERS = ['@sfxcode/rpg-ai-story-format', '@sfxcode/rpg-ai-prompt-kit']
+const CORE = ['@sfxcode/quillmancer-story-format', '@sfxcode/quillmancer-prompt-kit', '@sfxcode/quillmancer-generators']
+const RULESET_PEERS = ['@sfxcode/quillmancer-generators', '@sfxcode/quillmancer-story-format']
+const POC_PEERS = ['@sfxcode/quillmancer-story-format', '@sfxcode/quillmancer-prompt-kit']
 const UI_IMPORTS = ['@nuxt/kit', '@nuxt/schema', 'vue', '@pinia/colada', '@pinia/colada-plugin-cache-persister', 'idb', '#app', '#imports']
 const UI_DEPENDENCIES = ['@nuxt/kit', 'idb']
 const APP_IMPORTS = ['nuxt', '@nuxt/ui', 'pinia', '@pinia/nuxt', '@pinia/colada', '@pinia/colada-nuxt', '@pinia/colada-plugin-cache-persister', 'vue', '#app', '#imports', '#components']
-const WORKSPACE_SCOPE = '@sfxcode/rpg-ai-'
-const UI_PEERS = ['@nuxt/ui', '@pinia/colada', '@pinia/colada-nuxt', '@pinia/colada-plugin-cache-persister', '@sfxcode/rpg-ai-prompt-kit', '@sfxcode/rpg-ai-story-format', 'nuxt', 'pinia', 'vue']
+const WORKSPACE_SCOPE = '@sfxcode/quillmancer-'
+const UI_PEERS = ['@nuxt/ui', '@pinia/colada', '@pinia/colada-nuxt', '@pinia/colada-plugin-cache-persister', '@sfxcode/quillmancer-prompt-kit', '@sfxcode/quillmancer-story-format', 'nuxt', 'pinia', 'vue']
 
 // What the source of a package of this kind may import besides its own files.
 const ALLOWED_IMPORTS: Record<Kind, string[]> = {
@@ -30,7 +30,7 @@ const ALLOWED_PEERS: Record<Kind, string[]> = { packages: [], rulesets: RULESET_
 const ALLOWED_DEV_WORKSPACE: Record<Kind, string[]> = {
   packages: [],
   rulesets: [...CORE],
-  ui: ['@sfxcode/rpg-ai-ruleset-srd', '@sfxcode/rpg-ai-ruleset-oracles', ...CORE],
+  ui: ['@sfxcode/quillmancer-ruleset-srd', '@sfxcode/quillmancer-ruleset-oracles', ...CORE],
   pocs: POC_PEERS,
   apps: []
 }
@@ -45,8 +45,8 @@ describe('package boundaries', () => {
   it('finds all five kinds of package', () => {
     expect(new Set(packages.map(p => p.kind))).toEqual(new Set(['packages', 'rulesets', 'ui', 'pocs', 'apps']))
     expect(packages.map(p => p.manifest.name).sort()).toEqual([
-      '@sfxcode/rpg-ai-demo-fantasy', '@sfxcode/rpg-ai-demo-oracles', '@sfxcode/rpg-ai-demo-srd', '@sfxcode/rpg-ai-foundry', '@sfxcode/rpg-ai-generators', '@sfxcode/rpg-ai-manuscript', '@sfxcode/rpg-ai-prompt-kit',
-      '@sfxcode/rpg-ai-ruleset-oracles', '@sfxcode/rpg-ai-ruleset-srd', '@sfxcode/rpg-ai-shell', '@sfxcode/rpg-ai-story-format', '@sfxcode/rpg-ai-workshop-ui'
+      '@sfxcode/quillmancer-demo-fantasy', '@sfxcode/quillmancer-demo-oracles', '@sfxcode/quillmancer-demo-srd', '@sfxcode/quillmancer-foundry', '@sfxcode/quillmancer-generators', '@sfxcode/quillmancer-manuscript', '@sfxcode/quillmancer-prompt-kit',
+      '@sfxcode/quillmancer-ruleset-oracles', '@sfxcode/quillmancer-ruleset-srd', '@sfxcode/quillmancer-shell', '@sfxcode/quillmancer-story-format', '@sfxcode/quillmancer-workshop-ui'
     ])
     expect(sources.length).toBeGreaterThan(0)
   })
@@ -69,7 +69,7 @@ describe('package boundaries', () => {
     const peers = Object.keys(manifest.peerDependencies ?? {})
     expect(peers.every(n => ALLOWED_PEERS[kind].includes(n)), peers.join(', ')).toBe(true)
 
-    const workspaceDev = Object.keys(manifest.devDependencies ?? {}).filter(n => n.startsWith('@sfxcode/rpg-ai-'))
+    const workspaceDev = Object.keys(manifest.devDependencies ?? {}).filter(n => n.startsWith('@sfxcode/quillmancer-'))
     expect(workspaceDev.every(n => kind === 'apps' || ALLOWED_DEV_WORKSPACE[kind].includes(n)), workspaceDev.join(', ')).toBe(true)
     for (const name of [...peers.filter(n => n.startsWith(WORKSPACE_SCOPE)), ...workspaceDev, ...dependencies.filter(n => n.startsWith(WORKSPACE_SCOPE))]) {
       const range = manifest.peerDependencies?.[name] ?? manifest.devDependencies?.[name] ?? manifest.dependencies?.[name]
@@ -96,7 +96,7 @@ describe('package boundaries', () => {
 
   it('every package folder name matches its package name', () => {
     for (const pkg of packages) {
-      const suffix = (pkg.manifest.name as string).replace('@sfxcode/rpg-ai-', '')
+      const suffix = (pkg.manifest.name as string).replace('@sfxcode/quillmancer-', '')
       expect(suffix.endsWith(pkg.folder) || suffix === pkg.folder, `${pkg.manifest.name} in ${pkg.kind}/${pkg.folder}`).toBe(true)
     }
   })

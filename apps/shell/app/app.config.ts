@@ -5,7 +5,7 @@ interface DemoIdea { id: string, patch: Record<string, unknown>, blocks: { key: 
 
 export default defineAppConfig({
   shell: {
-    title: 'rpg-ai demo',
+    title: 'Quillmancer demo',
     attribution: '',
     navigation: [] as { label: string, to: string, icon: string }[],
     rulesetIds: ['neutral'] as string[],

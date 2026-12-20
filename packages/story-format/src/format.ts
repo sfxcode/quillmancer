@@ -2,7 +2,7 @@
 // secrets with clues, events, clocks, sessions, encounters and their links); rules values and rolled content come
 // from the application. Shapes are loose on purpose: AI output is checked by checkDraft, not by the type system.
 
-export const FORMAT_ID = 'rpg-ai/story'
+export const FORMAT_ID = 'quillmancer/story'
 export const FORMAT_VERSION = 1
 
 // Entry types of the core. An extension may allow more (option `types` of checkDraft).

@@ -1,5 +1,5 @@
-import type { WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
-import { NEUTRAL_WORKSHOP } from '@sfxcode/rpg-ai-story-format'
+import type { WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
+import { NEUTRAL_WORKSHOP } from '@sfxcode/quillmancer-story-format'
 import { describe, expect, it } from 'vitest'
 import { blankIdea, setBlockText } from '../src/editor'
 import { buildPrompt, openPoints, promptFileName } from '../src/prompt'

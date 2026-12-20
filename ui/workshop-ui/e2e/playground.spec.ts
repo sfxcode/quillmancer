@@ -32,7 +32,7 @@ const titleField = (page: Page) => page.getByRole('textbox', { name: 'Title' }).
 
 test('the playground loads and offers a new idea', async ({ page }) => {
   await open(page)
-  await expect(page.getByRole('heading', { name: 'rpg-ai workshop playground' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Quillmancer workshop playground' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'New idea' }).first()).toBeVisible()
 })
 

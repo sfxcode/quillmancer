@@ -1,6 +1,6 @@
 // The SRD's goods as a catalogue for shops and inns. The prices are the SRD's; which shop sells what, how likely an
 // item is there today and the stock sizes are our own design (the SRD has no shop rules).
-import type { CatalogItem, ShopKind } from '@sfxcode/rpg-ai-generators'
+import type { CatalogItem, ShopKind } from '@sfxcode/quillmancer-generators'
 import { SRD_DATA, srdName } from './data.ts'
 import type { SrdGear, SrdLanguage } from './data.ts'
 import type { ShopKey, SrdLocale } from './locale.ts'

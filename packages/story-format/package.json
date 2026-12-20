@@ -1,5 +1,5 @@
 {
-  "name": "@sfxcode/rpg-ai-story-format",
+  "name": "@sfxcode/quillmancer-story-format",
   "version": "0.7.1",
   "description": "JSON story format for AI-written tabletop RPG campaigns: turns a chat AI's answer into a checked, importable campaign (tolerant reader, reference and link checks, JSON Schema).",
   "author": {
@@ -7,14 +7,14 @@
     "url": "https://github.com/sfxcode"
   },
   "license": "MIT",
-  "homepage": "https://github.com/sfxcode/rpg-ai/tree/main/packages/story-format#readme",
+  "homepage": "https://github.com/sfxcode/quillmancer/tree/main/packages/story-format#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sfxcode/rpg-ai.git",
+    "url": "git+https://github.com/sfxcode/quillmancer.git",
     "directory": "packages/story-format"
   },
   "bugs": {
-    "url": "https://github.com/sfxcode/rpg-ai/issues"
+    "url": "https://github.com/sfxcode/quillmancer/issues"
   },
   "keywords": [
     "rpg",
@@ -80,7 +80,7 @@
     "readme": "none",
     "disableGit": true,
     "basePath": "../..",
-    "sourceLinkTemplate": "https://github.com/sfxcode/rpg-ai/blob/main/{path}#L{line}",
+    "sourceLinkTemplate": "https://github.com/sfxcode/quillmancer/blob/main/{path}#L{line}",
     "intentionallyNotExported": [
       "en"
     ]

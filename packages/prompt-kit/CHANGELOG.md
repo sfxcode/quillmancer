@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-prompt-kit
+# @sfxcode/quillmancer-prompt-kit
 
 ## 0.7.1
 

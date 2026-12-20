@@ -5,8 +5,8 @@ The ruleset provides `npc.rules` for the engine's generator `npc.roll`, built fr
 oracles by people (`ironlander`, `elf`, `giant`, `varou`, `troll`).
 
 ```ts
-import { npcGenerator, runGenerator } from '@sfxcode/rpg-ai-generators'
-import { createOraclesRuleset, ORACLE_NPCS } from '@sfxcode/rpg-ai-ruleset-oracles'
+import { npcGenerator, runGenerator } from '@sfxcode/quillmancer-generators'
+import { createOraclesRuleset, ORACLE_NPCS } from '@sfxcode/quillmancer-ruleset-oracles'
 
 const npc = runGenerator(npcGenerator, { people: 'elf', traitCount: 2 }, { ruleset: createOraclesRuleset(), seed: 'wayfarer' })
 // { id, name, gender, style: 'elf', role: { id: 'guide', text: 'Guide' }, traits: [{ id: 'wary', text: 'Wary' }, …],

@@ -6,8 +6,8 @@
 // replacing what was there, and prints the warnings.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { readDraft } from '@sfxcode/rpg-ai-story-format'
-import type { StoryDraft } from '@sfxcode/rpg-ai-story-format'
+import { readDraft } from '@sfxcode/quillmancer-story-format'
+import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { renderBook } from '../src/index'
 
 const args = process.argv.slice(2)

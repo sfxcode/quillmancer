@@ -1,6 +1,6 @@
-# @sfxcode/rpg-ai-ruleset-oracles
+# @sfxcode/quillmancer-ruleset-oracles
 
-Oracle ruleset for the rpg-ai packages, built from the **oracle tables of Ironsworn** by Shawn Tomkin: a second
+Oracle ruleset for the Quillmancer packages, built from the **oracle tables of Ironsworn** by Shawn Tomkin: a second
 reference ruleset of a very different kind than the SRD 5.2.1 – no prices or creature levels, but chained tables for
 names, places, characters, actions and themes.
 
@@ -31,8 +31,8 @@ The package is read as data only, never installed or run.
 ## Use
 
 ```ts
-import { keptBefore, runGenerator } from '@sfxcode/rpg-ai-generators'
-import { characterOracleGenerator, createOraclesRuleset, settlementOracleGenerator } from '@sfxcode/rpg-ai-ruleset-oracles'
+import { keptBefore, runGenerator } from '@sfxcode/quillmancer-generators'
+import { characterOracleGenerator, createOraclesRuleset, settlementOracleGenerator } from '@sfxcode/quillmancer-ruleset-oracles'
 
 const ruleset = createOraclesRuleset()
 const village = runGenerator(settlementOracleGenerator, {}, { ruleset, seed: 'ironhold' })

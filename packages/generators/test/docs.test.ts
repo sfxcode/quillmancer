@@ -8,7 +8,7 @@ const docs = ['docs/encounters.md']
 
 export function scriptOf(markdown: string): string {
   const blocks = [...markdown.matchAll(/```ts\n([\s\S]*?)```/g)].map(m => m[1]!)
-  return blocks.join('\n').replace(/from '@sfxcode\/rpg-ai-generators'/g, `from '../../src/index.ts'`)
+  return blocks.join('\n').replace(/from '@sfxcode\/quillmancer-generators'/g, `from '../../src/index.ts'`)
 }
 
 describe('documentation examples', () => {

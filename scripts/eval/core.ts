@@ -2,7 +2,7 @@
 // correction request when the answer is not usable, and count what it took. A provider is any function that continues a
 // conversation, so the core runs on a fake in tests and on a real model in `run.ts`. Pure apart from the provider.
 import { readWorkshopAnswer } from '../../ui/workshop-ui/src/answer.ts'
-import type { Locale, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
+import type { Locale, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 
 export interface Message { role: 'user' | 'assistant', content: string }
 export interface Reply { text: string, inputTokens?: number, outputTokens?: number }

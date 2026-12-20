@@ -11,7 +11,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { parseArgs } from 'node:util'
-import type { Locale } from '@sfxcode/rpg-ai-story-format'
+import type { Locale } from '@sfxcode/quillmancer-story-format'
 import { readWorkshopAnswer } from '../../ui/workshop-ui/src/answer.ts'
 import { buildCases, RULESETS, VARIANTS } from './cases.ts'
 import { runCase, summarize, summaryTable } from './core.ts'

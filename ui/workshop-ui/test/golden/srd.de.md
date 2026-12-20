@@ -33,7 +33,7 @@ The group follows the missing miller.
 - Magische Gegenstände dürfen als Belohnung vorkommen; gib jedem eine Seltenheit (common, uncommon, rare, very-rare, legendary, artifact).
 
 ## Format
-Ein JSON-Objekt: `{ "format": "rpg-ai/story", "version": 1, "extensions": ["srd-5.2.1"], "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
+Ein JSON-Objekt: `{ "format": "quillmancer/story", "version": 1, "extensions": ["srd-5.2.1"], "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
 
 ### campaign
 - `name` (Pflicht), `description` (nur für die Spielleiter:in), `playerDescription` (ohne Spoiler, für die Spieler:innen)
@@ -78,7 +78,7 @@ Ziele können auch sein: `creature:Name` (a creature of the SRD 5.2.1, by its En
 Geh von diesem Gerüst aus: Umschlag behalten, Kampagne, Einträge, Begegnungen und Sitzungen ausfüllen.
 ```json
 {
- "format": "rpg-ai/story",
+ "format": "quillmancer/story",
  "version": 1,
  "extensions": [
   "srd-5.2.1"

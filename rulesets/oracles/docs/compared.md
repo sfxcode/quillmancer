@@ -20,8 +20,8 @@ A settlement's name comes from a chain: first what it is named after, then a nam
 and the generator reads the name off the last one.
 
 ```ts
-import { keptBefore, runGenerator } from '@sfxcode/rpg-ai-generators'
-import { askGenerator, characterOracleGenerator, createOraclesRuleset, ORACLES_ATTRIBUTION, oracleRollGenerator, settlementOracleGenerator, sparkGenerator } from '@sfxcode/rpg-ai-ruleset-oracles'
+import { keptBefore, runGenerator } from '@sfxcode/quillmancer-generators'
+import { askGenerator, characterOracleGenerator, createOraclesRuleset, ORACLES_ATTRIBUTION, oracleRollGenerator, settlementOracleGenerator, sparkGenerator } from '@sfxcode/quillmancer-ruleset-oracles'
 
 const ruleset = createOraclesRuleset()
 const village = runGenerator(settlementOracleGenerator, {}, { ruleset, seed: 'first-snow' })

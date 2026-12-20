@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
-import { COMPLETENESS_LEVELS, localized, workshopBlocks, workshopCompleteness } from '@sfxcode/rpg-ai-story-format'
+import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
+import { COMPLETENESS_LEVELS, localized, workshopBlocks, workshopCompleteness } from '@sfxcode/quillmancer-story-format'
 import { computed, ref } from 'vue'
 import { workshopText } from '../../locales'
 import type { WorkshopTextKey } from '../../locales'

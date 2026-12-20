@@ -1,6 +1,6 @@
-# What is rpg-ai?
+# What is Quillmancer?
 
-rpg-ai is a set of small TypeScript packages for tools that let a chat AI write a roleplaying campaign and then
+Quillmancer is a set of small TypeScript packages for tools that let a chat AI write a roleplaying campaign and then
 check what it wrote. Nothing in it calls an AI service: the application builds a prompt, the game master pastes it
 into the chat of their choice and pastes the answer back.
 

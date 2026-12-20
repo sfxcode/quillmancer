@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
-import { DETAIL_LEVELS, findingLine, LETHALITIES, localized, REWARD_LEVELS, workshopIdeaOptions } from '@sfxcode/rpg-ai-story-format'
+import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
+import { DETAIL_LEVELS, findingLine, LETHALITIES, localized, REWARD_LEVELS, workshopIdeaOptions } from '@sfxcode/quillmancer-story-format'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import {
   addCustomBlock, addWantedCreature, blockOutline, blockRows, finishIdea, removeBlock, removeWantedCreature, renameBlock, sameIdea,

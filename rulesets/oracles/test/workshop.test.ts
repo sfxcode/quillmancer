@@ -1,4 +1,4 @@
-import { checkWorkshopIdea, workshopCompleteness, workshopPromptSections } from '@sfxcode/rpg-ai-story-format'
+import { checkWorkshopIdea, workshopCompleteness, workshopPromptSections } from '@sfxcode/quillmancer-story-format'
 import { describe, expect, it } from 'vitest'
 import { oraclesWorkshop } from '../src/index.ts'
 

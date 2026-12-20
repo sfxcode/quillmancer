@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-generators
+# @sfxcode/quillmancer-generators
 
 ## 0.7.1
 

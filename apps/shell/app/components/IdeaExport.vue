@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { StoryIdea } from '@sfxcode/rpg-ai-story-format'
-import { buildPrompt, promptFileName } from '@sfxcode/rpg-ai-workshop-ui/editor'
+import type { StoryIdea } from '@sfxcode/quillmancer-story-format'
+import { buildPrompt, promptFileName } from '@sfxcode/quillmancer-workshop-ui/editor'
 // One idea as the story input (JSON) and as the prompt for a chat AI (text)
 const props = defineProps<{ idea: StoryIdea }>()
 const locale = useAppLocale()

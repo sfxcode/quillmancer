@@ -1,4 +1,4 @@
-# rpg-ai
+# Quillmancer
 
 pnpm workspace of system-neutral libraries for AI-written roleplaying campaigns. See `README.md` for the layout.
 

@@ -7,7 +7,7 @@ import { FORMAT_ID, FORMAT_VERSION } from './format'
 import { Findings } from './findings'
 import type { Finding } from './findings'
 
-export const IDEA_FORMAT_ID = 'rpg-ai/idea'
+export const IDEA_FORMAT_ID = 'quillmancer/idea'
 export const IDEA_VERSION = 1
 
 export const DETAIL_LEVELS = ['brief', 'normal', 'detailed'] as const

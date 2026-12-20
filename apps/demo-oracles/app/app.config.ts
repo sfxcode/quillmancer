@@ -1,9 +1,9 @@
-import { ORACLES_ATTRIBUTION } from '@sfxcode/rpg-ai-ruleset-oracles'
+import { ORACLES_ATTRIBUTION } from '@sfxcode/quillmancer-ruleset-oracles'
 import { ashmoorIdea, hollowmereIdea, ORACLES_ID } from './demoIdeas'
 
 export default defineAppConfig({
   shell: {
-    title: 'rpg-ai demo: Ironsworn oracles',
+    title: 'Quillmancer demo: Ironsworn oracles',
     attribution: ORACLES_ATTRIBUTION,
     navigation: [
       { label: 'Tables', to: '/tables', icon: 'i-lucide-table' },

@@ -3,7 +3,7 @@
 A ruleset is a plain object:
 
 ```ts
-import type { Ruleset } from '@sfxcode/rpg-ai-generators'
+import type { Ruleset } from '@sfxcode/quillmancer-generators'
 
 export const MY_SYSTEM: Ruleset = {
   id: 'my-system',
@@ -82,7 +82,7 @@ settlement sizes with six features, and inn signs. Read `src/neutral.ts` as a te
 Building blocks take rules as arguments. A ruleset turns them into generators of its own, with its data inside:
 
 ```ts
-import { createRegistry, defineGenerator, rollWeather } from '@sfxcode/rpg-ai-generators'
+import { createRegistry, defineGenerator, rollWeather } from '@sfxcode/quillmancer-generators'
 
 const weatherDay = defineGenerator<{ zone: Zone, season: Season, yesterday?: Weather }, Weather>({
   id: 'weather.day',
@@ -101,7 +101,7 @@ generic generators read.
 Run the checks in your tests:
 
 ```ts
-import { checkConformance, personNameGenerator, PLACE_GENERATORS } from '@sfxcode/rpg-ai-generators'
+import { checkConformance, personNameGenerator, PLACE_GENERATORS } from '@sfxcode/quillmancer-generators'
 
 const findings = checkConformance(MY_SYSTEM, [personNameGenerator, ...PLACE_GENERATORS, ...myGenerators], {
   'names.person': [{}, { rank: 'noble', gender: 'f' }],

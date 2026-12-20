@@ -21,7 +21,7 @@ StoryDraft + findings ──── the application imports it; names of external
 The package has three layers, each using only the ones above it: the **format** (reading, checking, schema and prompt text of
 a draft), the **idea** (the document written before a story exists, with name matching) and the **workshop** (the contract
 an editor uses to build the idea, its completeness and catalogue helpers). The workshop layer has its own entry,
-`@sfxcode/rpg-ai-story-format/workshop`; the root entry exports everything, so both import styles work.
+`@sfxcode/quillmancer-story-format/workshop`; the root entry exports everything, so both import styles work.
 
 ## Findings (`findings.ts`, `locales/`)
 
@@ -44,7 +44,7 @@ interface Finding { level: 'error' | 'hint', path: string, code: MessageCode, pa
    commas before a closing bracket – each repair a hint with its count. Anything else that is not JSON is an error
    with line and column (`invalidJson`).
 3. **Cut-off answers.** When the first object never closes, the answer is `truncated` (an error) – the application
-   asks the AI to continue (`correctionPrompt({ truncated: true })` in `@sfxcode/rpg-ai-prompt-kit`).
+   asks the AI to continue (`correctionPrompt({ truncated: true })` in `@sfxcode/quillmancer-prompt-kit`).
 4. **Pieces.** A cut-off answer with its continuation pasted below it (each in a code fence) is joined with
    `joinContinuation` and read again. The continuation often repeats the last line or the last characters; that
    overlap is dropped, whitespace at the seam is kept.

@@ -1,5 +1,5 @@
 import { useState } from '#imports'
-import type { StoryDraft } from '@sfxcode/rpg-ai-story-format'
+import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
 
 // The last story that passed the check of `WorkshopPromptPanel`, kept for `WorkshopDraftPanel` (which may sit on
 // another page of the application). `ideaId` is the saved idea it came from.
@@ -10,5 +10,5 @@ export interface WorkshopCheckedDraft {
 }
 
 export function useWorkshopDraft() {
-  return useState<WorkshopCheckedDraft | undefined>('rpg-ai-workshop-draft', () => undefined)
+  return useState<WorkshopCheckedDraft | undefined>('quillmancer-workshop-draft', () => undefined)
 }

@@ -13,9 +13,9 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const siteDir = join(root, 'docs', 'packages')
-const REPOSITORY = 'https://github.com/sfxcode/rpg-ai'
+const REPOSITORY = 'https://github.com/sfxcode/quillmancer'
 const BRANCH = 'main'
-const SCOPE = '@sfxcode/rpg-ai-'
+const SCOPE = '@sfxcode/quillmancer-'
 
 const KINDS = [
   { dir: 'packages', key: 'core', title: 'Core' },

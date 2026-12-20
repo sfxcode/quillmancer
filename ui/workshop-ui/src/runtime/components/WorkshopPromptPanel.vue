@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { promptSize } from '@sfxcode/rpg-ai-prompt-kit'
-import type { Locale, StoryDraft, StoryIdea, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
+import { promptSize } from '@sfxcode/quillmancer-prompt-kit'
+import type { Locale, StoryDraft, StoryIdea, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 import { useToast, useWorkshopDraft } from '#imports'
 import { computed, ref } from 'vue'
 import { readWorkshopAnswer } from '../../answer'

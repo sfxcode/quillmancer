@@ -1,4 +1,4 @@
-import type { Loose, StoryDraft } from '@sfxcode/rpg-ai-story-format'
+import type { Loose, StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { foundryId } from './ids'
 import { refLabel, toHtml, escapeHtml } from './text'
 import type { MentionResolver } from './text'

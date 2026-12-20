@@ -19,9 +19,9 @@ export function buildSchema(): string {
 export function buildFull(): string {
   const example = JSON.stringify(JSON.parse(read('test/fixtures/drafts/valid/full-campaign.json')), null, 2)
   return [
-    '# rpg-ai story format: full reference',
+    '# Quillmancer story format: full reference',
     '',
-    'Everything needed to write or check a campaign draft in the `rpg-ai/story` format, in one file: the specification, the',
+    'Everything needed to write or check a campaign draft in the `quillmancer/story` format, in one file: the specification, the',
     'story-only profile and one valid example. The JSON Schema is `story.schema.json`.',
     '',
     '---',

@@ -2,8 +2,8 @@
 import { PiniaColada } from '@pinia/colada'
 import { mount } from '@vue/test-utils'
 import { createPinia } from 'pinia'
-import { NEUTRAL_WORKSHOP } from '@sfxcode/rpg-ai-story-format'
-import type { StoryDraft } from '@sfxcode/rpg-ai-story-format'
+import { NEUTRAL_WORKSHOP } from '@sfxcode/quillmancer-story-format'
+import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { createApp, defineComponent, h, nextTick } from 'vue'
 import type { Component } from 'vue'
 import { beforeEach, describe, expect, it } from 'vitest'
@@ -45,7 +45,7 @@ async function mountContext(component: Component, props: Record<string, unknown>
 
 const idea = blankIdea([NEUTRAL_WORKSHOP])
 const draft: StoryDraft = {
-  format: 'rpg-ai/story',
+  format: 'quillmancer/story',
   version: 1,
   campaign: { name: 'The Reed Wraith' },
   entries: [{ ref: 'place:saltmere', type: 'place', name: 'Saltmere', description: 'A marsh village.' }],

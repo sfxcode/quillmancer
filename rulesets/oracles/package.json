@@ -1,5 +1,5 @@
 {
-  "name": "@sfxcode/rpg-ai-ruleset-oracles",
+  "name": "@sfxcode/quillmancer-ruleset-oracles",
   "version": "0.1.1",
   "description": "Ironsworn oracle tables as a ruleset for TTRPG campaign tools: names, places, characters, actions and themes for solo play and campaign writing (CC-BY-4.0).",
   "author": {
@@ -7,14 +7,14 @@
     "url": "https://github.com/sfxcode"
   },
   "license": "(MIT AND CC-BY-4.0)",
-  "homepage": "https://github.com/sfxcode/rpg-ai/tree/main/rulesets/oracles#readme",
+  "homepage": "https://github.com/sfxcode/quillmancer/tree/main/rulesets/oracles#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sfxcode/rpg-ai.git",
+    "url": "git+https://github.com/sfxcode/quillmancer.git",
     "directory": "rulesets/oracles"
   },
   "bugs": {
-    "url": "https://github.com/sfxcode/rpg-ai/issues"
+    "url": "https://github.com/sfxcode/quillmancer/issues"
   },
   "keywords": [
     "rpg",
@@ -62,13 +62,13 @@
     "types": "./dist/index.d.ts"
   },
   "peerDependencies": {
-    "@sfxcode/rpg-ai-generators": "workspace:>=0.5.0 <1.0.0",
-    "@sfxcode/rpg-ai-story-format": "workspace:>=0.5.0 <1.0.0"
+    "@sfxcode/quillmancer-generators": "workspace:>=0.5.0 <1.0.0",
+    "@sfxcode/quillmancer-story-format": "workspace:>=0.5.0 <1.0.0"
   },
   "devDependencies": {
-    "@sfxcode/rpg-ai-generators": "workspace:*",
-    "@sfxcode/rpg-ai-prompt-kit": "workspace:*",
-    "@sfxcode/rpg-ai-story-format": "workspace:*"
+    "@sfxcode/quillmancer-generators": "workspace:*",
+    "@sfxcode/quillmancer-prompt-kit": "workspace:*",
+    "@sfxcode/quillmancer-story-format": "workspace:*"
   },
   "typedocOptions": {
     "entryPoints": [
@@ -78,6 +78,6 @@
     "readme": "none",
     "disableGit": true,
     "basePath": "../..",
-    "sourceLinkTemplate": "https://github.com/sfxcode/rpg-ai/blob/main/{path}#L{line}"
+    "sourceLinkTemplate": "https://github.com/sfxcode/quillmancer/blob/main/{path}#L{line}"
   }
 }

@@ -32,7 +32,7 @@ The wraith is the village founder.
 - marsh
 
 ## Format
-Ein JSON-Objekt: `{ "format": "rpg-ai/story", "version": 1, "extensions": ["glass"], "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
+Ein JSON-Objekt: `{ "format": "quillmancer/story", "version": 1, "extensions": ["glass"], "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
 
 ### campaign
 - `name` (Pflicht), `description` (nur für die Spielleiter:in), `playerDescription` (ohne Spoiler, für die Spieler:innen)
@@ -77,7 +77,7 @@ Ziele können auch sein: `creature:Name` (a creature of the catalogue, exact nam
 Geh von diesem Gerüst aus: Umschlag behalten, Kampagne, Einträge, Begegnungen und Sitzungen ausfüllen.
 ```json
 {
- "format": "rpg-ai/story",
+ "format": "quillmancer/story",
  "version": 1,
  "extensions": [
   "glass"

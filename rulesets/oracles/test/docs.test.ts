@@ -14,7 +14,7 @@ export function scriptOf(markdown: string): string {
   const blocks = [...markdown.matchAll(/```ts\n([\s\S]*?)```/g)].map(m => m[1]!)
   const imports = new Map<string, Set<string>>()
   const body = blocks.map(block => block.replace(IMPORT, (_, type: string | undefined, names: string, from: string) => {
-    const key = `${type ? 'type ' : ''}${from === '@sfxcode/rpg-ai-ruleset-oracles' ? '../../src/index.ts' : from}`
+    const key = `${type ? 'type ' : ''}${from === '@sfxcode/quillmancer-ruleset-oracles' ? '../../src/index.ts' : from}`
     const set = imports.get(key) ?? new Set<string>()
     for (const name of names.split(',').map(n => n.trim()).filter(Boolean)) set.add(name)
     imports.set(key, set)

@@ -1,5 +1,5 @@
 {
-  "format": "rpg-ai/story",
+  "format": "quillmancer/story",
   "version": 1,
   "campaign": {
     "description": "A village whose bells stopped ringing.",

@@ -1,9 +1,9 @@
 // a campaign draft built only from free sources. Facts from the oracle ruleset, the story-only prompt (core spec and
 // the story-only block), a stand-in for the AI's answer (built by code, NOT a model's answer), the story-only check with
 // no ruleset loaded, and the credits added from the package's attribution.
-import { createRng, npcGenerator, runGenerator } from '@sfxcode/rpg-ai-generators'
-import { joinBlocks, section, storyOnlySection } from '@sfxcode/rpg-ai-prompt-kit'
-import { attachCredits, checkStoryOnlyDraft, CREDITS_REF, describeStoryOnly, readDraft } from '@sfxcode/rpg-ai-story-format'
+import { createRng, npcGenerator, runGenerator } from '@sfxcode/quillmancer-generators'
+import { joinBlocks, section, storyOnlySection } from '@sfxcode/quillmancer-prompt-kit'
+import { attachCredits, checkStoryOnlyDraft, CREDITS_REF, describeStoryOnly, readDraft } from '@sfxcode/quillmancer-story-format'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { createOraclesRuleset, ORACLES_ATTRIBUTION, ORACLES_CREDIT, placeOracleGenerator, settlementOracleGenerator, sparkGenerator } from '../src'
@@ -33,7 +33,7 @@ function standIn(extra: Record<string, unknown> = {}): string {
   const refs = people.map((_, i) => `npc:person-${i + 1}`)
   const clue = () => ({ target: 'secret:cause', role: 'clue' })
   return JSON.stringify({
-    format: 'rpg-ai/story',
+    format: 'quillmancer/story',
     version: 1,
     campaign: { name: 'The Ford', description: 'A crossing where people go missing.' },
     entries: [

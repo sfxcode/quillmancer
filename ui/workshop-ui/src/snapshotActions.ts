@@ -1,5 +1,5 @@
 // Saving and restoring snapshots on any IdeaStorage. No Nuxt, so it is tested on its own.
-import type { IdeaOptions, StoryIdea } from '@sfxcode/rpg-ai-story-format'
+import type { IdeaOptions, StoryIdea } from '@sfxcode/quillmancer-story-format'
 import type { IdeaSnapshot } from './snapshot'
 import { AUTO_SNAPSHOT_MAX, ideaFromSnapshot, newSnapshot, surplusAutomatic } from './snapshot'
 import type { IdeaRecord, IdeaStorage } from './storage'

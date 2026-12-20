@@ -6,8 +6,8 @@ design: fourteen roles, twelve traits in six opposed pairs, twelve wants, six se
 English and German. The stat block is an SRD creature.
 
 ```ts
-import { npcGenerator, runGenerator } from '@sfxcode/rpg-ai-generators'
-import { createSrdRuleset, NPC_STAT_PREFIX, SRD_DATA } from '@sfxcode/rpg-ai-ruleset-srd'
+import { npcGenerator, runGenerator } from '@sfxcode/quillmancer-generators'
+import { createSrdRuleset, NPC_STAT_PREFIX, SRD_DATA } from '@sfxcode/quillmancer-ruleset-srd'
 
 const input = { place: 'town', level: 5, traitCount: 2 }
 const npc = runGenerator(npcGenerator, input, { ruleset: createSrdRuleset('en'), seed: 'market' })
@@ -46,7 +46,7 @@ traits, want, secret, hook in the language), a `statBlock` field `ref:creature:<
 it was given under their names.
 
 ```ts
-import { npcFacts, npcToStory } from '@sfxcode/rpg-ai-ruleset-srd'
+import { npcFacts, npcToStory } from '@sfxcode/quillmancer-ruleset-srd'
 
 const entry = npcToStory(npc, { ref: 'npc:market-smith', place: 'place:market' })
 const lines = npcFacts([npc])

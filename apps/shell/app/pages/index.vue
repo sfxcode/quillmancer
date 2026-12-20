@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { StoryDraft, StoryIdea } from '@sfxcode/rpg-ai-story-format'
-import { blankIdea } from '@sfxcode/rpg-ai-workshop-ui/editor'
-import type { IdeaRecord } from '@sfxcode/rpg-ai-workshop-ui/storage'
+import type { StoryDraft, StoryIdea } from '@sfxcode/quillmancer-story-format'
+import { blankIdea } from '@sfxcode/quillmancer-workshop-ui/editor'
+import type { IdeaRecord } from '@sfxcode/quillmancer-workshop-ui/storage'
 
 // The workshop: collect an idea, keep versions, build the prompt (the module's components)
 const locale = useAppLocale()
@@ -45,7 +45,7 @@ async function restoreDemos() {
 // The first visit of an application saves its demo ideas, each once; deleting one later does not bring it back (the button does)
 onMounted(async () => {
   for (const demo of demos) {
-    const flag = `rpg-ai-demo-seeded:${demo.id}`
+    const flag = `quillmancer-demo-seeded:${demo.id}`
     if (localStorage.getItem(flag)) continue
     localStorage.setItem(flag, '1')
     await saveDemo(demo)

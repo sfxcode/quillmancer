@@ -6,7 +6,7 @@ The user wants a description for a place; the application builds the prompt, the
 the answer back.
 
 ```ts
-import { bullets, cleanAnswer, htmlWithAnswer, joinBlocks, markdownToHtml, section, shortenAtWord } from '@sfxcode/rpg-ai-prompt-kit'
+import { bullets, cleanAnswer, htmlWithAnswer, joinBlocks, markdownToHtml, section, shortenAtWord } from '@sfxcode/quillmancer-prompt-kit'
 
 function placePrompt(place: { name: string, notes?: string }, wishes: string[]): string {
   return joinBlocks([
@@ -24,11 +24,11 @@ function takeAnswer(existingHtml: string, pasted: string, mode: 'replace' | 'app
 
 ## A JSON import with a correction loop
 
-Together with `@sfxcode/rpg-ai-story-format`: read, check, and send the AI exactly what to fix.
+Together with `@sfxcode/quillmancer-story-format`: read, check, and send the AI exactly what to fix.
 
 ```ts
-import { checkDraft, createMatcher, findingText, joinContinuation, readDraft } from '@sfxcode/rpg-ai-story-format'
-import { correctionPrompt } from '@sfxcode/rpg-ai-prompt-kit'
+import { checkDraft, createMatcher, findingText, joinContinuation, readDraft } from '@sfxcode/quillmancer-story-format'
+import { correctionPrompt } from '@sfxcode/quillmancer-prompt-kit'
 
 function review(answer: string, creatureNames: string[]) {
   const read = readDraft(answer)
@@ -66,4 +66,4 @@ correctionPrompt(input, 'de')          // the package's German texts
 correctionPrompt(input, myTexts)       // your own CorrectionTexts for another language
 ```
 
-Word the error texts in the same language (`findingText(f, 'de')` in `@sfxcode/rpg-ai-story-format`).
+Word the error texts in the same language (`findingText(f, 'de')` in `@sfxcode/quillmancer-story-format`).

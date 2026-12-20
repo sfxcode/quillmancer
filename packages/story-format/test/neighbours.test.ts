@@ -32,7 +32,7 @@ function toDraft(module: Module5e): Record<string, unknown> {
     participants: e.participants.map(p => ({ target: `creature:${p.creature_id}`, ...((p.quantity ?? 1) > 1 ? { count: p.quantity } : {}), ...(p.name ? { name: p.name } : {}) }))
   })))
   return {
-    format: 'rpg-ai/story',
+    format: 'quillmancer/story',
     version: 1,
     campaign: { name: module.title },
     entries: [{ ref: 'adventure:module', type: 'adventure', name: module.title }],

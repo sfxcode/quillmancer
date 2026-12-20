@@ -1,7 +1,7 @@
 // A rolled NPC as an entry of the story format: the role, traits, want and secret
 // become the description, the stat block a `ref:creature:` field the SRD extension's check accepts, and a line of facts for
 // the prompt, so the AI keeps the names and what was rolled when it writes the story around them.
-import type { Npc } from '@sfxcode/rpg-ai-generators'
+import type { Npc } from '@sfxcode/quillmancer-generators'
 import type { SrdLanguage } from './data.ts'
 import { srdName } from './data.ts'
 import { NPC_STAT_PREFIX } from './npcRules.ts'

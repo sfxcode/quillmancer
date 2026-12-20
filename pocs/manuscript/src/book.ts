@@ -1,4 +1,4 @@
-import type { Loose, StoryDraft } from '@sfxcode/rpg-ai-story-format'
+import type { Loose, StoryDraft } from '@sfxcode/quillmancer-story-format'
 
 // Story format -> a Markdown book: the base of a manuscript the author goes on writing. One way, pure, no files.
 // Strictly neutral: only the story is rendered. The package knows no game system and takes no rules content.

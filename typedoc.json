@@ -22,5 +22,5 @@
   "logLevel": "Warn",
   "disableGit": true,
   "basePath": ".",
-  "sourceLinkTemplate": "https://github.com/sfxcode/rpg-ai/blob/main/{path}#L{line}"
+  "sourceLinkTemplate": "https://github.com/sfxcode/quillmancer/blob/main/{path}#L{line}"
 }

@@ -1,5 +1,5 @@
-import type { WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
-import { ideaSkeleton, NEUTRAL_WORKSHOP } from '@sfxcode/rpg-ai-story-format'
+import type { WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
+import { ideaSkeleton, NEUTRAL_WORKSHOP } from '@sfxcode/quillmancer-story-format'
 import { describe, expect, it } from 'vitest'
 import { readWorkshopAnswer } from '../src/answer'
 import { blankIdea } from '../src/editor'

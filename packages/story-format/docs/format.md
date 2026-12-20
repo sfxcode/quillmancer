@@ -1,6 +1,6 @@
 # The story format: specification
 
-Format `rpg-ai/story`, version 1.
+Format `quillmancer/story`, version 1.
 
 This is the specification of the format. It does not depend on the TypeScript code of this package: a person can write a
 valid draft from it, and any other implementation can read and check one. Three files back it up and a test keeps
@@ -43,13 +43,13 @@ An answer comes as text. A reader finds the draft in it like this:
 ## 2. Envelope
 
 ```json
-{ "format": "rpg-ai/story", "version": 1, "extensions": ["my-system"], "idea": "optional id of the idea",
+{ "format": "quillmancer/story", "version": 1, "extensions": ["my-system"], "idea": "optional id of the idea",
   "campaign": {}, "entries": [], "encounters": [], "sessions": [] }
 ```
 
 | Key | Meaning |
 |---|---|
-| `format` | `rpg-ai/story`; another value is a hint (`unknownFormat`) and the draft is read as the story format anyway |
+| `format` | `quillmancer/story`; another value is a hint (`unknownFormat`) and the draft is read as the story format anyway |
 | `version` | `1`, `"1"` and `"1.0"` are all read; missing means the current version; a newer one is an error (`newerVersion`) |
 | `extensions` | ids of the extensions the draft uses (section 12) |
 | `idea` | id of the idea document the draft was written from (appendix) |
@@ -308,7 +308,7 @@ This is a complete draft that passes the check. Every key is from sections 2 to 
 
 ```json
 {
-  "format": "rpg-ai/story",
+  "format": "quillmancer/story",
   "version": 1,
   "campaign": { "name": "The Silent Bells", "description": "A village whose bells stopped ringing.", "playerDescription": "A quiet village by a ford." },
   "entries": [
@@ -334,7 +334,7 @@ This is a complete draft that passes the check. Every key is from sections 2 to 
 (`creature:Wolf` is an external ref: with the core alone it needs the application to resolve it, so the check is run with
 `creature` as an external prefix.)
 
-## Appendix: the idea document (`rpg-ai/idea`)
+## Appendix: the idea document (`quillmancer/idea`)
 
 Before a story exists, a game master writes down what they want: `title`, `premise`, `tone`, `setting`, a level range
 (`levelFrom`/`levelTo`, abstract numbers the system shows in its own terms), `groupSize`, `sessions`, hours, `detail`,

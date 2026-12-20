@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ORACLE_DATA, ORACLE_TABLES } from '@sfxcode/rpg-ai-ruleset-oracles'
+import { ORACLE_DATA, ORACLE_TABLES } from '@sfxcode/quillmancer-ruleset-oracles'
 
 // The imported oracle tables: pick one, read its rows (a row may name a follow-up table or say "roll twice")
 const keys = Object.keys(ORACLE_TABLES).sort()

@@ -1,5 +1,5 @@
-import { cleanAnswer, correctionPrompt, joinBlocks, section } from '@sfxcode/rpg-ai-prompt-kit'
-import type { CorrectionError, CorrectionTexts } from '@sfxcode/rpg-ai-prompt-kit'
+import { cleanAnswer, correctionPrompt, joinBlocks, section } from '@sfxcode/quillmancer-prompt-kit'
+import type { CorrectionError, CorrectionTexts } from '@sfxcode/quillmancer-prompt-kit'
 import type { BookChapter, BookResult } from './book'
 
 // Prompts for writing a book chapter with a chat AI, and the check of its answer. One chapter at a time, so it fits in

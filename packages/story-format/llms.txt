@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-story-format
+# @sfxcode/quillmancer-story-format
 
 > A system-neutral JSON format for roleplaying campaigns written by a chat AI, and the code that reads an AI's answer
 > forgivingly, checks it (references, links, clues) and says precisely what is wrong. The format holds the story only:

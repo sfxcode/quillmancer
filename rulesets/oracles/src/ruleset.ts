@@ -1,7 +1,7 @@
 // The oracle ruleset: the Ironsworn oracle tables as chain tables and the name styles from the name oracles. The
 // engine's person names run on it; the package's own generators roll the oracles.
-import type { Generator, NameRules, NpcRules, Ruleset } from '@sfxcode/rpg-ai-generators'
-import { npcGenerator, personNameGenerator } from '@sfxcode/rpg-ai-generators'
+import type { Generator, NameRules, NpcRules, Ruleset } from '@sfxcode/quillmancer-generators'
+import { npcGenerator, personNameGenerator } from '@sfxcode/quillmancer-generators'
 import { ORACLE_GENERATORS } from './generators.ts'
 import { ORACLE_NAMES } from './names.ts'
 import { ORACLE_NPCS } from './npcs.ts'

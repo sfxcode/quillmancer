@@ -1,8 +1,8 @@
 // Encounter tables by challenge rating: creatures of the SRD within a few steps of the wanted rating, the nearer the
 // likelier (weightedDistinct), laid out as d100 rows in proportion to their weight (rangesByWeight). The weighting
 // is our own design; the creatures and ratings are the SRD's.
-import { between, defineGenerator, rangesByWeight, rowFor, weightedDistinct } from '@sfxcode/rpg-ai-generators'
-import type { GeneratorContext, Rng } from '@sfxcode/rpg-ai-generators'
+import { between, defineGenerator, rangesByWeight, rowFor, weightedDistinct } from '@sfxcode/quillmancer-generators'
+import type { GeneratorContext, Rng } from '@sfxcode/quillmancer-generators'
 import type { SrdCreature } from './data.ts'
 
 // The challenge ratings in order

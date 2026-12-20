@@ -1,7 +1,7 @@
 // Snapshots (save points) of an idea: the whole idea at one moment plus a small summary for the list. Restoring
 // writes the idea back onto the same record. Pure, no Nuxt.
-import type { IdeaOptions, StoryIdea } from '@sfxcode/rpg-ai-story-format'
-import { normalizeIdea } from '@sfxcode/rpg-ai-story-format'
+import type { IdeaOptions, StoryIdea } from '@sfxcode/quillmancer-story-format'
+import { normalizeIdea } from '@sfxcode/quillmancer-story-format'
 
 export const SNAPSHOT_NAME_MAX = 80
 // Automatic snapshots (taken before a restore) kept per idea; named ones are never removed automatically

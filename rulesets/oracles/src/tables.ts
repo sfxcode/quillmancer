@@ -1,6 +1,6 @@
 // The oracle tables as the engine's chain tables (`chainRoller`): a follow-up row leads to its table, a "roll twice"
 // row to a table of its own that rolls the same table twice below that row's band (so it cannot come up again).
-import type { ChainRow, ChainStep, NamedChainTable } from '@sfxcode/rpg-ai-generators'
+import type { ChainRow, ChainStep, NamedChainTable } from '@sfxcode/quillmancer-generators'
 import type { OracleTable } from './data.ts'
 import { ORACLE_TABLES } from './data.ts'
 

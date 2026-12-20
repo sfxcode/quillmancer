@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { SRD_DATA, SRD_VERSION, srdName } from '@sfxcode/rpg-ai-ruleset-srd'
-import type { SrdKind } from '@sfxcode/rpg-ai-ruleset-srd'
+import { SRD_DATA, SRD_VERSION, srdName } from '@sfxcode/quillmancer-ruleset-srd'
+import type { SrdKind } from '@sfxcode/quillmancer-ruleset-srd'
 
 // A read-only browser for the imported SRD data: one table per kind, names in the chosen language
 const locale = useAppLocale()
