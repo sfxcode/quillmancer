@@ -1,5 +1,11 @@
 # @sfxcode/quillmancer-generators
 
+## 0.8.1
+
+### Patch Changes
+
+- 440dbda: Patch release that publishes through npm trusted publishing, without a token.
+
 ## 0.8.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@sfxcode/quillmancer-generators",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Seeded random generators for tabletop RPGs: dice, weighted tables, villages, encounters and loot, driven by the ruleset of any game system. Plain TypeScript.",
   "author": {
     "name": "sfxcode",
