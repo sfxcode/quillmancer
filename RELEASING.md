@@ -35,8 +35,11 @@ uses a token:
 3. On npmjs.com, add a trusted publisher (this repository, workflow `release.yml`) to the new package, then delete the
    token secret and the `NODE_AUTH_TOKEN` line again.
 
-Done so far: all six packages (core 0.5.0, `workshop-ui` 0.1.0, `ruleset-srd` and `ruleset-oracles` 0.1.0) are
-published and release through trusted publishing with provenance; the workflow carries no token.
+Done so far: the project was renamed from `rpg-ai` to Quillmancer, so all six public packages are published under the
+new scope names (`@sfxcode/quillmancer-*`): the core at 0.8.0, `workshop-ui` at 0.3.0, `ruleset-srd` and
+`ruleset-oracles` at 0.2.0. Their first release used a token; each now has a trusted publisher (this repository,
+workflow `release.yml`), and the workflow carries no token. The next release is the first to use trusted publishing
+only. The old `@sfxcode/rpg-ai-*` packages are deprecated with a pointer to the new names and are not released again.
 
 ## Checks before a release
 
