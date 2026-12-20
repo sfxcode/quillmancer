@@ -1,6 +1,6 @@
 {
   "name": "@sfxcode/quillmancer-workshop-ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Nuxt module and Vue components for writing TTRPG campaigns with any chat AI: idea editor, versions, prompt builder and story viewer.",
   "author": {
     "name": "sfxcode",
