@@ -1,5 +1,14 @@
 # @sfxcode/quillmancer-prompt-kit
 
+## 0.8.0
+
+### Minor Changes
+
+- 5b89eda: The project is renamed from rpg-ai to Quillmancer. The packages move from `@sfxcode/rpg-ai-*` to `@sfxcode/quillmancer-*`;
+  update your dependencies and imports. The story format id is now `quillmancer/story` (idea documents: `quillmancer/idea`,
+  schema `$id`: `urn:quillmancer:story:v1`); a document with the old id gets an `unknownFormat` hint. The workshop stores
+  its ideas and cache under `quillmancer-workshop` names, so ideas saved in the browser under the old names are not loaded.
+
 ## 0.7.1
 
 No changes in this release.
