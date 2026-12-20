@@ -1,6 +1,6 @@
 {
   "name": "@sfxcode/quillmancer-ruleset-srd",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "D&D-compatible SRD 5.2.1 ruleset for the Quillmancer TTRPG campaign tools: creatures, equipment, magic items and prices, in English and German.",
   "author": {
     "name": "sfxcode",
