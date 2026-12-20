@@ -95,7 +95,9 @@ export default defineConfig({
     ['meta', { name: 'og:site_name', content: siteTitle }],
     ['meta', { name: 'og:title', content: siteTitle }],
     ['meta', { name: 'keywords', content: 'ttrpg, tabletop rpg, campaign generator, game master, ai, llm, story format, nuxt module, dnd, srd, worldbuilding' }],
-    ['meta', { name: 'og:description', content: siteDescription }]
+    ['meta', { name: 'og:description', content: siteDescription }],
+    ['meta', { name: 'og:image', content: `${siteUrl}/logo.png` }],
+    ['meta', { name: 'twitter:card', content: 'summary' }]
   ],
 
   markdown: {
@@ -107,6 +109,7 @@ export default defineConfig({
   },
 
   themeConfig: {
+    logo: '/logo.svg',
     nav: [
       { text: 'Guide', link: '/guide/', activeMatch: '/guide/' },
       {
