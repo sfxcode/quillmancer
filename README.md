@@ -8,10 +8,53 @@ random tables, villages, encounters), prompt building blocks, free rulesets (D&D
 oracles) and a Nuxt module with a campaign workshop (idea editor, versions, prompt builder, story viewer). It works with
 any game system: a ruleset supplies the names, catalogues and rules. Everything is plain TypeScript, English throughout.
 
-> **Status:** early (0.x). The packages are on npm under `@sfxcode/quillmancer-*`; the core is at 0.7, so a minor release may
+> **Status:** early (0.x). The packages are on npm under `@sfxcode/quillmancer-*`; the core is at 0.8, so a minor release may
 > still break.
 
-[Documentation and demos](https://sfxcode.github.io/quillmancer) · [Getting started](https://sfxcode.github.io/quillmancer/guide/getting-started)
+[Documentation and demos](https://sfxcode.github.io/quillmancer) · [Getting started](https://sfxcode.github.io/quillmancer/guide/getting-started) · [npm](https://www.npmjs.com/org/sfxcode)
+
+## What is it?
+
+Quillmancer is built for **AI-written roleplaying campaigns**: you let a chat AI (ChatGPT, Claude, Gemini, a local model,
+anything you can paste into) write an RPG adventure, and the toolkit makes sure the result is usable. **Nothing in it
+calls an AI service.** The application builds the prompt, you paste it into the chat of your choice, and you paste the
+answer back.
+
+1. **Idea.** Fill in a form: title, premise, tone, levels, wanted creatures.
+2. **Facts.** Seeded generators roll a village, people or an encounter from a ruleset's tables, so the AI stays inside the
+   rules and the story gets concrete details.
+3. **Prompt.** The prompt kit assembles idea, facts and format description into one prompt and shows its size.
+4. **Answer.** The story format reads the pasted JSON, repairs small slips (text around the JSON, trailing commas) and
+   checks references, names and ruleset rules. Every finding has a JSON path.
+5. **Correction.** If the check finds errors, a correction prompt goes back to the same chat until the draft is clean.
+
+Use it for D&D-compatible (SRD 5.2.1) one-shots, Ironsworn-style solo play, or any other tabletop RPG (TTRPG) system:
+a ruleset supplies the names, catalogues and rules, the core knows no game system.
+
+| The workshop: a checked story | The prompt for your AI |
+| --- | --- |
+| ![Story viewer of the workshop showing the adventure The Drowned Bell of Saltmere with its sessions, places, people and encounters](docs/public/screenshots/workshop-story.png) | ![Prompt builder showing the generated prompt for a chat AI with the idea and wanted creatures](docs/public/screenshots/workshop-prompt.png) |
+
+![Generators of the Ironsworn oracles demo: a seeded roll with its dice steps](docs/public/screenshots/oracles-generators.png)
+
+Screenshots from the [demo apps](https://sfxcode.github.io/quillmancer/guide/demos), which run entirely in your browser.
+The Drowned Bell demo uses SRD 5.2.1 content (CC BY 4.0, Wizards of the Coast); the generators demo uses the Ironsworn
+oracles (CC BY 4.0, Shawn Tomkin). Both credits are shown in the footer of the demos.
+
+## Packages
+
+| Package | What it does |
+| --- | --- |
+| `@sfxcode/quillmancer-story-format` | JSON story format for AI answers: tolerant reader, reference and link checks, JSON Schema |
+| `@sfxcode/quillmancer-generators` | seeded dice, weighted random tables, villages, encounters and loot, driven by any ruleset |
+| `@sfxcode/quillmancer-prompt-kit` | prompt blocks, size estimate, reading the AI's JSON answer, correction and continue prompts |
+| `@sfxcode/quillmancer-ruleset-srd` | D&D-compatible SRD 5.2.1: creatures, equipment, magic items and prices (English and German) |
+| `@sfxcode/quillmancer-ruleset-oracles` | Ironsworn oracle tables for solo play and campaign writing: names, places, characters, actions, themes |
+| `@sfxcode/quillmancer-workshop-ui` | Nuxt module: idea editor, versions, prompt builder, story viewer |
+
+```sh
+pnpm add @sfxcode/quillmancer-story-format @sfxcode/quillmancer-generators @sfxcode/quillmancer-prompt-kit
+```
 
 ## Layout
 

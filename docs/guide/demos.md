@@ -36,6 +36,8 @@ export default defineAppConfig({
 A demo registers its ruleset in a plugin (after the module's own plugin) and adds pages of its own. Everything else,
 the workshop included, comes from the layer.
 
+![The workshop's story viewer, filled with the demo story The Drowned Bell of Saltmere](/screenshots/workshop-story.png)
+
 ## The workshop workflow
 
 The workshop page is the same in every demo. It turns a loose idea into a checked story in five steps.
@@ -116,6 +118,8 @@ block. It adds three pages next to the workshop:
   2. Copy the generated prompt (task, facts, the story-only rules) into a chat AI.
   3. Paste the answer back. The page reads it, lists the findings and what lies outside the profile, and shows the story
      with the oracle credits added.
+
+![Generators page of demo-oracles: a seeded spark roll with the dice and table of every step](/screenshots/oracles-generators.png)
 
 The credit text for the Ironsworn oracle tables (CC BY 4.0) is shown in the footer of every page.
 
