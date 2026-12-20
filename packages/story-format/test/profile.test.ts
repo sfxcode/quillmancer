@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { attachCredits, checkStoryOnlyDraft, CREDITS_REF, describeStoryOnly } from '../src'
 
-const base = { format: 'rpg-ai/story', version: 1, campaign: { name: 'A' }, entries: [{ ref: 'place:a', type: 'place', name: 'A' }], encounters: [], sessions: [] }
+const base = { format: 'quillmancer/story', version: 1, campaign: { name: 'A' }, entries: [{ ref: 'place:a', type: 'place', name: 'A' }], encounters: [], sessions: [] }
 
 describe('the story-only profile', () => {
   it('describes the core format with no extension and no external prefix', () => {
     const text = describeStoryOnly()
     expect(text).not.toContain('extensions')
-    expect(text).toContain('rpg-ai/story')
+    expect(text).toContain('quillmancer/story')
   })
 
   it('flags extensions, fields, rules and outside ref prefixes', () => {

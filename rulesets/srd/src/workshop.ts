@@ -1,8 +1,8 @@
-// The SRD 5.2.1 as a workshop ruleset (@sfxcode/rpg-ai-story-format, WorkshopRuleset): its settings, building blocks, the
+// The SRD 5.2.1 as a workshop ruleset (@sfxcode/quillmancer-story-format, WorkshopRuleset): its settings, building blocks, the
 // rules facts for the prompt (the XP budget of an encounter at the group's levels), the story extension and the check
 // of the creature names. English and German in one definition: the locale of the prompt picks the words.
-import type { EncounterDanger } from '@sfxcode/rpg-ai-generators'
-import type { Locale, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
+import type { EncounterDanger } from '@sfxcode/quillmancer-generators'
+import type { Locale, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 import { xpBudgetPerCharacter } from './encounterRules.ts'
 import type { SettlementKey } from './locale.ts'
 import { SRD_LOCALES } from './ruleset.ts'

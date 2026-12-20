@@ -1,13 +1,13 @@
-# @sfxcode/rpg-ai-foundry
+# @sfxcode/quillmancer-foundry
 
-A one-way converter from the rpg-ai story format to Foundry VTT source documents.
+A one-way converter from the Quillmancer story format to Foundry VTT source documents.
 
 > **Proof of concept.** It exists to find out what the story format can and cannot express, not to be used or released.
 > It is `private`, has no stable API, and is not part of the story format. Do not build on it or extend it (actors, items,
 > a Foundry module) without a new decision.
 
 ```ts
-import { convertToFoundry } from '@sfxcode/rpg-ai-foundry'
+import { convertToFoundry } from '@sfxcode/quillmancer-foundry'
 
 const { journals, tables, warnings } = convertToFoundry(draft, { coreVersion: '13.341' })
 // journals.folders, journals.documents  -> a JournalEntry pack

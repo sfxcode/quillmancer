@@ -1,8 +1,8 @@
 // The SRD 5.2.1 ruleset for the generator engine, in English or German: the SRD's creatures, goods, coins and magic
 // items with their names in the language, plus our own name styles, shop kinds, settlement types and inn signs where
 // the SRD has nothing. Generators of the engine (names, settlement, shop, inn) and of this package run on it.
-import { encounterGenerator as engineEncounterGenerator, NEUTRAL_STYLES, npcGenerator, personNameGenerator, PLACE_GENERATORS, pickOne } from '@sfxcode/rpg-ai-generators'
-import type { EncounterRules, Feature, Generator, NameRules, NameStyle, NpcRules, PlaceCapabilities, Ruleset, SettlementType } from '@sfxcode/rpg-ai-generators'
+import { encounterGenerator as engineEncounterGenerator, NEUTRAL_STYLES, npcGenerator, personNameGenerator, PLACE_GENERATORS, pickOne } from '@sfxcode/quillmancer-generators'
+import type { EncounterRules, Feature, Generator, NameRules, NameStyle, NpcRules, PlaceCapabilities, Ruleset, SettlementType } from '@sfxcode/quillmancer-generators'
 import { srdCatalog, srdShopKinds } from './catalog.ts'
 import { SRD_DATA, srdName } from './data.ts'
 import type { SrdLanguage } from './data.ts'

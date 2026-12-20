@@ -6,7 +6,7 @@ come. The building block is described in [building-blocks.md](building-blocks.md
 how the pieces fit and how three real rulesets use them.
 
 ```ts
-import { createRng, encounterGenerator, NEUTRAL, rerollEncounterPart, rollEncounter, NEUTRAL_ENCOUNTERS, runGenerator } from '@sfxcode/rpg-ai-generators'
+import { createRng, encounterGenerator, NEUTRAL, rerollEncounterPart, rollEncounter, NEUTRAL_ENCOUNTERS, runGenerator } from '@sfxcode/quillmancer-generators'
 
 const input = { level: 3, danger: 'moderate', partySize: 4, place: 'woods' } as const
 

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const rootDir = fileURLToPath(new URL('..', import.meta.url))
 const scope = join(rootDir, 'playground/node_modules/@sfxcode')
-const target = join(scope, 'rpg-ai-workshop-ui')
+const target = join(scope, 'quillmancer-workshop-ui')
 const work = mkdtempSync(join(tmpdir(), 'workshop-ui-pack-'))
 const run = (cmd: string, args: string[], env: NodeJS.ProcessEnv = {}) =>
   execFileSync(cmd, args, { cwd: rootDir, stdio: 'inherit', env: { ...process.env, ...env } })

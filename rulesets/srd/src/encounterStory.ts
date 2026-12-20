@@ -1,7 +1,7 @@
 // A rolled encounter as an entry of the story format: the creatures become `creature:`
 // participants the SRD extension's check accepts, so a generated encounter can go into a draft as it is, and a line of
 // facts for the prompt so the AI starts from what was rolled.
-import type { Encounter, EncounterDanger } from '@sfxcode/rpg-ai-generators'
+import type { Encounter, EncounterDanger } from '@sfxcode/quillmancer-generators'
 import type { SrdLanguage } from './data.ts'
 import { SRD_LOCALES } from './ruleset.ts'
 import { CREATURE_PREFIX } from './story.ts'

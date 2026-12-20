@@ -1,8 +1,8 @@
 // Loot by budget: a hoard worth about the budget, laid out over magic items (single pieces, drawSingles), gear and
 // arms (fillBudget) and coins for the rest (fillBudget). Prices and the value of magic items by rarity are the SRD's;
 // the split of the budget is our own design.
-import { defineGenerator, drawSingles, fillBudget } from '@sfxcode/rpg-ai-generators'
-import type { BudgetFill, GeneratorContext, Priced } from '@sfxcode/rpg-ai-generators'
+import { defineGenerator, drawSingles, fillBudget } from '@sfxcode/quillmancer-generators'
+import type { BudgetFill, GeneratorContext, Priced } from '@sfxcode/quillmancer-generators'
 import type { SrdCatalogItem } from './catalog.ts'
 import type { Rarity, SrdCoin, SrdMagicItem } from './data.ts'
 

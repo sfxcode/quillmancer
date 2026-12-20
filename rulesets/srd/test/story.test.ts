@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
-import type { Finding } from '@sfxcode/rpg-ai-story-format'
-import { describeFormat, findingLine, LOCALES, storySchema } from '@sfxcode/rpg-ai-story-format'
+import type { Finding } from '@sfxcode/quillmancer-story-format'
+import { describeFormat, findingLine, LOCALES, storySchema } from '@sfxcode/quillmancer-story-format'
 import { describe, expect, it } from 'vitest'
 import { checkSrdDraft, SRD_EXTENSION, SRD_LOCALES, srdCorrectionInput, srdCreatureMatcher, srdCreatureNames, srdStorySpec, storyFindingLine, storyFindingText } from '../src/index.ts'
 import { GERMAN_CREATURES, GERMAN_DRAFT, GERMAN_MATCHED } from './locales/de.ts'

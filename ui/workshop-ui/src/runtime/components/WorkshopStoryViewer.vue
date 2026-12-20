@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Locale, Loose, StoryDraft } from '@sfxcode/rpg-ai-story-format'
+import type { Locale, Loose, StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { useWorkshopDraft } from '#imports'
 import { computed, ref } from 'vue'
 import { workshopText } from '../../locales'

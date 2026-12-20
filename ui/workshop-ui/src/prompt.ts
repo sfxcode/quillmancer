@@ -1,8 +1,8 @@
 // The workshop prompt: an idea and the installed rulesets as one Markdown text that makes any chat AI write the
 // campaign in the story format. Pure; the wording comes from the locale files, the facts from the rulesets.
-import { bullets, joinBlocks, section, slugify } from '@sfxcode/rpg-ai-prompt-kit'
-import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
-import { describeFormat, ideaSkeleton, localized, workshopBlocks, workshopDerivedIdea, workshopPromptSections, workshopStoryOptions } from '@sfxcode/rpg-ai-story-format'
+import { bullets, joinBlocks, section, slugify } from '@sfxcode/quillmancer-prompt-kit'
+import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
+import { describeFormat, ideaSkeleton, localized, workshopBlocks, workshopDerivedIdea, workshopPromptSections, workshopStoryOptions } from '@sfxcode/quillmancer-story-format'
 import { workshopText } from './locales'
 import type { WorkshopTextKey } from './locales'
 

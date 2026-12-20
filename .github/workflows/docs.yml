@@ -31,9 +31,9 @@ jobs:
       # Pages holds one site, so the demo apps are built here too and published under the docs (/demo-srd/, /demo-oracles/, /demo-fantasy/)
       - name: Build the demo apps
         run: |
-          NUXT_APP_BASE_URL=/rpg-ai/demo-srd/ pnpm --filter @sfxcode/rpg-ai-demo-srd run build
-          NUXT_APP_BASE_URL=/rpg-ai/demo-oracles/ pnpm --filter @sfxcode/rpg-ai-demo-oracles run build
-          NUXT_APP_BASE_URL=/rpg-ai/demo-fantasy/ pnpm --filter @sfxcode/rpg-ai-demo-fantasy run build
+          NUXT_APP_BASE_URL=/quillmancer/demo-srd/ pnpm --filter @sfxcode/quillmancer-demo-srd run build
+          NUXT_APP_BASE_URL=/quillmancer/demo-oracles/ pnpm --filter @sfxcode/quillmancer-demo-oracles run build
+          NUXT_APP_BASE_URL=/quillmancer/demo-fantasy/ pnpm --filter @sfxcode/quillmancer-demo-fantasy run build
           cp -R apps/demo-srd/.output/public docs/.vitepress/dist/demo-srd
           cp -R apps/demo-oracles/.output/public docs/.vitepress/dist/demo-oracles
           cp -R apps/demo-fantasy/.output/public docs/.vitepress/dist/demo-fantasy

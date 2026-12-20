@@ -1,9 +1,9 @@
 // The ideas the evaluation sends: small but complete, so that the answers can be compared. Every idea runs per locale
 // and per variant of the prompt.
-import { describeFormat, NEUTRAL_WORKSHOP, workshopStoryOptions } from '@sfxcode/rpg-ai-story-format'
-import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
-import { oraclesWorkshop } from '@sfxcode/rpg-ai-ruleset-oracles'
-import { srdWorkshop } from '@sfxcode/rpg-ai-ruleset-srd'
+import { describeFormat, NEUTRAL_WORKSHOP, workshopStoryOptions } from '@sfxcode/quillmancer-story-format'
+import type { Locale, StoryIdea, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
+import { oraclesWorkshop } from '@sfxcode/quillmancer-ruleset-oracles'
+import { srdWorkshop } from '@sfxcode/quillmancer-ruleset-srd'
 import { blankIdea, setBlockText } from '../../ui/workshop-ui/src/editor.ts'
 import { buildPrompt } from '../../ui/workshop-ui/src/prompt.ts'
 import type { EvalCase } from './core.ts'

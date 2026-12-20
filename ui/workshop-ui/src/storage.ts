@@ -1,13 +1,13 @@
 // Where the workshop keeps its ideas. The application chooses the store through this interface; the default keeps
 // them in the Pinia Colada query cache (cacheStorage.ts), another store (a server, a database) implements the same
 // four methods. No Nuxt in here: it is imported by `colada.options.ts` too.
-import type { StoryIdea } from '@sfxcode/rpg-ai-story-format'
+import type { StoryIdea } from '@sfxcode/quillmancer-story-format'
 import type { IdeaSnapshot, NewSnapshot } from './snapshot'
 
 export type { IdeaSnapshot, NewSnapshot }
 
 // First part of every query key of the workshop; an application's own cache persister leaves these keys out
-export const WORKSHOP_QUERY_PREFIX = 'rpg-ai-workshop'
+export const WORKSHOP_QUERY_PREFIX = 'quillmancer-workshop'
 
 export const ideaKeys = {
   all: [WORKSHOP_QUERY_PREFIX, 'ideas'] as const,

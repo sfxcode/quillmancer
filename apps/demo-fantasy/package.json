@@ -1,5 +1,5 @@
 {
-  "name": "@sfxcode/rpg-ai-demo-fantasy",
+  "name": "@sfxcode/quillmancer-demo-fantasy",
   "version": "0.1.0",
   "private": true,
   "description": "Demo app: the campaign workshop used as an idea board for a fantasy book, with the system-neutral blocks only.",
@@ -16,9 +16,9 @@
   },
   "dependencies": {
     "@pinia/colada": "^1.4.9",
-    "@sfxcode/rpg-ai-shell": "workspace:*",
-    "@sfxcode/rpg-ai-story-format": "workspace:*",
-    "@sfxcode/rpg-ai-workshop-ui": "workspace:*",
+    "@sfxcode/quillmancer-shell": "workspace:*",
+    "@sfxcode/quillmancer-story-format": "workspace:*",
+    "@sfxcode/quillmancer-workshop-ui": "workspace:*",
     "nuxt": "^4.7.1",
     "vue": "^3.5.47"
   }

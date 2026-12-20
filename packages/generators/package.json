@@ -1,5 +1,5 @@
 {
-  "name": "@sfxcode/rpg-ai-generators",
+  "name": "@sfxcode/quillmancer-generators",
   "version": "0.7.1",
   "description": "Seeded random generators for tabletop RPGs: dice, weighted tables, villages, encounters and loot, driven by the ruleset of any game system. Plain TypeScript.",
   "author": {
@@ -7,14 +7,14 @@
     "url": "https://github.com/sfxcode"
   },
   "license": "MIT",
-  "homepage": "https://github.com/sfxcode/rpg-ai/tree/main/packages/generators#readme",
+  "homepage": "https://github.com/sfxcode/quillmancer/tree/main/packages/generators#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sfxcode/rpg-ai.git",
+    "url": "git+https://github.com/sfxcode/quillmancer.git",
     "directory": "packages/generators"
   },
   "bugs": {
-    "url": "https://github.com/sfxcode/rpg-ai/issues"
+    "url": "https://github.com/sfxcode/quillmancer/issues"
   },
   "keywords": [
     "rpg",
@@ -70,6 +70,6 @@
     "readme": "none",
     "disableGit": true,
     "basePath": "../..",
-    "sourceLinkTemplate": "https://github.com/sfxcode/rpg-ai/blob/main/{path}#L{line}"
+    "sourceLinkTemplate": "https://github.com/sfxcode/quillmancer/blob/main/{path}#L{line}"
   }
 }

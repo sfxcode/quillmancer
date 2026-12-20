@@ -1,5 +1,5 @@
 {
-  "name": "@sfxcode/rpg-ai-prompt-kit",
+  "name": "@sfxcode/quillmancer-prompt-kit",
   "version": "0.7.1",
   "description": "Prompt building blocks for chat AI tools: assemble a prompt from parts, read the AI's JSON answer back, ask it to correct or continue. Made for writing TTRPG campaigns.",
   "author": {
@@ -7,14 +7,14 @@
     "url": "https://github.com/sfxcode"
   },
   "license": "MIT",
-  "homepage": "https://github.com/sfxcode/rpg-ai/tree/main/packages/prompt-kit#readme",
+  "homepage": "https://github.com/sfxcode/quillmancer/tree/main/packages/prompt-kit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sfxcode/rpg-ai.git",
+    "url": "git+https://github.com/sfxcode/quillmancer.git",
     "directory": "packages/prompt-kit"
   },
   "bugs": {
-    "url": "https://github.com/sfxcode/rpg-ai/issues"
+    "url": "https://github.com/sfxcode/quillmancer/issues"
   },
   "keywords": [
     "rpg",
@@ -69,6 +69,6 @@
     "readme": "none",
     "disableGit": true,
     "basePath": "../..",
-    "sourceLinkTemplate": "https://github.com/sfxcode/rpg-ai/blob/main/{path}#L{line}"
+    "sourceLinkTemplate": "https://github.com/sfxcode/quillmancer/blob/main/{path}#L{line}"
   }
 }

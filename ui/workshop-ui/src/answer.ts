@@ -1,9 +1,9 @@
 // Taking the AI's answer back: find the JSON in whatever surrounds it, check it against the format and the rulesets'
 // own checks, and write the correction request for the AI. Pure.
-import type { CorrectionLocale } from '@sfxcode/rpg-ai-prompt-kit'
-import { correctionPrompt } from '@sfxcode/rpg-ai-prompt-kit'
-import type { Locale, StoryDraft, WorkshopLine, WorkshopName, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
-import { checkDraft, findingText, readDraft, workshopStoryOptions } from '@sfxcode/rpg-ai-story-format'
+import type { CorrectionLocale } from '@sfxcode/quillmancer-prompt-kit'
+import { correctionPrompt } from '@sfxcode/quillmancer-prompt-kit'
+import type { Locale, StoryDraft, WorkshopLine, WorkshopName, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
+import { checkDraft, findingText, readDraft, workshopStoryOptions } from '@sfxcode/quillmancer-story-format'
 
 export interface WorkshopAnswer {
   // The checked draft; undefined when the answer can't be read, the shape is unusable or something must be corrected

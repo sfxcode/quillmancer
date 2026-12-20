@@ -7,8 +7,8 @@ import { deleteDB, openDB } from 'idb'
 import type { IDBPDatabase } from 'idb'
 import { WORKSHOP_QUERY_PREFIX } from './storage'
 
-export const WORKSHOP_DATABASE = 'rpg-ai-workshop'
-export const WORKSHOP_CACHE_KEY = 'rpg-ai-workshop-cache'
+export const WORKSHOP_DATABASE = 'quillmancer-workshop'
+export const WORKSHOP_CACHE_KEY = 'quillmancer-workshop-cache'
 const STORE = 'kv'
 // One connection per database name, opened on first use
 const connections = new Map<string, Promise<IDBPDatabase>>()

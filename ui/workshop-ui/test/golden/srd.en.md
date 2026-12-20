@@ -33,7 +33,7 @@ The group follows the missing miller.
 - Magic items may appear as rewards; give each one a rarity (common, uncommon, rare, very-rare, legendary, artifact).
 
 ## Format
-One JSON object: `{ "format": "rpg-ai/story", "version": 1, "extensions": ["srd-5.2.1"], "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
+One JSON object: `{ "format": "quillmancer/story", "version": 1, "extensions": ["srd-5.2.1"], "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
 
 ### campaign
 - `name` (required), `description` (for the game master only), `playerDescription` (spoiler-free, for the players)
@@ -78,7 +78,7 @@ Targets may also be: `creature:Name` (a creature of the SRD 5.2.1, by its Englis
 Start from this frame: keep the envelope, fill in the campaign, the entries, the encounters and the sessions.
 ```json
 {
- "format": "rpg-ai/story",
+ "format": "quillmancer/story",
  "version": 1,
  "extensions": [
   "srd-5.2.1"

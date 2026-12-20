@@ -1,5 +1,5 @@
 {
-  "format": "rpg-ai/story",
+  "format": "quillmancer/story",
   "version": 99,
   "campaign": {
     "name": "The Silent Bells",

@@ -3,9 +3,9 @@
 // answer (built by code from the rolled facts, with one slip put in by hand: it is NOT a model's answer), the check, the
 // correction prompt, the corrected answer. The imports of the story format and the prompt kit come from the workspace's
 // root, as in the SRD package's walkthrough.
-import { createRng, npcGenerator, runGenerator } from '@sfxcode/rpg-ai-generators'
-import { correctionPrompt, joinBlocks, section } from '@sfxcode/rpg-ai-prompt-kit'
-import { checkDraft, checkIdea, describeFormat, readDraft, storySchema } from '@sfxcode/rpg-ai-story-format'
+import { createRng, npcGenerator, runGenerator } from '@sfxcode/quillmancer-generators'
+import { correctionPrompt, joinBlocks, section } from '@sfxcode/quillmancer-prompt-kit'
+import { checkDraft, checkIdea, describeFormat, readDraft, storySchema } from '@sfxcode/quillmancer-story-format'
 import { describe, expect, it } from 'vitest'
 import { createOraclesRuleset, ORACLES_ATTRIBUTION, settlementOracleGenerator, sparkGenerator } from '../src'
 
@@ -42,7 +42,7 @@ const prompt = joinBlocks([
 function standIn(slip: boolean): string {
   const refs = people.map((_, i) => `npc:person-${i + 1}`)
   return JSON.stringify({
-    format: 'rpg-ai/story',
+    format: 'quillmancer/story',
     version: 1,
     campaign: { name: idea!.title, description: idea!.premise },
     entries: [

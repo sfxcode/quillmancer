@@ -5,25 +5,25 @@ on a server), private (never published) and are deployed with this documentation
 
 | App | System | Live | Adds to the workshop |
 | --- | --- | --- | --- |
-| `demo-fantasy` | none (system-neutral blocks only) | [demo-fantasy](https://sfxcode.github.io/rpg-ai/demo-fantasy/) | nothing: the plain idea board |
-| `demo-srd` | SRD 5.2.1 (`ruleset-srd`) | [demo-srd](https://sfxcode.github.io/rpg-ai/demo-srd/) | SRD reference browser |
-| `demo-oracles` | Ironsworn oracles (`ruleset-oracles`) | [demo-oracles](https://sfxcode.github.io/rpg-ai/demo-oracles/) | tables, generators, story-only page |
+| `demo-fantasy` | none (system-neutral blocks only) | [demo-fantasy](https://sfxcode.github.io/quillmancer/demo-fantasy/) | nothing: the plain idea board |
+| `demo-srd` | SRD 5.2.1 (`ruleset-srd`) | [demo-srd](https://sfxcode.github.io/quillmancer/demo-srd/) | SRD reference browser |
+| `demo-oracles` | Ironsworn oracles (`ruleset-oracles`) | [demo-oracles](https://sfxcode.github.io/quillmancer/demo-oracles/) | tables, generators, story-only page |
 | `shell` | – | – | the shared Nuxt layer all three extend |
 
-Run one with `pnpm --filter @sfxcode/rpg-ai-demo-<name> dev` (`fantasy`, `srd` or `oracles`) and build it with
-`pnpm --filter @sfxcode/rpg-ai-demo-<name> build`. Set `NUXT_APP_BASE_URL` (for example `/rpg-ai/demo-srd/`) to build for
+Run one with `pnpm --filter @sfxcode/quillmancer-demo-<name> dev` (`fantasy`, `srd` or `oracles`) and build it with
+`pnpm --filter @sfxcode/quillmancer-demo-<name> build`. Set `NUXT_APP_BASE_URL` (for example `/quillmancer/demo-srd/`) to build for
 a sub-path.
 
 ## How they are built
 
-`apps/shell` is a Nuxt layer. It brings the workshop module (`@sfxcode/rpg-ai-workshop-ui`), Nuxt UI, the page frame
+`apps/shell` is a Nuxt layer. It brings the workshop module (`@sfxcode/quillmancer-workshop-ui`), Nuxt UI, the page frame
 (title, navigation, language switch, credit footer) and the **workshop page** at `/`. It knows no game system. A demo
 extends it and fills the frame in `app/app.config.ts`:
 
 ```ts
 export default defineAppConfig({
   shell: {
-    title: 'rpg-ai demo: SRD 5.2.1',
+    title: 'Quillmancer demo: SRD 5.2.1',
     attribution: SRD_ATTRIBUTION,                 // credit text, shown in the footer of every page
     navigation: [{ label: 'SRD reference', to: '/reference', icon: 'i-lucide-book-open' }],
     rulesetIds: ['neutral', SRD_EXTENSION],       // the systems an idea starts with
@@ -70,7 +70,7 @@ Nothing is stored on a server and a cleared browser is a lost workshop. Export w
 
 ### Demo ideas
 
-On the first visit every demo saves its demo ideas, each once, under a flag `rpg-ai-demo-seeded:<id>` in local storage.
+On the first visit every demo saves its demo ideas, each once, under a flag `quillmancer-demo-seeded:<id>` in local storage.
 Deleting one later does not bring it back; the *Restore demo ideas* button on the list saves them all again. A demo idea
 is a patch of the idea plus its blocks, and optionally a ready, checked story that is saved with it (so the Draft and
 Story tabs can be tried without an AI).
@@ -90,7 +90,7 @@ appear.
 
 ## demo-srd: one game system
 
-Registers the SRD 5.2.1 ruleset (`@sfxcode/rpg-ai-ruleset-srd`). Ideas can name wanted creatures with a role and a count,
+Registers the SRD 5.2.1 ruleset (`@sfxcode/quillmancer-ruleset-srd`). Ideas can name wanted creatures with a role and a count,
 and the prompt carries the SRD data the AI may use, so the checked story refers to real creatures, weapons and items.
 
 - **Workshop** (`/`): as above, with the SRD blocks (key encounters, rewards) and the SRD checks on the answer.
@@ -103,7 +103,7 @@ creatures in the reference.
 
 ## demo-oracles: tables, generators and the story-only profile
 
-Registers the Ironsworn oracles ruleset (`@sfxcode/rpg-ai-ruleset-oracles`), which brings oracle questions as an idea
+Registers the Ironsworn oracles ruleset (`@sfxcode/quillmancer-ruleset-oracles`), which brings oracle questions as an idea
 block. It adds three pages next to the workshop:
 
 - **Tables** (`/tables`): the imported oracle tables, one at a time, with search. A row may name a follow-up table or say

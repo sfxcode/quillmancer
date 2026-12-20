@@ -20,13 +20,13 @@ importers:
       '@nuxt/eslint-config':
         specifier: ^1.17.0
         version: 1.17.0(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@vue/compiler-sfc@3.5.47)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
-      '@sfxcode/rpg-ai-ruleset-oracles':
+      '@sfxcode/quillmancer-ruleset-oracles':
         specifier: workspace:*
         version: link:rulesets/oracles
-      '@sfxcode/rpg-ai-ruleset-srd':
+      '@sfxcode/quillmancer-ruleset-srd':
         specifier: workspace:*
         version: link:rulesets/srd
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:packages/story-format
       '@types/node':
@@ -74,13 +74,13 @@ importers:
       '@pinia/colada':
         specifier: ^1.4.9
         version: 1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
-      '@sfxcode/rpg-ai-shell':
+      '@sfxcode/quillmancer-shell':
         specifier: workspace:*
         version: link:../shell
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format
-      '@sfxcode/rpg-ai-workshop-ui':
+      '@sfxcode/quillmancer-workshop-ui':
         specifier: workspace:*
         version: link:../../ui/workshop-ui
       nuxt:
@@ -95,22 +95,22 @@ importers:
       '@pinia/colada':
         specifier: ^1.4.9
         version: 1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
-      '@sfxcode/rpg-ai-generators':
+      '@sfxcode/quillmancer-generators':
         specifier: workspace:*
         version: link:../../packages/generators
-      '@sfxcode/rpg-ai-prompt-kit':
+      '@sfxcode/quillmancer-prompt-kit':
         specifier: workspace:*
         version: link:../../packages/prompt-kit
-      '@sfxcode/rpg-ai-ruleset-oracles':
+      '@sfxcode/quillmancer-ruleset-oracles':
         specifier: workspace:*
         version: link:../../rulesets/oracles
-      '@sfxcode/rpg-ai-shell':
+      '@sfxcode/quillmancer-shell':
         specifier: workspace:*
         version: link:../shell
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format
-      '@sfxcode/rpg-ai-workshop-ui':
+      '@sfxcode/quillmancer-workshop-ui':
         specifier: workspace:*
         version: link:../../ui/workshop-ui
       nuxt:
@@ -125,16 +125,16 @@ importers:
       '@pinia/colada':
         specifier: ^1.4.9
         version: 1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
-      '@sfxcode/rpg-ai-ruleset-srd':
+      '@sfxcode/quillmancer-ruleset-srd':
         specifier: workspace:*
         version: link:../../rulesets/srd
-      '@sfxcode/rpg-ai-shell':
+      '@sfxcode/quillmancer-shell':
         specifier: workspace:*
         version: link:../shell
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format
-      '@sfxcode/rpg-ai-workshop-ui':
+      '@sfxcode/quillmancer-workshop-ui':
         specifier: workspace:*
         version: link:../../ui/workshop-ui
       nuxt:
@@ -144,7 +144,7 @@ importers:
         specifier: ^3.5.47
         version: 3.5.47(typescript@6.0.3)
     devDependencies:
-      '@sfxcode/rpg-ai-generators':
+      '@sfxcode/quillmancer-generators':
         specifier: workspace:*
         version: link:../../packages/generators
 
@@ -165,10 +165,10 @@ importers:
       '@pinia/nuxt':
         specifier: ^1.0.3
         version: 1.0.3(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(mlly@1.8.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.5.0)
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format
-      '@sfxcode/rpg-ai-workshop-ui':
+      '@sfxcode/quillmancer-workshop-ui':
         specifier: workspace:*
         version: link:../../ui/workshop-ui
       nuxt:
@@ -189,40 +189,40 @@ importers:
 
   pocs/foundry:
     devDependencies:
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format
 
   pocs/manuscript:
     devDependencies:
-      '@sfxcode/rpg-ai-prompt-kit':
+      '@sfxcode/quillmancer-prompt-kit':
         specifier: workspace:*
         version: link:../../packages/prompt-kit
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format
 
   rulesets/oracles:
     devDependencies:
-      '@sfxcode/rpg-ai-generators':
+      '@sfxcode/quillmancer-generators':
         specifier: workspace:*
         version: link:../../packages/generators
-      '@sfxcode/rpg-ai-prompt-kit':
+      '@sfxcode/quillmancer-prompt-kit':
         specifier: workspace:*
         version: link:../../packages/prompt-kit
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format
 
   rulesets/srd:
     devDependencies:
-      '@sfxcode/rpg-ai-generators':
+      '@sfxcode/quillmancer-generators':
         specifier: workspace:*
         version: link:../../packages/generators
-      '@sfxcode/rpg-ai-prompt-kit':
+      '@sfxcode/quillmancer-prompt-kit':
         specifier: workspace:*
         version: link:../../packages/prompt-kit
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format
 
@@ -262,19 +262,19 @@ importers:
       '@playwright/test':
         specifier: ^1.66.0
         version: 1.66.0
-      '@sfxcode/rpg-ai-generators':
+      '@sfxcode/quillmancer-generators':
         specifier: workspace:*
         version: link:../../packages/generators
-      '@sfxcode/rpg-ai-prompt-kit':
+      '@sfxcode/quillmancer-prompt-kit':
         specifier: workspace:*
         version: link:../../packages/prompt-kit
-      '@sfxcode/rpg-ai-ruleset-oracles':
+      '@sfxcode/quillmancer-ruleset-oracles':
         specifier: workspace:*
         version: link:../../rulesets/oracles
-      '@sfxcode/rpg-ai-ruleset-srd':
+      '@sfxcode/quillmancer-ruleset-srd':
         specifier: workspace:*
         version: link:../../rulesets/srd
-      '@sfxcode/rpg-ai-story-format':
+      '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format
       '@vue/test-utils':

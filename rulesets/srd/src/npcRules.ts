@@ -3,7 +3,7 @@
 // stat block comes from the SRD's NPC creatures (commoner, guard, bandit, noble, scout, priest, mage …): of the ones a
 // role lists, the strongest whose XP is not above 1.5 times what one character of the level gets as a moderate share
 // (the weakest when none is): a scholar stays a commoner until the party could meet a mage.
-import type { NpcEntry, NpcInput, NpcRole, NpcRules, SocialRank } from '@sfxcode/rpg-ai-generators'
+import type { NpcEntry, NpcInput, NpcRole, NpcRules, SocialRank } from '@sfxcode/quillmancer-generators'
 import { xpBudgetPerCharacter } from './encounterRules.ts'
 
 interface RoleDef {

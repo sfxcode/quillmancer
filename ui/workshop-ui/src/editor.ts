@@ -1,6 +1,6 @@
 // What the idea editor does to an idea, as pure functions on plain objects. No Nuxt, no Vue.
-import type { IdeaBlock, Locale, Loose, StoryIdea, WorkshopBlock, WorkshopIdeaResult, WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
-import { checkWorkshopIdea, localized, normalizeWorkshopSettings, workshopBlockGroups, workshopBlockOffered, workshopBlocks, workshopTemplates } from '@sfxcode/rpg-ai-story-format'
+import type { IdeaBlock, Locale, Loose, StoryIdea, WorkshopBlock, WorkshopIdeaResult, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
+import { checkWorkshopIdea, localized, normalizeWorkshopSettings, workshopBlockGroups, workshopBlockOffered, workshopBlocks, workshopTemplates } from '@sfxcode/quillmancer-story-format'
 
 export const CUSTOM_BLOCK_PREFIX = 'custom-'
 

@@ -1,5 +1,5 @@
 {
-  "name": "@sfxcode/rpg-ai-demo-oracles",
+  "name": "@sfxcode/quillmancer-demo-oracles",
   "version": "0.1.0",
   "private": true,
   "description": "Demo app: the campaign workshop with the Ironsworn oracles, the oracle tables, the generators and the story-only prompt.",
@@ -16,12 +16,12 @@
   },
   "dependencies": {
     "@pinia/colada": "^1.4.9",
-    "@sfxcode/rpg-ai-generators": "workspace:*",
-    "@sfxcode/rpg-ai-prompt-kit": "workspace:*",
-    "@sfxcode/rpg-ai-ruleset-oracles": "workspace:*",
-    "@sfxcode/rpg-ai-shell": "workspace:*",
-    "@sfxcode/rpg-ai-story-format": "workspace:*",
-    "@sfxcode/rpg-ai-workshop-ui": "workspace:*",
+    "@sfxcode/quillmancer-generators": "workspace:*",
+    "@sfxcode/quillmancer-prompt-kit": "workspace:*",
+    "@sfxcode/quillmancer-ruleset-oracles": "workspace:*",
+    "@sfxcode/quillmancer-shell": "workspace:*",
+    "@sfxcode/quillmancer-story-format": "workspace:*",
+    "@sfxcode/quillmancer-workshop-ui": "workspace:*",
     "nuxt": "^4.7.1",
     "vue": "^3.5.47"
   }

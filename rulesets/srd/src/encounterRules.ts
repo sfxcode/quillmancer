@@ -3,7 +3,7 @@
 // The SRD gives no habitat for a creature, so the place is ignored; `tags` filter by what the data has: the creature's
 // type, its size and its own tags (goblinoid, devil, dinosaur …). Which creature leads, how the budget is split and
 // which creatures are solos is our own design.
-import type { EncounterDanger, EncounterInput, EncounterRules } from '@sfxcode/rpg-ai-generators'
+import type { EncounterDanger, EncounterInput, EncounterRules } from '@sfxcode/quillmancer-generators'
 import type { NamedCreature } from './encounters.ts'
 
 // XP budget per character: low, moderate, high, for levels 1 to 20 (SRD 5.2.1, p. 201)

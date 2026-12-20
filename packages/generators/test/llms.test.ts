@@ -20,7 +20,7 @@ describe('files for language models', () => {
 
   it('full reference holds the README and every doc', () => {
     const full = read('llms-full.txt')
-    for (const heading of ['# @sfxcode/rpg-ai-generators', '# Architecture', '# Writing a ruleset', '# Building blocks', '# Encounters', '# Testing']) {
+    for (const heading of ['# @sfxcode/quillmancer-generators', '# Architecture', '# Writing a ruleset', '# Building blocks', '# Encounters', '# Testing']) {
       expect(full).toContain(`\n${heading}\n`)
     }
   })

@@ -1,7 +1,7 @@
 // N5: a rolled NPC goes into a draft as a story-format entry and passes the SRD extension's check
 import { readFileSync } from 'node:fs'
-import { npcGenerator, runGenerator } from '@sfxcode/rpg-ai-generators'
-import type { Npc } from '@sfxcode/rpg-ai-generators'
+import { npcGenerator, runGenerator } from '@sfxcode/quillmancer-generators'
+import type { Npc } from '@sfxcode/quillmancer-generators'
 import { describe, expect, it } from 'vitest'
 import { GERMAN_NPC } from './locales/de.ts'
 import { checkSrdDraft, createSrdRuleset, NPC_ROLES, npcDescription, npcFacts, npcToStory, srdName } from '../src/index.ts'

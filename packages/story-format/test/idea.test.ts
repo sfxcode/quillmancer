@@ -65,7 +65,7 @@ describe('ideaSkeleton', () => {
   it('frames a draft that the core check accepts once the test extension fills it', () => {
     const idea = normalizeIdea({ id: 'idea-7', title: 'The Reed Wraith', sessions: 2, levelFrom: 2, levelTo: 4, extensions: { testworld: { region: testWorld.regions[0] } } }, { levels: [1, 10] })
     const draft = ideaSkeleton(idea)
-    expect(draft).toMatchObject({ format: 'rpg-ai/story', version: 1, extensions: ['testworld'], idea: 'idea-7', campaign: { name: 'The Reed Wraith' } })
+    expect(draft).toMatchObject({ format: 'quillmancer/story', version: 1, extensions: ['testworld'], idea: 'idea-7', campaign: { name: 'The Reed Wraith' } })
     expect(draft.sessions.map(s => s.number)).toEqual([1, 2])
 
     for (const s of draft.sessions) s.title = `Night ${s.number}`

@@ -1,11 +1,11 @@
-import { checkWorkshopIdea, normalizeIdea, workshopCompleteness, workshopPromptSections, workshopStoryOptions } from '@sfxcode/rpg-ai-story-format'
-import type { StoryDraft } from '@sfxcode/rpg-ai-story-format'
+import { checkWorkshopIdea, normalizeIdea, workshopCompleteness, workshopPromptSections, workshopStoryOptions } from '@sfxcode/quillmancer-story-format'
+import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { describe, expect, it } from 'vitest'
 import { SRD_LOCALES, srdCreatureNames, srdWorkshop } from '../src/index.ts'
 
 const workshop = srdWorkshop()
 const idea = (extra: Record<string, unknown> = {}) => checkWorkshopIdea({ title: 'The Silent Mill', premise: 'A mill stopped.', levelFrom: 2, levelTo: 3, groupSize: 4, ...extra }, [workshop]).idea!
-const draft = (entries: Array<Record<string, unknown>>) => ({ format: 'rpg-ai/story', version: 1, extensions: [], campaign: { name: 'x' }, entries, encounters: [], sessions: [] }) as unknown as StoryDraft
+const draft = (entries: Array<Record<string, unknown>>) => ({ format: 'quillmancer/story', version: 1, extensions: [], campaign: { name: 'x' }, entries, encounters: [], sessions: [] }) as unknown as StoryDraft
 
 describe('srdWorkshop', () => {
   it('declares the extension, the levels and the creature names of both languages', () => {

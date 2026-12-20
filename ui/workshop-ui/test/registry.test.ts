@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { NEUTRAL_WORKSHOP } from '@sfxcode/rpg-ai-story-format'
-import type { WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
+import { NEUTRAL_WORKSHOP } from '@sfxcode/quillmancer-story-format'
+import type { WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 import { createWorkshopRegistry } from '../src/runtime/utils/registry'
 
 const glass: WorkshopRuleset = { id: 'glass', label: 'Glass Coast' }

@@ -1,4 +1,4 @@
-import { createOraclesRuleset } from '@sfxcode/rpg-ai-ruleset-oracles'
+import { createOraclesRuleset } from '@sfxcode/quillmancer-ruleset-oracles'
 
 export const ORACLES_ID = createOraclesRuleset().id
 

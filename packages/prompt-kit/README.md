@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-prompt-kit
+# @sfxcode/quillmancer-prompt-kit
 
 Small, system-neutral building blocks for tools that work with chat AIs: assemble a prompt from optional parts,
 take the AI's answer back into a text or editor field, and ask the AI to correct or continue an answer.
@@ -6,7 +6,7 @@ take the AI's answer back into a text or editor field, and ask the AI to correct
 It suits the "copy the prompt, paste the answer" workflow: the user talks to any chat AI they like, and the
 application only builds prompts and reads answers – no API keys, no model calls.
 
-> **Status:** version `0.5.0`, part of the core packages of `sfxcode/rpg-ai`. ES module with bundled type declarations.
+> **Status:** version `0.5.0`, part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
 > Licence: MIT (see `LICENSE`).
 
 ## What it does
@@ -22,7 +22,7 @@ application only builds prompts and reads answers – no API keys, no model call
 ## Quick start
 
 ```ts
-import { bullets, joinBlocks, promptSize, section } from '@sfxcode/rpg-ai-prompt-kit'
+import { bullets, joinBlocks, promptSize, section } from '@sfxcode/quillmancer-prompt-kit'
 
 const prompt = joinBlocks([
   section('Task', 'Write a short village description.'),
@@ -35,16 +35,16 @@ promptSize(prompt) // { characters, words } – show it before the user copies a
 The user pastes the AI's answer back:
 
 ```ts
-import { cleanAnswer, htmlWithAnswer, markdownToHtml } from '@sfxcode/rpg-ai-prompt-kit'
+import { cleanAnswer, htmlWithAnswer, markdownToHtml } from '@sfxcode/quillmancer-prompt-kit'
 
 const html = markdownToHtml(cleanAnswer(pasted))   // "**Mara** keeps the mill." → <p><strong>Mara</strong> keeps the mill.</p>
 field.value = htmlWithAnswer(field.value, html, 'append')
 ```
 
-When a JSON answer has errors (found by your checker, e.g. `@sfxcode/rpg-ai-story-format`):
+When a JSON answer has errors (found by your checker, e.g. `@sfxcode/quillmancer-story-format`):
 
 ```ts
-import { correctionPrompt } from '@sfxcode/rpg-ai-prompt-kit'
+import { correctionPrompt } from '@sfxcode/quillmancer-prompt-kit'
 
 correctionPrompt({
   errors: [{ path: 'entries[0].links[0].target', text: 'place:mill does not exist' }],

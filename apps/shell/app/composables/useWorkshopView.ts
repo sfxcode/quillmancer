@@ -1,5 +1,5 @@
-import type { StoryIdea } from '@sfxcode/rpg-ai-story-format'
-import type { IdeaRecord } from '@sfxcode/rpg-ai-workshop-ui/storage'
+import type { StoryIdea } from '@sfxcode/quillmancer-story-format'
+import type { IdeaRecord } from '@sfxcode/quillmancer-workshop-ui/storage'
 
 export type IdeaTab = 'idea' | 'prompt' | 'draft' | 'story' | 'export' | 'snapshots'
 

@@ -1,5 +1,5 @@
 // Texts of the workshop components: one module per locale, all with the same keys.
-import type { Locale } from '@sfxcode/rpg-ai-story-format'
+import type { Locale } from '@sfxcode/quillmancer-story-format'
 import { de } from './de'
 import { en } from './en'
 

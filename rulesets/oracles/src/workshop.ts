@@ -1,8 +1,8 @@
-// The Ironsworn oracles as a workshop ruleset (@sfxcode/rpg-ai-story-format, WorkshopRuleset): the peoples whose name
+// The Ironsworn oracles as a workshop ruleset (@sfxcode/quillmancer-story-format, WorkshopRuleset): the peoples whose name
 // styles the story uses, a block for the questions the oracles answer, and name examples for the prompt. The examples
 // are drawn from the oracle name tables with a seed taken from the idea, so the same idea gives the same prompt.
-import { createRng, personNameGenerator, runGenerator } from '@sfxcode/rpg-ai-generators'
-import type { WorkshopRuleset } from '@sfxcode/rpg-ai-story-format'
+import { createRng, personNameGenerator, runGenerator } from '@sfxcode/quillmancer-generators'
+import type { WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 import { PEOPLES } from './names.ts'
 import { createOraclesRuleset } from './ruleset.ts'
 

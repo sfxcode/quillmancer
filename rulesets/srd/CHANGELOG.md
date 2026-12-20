@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-ruleset-srd
+# @sfxcode/quillmancer-ruleset-srd
 
 ## 0.1.1
 

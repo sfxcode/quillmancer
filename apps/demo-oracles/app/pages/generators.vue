@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { runGenerator } from '@sfxcode/rpg-ai-generators'
-import type { Generator } from '@sfxcode/rpg-ai-generators'
-import { askGenerator, characterOracleGenerator, createOraclesRuleset, ORACLE_GENERATORS, placeOracleGenerator, settlementOracleGenerator, sparkGenerator } from '@sfxcode/rpg-ai-ruleset-oracles'
+import { runGenerator } from '@sfxcode/quillmancer-generators'
+import type { Generator } from '@sfxcode/quillmancer-generators'
+import { askGenerator, characterOracleGenerator, createOraclesRuleset, ORACLE_GENERATORS, placeOracleGenerator, settlementOracleGenerator, sparkGenerator } from '@sfxcode/quillmancer-ruleset-oracles'
 
 // Run an oracle generator with a seed: the same seed gives the same result, and every result lists its steps
 const ruleset = createOraclesRuleset()

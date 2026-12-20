@@ -4,7 +4,7 @@ import { CORE_SECTIONS, CORE_TYPES, describeFormat } from '../src'
 describe('describeFormat', () => {
   it('describes the envelope, every core type, the sections and the rules', () => {
     const text = describeFormat()
-    expect(text).toContain('"format": "rpg-ai/story", "version": 1')
+    expect(text).toContain('"format": "quillmancer/story", "version": 1')
     for (const type of CORE_TYPES) expect(text).toContain(`\`${type}\``)
     for (const section of CORE_SECTIONS) expect(text).toContain(`\`${section}\``)
     expect(text).toContain('at least 3 clues')
@@ -37,7 +37,7 @@ describe('describeFormat in another locale', () => {
     expect(de).not.toContain('Only the JSON')
     expect(de).not.toContain('Leave out')
     expect(de).toContain('2 ')
-    for (const kept of ['"format": "rpg-ai/story", "version": 1', '"extensions": ["fantasy"]', '{ "target": "monster:Name", "count": 3', '`@[type:key]`', '[{ "text", "truth", "source", "carrier" }]']) {
+    for (const kept of ['"format": "quillmancer/story", "version": 1', '"extensions": ["fantasy"]', '{ "target": "monster:Name", "count": 3', '`@[type:key]`', '[{ "text", "truth", "source", "carrier" }]']) {
       expect(de).toContain(kept)
     }
   })

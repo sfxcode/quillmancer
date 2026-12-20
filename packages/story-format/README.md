@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-story-format
+# @sfxcode/quillmancer-story-format
 
 A system-neutral JSON format for roleplaying campaigns written by a chat AI – and the code that turns an AI's
 answer into a checked draft your application can import.
@@ -8,7 +8,7 @@ trailing commas, stops in the middle, invents references and misspells names. Th
 forgivingly, says precisely what is wrong (with JSON paths, in English or German), and gives you the texts to ask
 the AI for a correction.
 
-> **Status:** version `0.5.0`, part of the core packages of `sfxcode/rpg-ai`. ES module with bundled type declarations.
+> **Status:** version `0.5.0`, part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
 > Licence: MIT (see `LICENSE`).
 
 ## Who writes what
@@ -21,7 +21,7 @@ extension. A campaign here is the **story** of a campaign: the JSON object is ca
 |---|---|---|
 | Format: read, check, describe a draft | `format`, `read`, `check`, `schema`, `spec`, `migrate`, `findings`, `locales` | root |
 | Idea: what the game master wants before a story exists | `idea`, `names`, `match`, `profile` | root |
-| Workshop: contract for an editor, prompt building blocks, completeness | `workshop`, `completeness`, `workshopTools` | `@sfxcode/rpg-ai-story-format/workshop` (the root exports it too) |
+| Workshop: contract for an editor, prompt building blocks, completeness | `workshop`, `completeness`, `workshopTools` | `@sfxcode/quillmancer-story-format/workshop` (the root exports it too) |
 
 Only the first layer is the format. The others are optional helpers that use it.
 
@@ -47,9 +47,9 @@ two are generated: `pnpm exec jiti packages/story-format/scripts/llms.ts` (a tes
 ## Quick start
 
 ```ts
-import { checkDraft, findingLine, readDraft } from '@sfxcode/rpg-ai-story-format'
+import { checkDraft, findingLine, readDraft } from '@sfxcode/quillmancer-story-format'
 
-const answer = 'Here is your campaign:\n```json\n{ "format": "rpg-ai/story", "version": 1, ... }\n```'
+const answer = 'Here is your campaign:\n```json\n{ "format": "quillmancer/story", "version": 1, ... }\n```'
 
 const read = readDraft(answer)
 if (read.truncated) {
@@ -70,7 +70,7 @@ Text before the JSON, comments and trailing commas are repaired and reported as 
 
 ```json
 {
-  "format": "rpg-ai/story",
+  "format": "quillmancer/story",
   "version": 1,
   "extensions": ["my-system"],
   "campaign": { "name": "The Drowned Bell", "description": "for the game master", "playerDescription": "spoiler-free" },

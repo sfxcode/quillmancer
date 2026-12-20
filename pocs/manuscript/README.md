@@ -1,13 +1,13 @@
-# @sfxcode/rpg-ai-manuscript
+# @sfxcode/quillmancer-manuscript
 
-A one-way renderer from the rpg-ai story format to a Markdown book: the base of a manuscript that the author goes on
+A one-way renderer from the Quillmancer story format to a Markdown book: the base of a manuscript that the author goes on
 writing. Pure functions, no files, no game system.
 
 > **Proof of concept.** It exists to find out whether a story draft makes a useful book skeleton. It is `private` and has
 > no stable API.
 
 ```ts
-import { renderBook } from '@sfxcode/rpg-ai-manuscript'
+import { renderBook } from '@sfxcode/quillmancer-manuscript'
 
 const { markdown, chapters, warnings } = renderBook(draft)
 ```
@@ -40,7 +40,7 @@ forbids rules values (stat blocks, difficulty numbers, damage). Rule-based conte
 The renderer leaves gaps; a chat AI can fill them one chapter at a time (a session is one chapter), so it fits in a chat:
 
 ```ts
-import { chapterCorrectionPrompt, chapterPrompt, checkChapter, renderBook } from '@sfxcode/rpg-ai-manuscript'
+import { chapterCorrectionPrompt, chapterPrompt, checkChapter, renderBook } from '@sfxcode/quillmancer-manuscript'
 
 const book = renderBook(draft)
 const prompt = chapterPrompt(book, 'session-1', { style: 'grim and quiet' }) // paste into a chat

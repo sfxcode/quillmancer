@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 // By default it uses the sources; with PLAYGROUND_PACKED=1 (see scripts/verify-pack.ts) it uses the package as a
 // consumer gets it: the unpacked tarball in playground/node_modules.
 const packed = process.env.PLAYGROUND_PACKED === '1'
-const name = '@sfxcode/rpg-ai-workshop-ui'
+const name = '@sfxcode/quillmancer-workshop-ui'
 const src = (file: string) => fileURLToPath(new URL(`../src/${file}`, import.meta.url))
 
 export default defineNuxtConfig({

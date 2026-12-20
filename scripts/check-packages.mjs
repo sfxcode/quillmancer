@@ -18,7 +18,7 @@ const packages = ['packages', 'rulesets', 'ui'].flatMap(kind =>
     .map(name => ({ dir: join(root, kind, name), manifest: JSON.parse(readFileSync(join(root, kind, name, 'package.json'), 'utf8')) }))
 ).filter(pkg => !pkg.manifest.private)
 
-const work = mkdtempSync(join(tmpdir(), 'rpg-ai-check-'))
+const work = mkdtempSync(join(tmpdir(), 'quillmancer-check-'))
 const packs = join(work, 'packs')
 mkdirSync(packs)
 let failed = false

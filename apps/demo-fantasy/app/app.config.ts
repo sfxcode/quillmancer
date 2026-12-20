@@ -2,7 +2,7 @@ import { cartographerIdea, ferryIdea } from './demoIdeas'
 
 export default defineAppConfig({
   shell: {
-    title: 'rpg-ai demo: fantasy book',
+    title: 'Quillmancer demo: fantasy book',
     attribution: '',
     navigation: [],
     rulesetIds: ['neutral'],

@@ -1,7 +1,7 @@
 // E4: a rolled encounter goes into a draft as a story-format entry and passes the SRD extension's check
 import { readFileSync } from 'node:fs'
-import { encounterGenerator, runGenerator } from '@sfxcode/rpg-ai-generators'
-import type { EncounterDanger } from '@sfxcode/rpg-ai-generators'
+import { encounterGenerator, runGenerator } from '@sfxcode/quillmancer-generators'
+import type { EncounterDanger } from '@sfxcode/quillmancer-generators'
 import { describe, expect, it } from 'vitest'
 import { GERMAN_FACT } from './locales/de.ts'
 import { checkSrdDraft, createSrdRuleset, encounterFact, encounterToStory, SRD_LOCALES } from '../src/index.ts'

@@ -1,7 +1,7 @@
 # From idea to checked campaign
 
 This walkthrough takes a campaign from the game master's idea to a draft that a program can import, with the four
-rpg-ai packages and the SRD 5.2.1. The AI is any chat AI: the application builds the prompt, the user copies it into
+Quillmancer packages and the SRD 5.2.1. The AI is any chat AI: the application builds the prompt, the user copies it into
 the chat and pastes the answer back. Nothing here calls an AI service.
 
 The code blocks form one script; `test/docs.test.ts` runs it, with two pasted answers that stand in for the AI:
@@ -14,10 +14,10 @@ The game master fills in a form; the story format reads it tolerantly and checks
 SRD's names.
 
 ```ts
-import { checkIdea, describeFormat, readDraft } from '@sfxcode/rpg-ai-story-format'
-import { correctionPrompt, joinBlocks, promptSize, section } from '@sfxcode/rpg-ai-prompt-kit'
-import { createRng, encounterGenerator as engineEncounterGenerator, npcGenerator, runGenerator, settlementGenerator } from '@sfxcode/rpg-ai-generators'
-import { checkSrdDraft, createSrdRuleset, encounterFact, encounterToStory, encounterTableGenerator, lootGenerator, npcFacts, npcToStory, SRD_ATTRIBUTION, SRD_DATA, SRD_EXTENSION, srdCorrectionInput, srdCreatureNames, srdName, srdStorySpec } from '@sfxcode/rpg-ai-ruleset-srd'
+import { checkIdea, describeFormat, readDraft } from '@sfxcode/quillmancer-story-format'
+import { correctionPrompt, joinBlocks, promptSize, section } from '@sfxcode/quillmancer-prompt-kit'
+import { createRng, encounterGenerator as engineEncounterGenerator, npcGenerator, runGenerator, settlementGenerator } from '@sfxcode/quillmancer-generators'
+import { checkSrdDraft, createSrdRuleset, encounterFact, encounterToStory, encounterTableGenerator, lootGenerator, npcFacts, npcToStory, SRD_ATTRIBUTION, SRD_DATA, SRD_EXTENSION, srdCorrectionInput, srdCreatureNames, srdName, srdStorySpec } from '@sfxcode/quillmancer-ruleset-srd'
 
 const { idea, findings: ideaFindings } = checkIdea({
   title: 'The Silent Mill',

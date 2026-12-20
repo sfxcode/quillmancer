@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-story-format
+# @sfxcode/quillmancer-story-format
 
 ## 0.7.1
 

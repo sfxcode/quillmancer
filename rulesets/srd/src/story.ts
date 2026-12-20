@@ -1,9 +1,9 @@
-// The SRD extension of the story format (@sfxcode/rpg-ai-story-format): `creature:` refs to the SRD creatures by
+// The SRD extension of the story format (@sfxcode/quillmancer-story-format): `creature:` refs to the SRD creatures by
 // English or German name, a few fields for npcs, places and items, and a check that resolves the refs and the field
 // values after the core check. The same description feeds the prompt (describeFormat), the schema (storySchema) and
 // the check, so they never drift apart.
-import type { CatalogItem, CheckOptions, Finding, FieldSpec, Matcher, MatcherOptions, MatchResult, SpecOptions, StoryDraft } from '@sfxcode/rpg-ai-story-format'
-import { checkDraft, createMatcher, findingText } from '@sfxcode/rpg-ai-story-format'
+import type { CatalogItem, CheckOptions, Finding, FieldSpec, Matcher, MatcherOptions, MatchResult, SpecOptions, StoryDraft } from '@sfxcode/quillmancer-story-format'
+import { checkDraft, createMatcher, findingText } from '@sfxcode/quillmancer-story-format'
 import type { Rarity, SrdLanguage } from './data.ts'
 import { SRD_DATA, srdName } from './data.ts'
 import type { SettlementKey, SrdStoryCode } from './locale.ts'

@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-prompt-kit
+# @sfxcode/quillmancer-prompt-kit
 
 > Small, system-neutral building blocks for tools that work with chat AIs: assemble a prompt from optional parts, take
 > the AI's answer back into a text or editor field, and ask the AI to correct or continue an answer. It suits the "copy

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Locale, StoryIdea } from '@sfxcode/rpg-ai-story-format'
-import { blankIdea } from '@sfxcode/rpg-ai-workshop-ui/editor'
-import type { IdeaRecord } from '@sfxcode/rpg-ai-workshop-ui/storage'
+import type { Locale, StoryIdea } from '@sfxcode/quillmancer-story-format'
+import { blankIdea } from '@sfxcode/quillmancer-workshop-ui/editor'
+import type { IdeaRecord } from '@sfxcode/quillmancer-workshop-ui/storage'
 
 const { rulesets } = useWorkshop()
 const { save } = useIdeaMutations()
@@ -35,7 +35,7 @@ function close() {
     <UContainer class="space-y-6 py-8">
       <div class="flex items-center justify-between gap-4">
         <h1 class="text-2xl font-semibold">
-          rpg-ai workshop playground
+          Quillmancer workshop playground
         </h1>
         <USelect v-model="locale" :items="['en', 'de']" class="w-24" />
       </div>

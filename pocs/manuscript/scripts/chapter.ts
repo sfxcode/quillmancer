@@ -7,8 +7,8 @@
 // `prompt` prints the prompt to paste into a chat. `check` reads the chat's answer, prints a correction prompt when
 // something is wrong (exit code 1) and nothing when it is fine. `list` prints the chapter ids.
 import { readFileSync } from 'node:fs'
-import { readDraft } from '@sfxcode/rpg-ai-story-format'
-import type { StoryDraft } from '@sfxcode/rpg-ai-story-format'
+import { readDraft } from '@sfxcode/quillmancer-story-format'
+import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { chapterCorrectionPrompt, chapterPrompt, checkChapter, renderBook } from '../src/index'
 
 const args = process.argv.slice(2)

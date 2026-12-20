@@ -1,12 +1,12 @@
 import { useMutation, useQuery, useQueryCache } from '@pinia/colada'
-import type { StoryIdea } from '@sfxcode/rpg-ai-story-format'
+import type { StoryIdea } from '@sfxcode/quillmancer-story-format'
 import { ideaKeys, WORKSHOP_QUERY_PREFIX } from '../../storage'
 import type { IdeaStorage } from '../../storage'
 import { useWorkshop } from './useWorkshop'
 
 function currentStorage(): IdeaStorage {
   const storage = useWorkshop().storage.value
-  if (!storage) throw new Error('rpg-ai-workshop: no idea storage is set, call useWorkshop().setStorage(...)')
+  if (!storage) throw new Error('quillmancer-workshop: no idea storage is set, call useWorkshop().setStorage(...)')
   return storage
 }
 

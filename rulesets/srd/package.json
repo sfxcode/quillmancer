@@ -1,20 +1,20 @@
 {
-  "name": "@sfxcode/rpg-ai-ruleset-srd",
+  "name": "@sfxcode/quillmancer-ruleset-srd",
   "version": "0.1.1",
-  "description": "D&D-compatible SRD 5.2.1 ruleset for the rpg-ai TTRPG campaign tools: creatures, equipment, magic items and prices, in English and German.",
+  "description": "D&D-compatible SRD 5.2.1 ruleset for the Quillmancer TTRPG campaign tools: creatures, equipment, magic items and prices, in English and German.",
   "author": {
     "name": "sfxcode",
     "url": "https://github.com/sfxcode"
   },
   "license": "(MIT AND CC-BY-4.0)",
-  "homepage": "https://github.com/sfxcode/rpg-ai/tree/main/rulesets/srd#readme",
+  "homepage": "https://github.com/sfxcode/quillmancer/tree/main/rulesets/srd#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sfxcode/rpg-ai.git",
+    "url": "git+https://github.com/sfxcode/quillmancer.git",
     "directory": "rulesets/srd"
   },
   "bugs": {
-    "url": "https://github.com/sfxcode/rpg-ai/issues"
+    "url": "https://github.com/sfxcode/quillmancer/issues"
   },
   "keywords": [
     "rpg",
@@ -64,13 +64,13 @@
     "types": "./dist/index.d.ts"
   },
   "peerDependencies": {
-    "@sfxcode/rpg-ai-generators": "workspace:>=0.5.0 <1.0.0",
-    "@sfxcode/rpg-ai-story-format": "workspace:>=0.5.0 <1.0.0"
+    "@sfxcode/quillmancer-generators": "workspace:>=0.5.0 <1.0.0",
+    "@sfxcode/quillmancer-story-format": "workspace:>=0.5.0 <1.0.0"
   },
   "devDependencies": {
-    "@sfxcode/rpg-ai-generators": "workspace:*",
-    "@sfxcode/rpg-ai-prompt-kit": "workspace:*",
-    "@sfxcode/rpg-ai-story-format": "workspace:*"
+    "@sfxcode/quillmancer-generators": "workspace:*",
+    "@sfxcode/quillmancer-prompt-kit": "workspace:*",
+    "@sfxcode/quillmancer-story-format": "workspace:*"
   },
   "typedocOptions": {
     "entryPoints": [
@@ -80,6 +80,6 @@
     "readme": "none",
     "disableGit": true,
     "basePath": "../..",
-    "sourceLinkTemplate": "https://github.com/sfxcode/rpg-ai/blob/main/{path}#L{line}"
+    "sourceLinkTemplate": "https://github.com/sfxcode/quillmancer/blob/main/{path}#L{line}"
   }
 }

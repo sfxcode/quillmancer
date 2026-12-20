@@ -29,7 +29,7 @@ The group follows the lights to the old causeway.
 The wraith is the village founder.
 
 ## Format
-Ein JSON-Objekt: `{ "format": "rpg-ai/story", "version": 1, "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
+Ein JSON-Objekt: `{ "format": "quillmancer/story", "version": 1, "campaign": {...}, "entries": [...], "encounters": [...], "sessions": [...] }`.
 
 ### campaign
 - `name` (Pflicht), `description` (nur für die Spielleiter:in), `playerDescription` (ohne Spoiler, für die Spieler:innen)
@@ -73,7 +73,7 @@ Zusätzliche Schlüssel: Orte können `rumors` haben (`[{ "text", "truth", "sour
 Geh von diesem Gerüst aus: Umschlag behalten, Kampagne, Einträge, Begegnungen und Sitzungen ausfüllen.
 ```json
 {
- "format": "rpg-ai/story",
+ "format": "quillmancer/story",
  "version": 1,
  "extensions": [],
  "idea": "idea-1",

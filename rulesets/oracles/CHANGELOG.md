@@ -1,4 +1,4 @@
-# @sfxcode/rpg-ai-ruleset-oracles
+# @sfxcode/quillmancer-ruleset-oracles
 
 ## 0.1.1
 

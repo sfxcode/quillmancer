@@ -1,4 +1,4 @@
-import { SRD_EXTENSION } from '@sfxcode/rpg-ai-ruleset-srd'
+import { SRD_EXTENSION } from '@sfxcode/quillmancer-ruleset-srd'
 
 // A second finished idea for the SRD demo: a one-shot in the mountains, different in tone and shape from Saltmere
 export const kestrelPassIdea = {

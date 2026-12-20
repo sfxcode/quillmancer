@@ -1,14 +1,14 @@
-# @sfxcode/rpg-ai-demo-oracles
+# @sfxcode/quillmancer-demo-oracles
 
 Demo app of the campaign workshop with the Ironsworn oracles ruleset (private, versions on its own). It extends the
-shared layer `@sfxcode/rpg-ai-shell` and adds three pages of its own.
+shared layer `@sfxcode/quillmancer-shell` and adds three pages of its own.
 
 > **Status:** version `0.1.0`. A static, client-side Nuxt 4 + Nuxt UI app.
-> Live: https://sfxcode.github.io/rpg-ai/demo-oracles/ (published with the docs by the `Docs` workflow).
+> Live: https://sfxcode.github.io/quillmancer/demo-oracles/ (published with the docs by the `Docs` workflow).
 
 ## Pages
 
-- **Workshop** (`/`, with the Export tab of every idea) from the shell layer, with `@sfxcode/rpg-ai-ruleset-oracles` registered.
+- **Workshop** (`/`, with the Export tab of every idea) from the shell layer, with `@sfxcode/quillmancer-ruleset-oracles` registered.
 - **Tables** (`/tables`): the imported oracle tables, one at a time, with search; a row may name a follow-up table or say
   "roll twice".
 - **Generators** (`/generators`): spark, settlement, character, place and ask, with a seed (the same seed gives the same
@@ -21,6 +21,6 @@ The credit text for the Ironsworn oracle tables (CC BY 4.0) is shown in the foot
 ## Run
 
 ```sh
-pnpm --filter @sfxcode/rpg-ai-demo-oracles dev        # development server
-pnpm --filter @sfxcode/rpg-ai-demo-oracles build      # static site in apps/demo-oracles/.output/public
+pnpm --filter @sfxcode/quillmancer-demo-oracles dev        # development server
+pnpm --filter @sfxcode/quillmancer-demo-oracles build      # static site in apps/demo-oracles/.output/public
 ```

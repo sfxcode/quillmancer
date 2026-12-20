@@ -14,7 +14,7 @@ const FILES = ['README.md', 'docs/architecture.md', 'docs/recipes.md']
 
 export function buildFull(): string {
   const parts = [
-    '# @sfxcode/rpg-ai-prompt-kit: full reference',
+    '# @sfxcode/quillmancer-prompt-kit: full reference',
     '',
     'The README and the docs of the package in one file, for pasting into a chat.',
     ''

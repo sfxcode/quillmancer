@@ -1,7 +1,7 @@
 # Packages
 
 Every package has an overview page (its README) and a page for each of its documents. The npm names are
-`@sfxcode/rpg-ai-<name>`.
+`@sfxcode/quillmancer-<name>`.
 
 ## Core
 

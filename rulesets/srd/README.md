@@ -1,6 +1,6 @@
-# @sfxcode/rpg-ai-ruleset-srd
+# @sfxcode/quillmancer-ruleset-srd
 
-Reference ruleset for the rpg-ai packages, built from the **System Reference Document 5.2.1 (SRD 5.2.1)**: a free,
+Reference ruleset for the Quillmancer packages, built from the **System Reference Document 5.2.1 (SRD 5.2.1)**: a free,
 complete second system next to the neutral example ruleset, with creatures, equipment, goods with prices and magic
 items, in English and German.
 
@@ -31,8 +31,8 @@ downloads them into `sources/` (git-ignored) and stops when a file differs from 
 ## Use
 
 ```ts
-import { runGenerator, shopGenerator } from '@sfxcode/rpg-ai-generators'
-import { createSrdRuleset, encounterGenerator, lootGenerator } from '@sfxcode/rpg-ai-ruleset-srd'
+import { runGenerator, shopGenerator } from '@sfxcode/quillmancer-generators'
+import { createSrdRuleset, encounterGenerator, lootGenerator } from '@sfxcode/quillmancer-ruleset-srd'
 
 const ruleset = createSrdRuleset('de')
 const encounter = runGenerator(encounterGenerator, { cr: 3, type: 'undead' }, { ruleset, seed: 'crypt' })
@@ -48,8 +48,8 @@ generators: `srd.encounter-table` and `srd.encounter` (d100 tables of creatures 
 ### Story-format extension
 
 ```ts
-import { describeFormat, readDraft, storySchema } from '@sfxcode/rpg-ai-story-format'
-import { checkSrdDraft, srdCreatureNames, srdStorySpec, storyFindingLine } from '@sfxcode/rpg-ai-ruleset-srd'
+import { describeFormat, readDraft, storySchema } from '@sfxcode/quillmancer-story-format'
+import { checkSrdDraft, srdCreatureNames, srdStorySpec, storyFindingLine } from '@sfxcode/quillmancer-ruleset-srd'
 
 const prompt = describeFormat(srdStorySpec())    // plus srdCreatureNames('en') as the list of allowed creatures
 const schema = storySchema(srdStorySpec())

@@ -1,5 +1,5 @@
 {
-  "format": "rpg-ai/story",
+  "format": "quillmancer/story",
   "version": 1,
   "extensions": ["srd-5.2.1"],
   "campaign": {

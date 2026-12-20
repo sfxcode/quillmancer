@@ -1,8 +1,8 @@
 {
-  "name": "@sfxcode/rpg-ai-foundry",
+  "name": "@sfxcode/quillmancer-foundry",
   "version": "0.5.0",
   "private": true,
-  "description": "One-way converter from the rpg-ai story format to Foundry VTT source documents (Folder, JournalEntry, RollTable). Proof of concept, not a product.",
+  "description": "One-way converter from the Quillmancer story format to Foundry VTT source documents (Folder, JournalEntry, RollTable). Proof of concept, not a product.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -10,9 +10,9 @@
     ".": "./src/index.ts"
   },
   "peerDependencies": {
-    "@sfxcode/rpg-ai-story-format": "workspace:^"
+    "@sfxcode/quillmancer-story-format": "workspace:^"
   },
   "devDependencies": {
-    "@sfxcode/rpg-ai-story-format": "workspace:*"
+    "@sfxcode/quillmancer-story-format": "workspace:*"
   }
 }

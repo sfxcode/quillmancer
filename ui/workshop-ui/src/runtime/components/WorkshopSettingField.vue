@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Locale, WorkshopSetting } from '@sfxcode/rpg-ai-story-format'
-import { localized } from '@sfxcode/rpg-ai-story-format'
+import type { Locale, WorkshopSetting } from '@sfxcode/quillmancer-story-format'
+import { localized } from '@sfxcode/quillmancer-story-format'
 import { computed } from 'vue'
 
 // One setting of a system, by its kind: text, number, choice, several choices or yes/no

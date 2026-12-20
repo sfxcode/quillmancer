@@ -1,7 +1,7 @@
 // Name styles from the name oracles: Ironlanders (tables A and B), elves, giants, varou and trolls. Ironsworn's names
 // are not by gender, so both genders draw from the same list. Family names, the noble form and place names are our own
 // design over the quick settlement name parts (prefix + suffix: "Bleakmoor"); Ironsworn itself gives people one name.
-import type { NameRules, NameStyle } from '@sfxcode/rpg-ai-generators'
+import type { NameRules, NameStyle } from '@sfxcode/quillmancer-generators'
 import { oracleTexts } from './data.ts'
 
 export const PEOPLES = ['ironlander', 'elf', 'giant', 'varou', 'troll'] as const
