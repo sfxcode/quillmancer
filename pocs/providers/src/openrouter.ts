@@ -1,5 +1,5 @@
 import type { ChatMessage, ConversationRunner, FetchLike } from './shared'
-import { createConversation, isRecord, requireText, trimSlash } from './shared'
+import { createConversation, buildUrl, collectSecrets, isRecord, requireText } from './shared'
 
 export interface OpenRouterOptions {
   apiKey: string
@@ -10,6 +10,8 @@ export interface OpenRouterOptions {
   fetch?: FetchLike
   /** Extra request headers, merged after the defaults (for example a proxy token). Never logged or put in an error. */
   headers?: Record<string, string>
+  /** Names of the extra headers whose values are redacted from errors. Default: names matching authorization, api key, token or secret. */
+  secretHeaders?: string[]
   temperature?: number
   maxTokens?: number
 }
@@ -20,10 +22,10 @@ export function createOpenRouterRunner(options: OpenRouterOptions): Conversation
   const model = requireText('openrouter', 'model', options.model)
   return createConversation({
     provider: 'openrouter',
-    url: `${trimSlash(options.baseUrl ?? 'https://openrouter.ai/api/v1')}/chat/completions`,
+    url: buildUrl('openrouter', options.baseUrl ?? 'https://openrouter.ai/api/v1', '/chat/completions'),
     headers: { authorization: `Bearer ${apiKey}`, ...options.headers },
     fetch: options.fetch,
-    secrets: [apiKey, ...Object.values(options.headers ?? {})],
+    secrets: collectSecrets(apiKey, options.headers, options.secretHeaders),
     body: (messages: ChatMessage[]) => ({
       model,
       messages: options.system ? [{ role: 'system', content: options.system }, ...messages] : messages,

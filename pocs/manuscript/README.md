@@ -127,7 +127,12 @@ Home of [[Anselm]].
 **Not exported.** `format`, `version`, `extensions`, `idea`, campaign keys other than `name`, `description` and
 `playerDescription`, entry keys that the format does not define, and a session's backlinks (Obsidian shows them itself).
 
-**Limitations.** Text is copied as Markdown; a literal `[[x]]` typed into a text is not checked. No import back.
+**Limitations.** The export script refuses to write through a symbolic link (a folder below the output folder, or a file,
+also a dangling one) and to leave the output folder; the output folder itself may be a link. It checks again while it
+writes (folders one level at a time, files opened without following links), but a process that swaps folders
+concurrently is out of scope. Note names lose Unicode format characters (bidi overrides, zero-width, BOM) and control
+characters, are NFC, and avoid Windows device names (`CON`, `con .txt`, fullwidth `Ｃｏｎ`, `COM¹`) in the part before the
+first dot. Folders that differ only in case (`NPCs`, `Npcs`) are one folder, the first spelling wins. Text is copied as Markdown; a literal `[[x]]` typed into a text is not checked. No import back.
 
 ## Licence
 MIT (see `LICENSE`).

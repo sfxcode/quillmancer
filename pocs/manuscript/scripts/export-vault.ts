@@ -2,12 +2,14 @@
 //
 //   pnpm exec jiti pocs/manuscript/scripts/export-vault.ts <answer.txt|draft.json> <out-dir> [--force] [--no-index] [--no-frontmatter]
 //
-// Writes one note per entry, encounter and session below <out-dir>. Refuses to write outside it, and to overwrite an
-// existing file unless --force; nothing is written when any file would be refused.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve, sep } from 'node:path'
+// Writes one note per entry, encounter and session below <out-dir>. Refuses to write outside it, through a symbolic link
+// (a folder or a file, also a dangling one) and to overwrite an existing file unless --force; nothing is written when
+// any file would be refused.
+import { readFileSync } from 'node:fs'
+import { join, resolve, sep } from 'node:path'
 import { readDraft } from '@sfxcode/quillmancer-story-format'
 import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
+import { checkTarget, writeTarget } from './fs-guard'
 import { draftToVault, isSafeRelativePath } from '../src/index'
 
 const args = process.argv.slice(2)
@@ -38,15 +40,21 @@ if (outside.length) {
   console.error(`refusing to write outside ${outDir}: ${outside.map(t => t.file.path).join(', ')}`)
   process.exit(1)
 }
-const existing = targets.filter(t => existsSync(t.full!))
+const checks = targets.map(t => ({ ...t, check: checkTarget(root, t.file.path) }))
+const unsafe = checks.filter(t => !t.check.ok)
+if (unsafe.length) {
+  console.error('refusing to write, nothing written:')
+  unsafe.slice(0, 10).forEach(t => console.error(`  ${t.file.path}: ${(t.check as { reason: string }).reason}`))
+  process.exit(1)
+}
+const existing = checks.filter(t => t.check.ok && t.check.exists)
 if (existing.length && !args.includes('--force')) {
   console.error(`${existing.length} file(s) already exist (use --force to overwrite), nothing written:`)
   existing.slice(0, 10).forEach(t => console.error(`  ${t.file.path}`))
   process.exit(1)
 }
-for (const { file, full } of targets) {
-  mkdirSync(dirname(full!), { recursive: true })
-  writeFileSync(full!, file.content)
+for (const { file } of targets) {
+  writeTarget(root, file.path, file.content, args.includes('--force'))
 }
 console.log(`${targets.length} notes -> ${outDir}`)
 for (const f of vault.findings) {

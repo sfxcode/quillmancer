@@ -9,6 +9,14 @@ import type { ProviderId } from '../utils/aiProvider'
 const props = defineProps<{ locale: Locale }>()
 const { settings, storyRunner, problem, reset } = useAiProvider()
 const t = computed(() => props.locale === 'de' ? de : en)
+// The base URL belongs to the selected provider; switching the provider never carries it over
+const baseUrl = computed({
+  get: () => settings.value.provider === 'none' ? '' : settings.value.baseUrls[settings.value.provider] ?? '',
+  set: (value: string) => {
+    if (settings.value.provider !== 'none') settings.value.baseUrls = { ...settings.value.baseUrls, [settings.value.provider]: value }
+  }
+})
+const baseUrlError = computed(() => problem.value === 'baseUrl' ? t.value.problem.baseUrl : problem.value === 'baseUrlInsecure' ? t.value.problem.baseUrlInsecure : undefined)
 const providers = computed(() => PROVIDER_IDS.map(value => ({ value, label: value === 'none' ? t.value.none : ({ ollama: 'Ollama', openrouter: 'OpenRouter', anthropic: 'Anthropic' } as Record<ProviderId, string>)[value] })))
 </script>
 
@@ -36,8 +44,8 @@ const providers = computed(() => PROVIDER_IDS.map(value => ({ value, label: valu
           <UFormField :label="t.model" :error="problem === 'model' ? t.problem.model : undefined">
             <UInput v-model="settings.model" class="w-full" autocomplete="off" />
           </UFormField>
-          <UFormField :label="t.baseUrl" :error="problem === 'baseUrl' ? t.problem.baseUrl : undefined">
-            <UInput v-model="settings.baseUrl" class="w-full" autocomplete="off" />
+          <UFormField :label="t.baseUrl" :error="baseUrlError">
+            <UInput v-model="baseUrl" class="w-full" autocomplete="off" />
           </UFormField>
           <UFormField v-if="settings.provider !== 'ollama'" :label="t.apiKey" :error="problem === 'apiKey' ? t.problem.apiKey : undefined">
             <UInput

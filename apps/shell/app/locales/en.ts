@@ -12,6 +12,6 @@ export const en = {
   proofOfConcept: 'Proof of concept: the AI runs from this browser.',
   active: 'Active',
   incomplete: 'Incomplete',
-  problem: { model: 'Enter a model.', apiKey: 'Enter an API key.', baseUrl: 'The base URL must start with http:// or https://.' }
+  problem: { model: 'Enter a model.', apiKey: 'Enter an API key.', baseUrl: 'The base URL must be an http:// or https:// address without credentials, query or fragment.', baseUrlInsecure: 'With an API key, use https or a local proxy.' }
 }
 export type AiStrings = typeof en

@@ -12,11 +12,16 @@ over.
 
 | Factory | Endpoint | Options |
 |---|---|---|
-| `createOpenRouterRunner` | `POST {baseUrl}/chat/completions` (default `https://openrouter.ai/api/v1`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `temperature?`, `maxTokens?` |
-| `createOllamaRunner` | `POST {baseUrl}/api/chat`, `stream: false` (default `http://localhost:11434`) | `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `options?` |
-| `createAnthropicRunner` | `POST {baseUrl}/v1/messages` (default `https://api.anthropic.com`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `maxTokens?` (8192), `version?` (`2023-06-01`) |
+| `createOpenRouterRunner` | `POST {baseUrl}/chat/completions` (default `https://openrouter.ai/api/v1`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `temperature?`, `maxTokens?` |
+| `createOllamaRunner` | `POST {baseUrl}/api/chat`, `stream: false` (default `http://localhost:11434`) | `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `options?` |
+| `createAnthropicRunner` | `POST {baseUrl}/v1/messages` (default `https://api.anthropic.com`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `maxTokens?` (8192), `version?` (`2023-06-01`) |
 
-`headers` are extra request headers, merged after the defaults, never logged and removed from error excerpts.
+`headers` are extra request headers, merged after the defaults and never logged. Error excerpts lose the key (as is, without
+a `Bearer ` prefix and URL-encoded) and the values of secret headers: by default those whose name matches
+`authorization|api[-_]?key|token|secret`, or exactly the names in `secretHeaders`. Harmless values such as
+`anthropic-dangerous-direct-browser-access: 'true'` stay readable.
+`baseUrl` must be an http(s) URL without credentials, query or fragment (a `TypeError` at factory time); the path is
+appended to its pathname.
 `model` is always required: there is no default, the caller decides. An empty `apiKey` or `model` throws a `TypeError`.
 A non-2xx answer, a body that is not JSON or a body without answer text throws a `ProviderError` (`provider`, `status`,
 `body` excerpt). The key and the request headers never appear in it. An abort rejects with the `AbortError` of `fetch`.

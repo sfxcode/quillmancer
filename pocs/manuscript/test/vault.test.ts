@@ -84,7 +84,23 @@ describe('sanitizeName', () => {
     ['', 'Untitled'],
     ['...', 'Untitled'],
     ['a   b\t\nc', 'a b c'],
-    ['\u00DCn\u00EF', '\u00DCn\u00EF']
+    ['\u00DCn\u00EF', '\u00DCn\u00EF'],
+    ['con .txt', 'con_.txt'],
+    ['con.', 'con_'],
+    ['con. .', 'con_'],
+    ['CoN.tar.gz', 'CoN_.tar.gz'],
+    ['\uFF23\uFF4F\uFF4E', '\uFF23\uFF4F\uFF4E_'],
+    ['COM\u00B9', 'COM\u00B9_'],
+    ['com\u00B2.txt', 'com\u00B2_.txt'],
+    ['LPT\u00B3', 'LPT\u00B3_'],
+    ['lpt9', 'lpt9_'],
+    ['COM0', 'COM0'],
+    ['console', 'console'],
+    ['a\u202Eb\u200Bc\uFEFFd', 'abcd'],
+    ['\u202Etxt.exe', 'txt.exe'],
+    ['a\u0000b\u0007c', 'a b c'],
+    ['\u202ECON', 'CON_'],
+    ['e\u0301', '\u00E9']
   ])('%j -> %j', (input, expected) => {
     expect(sanitizeName(input)).toBe(expected)
   })
@@ -92,6 +108,13 @@ describe('sanitizeName', () => {
   it('caps the length', () => {
     expect([...sanitizeName('x'.repeat(500))]).toHaveLength(80)
     expect(sanitizeName(`${'x'.repeat(79)} .y`)).toBe('x'.repeat(79))
+  })
+})
+
+describe('folders', () => {
+  it('unifies folders that differ only in case', () => {
+    const result = draftToVault({ entries: [{ ref: 'npc:a', type: 'npc', name: 'A' }, { ref: 'x:b', type: 'x', name: 'B' }], encounters: [], sessions: [] } as never, { folders: { x: 'Npcs' } })
+    expect(result.files.map(f => f.path)).toEqual(expect.arrayContaining(['NPCs/A.md', 'NPCs/B.md']))
   })
 })
 
@@ -164,7 +187,7 @@ describe('draftToVault', () => {
   })
 
   it('holds for random names', () => {
-    const nasty = fc.string({ unit: fc.constantFrom('a', 'B', ' ', '.', '..', '/', '\\', ':', '#', '^', '[', ']', '|', '*', '?', '"', '<', '>', '\u00E9', '\n', 'CON', '-'), maxLength: 30 })
+    const nasty = fc.string({ unit: fc.constantFrom('a', 'B', ' ', '.', '..', '/', '\\', ':', '#', '^', '[', ']', '|', '*', '?', '"', '<', '>', '\u00E9', '\n', 'CON', '-', '\u202E', '\u200B', '\uFEFF', '\uFF23', '\u00B9', 'con ', 'com\u00B2', '\u0000', '\u0301'), maxLength: 30 })
     fc.assert(fc.property(fc.array(nasty, { minLength: 1, maxLength: 8 }), nasty, (entryNames, campaignName) => {
       const entries = entryNames.map((name, i) => ({ ref: `npc:n${i}`, type: 'npc', name, description: `@[npc:n${(i + 1) % entryNames.length}] and @[npc:zzz]`, parent: 'npc:n0', links: [{ target: `npc:n${i}` }] }))
       const result = draftToVault({ campaign: { name: campaignName }, entries, encounters: [{ ref: 'enc:e', name: entryNames[0] }], sessions: [{ number: 1, title: 'x', sections: { opening: { text: '@[enc:e]', links: ['npc:n0'] } } }] })

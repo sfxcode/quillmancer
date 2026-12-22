@@ -82,6 +82,30 @@ describe.each(providers)('$name runner', (p) => {
     expect(JSON.stringify([error.message, error.body, error.stack])).not.toMatch(/tok-777|sk-secret/)
   })
 
+  it('redacts the key in its variants but not harmless header values', async () => {
+    const body = `true ${KEY} Bearer ${KEY} ${encodeURIComponent(KEY)} custom-secret-9 keep-me`
+    const { fn } = fakeFetch([{ status: 400, body }])
+    const headers = { 'anthropic-dangerous-direct-browser-access': 'true', 'x-custom': 'custom-secret-9', 'x-note': 'keep-me' }
+    const error = await p.make(fn, { headers, secretHeaders: ['X-Custom'] })('hi').catch(e => e)
+    if (p.name !== 'ollama') expect(error.body).not.toContain(KEY)
+    expect(error.body).toContain('true')
+    expect(error.body).toContain('keep-me')
+    expect(error.body).not.toContain('custom-secret-9')
+  })
+
+  it('rejects a baseUrl with credentials, a query, a fragment or another scheme at factory time', () => {
+    for (const baseUrl of ['https://u:p@x.example', 'https://x.example/?a=1', 'https://x.example/#f', 'ftp://x.example', 'nope']) {
+      expect(() => p.make(async () => new Response(''), { baseUrl }), baseUrl).toThrow(TypeError)
+    }
+  })
+
+  it('appends the path to the pathname of the baseUrl', async () => {
+    const ok = fakeFetch([{ body: p.ok('a') }])
+    await p.make(ok.fn, { baseUrl: 'https://proxy.example/prefix//' })('hi')
+    expect(new URL(ok.calls[0]!.url).pathname.startsWith('/prefix/')).toBe(true)
+    expect(ok.calls[0]!.url).not.toContain('//api')
+  })
+
   it('passes the signal and propagates an abort', async () => {
     const controller = new AbortController()
     let seen: AbortSignal | undefined

@@ -16,9 +16,9 @@ export function useAiProvider() {
   if (import.meta.client && !loaded.value) {
     loaded.value = true
     Object.assign(settings.value, readPublicSettings(localStorage.getItem(STORAGE_KEY), defaults))
-    watch(() => [settings.value.provider, settings.value.model, settings.value.baseUrl], () => {
-      const { provider, model, baseUrl } = settings.value
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ provider, model, baseUrl }))
+    watch(() => [settings.value.provider, settings.value.model, JSON.stringify(settings.value.baseUrls)], () => {
+      const { provider, model, baseUrls } = settings.value
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ provider, model, baseUrls }))
     })
   }
 

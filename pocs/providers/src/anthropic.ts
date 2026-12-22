@@ -1,5 +1,5 @@
 import type { ChatMessage, ConversationRunner, FetchLike } from './shared'
-import { createConversation, isRecord, requireText, trimSlash } from './shared'
+import { createConversation, buildUrl, collectSecrets, isRecord, requireText } from './shared'
 
 export interface AnthropicOptions {
   apiKey: string
@@ -11,6 +11,8 @@ export interface AnthropicOptions {
   fetch?: FetchLike
   /** Extra request headers, merged after the defaults (for example a proxy token). Never logged or put in an error. */
   headers?: Record<string, string>
+  /** Names of the extra headers whose values are redacted from errors. Default: names matching authorization, api key, token or secret. */
+  secretHeaders?: string[]
   /** Default 8192 */
   maxTokens?: number
   /** The anthropic-version header, default 2023-06-01 */
@@ -23,10 +25,10 @@ export function createAnthropicRunner(options: AnthropicOptions): ConversationRu
   const model = requireText('anthropic', 'model', options.model)
   return createConversation({
     provider: 'anthropic',
-    url: `${trimSlash(options.baseUrl ?? 'https://api.anthropic.com')}/v1/messages`,
+    url: buildUrl('anthropic', options.baseUrl ?? 'https://api.anthropic.com', '/v1/messages'),
     headers: { 'x-api-key': apiKey, 'anthropic-version': options.version ?? '2023-06-01', ...options.headers },
     fetch: options.fetch,
-    secrets: [apiKey, ...Object.values(options.headers ?? {})],
+    secrets: collectSecrets(apiKey, options.headers, options.secretHeaders),
     body: (messages: ChatMessage[]) => ({
       model,
       max_tokens: options.maxTokens ?? 8192,

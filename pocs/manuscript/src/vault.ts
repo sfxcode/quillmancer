@@ -53,21 +53,26 @@ export const TYPE_FOLDERS: Readonly<Record<string, string>> = {
 
 const SECTION_ORDER = ['characters', 'opening', 'scenes', 'secrets', 'places', 'npcs', 'encounters', 'rewards']
 const RESERVED_KEYS = new Set(['ref', 'type', 'name', 'tags', 'parent', 'aliases', 'difficulty', 'place', 'number', 'adventure'])
-// eslint-disable-next-line no-control-regex
-const ILLEGAL = /[\\/:*?"<>|#^[\]\u0000-\u001F\u007F]/g
-const WINDOWS_DEVICE = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i
+// Illegal characters and control characters become a space; format characters (bidi overrides, zero-width, BOM) vanish
+const ILLEGAL = /[\\/:*?"<>|#^[\]\p{Cc}]/gu
+const FORMAT = /\p{Cf}/gu
+// Tested on the NFKC form of the part before the first dot, so fullwidth letters and superscript digits count
+const WINDOWS_DEVICE = /^(?:con|conin\$|conout\$|prn|aux|nul|com[1-9]|lpt[1-9])$/i
 const REF_PATTERN = /^[a-z][a-zA-Z0-9]*:[a-z0-9][a-z0-9-]*$/
 
 /**
  * A safe note name: no character that is illegal on Windows, macOS or in an Obsidian link (`\ / : * ? " < > | # ^ [ ]`,
  * control characters), whitespace collapsed, no `..`, no leading or trailing dots or spaces, no Windows device name
- * (`CON` becomes `CON_`), at most `max` characters, never empty.
+ * (`CON` becomes `CON_`; the part before the first dot is checked, case-insensitively, after NFKC and without trailing
+ * spaces), no Unicode format or control character, NFC, at most `max` characters, never empty.
  */
 export function sanitizeName(raw: unknown, fallback = 'Untitled', max = 80): string {
-  let name = String(raw ?? '').normalize('NFC').replace(ILLEGAL, ' ').replace(/\.{2,}/g, '.').replace(/\s+/g, ' ').trim()
+  let name = String(raw ?? '').normalize('NFC').replace(FORMAT, '').replace(ILLEGAL, ' ').replace(/\.{2,}/g, '.').replace(/\s+/g, ' ').trim()
   name = [...name].slice(0, max).join('').replace(/^[. ]+|[. ]+$/g, '')
-  if (WINDOWS_DEVICE.test(name.split('.')[0]!)) {
-    name = name.replace(/^[^.]*/, m => `${m}_`)
+  // Windows ignores trailing dots and spaces in the device part, so `con .txt` is `con`
+  const device = name.split('.')[0]!.trimEnd()
+  if (WINDOWS_DEVICE.test(device.normalize('NFKC'))) {
+    name = `${device}_${name.slice(name.includes('.') ? name.indexOf('.') : name.length)}`
   }
   return name || fallback
 }
@@ -105,6 +110,16 @@ interface Item {
 
 export function draftToVault(draft: StoryDraft, options: VaultOptions = {}): VaultResult {
   const folders = options.folders ?? {}
+  // Folders that differ only in case (`NPCs`, `Npcs`) are one folder: the first spelling wins, per path prefix
+  const spelling = new Map<string, string>()
+  const unify = (folder: string): string => {
+    let key = ''
+    return folder.split('/').map((part) => {
+      key += `/${part.toLowerCase()}`
+      if (!spelling.has(key)) spelling.set(key, part)
+      return spelling.get(key)!
+    }).join('/')
+  }
   const withFrontmatter = options.frontmatter ?? true
   const findings: VaultFinding[] = []
   const finding = (level: VaultFinding['level'], code: VaultFinding['code'], path: string, text: string) =>
@@ -120,7 +135,7 @@ export function draftToVault(draft: StoryDraft, options: VaultOptions = {}): Vau
     const type = kind === 'entry' ? str(source.type) || (ref.includes(':') ? ref.slice(0, ref.indexOf(':')) : 'note') : kind
     const pad = String(Number(source.number) || index + 1).padStart(2, '0')
     const wanted = kind === 'session' ? `Session ${pad}` : str(source.name) || keyOf(ref)
-    items.push({ ref, type, wanted, folder: folderFor(type, folders), source, name: '' })
+    items.push({ ref, type, wanted, folder: unify(folderFor(type, folders)), source, name: '' })
   }
   objects(draft.entries).forEach((entry, i) => {
     if (str(entry.ref)) {

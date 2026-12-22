@@ -1,5 +1,5 @@
 import type { ChatMessage, ConversationRunner, FetchLike } from './shared'
-import { createConversation, isRecord, requireText, trimSlash } from './shared'
+import { createConversation, buildUrl, collectSecrets, isRecord, requireText } from './shared'
 
 export interface OllamaOptions {
   model: string
@@ -9,6 +9,8 @@ export interface OllamaOptions {
   fetch?: FetchLike
   /** Extra request headers, merged after the defaults (for example a proxy token). Never logged or put in an error. */
   headers?: Record<string, string>
+  /** Names of the extra headers whose values are redacted from errors. Default: names matching authorization, api key, token or secret. */
+  secretHeaders?: string[]
   /** Model options such as `{ temperature: 0.7, num_ctx: 16384 }` */
   options?: Record<string, unknown>
 }
@@ -18,10 +20,10 @@ export function createOllamaRunner(options: OllamaOptions): ConversationRunner {
   const model = requireText('ollama', 'model', options.model)
   return createConversation({
     provider: 'ollama',
-    url: `${trimSlash(options.baseUrl ?? 'http://localhost:11434')}/api/chat`,
+    url: buildUrl('ollama', options.baseUrl ?? 'http://localhost:11434', '/api/chat'),
     headers: { ...options.headers },
     fetch: options.fetch,
-    secrets: Object.values(options.headers ?? {}),
+    secrets: collectSecrets(undefined, options.headers, options.secretHeaders),
     body: (messages: ChatMessage[]) => ({
       model,
       stream: false,

@@ -40,9 +40,44 @@ export function requireText(provider: string, name: string, value: unknown): str
 
 const trimSlash = (url: string) => url.replace(/\/+$/, '')
 
+/** The endpoint URL: `path` appended to the pathname of `baseUrl`. Rejects a base URL that is not http(s) or that holds credentials, a query or a fragment. */
+export function buildUrl(provider: string, baseUrl: string, path: string): string {
+  let url: URL
+  try {
+    url = new URL(baseUrl)
+  } catch {
+    throw new TypeError(`${provider}: option "baseUrl" is not a valid URL`)
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new TypeError(`${provider}: option "baseUrl" must use http or https`)
+  if (url.username || url.password) throw new TypeError(`${provider}: option "baseUrl" must not contain credentials (use "headers")`)
+  if (url.search || url.hash) throw new TypeError(`${provider}: option "baseUrl" must not contain a query or a fragment`)
+  url.pathname = trimSlash(url.pathname) + path
+  return url.toString()
+}
+
+const SECRET_HEADER = /authorization|api[-_]?key|token|secret/i
+
+/** What must never show up in an error: the key (as is, without a `Bearer ` prefix, URL-encoded) and the values of secret headers. */
+export function collectSecrets(apiKey: string | undefined, headers: Record<string, string> | undefined, secretHeaders?: string[]): string[] {
+  const names = secretHeaders?.map(n => n.toLowerCase())
+  const out = new Set<string>()
+  const add = (value: string | undefined) => {
+    if (!value) return
+    out.add(value)
+    out.add(value.replace(/^Bearer\s+/i, ''))
+    out.add(encodeURIComponent(value))
+  }
+  add(apiKey)
+  for (const [name, value] of Object.entries(headers ?? {})) {
+    if (names ? names.includes(name.toLowerCase()) : SECRET_HEADER.test(name)) add(value)
+  }
+  out.delete('')
+  return [...out]
+}
+
 const excerpt = (text: string, secrets: string[]) => {
   let out = text
-  for (const secret of secrets) if (secret) out = out.split(secret).join('[redacted]')
+  for (const secret of [...secrets].sort((a, b) => b.length - a.length)) if (secret) out = out.split(secret).join('[redacted]')
   return out.length > 300 ? `${out.slice(0, 300)}...` : out
 }
 

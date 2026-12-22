@@ -13,5 +13,5 @@ export const de: AiStrings = {
   proofOfConcept: 'Machbarkeitsstudie: Die KI wird aus diesem Browser aufgerufen.',
   active: 'Aktiv',
   incomplete: 'Unvollständig',
-  problem: { model: 'Gib ein Modell an.', apiKey: 'Gib einen API-Schlüssel an.', baseUrl: 'Die Basis-URL muss mit http:// oder https:// beginnen.' }
+  problem: { model: 'Gib ein Modell an.', apiKey: 'Gib einen API-Schlüssel an.', baseUrl: 'Die Basis-URL muss eine http://- oder https://-Adresse ohne Zugangsdaten, Query oder Fragment sein.', baseUrlInsecure: 'Mit API-Schlüssel muss die Basis-URL https verwenden (oder ein lokaler Proxy).' }
 }
