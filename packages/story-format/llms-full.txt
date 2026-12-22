@@ -270,10 +270,49 @@ Every finding has a code. The codes are the contract; the wording of a message i
 | `invalidConversationSession` | hint | a conversation's `session` is not a whole number from 1 |
 | `unknownDifficulty` | hint | an encounter's `difficulty` is not `easy`, `medium`, `hard` or `deadly` |
 | `invalidParticipantCount` | hint | a participant's `count` is not a whole number from 1 |
+| `patchNotAnObject` | error | a patch or one of its operations (or an `entry`/`set` value that must be an object) is not an object |
+| `patchUnknownOp` | error | an operation's `op` is none of `add`, `remove`, `replace`, `set`, `unset`, `campaign` |
+| `patchRefNotFound` | error | the `ref` (or `after`) of an operation matches no entry, encounter or session |
+| `patchRefExists` | error | `add` or a renaming `replace` would use a ref that exists |
+| `patchBadPath` | error | a `path` is empty, not a list of names, runs through a missing place, touches `ref`, or a `set` has no `value` |
+| `patchIndexOutOfRange` | error | a list index in a `path` is beyond the end of the list |
+| `patchRefRenamed` | hint | `replace` gave the entry a new ref; links and mentions to the old one were not rewritten |
 
 Around the format, tools report more codes: `nameFixed` and the `idea…` codes (`ideaNotAnObject`, `ideaWrongFormat`,
 `ideaLevelAdjusted`, `ideaNoTitle`, `ideaNoContent`, `ideaUnknownExtension`, `ideaUnknownCreature`) for names that
 were matched and for the idea document. They are not about a draft.
+
+## 11a. Editing by patch
+
+Long campaigns are revised with a **patch** instead of a whole new draft: `{ "format": "quillmancer/story-patch", "version": 1,
+"ops": [ … ] }`. Operations run in order; an item is addressed by its ref: an entry (`npc:priest`), an encounter
+(`enc:ambush`) or a session (`session:3`, its `number`; the prefix `session` is reserved for this).
+
+| Operation | Shape | Effect |
+|---|---|---|
+| add | `{ "op": "add", "entry": {…}, "after": "ref" }` | inserts the whole item after `after`; with `"first": true` at the start; else at the end |
+| remove | `{ "op": "remove", "ref": "…" }` | removes the item |
+| replace | `{ "op": "replace", "ref": "…", "entry": {…} }` | replaces the whole item in place |
+| set | `{ "op": "set", "ref": "…", "path": ["rooms", "2", "readAloud"], "value": … }` | writes the value at the path |
+| unset | `{ "op": "unset", "ref": "…", "path": ["summary"] }` | deletes the key, or the item at a list index |
+| campaign | `{ "op": "campaign", "set": {…}, "unset": ["key"] }` | writes or deletes top-level `campaign` keys |
+
+- A **path** is a list of names inside the item; list indexes are written as strings (`"2"`) and count from 0. Every step
+  but the last must exist; the last key of an object may be new. A `set` on a list index must hit an existing item
+  (`patchIndexOutOfRange` otherwise, never an append: replace the list or the entry for that); `unset` on an index removes
+  the item and shifts the rest. The `ref` (a session's `number`) is not a path target: use `replace`.
+- `replace` keeps the ref unless `entry.ref` differs. That **renames** the entry (`patchRefRenamed`, hint; `patchRefExists`
+  if the new ref is taken). Nothing pointing at the old ref is rewritten, neither links, `parent`, rumors nor `@[…]`
+  mentions: the check that runs afterwards reports them (`unknownRef`, `unknownMention`). `remove` works the same.
+- **All or nothing**: when one operation is an error the patch is refused and nothing changes. An option `partial`
+  applies the operations that work. After a patch applied, the whole draft is checked (section 10) and its findings are
+  appended; they do not refuse the patch.
+- A `null` value counts as a missing key (also in a patch, see section 1), so `null` is no value: use `unset`.
+- The envelope (`format`, `version`, `extensions`, `idea`) is not patched.
+- `readPatch(text)` reads a patch out of an answer like `readDraft` does (prose, fences, trailing commas, `truncated`);
+  a cut-off patch is never applied. `diffDrafts(before, after)` gives the patch between two drafts, and `patchSchema()`
+  its JSON Schema (`strict: true` for structured-output modes, where `set` takes a string, a whole number, a boolean or a
+  list of strings; structured values go through `replace`).
 
 ## 12. Extensions
 

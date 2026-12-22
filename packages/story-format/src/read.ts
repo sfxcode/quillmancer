@@ -204,17 +204,30 @@ export function readDraft(answer: string): ReadResult {
   return result.data ? { ...result, data: stripNulls(result.data) } : result
 }
 
-function readText(answer: string): ReadResult {
+// Which JSON object is the wanted one (a draft, a patch): by default one that has a draft key
+type Wanted = (value: Record<string, unknown>) => boolean
+const looksLikeDraft: Wanted = value => DRAFT_KEYS.some(key => key in value)
+
+/**
+ * The reading of `readDraft` for another kind of object: finds the first JSON object for which `wanted` is true among
+ * prose and code fences, repairs comments and trailing commas, recognises a cut-off answer and joins a cut-off piece with
+ * its continuation. No `part` merging, no `null` stripping. Never throws.
+ */
+export function readJsonObject(answer: string, wanted: (value: Record<string, unknown>) => boolean): ReadResult {
+  return readText(answer, wanted, false)
+}
+
+function readText(answer: string, wanted: Wanted = looksLikeDraft, parts = true): ReadResult {
   const text = answer.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
-  const merged = mergeParts(text, new Findings())
+  const merged = parts ? mergeParts(text, new Findings()) : undefined
   if (merged) return merged
-  const first = readOne(text)
+  const first = readOne(text, wanted)
   if (first.data) return first
   // A cut-off answer with its continuation below it, each in a code fence: join the pieces and read again
   const blocks = fencedBlocks(text).filter(b => b.trim())
   if (blocks.length >= 2 && blocks[0]!.includes('{')) {
     const joined = blocks.reduce(joinContinuation)
-    const again = readOne(joined)
+    const again = readOne(joined, wanted)
     if (again.data) {
       return { ...again, findings: [...again.findings, { level: 'hint', path: '', code: 'partsJoined', params: { count: blocks.length } }] }
     }
@@ -240,12 +253,12 @@ function cutOffStart(text: string): number {
 // Where the draft starts: the first complete object that reads as JSON and has a draft key, so braces in a sentence
 // before it (`Here is {your} story: {...}`) don't count. Without such an object: the first `{`, as ever. `others` is
 // the number of further objects that look like a draft: the AI may have answered twice, and only the first is read.
-function draftStart(text: string): { start: number, others: number } {
+function draftStart(text: string, wanted: Wanted): { start: number, others: number } {
   const starts: number[] = []
   for (const { start } of objects(text)) {
     try {
       const value = JSON.parse(scan(text, start).cleaned) as unknown
-      if (isRecord(value) && DRAFT_KEYS.some(key => key in value)) starts.push(start)
+      if (isRecord(value) && wanted(value)) starts.push(start)
     } catch {
       // Not JSON: a brace in the prose
     }
@@ -254,9 +267,9 @@ function draftStart(text: string): { start: number, others: number } {
   return { start: cutOffStart(text), others: 0 }
 }
 
-function readOne(text: string): ReadResult {
+function readOne(text: string, wanted: Wanted): ReadResult {
   const findings = new Findings()
-  const { start, others } = draftStart(text)
+  const { start, others } = draftStart(text, wanted)
   if (start === -1) {
     findings.error('', 'noJsonObject')
     return { findings: findings.list, truncated: false }

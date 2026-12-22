@@ -52,6 +52,21 @@ json_schema: { name: 'story', strict: true, schema } }`. The reader takes the an
   definitions is merged (a string unless all agree).
 - Limitation: the rules across the draft (refs that resolve, clues per secret) stay with `checkDraft`, as ever.
 
+## Editing by patch
+Revise a long campaign with a small answer: a patch is `{ format: 'quillmancer/story-patch', version: 1, ops }` with the
+operations `add`, `remove`, `replace`, `set`, `unset` (by ref and path) and `campaign`; the specification is section 11a of
+[`docs/format.md`](docs/format.md).
+
+```ts
+const { patch } = readPatch(answer) // prose, fences and cut-off answers as with readDraft
+const { draft, findings, applied } = applyDraftPatch(current, patch, { externalPrefixes: ['creature'] })
+// draft is a copy; undefined when an operation failed (all or nothing, `partial: true` to skip bad ones).
+// findings: the operations' errors, then checkDraft's on the result (a link to a removed entry shows up).
+const changes = diffDrafts(before, after) // the smallest patch; apply(before, changes) equals after
+```
+
+Renaming an entry (`replace` with another ref) or removing one does not rewrite links and mentions: the check reports them.
+
 ## What it does
 
 | Step | Function | Result |
@@ -61,6 +76,7 @@ json_schema: { name: 'story', strict: true, schema } }`. The reader takes the an
 | Join a cut-off answer | `joinContinuation(first, next)` | one text without the repeated overlap |
 | Lift older versions | `upgradeDraft(data)` | the draft in the current version |
 | Check it | `checkDraft(data, options)` | a normalised `StoryDraft` and findings |
+| Edit by patch | `readPatch(answer)`, `applyDraftPatch(draft, patch, options)`, `diffDrafts(a, b)`, `patchSchema()` | a revised copy of the draft, findings (see "Editing by patch") |
 | Restore fixed names | `fixNames(data, names)` | names in their exact spelling |
 | Match names to a catalogue | `createMatcher(items).match(input)` | exact, fuzzy or candidates |
 | Plan before writing | `normalizeIdea`, `checkIdea`, `ideaSkeleton` | the campaign idea as a second document |
