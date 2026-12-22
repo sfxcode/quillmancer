@@ -8,7 +8,7 @@ import type { WorkshopTextKey } from './locales'
 
 // An AI behind the prompt, for a later integration: the prompt goes in, the answer comes out. The application passes
 // one to the prompt panel; without one the user copies the prompt and pastes the answer.
-export type PromptRunner = (prompt: string) => Promise<string>
+export type PromptRunner = (prompt: string, ctx?: { round: number, signal?: AbortSignal }) => Promise<string>
 
 // What the idea leaves open; the AI proposes values for these
 export function openPoints(idea: StoryIdea): WorkshopTextKey[] {

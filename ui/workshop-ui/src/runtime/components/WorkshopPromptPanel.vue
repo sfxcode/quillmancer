@@ -9,6 +9,8 @@ import { workshopText } from '../../locales'
 import type { WorkshopTextKey } from '../../locales'
 import { buildPrompt, promptFileName } from '../../prompt'
 import type { PromptRunner } from '../../prompt'
+import { runPrompt } from '../../runPrompt'
+import type { RunRound } from '../../runPrompt'
 import { useWorkshop } from '../composables/useWorkshop'
 
 // The prompt for a chat AI built from the idea and the chosen rulesets, with copy and download, and the way back: the
@@ -37,6 +39,10 @@ const size = computed(() => promptSize(prompt.value))
 const answerText = ref('')
 const result = ref<WorkshopAnswer>()
 const running = ref(false)
+// The rounds of the running or last run, and how it ended (empty while running or when it was valid)
+const rounds = ref<RunRound[]>([])
+const runNote = ref('')
+let controller: AbortController | undefined
 
 async function copy(text: string, message: string) {
   await navigator.clipboard.writeText(text)
@@ -57,15 +63,43 @@ function check() {
   emit('checked', result.value)
 }
 
+function roundState(round: RunRound) {
+  if (round.ok) return t('panel.round.valid')
+  if (round.truncated) return t('panel.round.truncated')
+  return t('panel.round.findings', { count: round.findings.length })
+}
+
 async function run() {
-  if (!props.runner) return
+  if (!props.runner || running.value) return
   running.value = true
+  rounds.value = []
+  runNote.value = ''
+  controller = new AbortController()
   try {
-    answerText.value = await props.runner(prompt.value)
-    check()
+    const outcome = await runPrompt({
+      prompt: prompt.value,
+      runner: props.runner,
+      rulesets: rulesets.value,
+      locale: props.locale,
+      signal: controller.signal,
+      onRound: round => rounds.value.push(round)
+    })
+    // The answer goes the same way as a pasted one, valid or not
+    if (outcome.answer) {
+      answerText.value = outcome.answer
+      check()
+    }
+    if (outcome.reason === 'maxRounds') runNote.value = t('panel.run.maxRounds', { count: outcome.rounds.length })
+    else if (outcome.reason === 'aborted') runNote.value = t('panel.run.aborted')
+    else if (outcome.reason === 'error') runNote.value = t('panel.run.error', { message: outcome.error instanceof Error ? outcome.error.message : String(outcome.error) })
   } finally {
     running.value = false
+    controller = undefined
   }
+}
+
+function cancel() {
+  controller?.abort()
 }
 </script>
 
@@ -107,6 +141,24 @@ async function run() {
           :label="running ? t('panel.running') : t('panel.run')"
           @click="run"
         />
+        <UButton
+          v-if="runner && running"
+          icon="i-lucide-x"
+          variant="soft"
+          color="neutral"
+          :label="t('panel.cancel')"
+          @click="cancel"
+        />
+      </div>
+      <div aria-live="polite" class="space-y-1 text-sm">
+        <ol v-if="rounds.length" :aria-label="t('panel.rounds')" class="list-inside list-decimal space-y-0.5 text-muted">
+          <li v-for="round in rounds" :key="round.round">
+            {{ t('panel.round', { round: round.round, state: roundState(round) }) }}
+          </li>
+        </ol>
+        <p v-if="runNote" role="status" class="text-warning">
+          {{ runNote }}
+        </p>
       </div>
     </div>
 

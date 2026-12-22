@@ -21,6 +21,17 @@ in groups, a `block-editor` slot for the host's own text editor, `current()` and
 draft), `WorkshopPromptPanel` (the prompt, an optional `runner`, a checked `draft` event, keeps a valid story for the draft panel), `WorkshopStoryViewer` (every item of the checked story: list with search, detail with texts, rooms, rumours, conversations and clickable links), `WorkshopDraftPanel` (the checked story: save it with its idea, copy, download; slots `actions` and `empty`, any page of the application) and `WorkshopSnapshotPanel`
 (versions). The pure helpers are in `@sfxcode/quillmancer-workshop-ui/editor` (`blankIdea`, `buildPrompt`, …).
 
+### Running the prompt
+
+Pass a `runner` to `WorkshopPromptPanel` and the panel asks the AI itself: `(prompt, ctx?: { round, signal }) => Promise<string>`.
+It shows a cancel button while running and a live list of rounds, sends findings back (or asks to continue a cut-off
+answer) through the prompt kit's `correctionLoop`, and hands the last answer to the same check as a pasted one. A note
+tells when the run stopped on `maxRounds`, was cancelled or failed. Without a `runner` nothing changes.
+
+The same loop without the panel: `runPrompt({ prompt, runner, rulesets, locale?, maxRounds?, signal?, onRound? })` from
+`@sfxcode/quillmancer-workshop-ui/editor` returns `{ ok, draft?, answer, rounds, reason, error? }` with `reason` one of
+`'valid' | 'maxRounds' | 'aborted' | 'error'`.
+
 How a game system joins: [docs/building-a-ruleset.md](docs/building-a-ruleset.md).
 
 ## Storage
