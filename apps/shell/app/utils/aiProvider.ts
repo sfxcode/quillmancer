@@ -1,4 +1,4 @@
-import { createAnthropicRunner, createOllamaRunner, createOpenRouterRunner } from '@sfxcode/quillmancer-providers'
+import { createAnthropicRunner, createOllamaRunner, createOpenRouterRunner, isLocalHost, parseBaseUrl } from '@sfxcode/quillmancer-providers'
 import type { ConversationRunner, FetchLike } from '@sfxcode/quillmancer-providers'
 
 // Settings of the optional AI provider -> a conversation runner. Pure: no storage, no environment, no network until the runner is called.
@@ -51,20 +51,6 @@ export function readPublicSettings(raw: string | null | undefined, fallback: Pub
   }
 }
 
-const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
-
-/** The URL when it is a usable base URL: http(s) only, a host, no credentials, query or fragment */
-export function parseBaseUrl(value: string): URL | undefined {
-  try {
-    const url = new URL(value)
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return undefined
-    if (!url.hostname || url.username || url.password || url.search || url.hash) return undefined
-    return url
-  } catch {
-    return undefined
-  }
-}
-
 export type RunnerResult
   = { runner?: undefined, problem?: undefined }
     | { runner: ConversationRunner, problem?: undefined }
@@ -83,7 +69,7 @@ export function createRunnerFromSettings(settings: ProviderSettings, options: { 
     const url = parseBaseUrl(baseUrl)
     if (!url) return { problem: 'baseUrl' }
     // A key goes only over https, or to a local proxy
-    if (settings.provider !== 'ollama' && url.protocol !== 'https:' && !LOCAL_HOSTS.has(url.hostname)) return { problem: 'baseUrlInsecure' }
+    if (settings.provider !== 'ollama' && url.protocol !== 'https:' && !isLocalHost(url.hostname)) return { problem: 'baseUrlInsecure' }
   }
   const common = { model, ...(baseUrl && { baseUrl }), ...(options.fetch && { fetch: options.fetch }), ...(options.system && { system: options.system }) }
   if (settings.provider === 'ollama') return { runner: createOllamaRunner(common) }

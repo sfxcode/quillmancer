@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -99,5 +99,50 @@ describe('writeFiles', () => {
   it('reports success without a failure', () => {
     const result = writeFiles(join(base, 'ok'), [{ path: 'x/y.md', content: 'y' }], false)
     expect(result).toEqual({ written: ['x/y.md'], skipped: [] })
+  })
+})
+
+describe('writeTarget races', () => {
+  const swapForLink = (dir: string, target: string) => () => {
+    rmSync(dir, { recursive: true, force: true })
+    symlinkSync(target, dir, 'dir')
+  }
+
+  it('detects a folder swapped for a symlink just before open', (ctx) => {
+    if (!canLink) ctx.skip()
+    const dir = join(base, 'race1')
+    const out = join(base, 'race1-outside')
+    mkdirSync(out)
+    expect(() => writeTarget(dir, 'sub/f.md', 'x', false, { beforeOpen: swapForLink(join(dir, 'sub'), out) }))
+      .toThrow(/sub\/f\.md escaped the output directory/)
+  })
+
+  it('reports an escape through writeFiles and stops', (ctx) => {
+    if (!canLink) ctx.skip()
+    const dir = join(base, 'race2')
+    const out = join(base, 'race2-outside')
+    mkdirSync(out)
+    const result = writeFiles(dir, [{ path: 'sub/f.md', content: 'x' }, { path: 'g.md', content: 'g' }], false, { beforeOpen: swapForLink(join(dir, 'sub'), out) })
+    expect(result.written).toEqual([])
+    expect(result.failed?.error).toContain('escaped the output directory')
+    expect(result.failed?.error).toContain('sub/f.md')
+    expect(result.skipped).toEqual(['g.md'])
+  })
+
+  it('refuses when the parent is swapped between check and re-check', (ctx) => {
+    if (!canLink) ctx.skip()
+    const dir = join(base, 'race3')
+    const out = join(base, 'race3-outside')
+    mkdirSync(out)
+    expect(() => writeTarget(dir, 'sub/f.md', 'x', false, { afterCheck: swapForLink(join(dir, 'sub'), out) })).toThrow(/refusing to write through/)
+    expect(readdirSync(out)).toEqual([])
+  })
+
+  it('writes normally with hooks that change nothing', () => {
+    const dir = join(base, 'race4')
+    writeTarget(dir, 'a/b/c.md', 'ok', false, { afterCheck: () => {}, beforeOpen: () => {} })
+    expect(readFileSync(join(dir, 'a', 'b', 'c.md'), 'utf8')).toBe('ok')
+    writeTarget(dir, 'a/b/c.md', 'new', true)
+    expect(readFileSync(join(dir, 'a', 'b', 'c.md'), 'utf8')).toBe('new')
   })
 })

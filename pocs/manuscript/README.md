@@ -132,9 +132,14 @@ write fails halfway the script stops, lists the files already written and the on
 deletes nothing.
 
 **Limitations.** The export script refuses to write through a symbolic link (a folder below the output folder, or a file,
-also a dangling one) and to leave the output folder; the output folder itself may be a link. It checks again while it
-writes (folders one level at a time, files opened without following links), but a process that swaps folders
-concurrently is out of scope. Note names lose Unicode format characters (bidi overrides, zero-width, BOM) and control
+also a dangling one) and to leave the output folder; the output folder itself may be a link. Before writing it checks the target, creates
+folders one level at a time (each must be a real directory under the real output folder), checks the parent again right
+before `open` (`O_NOFOLLOW`, plus `O_EXCL` without `--force`), and after writing compares the open file with its path (same
+device and inode, real path under the real output folder). **Not prevented:** a process that swaps a folder for a symlink
+in the short gap between the last check and `open` (Node has no `openat`); with `--force` the target is truncated at `open`,
+so a redirected write may overwrite a file outside. **Detected:** such a swap is found after the write; the script then
+stops with an "escaped the output directory" error that names the file, counts it as failed, and deletes nothing (check
+where the file went). Note names lose Unicode format characters (bidi overrides, zero-width, BOM) and control
 characters, are NFC, and avoid Windows device names (`CON`, `con .txt`, fullwidth `Ｃｏｎ`, `COM¹`) in the part before the
 first dot. Folders that differ only in case (`NPCs`, `Npcs`) are one folder, the first spelling wins. Text is copied as Markdown; a literal `[[x]]` typed into a text is not checked. No import back.
 

@@ -25,6 +25,9 @@ a `Bearer ` prefix and URL-encoded) and the values of secret headers: by default
 appended to its pathname. The OpenRouter and Anthropic factories send a key, so their `baseUrl` must be https unless the host
 is `localhost`, `127.0.0.1` or `[::1]` (a `TypeError` at factory time); `allowInsecureBaseUrl: true` opts out for a trusted
 local proxy. Ollama sends no key and is exempt.
+The rule is exported as pure helpers, so apps do not copy it: `parseBaseUrl(raw)` (the `URL`, or `undefined` unless http(s) with a
+host and no credentials, query or fragment), `isLocalHost(hostname)` (exactly `localhost`, `127.0.0.1`, `[::1]` as in
+`URL.hostname`; `localhost.`, `127.0.0.2` and `[::ffff:127.0.0.1]` are not local) and `requireSecureBaseUrl(provider, url, allowInsecure?)`.
 `model` is always required: there is no default, the caller decides. An empty `apiKey` or `model` throws a `TypeError`.
 A non-2xx answer, a body that is not JSON or a body without answer text throws a `ProviderError` (`provider`, `status`,
 `body` excerpt). The key and the request headers never appear in it. An abort rejects with the `AbortError` of `fetch`.

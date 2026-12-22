@@ -40,11 +40,28 @@ export function requireText(provider: string, name: string, value: unknown): str
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
 
+/** Only `localhost`, `127.0.0.1` and `[::1]` (the form of `URL.hostname`) are local; look-alikes such as `localhost.` or `127.0.0.2` are not. */
+export function isLocalHost(hostname: string): boolean {
+  return LOCAL_HOSTS.has(hostname)
+}
+
+/** The URL when `raw` is a usable base URL: http(s) only, a host, no credentials, query or fragment; undefined otherwise. */
+export function parseBaseUrl(raw: string): URL | undefined {
+  try {
+    const url = new URL(raw)
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return undefined
+    if (!url.hostname || url.username || url.password || url.search || url.hash) return undefined
+    return url
+  } catch {
+    return undefined
+  }
+}
+
 /** A key must go over https, or to a local proxy; `allowInsecureBaseUrl` opts out. Throws a TypeError. Call with the already built URL. */
 export function requireSecureBaseUrl(provider: string, url: string, allowInsecure?: boolean): void {
   if (allowInsecure) return
   const parsed = new URL(url)
-  if (parsed.protocol !== 'https:' && !LOCAL_HOSTS.has(parsed.hostname)) {
+  if (parsed.protocol !== 'https:' && !isLocalHost(parsed.hostname)) {
     throw new TypeError(`${provider}: option "baseUrl" must use https when an API key is sent (set "allowInsecureBaseUrl" for a local proxy)`)
   }
 }

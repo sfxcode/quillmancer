@@ -2,5 +2,5 @@
 export * from './anthropic'
 export * from './ollama'
 export * from './openrouter'
-export { ProviderError } from './shared'
+export { ProviderError, isLocalHost, parseBaseUrl, requireSecureBaseUrl } from './shared'
 export type { ChatMessage, ConversationRunner, FetchLike, PromptRunner } from './shared'
