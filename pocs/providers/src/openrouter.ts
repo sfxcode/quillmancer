@@ -1,0 +1,37 @@
+import type { ChatMessage, ConversationRunner, FetchLike } from './shared'
+import { createConversation, isRecord, requireText, trimSlash } from './shared'
+
+export interface OpenRouterOptions {
+  apiKey: string
+  model: string
+  system?: string
+  /** Default https://openrouter.ai/api/v1 */
+  baseUrl?: string
+  fetch?: FetchLike
+  temperature?: number
+  maxTokens?: number
+}
+
+/** A conversation over the OpenAI chat format of OpenRouter (POST {baseUrl}/chat/completions). */
+export function createOpenRouterRunner(options: OpenRouterOptions): ConversationRunner {
+  const apiKey = requireText('openrouter', 'apiKey', options.apiKey)
+  const model = requireText('openrouter', 'model', options.model)
+  return createConversation({
+    provider: 'openrouter',
+    url: `${trimSlash(options.baseUrl ?? 'https://openrouter.ai/api/v1')}/chat/completions`,
+    headers: { authorization: `Bearer ${apiKey}` },
+    fetch: options.fetch,
+    secrets: [apiKey],
+    body: (messages: ChatMessage[]) => ({
+      model,
+      messages: options.system ? [{ role: 'system', content: options.system }, ...messages] : messages,
+      ...(options.temperature !== undefined && { temperature: options.temperature }),
+      ...(options.maxTokens !== undefined && { max_tokens: options.maxTokens })
+    }),
+    extract: (json) => {
+      const choices = isRecord(json) ? json.choices : undefined
+      const message = Array.isArray(choices) && isRecord(choices[0]) ? choices[0].message : undefined
+      return isRecord(message) && typeof message.content === 'string' ? message.content : undefined
+    }
+  })
+}

@@ -205,6 +205,15 @@ importers:
         specifier: workspace:*
         version: link:../../packages/story-format
 
+  pocs/providers:
+    devDependencies:
+      '@sfxcode/quillmancer-prompt-kit':
+        specifier: workspace:*
+        version: link:../../packages/prompt-kit
+      '@sfxcode/quillmancer-story-format':
+        specifier: workspace:*
+        version: link:../../packages/story-format
+
   rulesets/oracles:
     devDependencies:
       '@sfxcode/quillmancer-generators':

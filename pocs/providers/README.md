@@ -1,0 +1,51 @@
+# @sfxcode/quillmancer-providers
+
+Provider adapters that implement the prompt runner of `correctionLoop` (prompt-kit) with the standard `fetch`: OpenRouter,
+Ollama and Anthropic. No SDKs, no runtime dependencies, no timers. All provider code lives here, never in the core.
+
+> **Proof of concept.** It is `private` and has no stable API.
+
+Each factory returns a runner `(prompt, ctx?: { round?, signal? }) => Promise<string>` that is a **conversation**: it keeps
+the messages in its closure and appends the prompt and the answer only after a successful call (the correction prompts of
+the loop refer to the previous answer and do not repeat it). `runner.history()` returns a copy, `runner.reset()` starts
+over.
+
+| Factory | Endpoint | Options |
+|---|---|---|
+| `createOpenRouterRunner` | `POST {baseUrl}/chat/completions` (default `https://openrouter.ai/api/v1`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `temperature?`, `maxTokens?` |
+| `createOllamaRunner` | `POST {baseUrl}/api/chat`, `stream: false` (default `http://localhost:11434`) | `model`, `system?`, `baseUrl?`, `fetch?`, `options?` |
+| `createAnthropicRunner` | `POST {baseUrl}/v1/messages` (default `https://api.anthropic.com`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `maxTokens?` (8192), `version?` (`2023-06-01`) |
+
+`model` is always required: there is no default, the caller decides. An empty `apiKey` or `model` throws a `TypeError`.
+A non-2xx answer, a body that is not JSON or a body without answer text throws a `ProviderError` (`provider`, `status`,
+`body` excerpt). The key and the request headers never appear in it. An abort rejects with the `AbortError` of `fetch`.
+
+## With correctionLoop
+```ts
+import { correctionLoop } from '@sfxcode/quillmancer-prompt-kit'
+import { checkDraft, readDraft } from '@sfxcode/quillmancer-story-format'
+import { createAnthropicRunner } from '@sfxcode/quillmancer-providers'
+
+const run = createAnthropicRunner({ apiKey, model: 'claude-sonnet-5-5', system: 'You write story drafts as JSON.' })
+
+const result = await correctionLoop({
+  prompt,
+  run,
+  signal,
+  evaluate: (answer) => {
+    const read = readDraft(answer)
+    if (!read.data) return { ok: false, findings: read.findings, truncated: read.truncated }
+    const checked = checkDraft(read.data)
+    const errors = checked.findings.filter(f => f.level === 'error')
+    return errors.length || !checked.draft ? { ok: false, findings: errors } : { ok: true, result: checked.draft, findings: [] }
+  }
+})
+```
+Call `run.reset()` before starting a new, unrelated conversation. In tests pass `fetch` to inject a fake.
+
+## Security
+- A key in browser code is visible to every visitor. For anything but a private experiment put a proxy in between and
+  point `baseUrl` at it (the proxy holds the key).
+- The runners never log; errors carry a short body excerpt with the key removed, but the response body of a provider is
+  still data you should not show blindly.
+- This is a proof of concept: no retries, no rate limiting, no streaming.

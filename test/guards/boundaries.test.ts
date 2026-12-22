@@ -45,7 +45,7 @@ describe('package boundaries', () => {
   it('finds all five kinds of package', () => {
     expect(new Set(packages.map(p => p.kind))).toEqual(new Set(['packages', 'rulesets', 'ui', 'pocs', 'apps']))
     expect(packages.map(p => p.manifest.name).sort()).toEqual([
-      '@sfxcode/quillmancer-demo-fantasy', '@sfxcode/quillmancer-demo-oracles', '@sfxcode/quillmancer-demo-srd', '@sfxcode/quillmancer-foundry', '@sfxcode/quillmancer-generators', '@sfxcode/quillmancer-manuscript', '@sfxcode/quillmancer-prompt-kit',
+      '@sfxcode/quillmancer-demo-fantasy', '@sfxcode/quillmancer-demo-oracles', '@sfxcode/quillmancer-demo-srd', '@sfxcode/quillmancer-foundry', '@sfxcode/quillmancer-generators', '@sfxcode/quillmancer-manuscript', '@sfxcode/quillmancer-prompt-kit', '@sfxcode/quillmancer-providers',
       '@sfxcode/quillmancer-ruleset-oracles', '@sfxcode/quillmancer-ruleset-srd', '@sfxcode/quillmancer-shell', '@sfxcode/quillmancer-story-format', '@sfxcode/quillmancer-workshop-ui'
     ])
     expect(sources.length).toBeGreaterThan(0)

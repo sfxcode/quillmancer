@@ -1,0 +1,95 @@
+// Shared parts of the provider runners: the error type, option checks and one conversation that keeps its history.
+
+/** What `correctionLoop` (prompt-kit) and the workshop UI call: one prompt in, the answer text out. */
+export type PromptRunner = (prompt: string, ctx?: { round?: number, signal?: AbortSignal }) => Promise<string>
+
+export interface ChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+/** A runner that is a conversation: `history()` is a copy of the messages so far, `reset()` starts over. */
+export type ConversationRunner = PromptRunner & {
+  reset: () => void
+  history: () => ChatMessage[]
+}
+
+export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
+
+/** A provider answered with an error status or with a body that has no answer text. Never holds the key or headers. */
+export class ProviderError extends Error {
+  readonly provider: string
+  /** HTTP status; 0 when the response was not usable although the status was 2xx */
+  readonly status: number
+  /** Short excerpt of the response body */
+  readonly body: string
+
+  constructor(provider: string, status: number, message: string, body = '') {
+    super(`${provider}: ${message}`)
+    this.name = 'ProviderError'
+    this.provider = provider
+    this.status = status
+    this.body = body
+  }
+}
+
+export function requireText(provider: string, name: string, value: unknown): string {
+  if (typeof value !== 'string' || !value.trim()) throw new TypeError(`${provider}: option "${name}" is required and must be a non-empty string`)
+  return value
+}
+
+const trimSlash = (url: string) => url.replace(/\/+$/, '')
+
+const excerpt = (text: string, secrets: string[]) => {
+  let out = text
+  for (const secret of secrets) if (secret) out = out.split(secret).join('[redacted]')
+  return out.length > 300 ? `${out.slice(0, 300)}...` : out
+}
+
+export interface ConversationConfig {
+  provider: string
+  url: string
+  headers: Record<string, string>
+  fetch?: FetchLike
+  /** The request body for the messages to send */
+  body: (messages: ChatMessage[]) => Record<string, unknown>
+  /** The answer text of a parsed response body, undefined when there is none */
+  extract: (json: unknown) => string | undefined
+  /** Strings that must never show up in an error (the key) */
+  secrets: string[]
+}
+
+export function createConversation(config: ConversationConfig): ConversationRunner {
+  let messages: ChatMessage[] = []
+  const run: PromptRunner = async (prompt, ctx) => {
+    const doFetch: FetchLike = config.fetch ?? ((input, init) => globalThis.fetch(input, init))
+    const next: ChatMessage[] = [...messages, { role: 'user', content: prompt }]
+    const response = await doFetch(config.url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...config.headers },
+      body: JSON.stringify(config.body(next)),
+      signal: ctx?.signal
+    })
+    const text = await response.text()
+    if (!response.ok) {
+      throw new ProviderError(config.provider, response.status, `request failed with status ${response.status}`, excerpt(text, config.secrets))
+    }
+    let json: unknown
+    try {
+      json = JSON.parse(text)
+    } catch {
+      throw new ProviderError(config.provider, 0, 'the response is not JSON', excerpt(text, config.secrets))
+    }
+    const answer = config.extract(json)
+    if (typeof answer !== 'string') throw new ProviderError(config.provider, 0, 'the response has no answer text', excerpt(text, config.secrets))
+    messages = [...next, { role: 'assistant', content: answer }]
+    return answer
+  }
+  return Object.assign(run, {
+    reset: () => { messages = [] },
+    history: () => messages.map(m => ({ ...m }))
+  })
+}
+
+export const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
+export { trimSlash }

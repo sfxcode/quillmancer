@@ -63,7 +63,7 @@ pnpm add @sfxcode/quillmancer-story-format @sfxcode/quillmancer-generators @sfxc
 | `packages/` | `story-format`, `generators`, `prompt-kit` (the core) | one shared version (the project version) | yes |
 | `rulesets/` | `srd`, `oracles` | own version each | yes |
 | `ui/` | `workshop-ui` (Nuxt UI module) | own version | yes |
-| `pocs/` | `foundry`, `manuscript` | own version each | no (private) |
+| `pocs/` | `foundry`, `manuscript`, `providers` | own version each | no (private) |
 | `apps/` | Nuxt demo applications, one per ruleset (later) | – | no |
 | `docs/` | VitePress documentation: guide, the package READMEs and docs, API reference | – | no |
 | `fixtures/` | saved model answers used by the tests | – | no |

@@ -1,0 +1,20 @@
+{
+  "name": "@sfxcode/quillmancer-providers",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Provider adapters (OpenRouter, Ollama, Anthropic) that implement the prompt runner of the prompt kit's correctionLoop with plain fetch. Proof of concept.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "@sfxcode/quillmancer-story-format": "workspace:^",
+    "@sfxcode/quillmancer-prompt-kit": "workspace:^"
+  },
+  "devDependencies": {
+    "@sfxcode/quillmancer-story-format": "workspace:*",
+    "@sfxcode/quillmancer-prompt-kit": "workspace:*"
+  }
+}

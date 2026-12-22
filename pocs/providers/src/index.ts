@@ -1,0 +1,6 @@
+// Public surface of the provider adapters. Plain TypeScript source, no build step, fetch only.
+export * from './anthropic'
+export * from './ollama'
+export * from './openrouter'
+export { ProviderError } from './shared'
+export type { ChatMessage, ConversationRunner, FetchLike, PromptRunner } from './shared'
