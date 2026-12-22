@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Locale, StoryDraft, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 import { useToast, useWorkshopDraft } from '#imports'
-import { computed, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import type { PatchChange } from '../../describePatch'
 import { workshopText } from '../../locales'
 import type { WorkshopTextKey } from '../../locales'
@@ -19,7 +19,9 @@ const props = withDefaults(defineProps<{
   draft?: StoryDraft
   rulesetIds?: string[]
   locale?: Locale
-}>(), { runner: undefined, draft: undefined, rulesetIds: undefined, locale: 'en' })
+  // The most AI calls of one revision, default 3 (every round is one call)
+  maxRounds?: number
+}>(), { runner: undefined, draft: undefined, rulesetIds: undefined, locale: 'en', maxRounds: undefined })
 const emit = defineEmits<{ draft: [draft: StoryDraft] }>()
 
 const { rulesets: registered } = useWorkshop()
@@ -35,7 +37,18 @@ const running = ref(false)
 const rounds = ref<RevisionRound[]>([])
 const outcome = ref<RunRevisionResult>()
 const note = ref('')
+// The story changed while the patch was prepared: the patch is not applied
+const stale = ref(false)
+const resultHeading = ref<HTMLElement>()
 let controller: AbortController | undefined
+let unmounted = false
+// The story the running patch is built on
+let base: { draft: StoryDraft, signature: string } | undefined
+
+onBeforeUnmount(() => {
+  unmounted = true
+  controller?.abort()
+})
 
 const options = computed(() => {
   const draft = current.value
@@ -46,10 +59,9 @@ const options = computed(() => {
     ...draft.sessions.map(s => ({ label: `${String(s.title ?? '')} (session ${String(s.number)})`.trim(), value: `session:${String(s.number)}` }))
   ]
 })
-const errors = computed(() => (outcome.value?.findings ?? []).filter(f => f.level === 'error'))
 const kindLabel = (change: PatchChange) => t(`revise.${change.kind}` as WorkshopTextKey)
 const where = (change: PatchChange) => [change.ref, ...change.path].join(' › ')
-const lineOf = (f: RevisionFinding) => f.path ? `${f.path}: ${f.text}` : f.text
+const lineOf = (f: RevisionFinding) => `${f.path ? `${f.path}: ${f.text}` : f.text}${f.preexisting ? ` ${t('revise.preexisting')}` : ''}`
 
 function roundState(round: RevisionRound) {
   if (round.ok) return t('revise.round.valid')
@@ -64,6 +76,8 @@ async function run() {
   rounds.value = []
   outcome.value = undefined
   note.value = ''
+  stale.value = false
+  base = { draft, signature: JSON.stringify(draft) }
   controller = new AbortController()
   try {
     const result = await runRevision({
@@ -73,15 +87,21 @@ async function run() {
       runner: props.runner,
       rulesets: rulesets.value,
       locale: props.locale,
+      maxRounds: props.maxRounds,
       signal: controller.signal,
-      onRound: round => rounds.value.push(round)
+      onRound: (round) => {
+        if (!unmounted) rounds.value.push(round)
+      }
     })
+    if (unmounted) return
     outcome.value = result
     if (result.reason === 'maxRounds') note.value = t('revise.maxRounds', { count: result.rounds.length })
     else if (result.reason === 'aborted') note.value = t('revise.aborted')
     else if (result.reason === 'error') note.value = t('revise.error', { message: result.error instanceof Error ? result.error.message : String(result.error) })
+    await nextTick()
+    resultHeading.value?.focus()
   } finally {
-    running.value = false
+    if (!unmounted) running.value = false
     controller = undefined
   }
 }
@@ -93,6 +113,12 @@ function cancel() {
 function accept() {
   const patched = outcome.value?.draft
   if (!patched) return
+  // A story that was replaced meanwhile (e.g. by the prompt panel) is never overwritten by the older patched one
+  const now = current.value
+  if (base && now !== base.draft && JSON.stringify(now) !== base.signature) {
+    stale.value = true
+    return
+  }
   const hints = (outcome.value?.findings ?? []).filter(f => f.level === 'hint').length
   shared.value = { draft: patched, hints, ideaId: shared.value?.ideaId }
   emit('draft', patched)
@@ -104,6 +130,7 @@ function accept() {
 }
 
 function discard() {
+  stale.value = false
   outcome.value = undefined
   rounds.value = []
   note.value = ''
@@ -164,11 +191,15 @@ function discard() {
     </div>
 
     <div v-if="outcome" class="space-y-3">
+      <h3 ref="resultHeading" tabindex="-1" class="font-semibold">
+        {{ t('revise.result') }}
+      </h3>
       <template v-if="outcome.ok && outcome.diff">
         <UAlert
           color="success"
           variant="subtle"
           icon="i-lucide-circle-check"
+          role="status"
           :title="t('revise.ok', { count: outcome.diff.length })"
         />
         <ul :aria-label="t('revise.diff')" class="space-y-1 text-sm">
@@ -187,15 +218,17 @@ function discard() {
           {{ lineOf(f) }}
         </li>
       </ul>
+      <p v-if="stale" role="alert" class="text-sm text-warning">
+        {{ t('revise.stale') }}
+      </p>
       <div class="flex flex-wrap gap-2">
         <UButton
-          v-if="outcome.ok"
+          v-if="outcome.ok && !stale"
           icon="i-lucide-check"
           :label="t('revise.accept')"
           @click="accept"
         />
         <UButton
-          v-if="outcome.ok || errors.length"
           variant="soft"
           color="neutral"
           icon="i-lucide-trash-2"

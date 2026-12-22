@@ -5,6 +5,7 @@ import { correctionLoop, defaultCorrection } from '@sfxcode/quillmancer-prompt-k
 import type { Locale, StoryDraft, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 import { readWorkshopAnswer } from './answer'
 import type { PromptRunner } from './prompt'
+import { joinAnswer, resetRunner } from './runner'
 
 // One thing to correct: an error of the format or of a ruleset, or a name the catalogue does not know
 export interface RunFinding {
@@ -22,6 +23,9 @@ export interface RunPromptOptions {
   // The most AI calls, default 3
   maxRounds?: number
   signal?: AbortSignal
+  // Keep the runner's earlier conversation. By default a runner with a `reset` function is reset before the first round:
+  // the loop itself is one conversation, each run starts fresh
+  keepConversation?: boolean
   // After each round has been checked, e.g. to show progress
   onRound?: (round: RunRound) => void
 }
@@ -39,6 +43,7 @@ export interface RunPromptResult {
 
 export async function runPrompt(options: RunPromptOptions): Promise<RunPromptResult> {
   const { rulesets, locale = 'en' } = options
+  resetRunner(options.runner, options.keepConversation)
   const loop = await correctionLoop<StoryDraft, RunFinding>({
     prompt: options.prompt,
     run: (prompt, ctx) => options.runner(prompt, ctx),
@@ -53,6 +58,7 @@ export async function runPrompt(options: RunPromptOptions): Promise<RunPromptRes
     // The same wording as the manual correction request (with the catalogue's candidates), in the locale
     buildCorrection: ({ answer, findings, truncated }) =>
       readWorkshopAnswer(answer, rulesets, locale).correction || defaultCorrection({ findings, truncated }),
+    join: joinAnswer,
     maxRounds: options.maxRounds,
     signal: options.signal,
     onRound: options.onRound

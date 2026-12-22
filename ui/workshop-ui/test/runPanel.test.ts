@@ -72,4 +72,29 @@ describe('WorkshopPromptPanel with a runner', () => {
     expect(wrapper.text()).toContain('Cancelled.')
     expect(labels(wrapper)).not.toContain('Cancel')
   })
+
+  it('unmount during a run aborts the signal and does not throw', async () => {
+    let signal: AbortSignal | undefined
+    const runner = (_p: string, ctx?: { signal?: AbortSignal }) => new Promise<string>((resolve) => {
+      signal = ctx?.signal
+      signal?.addEventListener('abort', () => resolve(good))
+    })
+    const wrapper = await mountPanel({ runner })
+    await wrapper.findAll('button').find(b => b.text() === 'Ask the AI')!.trigger('click')
+    await nextTick()
+    wrapper.unmount()
+    await flush()
+    expect(signal?.aborted).toBe(true)
+  })
+
+  it('passes maxRounds on to the loop', async () => {
+    let calls = 0
+    const wrapper = await mountPanel({ maxRounds: 1, runner: async () => {
+      calls++
+      return 'nope'
+    } })
+    await wrapper.findAll('button').find(b => b.text() === 'Ask the AI')!.trigger('click')
+    await flush()
+    expect(calls).toBe(1)
+  })
 })

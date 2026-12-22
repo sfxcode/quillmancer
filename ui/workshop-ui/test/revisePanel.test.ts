@@ -96,4 +96,55 @@ describe('WorkshopReviseDialog', () => {
     expect(signal?.aborted).toBe(true)
     expect(wrapper.text()).toContain('Cancelled.')
   })
+
+  it('unmount during a run aborts the signal and does not throw', async () => {
+    let signal: AbortSignal | undefined
+    const runner = (_p: string, ctx?: { signal?: AbortSignal }) => new Promise<string>((resolve) => {
+      signal = ctx?.signal
+      signal?.addEventListener('abort', () => resolve(answer))
+    })
+    const wrapper = await mountDialog({ draft, runner })
+    await wrapper.find('textarea').setValue('x')
+    await click(wrapper, 'Revise')
+    await nextTick()
+    wrapper.unmount()
+    await flush()
+    expect(signal?.aborted).toBe(true)
+  })
+
+  it('passes maxRounds on to the loop', async () => {
+    let calls = 0
+    const wrapper = await mountDialog({ draft, maxRounds: 1, runner: async () => {
+      calls++
+      return 'nope'
+    } })
+    await ask(wrapper)
+    expect(calls).toBe(1)
+  })
+
+  it('does not overwrite a story that changed while the patch was prepared', async () => {
+    const wrapper = await mountDialog({ draft, runner: async () => answer })
+    await ask(wrapper)
+    const other = { ...draft, entries: draft.entries.slice(0, 1) } as StoryDraft
+    await wrapper.setProps({ draft: other })
+    await click(wrapper, 'Accept')
+    expect(wrapper.emitted('draft')).toBeUndefined()
+    expect(wrapper.find('[role="alert"]').text()).toContain('The story changed')
+    expect(wrapper.text()).not.toContain('Accept')
+    await click(wrapper, 'Discard')
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+  })
+
+  it('shows Discard after a cancelled run', async () => {
+    const runner = (_p: string, ctx?: { signal?: AbortSignal }) => new Promise<string>((resolve) => {
+      ctx?.signal?.addEventListener('abort', () => resolve(answer))
+    })
+    const wrapper = await mountDialog({ draft, runner })
+    await wrapper.find('textarea').setValue('x')
+    await click(wrapper, 'Revise')
+    await nextTick()
+    await click(wrapper, 'Cancel')
+    await flush()
+    expect(wrapper.text()).toContain('Discard')
+  })
 })

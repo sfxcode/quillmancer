@@ -26,9 +26,9 @@ draft), `WorkshopPromptPanel` (the prompt, an optional `runner`, a checked `draf
 Pass a `runner` to `WorkshopPromptPanel` and the panel asks the AI itself: `(prompt, ctx?: { round, signal }) => Promise<string>`.
 It shows a cancel button while running and a live list of rounds, sends findings back (or asks to continue a cut-off
 answer) through the prompt kit's `correctionLoop`, and hands the last answer to the same check as a pasted one. A note
-tells when the run stopped on `maxRounds`, was cancelled or failed. Without a `runner` nothing changes.
+tells when the run stopped on `maxRounds`, was cancelled or failed. Without a `runner` nothing changes. Cost: one Run makes up to 3 AI calls (a wrong answer is sent back with its findings); the `maxRounds` prop of the panel and of the revise dialog lowers or raises that. A runner with a `reset` function is reset at the start of each run (`keepConversation: true` keeps it); the loop itself is one conversation. A continuation that re-opens a code fence is joined into one answer. `runRevision` ignores errors the story already had (flagged `preexisting`), and Accept refuses to overwrite a story that changed while the patch was prepared.
 
-The same loop without the panel: `runPrompt({ prompt, runner, rulesets, locale?, maxRounds?, signal?, onRound? })` from
+The same loop without the panel: `runPrompt({ prompt, runner, rulesets, locale?, maxRounds?, keepConversation?, signal?, onRound? })` from
 `@sfxcode/quillmancer-workshop-ui/editor` returns `{ ok, draft?, answer, rounds, reason, error? }` with `reason` one of
 `'valid' | 'maxRounds' | 'aborted' | 'error'`.
 
@@ -40,7 +40,7 @@ left behind, or `draft`). The user writes a change request, optionally limits it
 listed live, a valid patch is previewed as added, removed and changed places with ref and path, findings and hints are
 shown, and Accept hands the patched story on like a checked one (shared draft and `draft` event). Discard changes nothing.
 
-Without the dialog: `runRevision({ draft, request, focus?, runner, rulesets?, locale?, maxRounds?, signal?, onRound?, strict?, stateless? })`
+Without the dialog: `runRevision({ draft, request, focus?, runner, rulesets?, locale?, maxRounds?, signal?, onRound?, strict?, stateless?, keepConversation? })`
 from `@sfxcode/quillmancer-workshop-ui/editor` returns `{ ok, patch?, draft?, diff?, findings, answer, rounds, reason, error? }`;
 `describePatch(draft, patch)` gives the preview list. The loop is a conversation: runners that keep it (the providers
 proof of concept) work best; for a stateless function pass `stateless: true`.

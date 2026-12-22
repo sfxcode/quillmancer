@@ -89,4 +89,15 @@ describe('runPrompt', () => {
     } })
     expect(result).toMatchObject({ ok: false, reason: 'error', error: boom })
   })
+
+  it('resets the runner per run unless keepConversation, and joins a fenced continuation', async () => {
+    let resets = 0
+    const answers = ['```json\n' + good.slice(0, 60), '```json\n' + good.slice(60) + '\n```']
+    let n = 0
+    const runner = Object.assign(async () => answers[n++]!, { reset: () => void resets++ })
+    const result = await runPrompt({ ...base, runner })
+    expect(result.ok).toBe(true)
+    await runPrompt({ ...base, runner: Object.assign(async () => good, { reset: () => void resets++ }), keepConversation: true })
+    expect(resets).toBe(1)
+  })
 })

@@ -114,6 +114,36 @@ describe('runRevision', () => {
     expect(r.prompts[1]).toContain('nothing')
   })
 
+  it('does not fail a patch for an error the story already had', async () => {
+    const broken = { ...base, entries: base.entries.map(e => e.ref === 'npc:priest' ? { ...e, description: 'See @[npc:ghost].' } : e) } as StoryDraft
+    const r = runner(patch({ op: 'set', ref: 'npc:smith', path: ['description'], value: 'A quiet smith.' }))
+    const result = await runRevision({ draft: broken, request: 'x', runner: r })
+    expect(result.ok).toBe(true)
+    expect(r.prompts).toHaveLength(1)
+    expect(result.findings.some(f => f.level === 'error' && f.preexisting)).toBe(true)
+  })
+
+  it('a patch without changes is not ok', async () => {
+    const result = await runRevision({ draft: base, request: 'x', runner: runner(patch()), maxRounds: 1 })
+    expect(result.ok).toBe(false)
+    expect(result.findings.map(f => f.text)).toContain('The patch contains no changes.')
+  })
+
+  it('resets a runner per run unless keepConversation', async () => {
+    let resets = 0
+    const r = Object.assign(runner(patch(setOp)), { reset: () => void resets++ })
+    await runRevision({ draft: base, request: 'x', runner: r })
+    await runRevision({ draft: base, request: 'x', runner: r, keepConversation: true })
+    expect(resets).toBe(1)
+  })
+
+  it('joins a fenced continuation', async () => {
+    const full = patch(setOp)
+    const r = runner('```json\n' + full.slice(0, 40), '```json\n' + full.slice(40) + '\n```')
+    const result = await runRevision({ draft: base, request: 'x', runner: r })
+    expect(result.ok).toBe(true)
+  })
+
   it('lists refs and excerpts', () => {
     expect(draftRefs(base)).toEqual(['adventure:main', 'npc:priest', 'npc:smith', 'session:1'])
     expect(JSON.parse(draftExcerpt(base)).entries).toHaveLength(3)
@@ -145,6 +175,14 @@ describe('describePatch', () => {
     ])
     expect(changes[3]).toMatchObject({ before: 'A tired priest.', after: 'A cheerful priest.' })
     expect(changes[1]!.before).toBe('Garrick')
+  })
+
+  it('tracks renames made by replace', () => {
+    const changes = describePatch(base, p(
+      { op: 'replace', ref: 'npc:priest', entry: { ref: 'npc:abbot', type: 'npc', name: 'Abbot' } },
+      { op: 'set', ref: 'npc:abbot', path: ['description'], value: 'x' }
+    ))
+    expect(changes[1]).toMatchObject({ kind: 'changed', before: 'A tired priest.' })
   })
 
   it('shortens long values and ignores unreadable operations', () => {

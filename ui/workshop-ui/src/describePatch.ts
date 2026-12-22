@@ -56,6 +56,9 @@ export function describePatch(draft: StoryDraft | Loose, patch: StoryPatch | und
   const out: PatchChange[] = []
   const base: Loose = isObject(draft) ? draft : {}
   const ops = patch && Array.isArray(patch.ops) ? patch.ops : []
+  // A `replace` may rename an item: later operations on the new ref read the old values of the original item
+  const renamed = new Map<string, string>()
+  const original = (ref: string) => findItem(base, renamed.get(ref) ?? ref)
   for (const raw of ops as unknown[]) {
     if (!isObject(raw)) continue
     const op: Loose = raw
@@ -70,23 +73,24 @@ export function describePatch(draft: StoryDraft | Loose, patch: StoryPatch | und
         break
       }
       case 'remove': {
-        const old = findItem(base, ref)
+        const old = original(ref)
         out.push({ kind: 'removed', op: 'remove', ref, path: [], ...(isObject(old) ? { before: short(old.name ?? old.title ?? ref) } : {}) })
         break
       }
       case 'replace': {
         if (!isObject(op.entry)) break
-        const old = findItem(base, ref)
+        const old = original(ref)
+        if (typeof op.entry.ref === 'string' && op.entry.ref !== ref) renamed.set(op.entry.ref, renamed.get(ref) ?? ref)
         out.push({ kind: 'changed', op: 'replace', ref, path: [], before: short(old), after: short(op.entry) })
         break
       }
       case 'set': {
-        const before = valueAt(findItem(base, ref), path)
+        const before = valueAt(original(ref), path)
         out.push({ kind: before === undefined ? 'added' : 'changed', op: 'set', ref, path, before: short(before), after: short(op.value) })
         break
       }
       case 'unset': {
-        out.push({ kind: 'removed', op: 'unset', ref, path, before: short(valueAt(findItem(base, ref), path)) })
+        out.push({ kind: 'removed', op: 'unset', ref, path, before: short(valueAt(original(ref), path)) })
         break
       }
       case 'campaign': {

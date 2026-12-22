@@ -2,7 +2,7 @@
 import { promptSize } from '@sfxcode/quillmancer-prompt-kit'
 import type { Locale, StoryDraft, StoryIdea, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
 import { useToast, useWorkshopDraft } from '#imports'
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { readWorkshopAnswer } from '../../answer'
 import type { WorkshopAnswer } from '../../answer'
 import { workshopText } from '../../locales'
@@ -24,7 +24,9 @@ const props = withDefaults(defineProps<{
   runner?: PromptRunner
   // The saved idea the prompt belongs to; a checked story is kept for it (see `WorkshopDraftPanel`)
   ideaId?: string
-}>(), { rulesetIds: undefined, locale: 'en', runner: undefined, ideaId: undefined })
+  // The most AI calls of one Run, default 3: a wrong answer is sent back with its findings (every round is one call)
+  maxRounds?: number
+}>(), { rulesetIds: undefined, locale: 'en', runner: undefined, ideaId: undefined, maxRounds: undefined })
 // `checked` follows every check, valid or not; `draft` is the button that takes a valid story on
 const emit = defineEmits<{ draft: [draft: StoryDraft], checked: [answer: WorkshopAnswer] }>()
 
@@ -43,6 +45,12 @@ const running = ref(false)
 const rounds = ref<RunRound[]>([])
 const runNote = ref('')
 let controller: AbortController | undefined
+let unmounted = false
+
+onBeforeUnmount(() => {
+  unmounted = true
+  controller?.abort()
+})
 
 async function copy(text: string, message: string) {
   await navigator.clipboard.writeText(text)
@@ -81,9 +89,13 @@ async function run() {
       runner: props.runner,
       rulesets: rulesets.value,
       locale: props.locale,
+      maxRounds: props.maxRounds,
       signal: controller.signal,
-      onRound: round => rounds.value.push(round)
+      onRound: (round) => {
+        if (!unmounted) rounds.value.push(round)
+      }
     })
+    if (unmounted) return
     // The answer goes the same way as a pasted one, valid or not
     if (outcome.answer) {
       answerText.value = outcome.answer
@@ -93,7 +105,7 @@ async function run() {
     else if (outcome.reason === 'aborted') runNote.value = t('panel.run.aborted')
     else if (outcome.reason === 'error') runNote.value = t('panel.run.error', { message: outcome.error instanceof Error ? outcome.error.message : String(outcome.error) })
   } finally {
-    running.value = false
+    if (!unmounted) running.value = false
     controller = undefined
   }
 }

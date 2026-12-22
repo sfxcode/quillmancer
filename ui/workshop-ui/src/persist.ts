@@ -35,21 +35,33 @@ function open(database: string): Promise<IDBPDatabase> {
   return connection
 }
 
+// A call that meets a connection which is closing (another tab upgraded the database) throws an InvalidStateError:
+// it reopens once and tries again
+async function withDb<T>(database: string, fn: (db: IDBPDatabase) => Promise<T>): Promise<T> {
+  try {
+    return await fn(await open(database))
+  } catch (error) {
+    if (!(error instanceof Error) || error.name !== 'InvalidStateError') throw error
+    connections.delete(database)
+    return await fn(await open(database))
+  }
+}
+
 // One key/value store in an IndexedDB database (default: the workshop's own), opened on first use; without IndexedDB
 // (server, blocked storage) it stores nothing. Applications that share an origin give each its own database name.
 export function createWorkshopIdbStorage(database: string = WORKSHOP_DATABASE): PiniaColadaStorage {
   return {
     async getItem(key) {
       if (typeof indexedDB === 'undefined') return null
-      return ((await (await open(database)).get(STORE, key)) as string | undefined) ?? null
+      return ((await withDb(database, db => db.get(STORE, key))) as string | undefined) ?? null
     },
     async setItem(key, value) {
       if (typeof indexedDB === 'undefined') return
-      await (await open(database)).put(STORE, value, key)
+      await withDb(database, db => db.put(STORE, value, key))
     },
     async removeItem(key) {
       if (typeof indexedDB === 'undefined') return
-      await (await open(database)).delete(STORE, key)
+      await withDb(database, db => db.delete(STORE, key))
     }
   }
 }
