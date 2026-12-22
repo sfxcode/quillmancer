@@ -10,6 +10,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { mapOutsideFences } from './markdown-fence.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const siteDir = join(root, 'docs', 'packages')
@@ -48,13 +49,7 @@ for (const pkg of packages) {
 const problems = []
 
 function rewriteLinks(text, sourceFile) {
-  let inFence = false
-  const lines = text.split('\n').map((line) => {
-    if (/^\s*(?:```|~~~)/.test(line)) {
-      inFence = !inFence
-      return line
-    }
-    if (inFence) return line
+  return mapOutsideFences(text, (line) => {
     // eslint-disable-next-line regexp/no-misleading-capturing-group -- the optional angle brackets are matched on purpose
     return line.replace(/(\]\(|^\s*\[[^\]]+\]:\s*)(<?)([^)\s>]+)(>?)/g, (match, open, lt, target, gt) => {
       if (/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(target)) return match
@@ -71,19 +66,12 @@ function rewriteLinks(text, sourceFile) {
       return `${open}${lt}${REPOSITORY}/${kind}/${BRANCH}/${repoPath}${hash}${gt}`
     })
   })
-  return lines.join('\n')
 }
 
 // Text that Vue would read as a template: `{{ }}` and angle brackets that are not a known HTML tag, outside code.
 const HTML_TAGS = /^(?:[abipu]|br|code|details|div|em|h[1-6]|hr|img|kbd|li|ol|pre|small|span|strong|sub|summary|sup|table|tbody|td|th|thead|tr|ul)$/i
 function escapeTemplateSyntax(text) {
-  let inFence = false
-  return text.split('\n').map((line) => {
-    if (/^\s*(?:```|~~~)/.test(line)) {
-      inFence = !inFence
-      return line
-    }
-    if (inFence) return line
+  return mapOutsideFences(text, (line) => {
     // split into code spans and prose
     return line.split(/(`[^`]*`)/).map((part, index) => {
       if (index % 2 === 1) return part
@@ -91,7 +79,7 @@ function escapeTemplateSyntax(text) {
         .replace(/\{\{/g, '&#123;&#123;')
         .replace(/<(\/?)([A-Z][^\s>/]*)([^>]*)>/gi, (all, slash, tag, rest) => (HTML_TAGS.test(tag) && !/[|:]/.test(tag) ? all : `&lt;${slash}${tag}${rest}&gt;`))
     }).join('')
-  }).join('\n')
+  })
 }
 
 const titleOf = (text, fallback) => /^#\s+(.+)$/m.exec(text)?.[1]?.replace(/[`*_]/g, '').trim() ?? fallback
