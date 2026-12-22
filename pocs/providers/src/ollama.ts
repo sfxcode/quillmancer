@@ -9,7 +9,7 @@ export interface OllamaOptions {
   fetch?: FetchLike
   /** Extra request headers, merged after the defaults (for example a proxy token). Never logged or put in an error. */
   headers?: Record<string, string>
-  /** Names of the extra headers whose values are redacted from errors. Default: names matching authorization, api key, token or secret. */
+  /** Additional header names (case-insensitive, exact) whose values are redacted from errors, on top of the default pattern (authorization, api key, token, secret, cookie, auth, session, password, credential). */
   secretHeaders?: string[]
   /** Model options such as `{ temperature: 0.7, num_ctx: 16384 }` */
   options?: Record<string, unknown>

@@ -79,12 +79,33 @@ describe('base URL of the provider', () => {
   })
 })
 
+describe('base URL edge hosts', () => {
+  const make = (baseUrl: string) => createRunnerFromSettings(settings({ provider: 'openrouter', model: 'm', apiKey: 'sk-1', baseUrls: { openrouter: baseUrl } }))
+  it('rejects these with a key', () => {
+    for (const url of ['http://localhost.', 'http://localhost.evil.com', 'http://127.0.0.1.evil.com', 'http://[::ffff:127.0.0.1]', 'http://127.0.0.2', 'http://evil.com\\@127.0.0.1', 'http://127.0.0.1#@evil.com', 'http://evil.com#@localhost', 'ws://localhost', 'HTTP://evil']) {
+      expect(make(url).runner, url).toBeUndefined()
+      expect(make(url).problem, url).toMatch(/^baseUrl/)
+    }
+  })
+  it('allows local hosts', () => {
+    for (const url of ['http://[::1]:8080', 'http://127.0.0.1:8080', 'http://localhost:8080']) expect(make(url).runner, url).toBeDefined()
+  })
+})
+
 describe('defaults and stored settings', () => {
   it('parses non-secret build-time defaults and ignores the rest', () => {
     expect(parseEnvDefaults({ VITE_QUILLMANCER_PROVIDER: ' Ollama ', VITE_QUILLMANCER_MODEL: 'llama3', VITE_QUILLMANCER_OLLAMA_URL: 'http://h:1', VITE_QUILLMANCER_API_KEY: 'nope' }))
       .toEqual({ provider: 'ollama', model: 'llama3', baseUrls: { ollama: 'http://h:1' } })
     expect(parseEnvDefaults({ VITE_QUILLMANCER_PROVIDER: 'bogus' })).toEqual({ provider: 'none', model: '', baseUrls: {} })
     expect(parseEnvDefaults({})).toEqual({ provider: 'none', model: '', baseUrls: {} })
+  })
+
+  it('ignores prototype keys in stored baseUrls', () => {
+    const raw = '{"provider":"anthropic","baseUrls":{"__proto__":"https://evil.example","constructor":"https://evil.example","anthropic":"https://p.example"}}'
+    const read = readPublicSettings(raw, parseEnvDefaults({}))
+    expect(Object.keys(read.baseUrls)).toEqual(['anthropic'])
+    expect(({} as Record<string, unknown>).evil).toBeUndefined()
+    expect(Object.getPrototypeOf(read.baseUrls)).toBe(Object.prototype)
   })
 
   it('reads stored settings tolerantly and never a stored key', () => {

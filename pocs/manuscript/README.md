@@ -127,6 +127,10 @@ Home of [[Anselm]].
 **Not exported.** `format`, `version`, `extensions`, `idea`, campaign keys other than `name`, `description` and
 `playerDescription`, entry keys that the format does not define, and a session's backlinks (Obsidian shows them itself).
 
+The output folder itself must be a directory: a file or a dangling symbolic link there is refused with a reason. When a
+write fails halfway the script stops, lists the files already written and the ones not written, and exits non-zero; it
+deletes nothing.
+
 **Limitations.** The export script refuses to write through a symbolic link (a folder below the output folder, or a file,
 also a dangling one) and to leave the output folder; the output folder itself may be a link. It checks again while it
 writes (folders one level at a time, files opened without following links), but a process that swaps folders

@@ -162,6 +162,43 @@ describe('option validation', () => {
   })
 })
 
+describe('secret headers', () => {
+  const failing = () => fakeFetch([{ status: 400, body: 'x dflt-1 extra-2 cookie-3 sess-4 pw-5 open-6' }])
+  const run = async (headers: Record<string, string>, secretHeaders?: string[]) => {
+    const { fn } = failing()
+    return createOpenRouterRunner({ apiKey: KEY, model: 'm', fetch: fn, headers, ...(secretHeaders && { secretHeaders }) })('hi').catch(e => e)
+  }
+  it('extends the default pattern with the explicit names', async () => {
+    const error = await run({ 'authorization': 'Bearer dflt-1', 'x-custom': 'extra-2', 'cookie': 'cookie-3', 'x-session-id': 'sess-4', 'password': 'pw-5', 'x-open': 'open-6' }, ['X-Custom'])
+    expect(error.body).not.toMatch(/dflt-1|extra-2|cookie-3|sess-4|pw-5/)
+    expect(error.body).toContain('open-6')
+  })
+  it('still redacts an auth header when other names are given', async () => {
+    const error = await run({ 'x-auth': 'dflt-1' }, ['x-other'])
+    expect(error.body).not.toContain('dflt-1')
+  })
+  it('keeps the harmless browser-access header readable', async () => {
+    const { fn } = fakeFetch([{ status: 400, body: 'true' }])
+    const error = await createAnthropicRunner({ apiKey: KEY, model: 'm', fetch: fn, headers: { 'anthropic-dangerous-direct-browser-access': 'true' } })('hi').catch(e => e)
+    expect(error.body).toBe('true')
+  })
+})
+
+describe('insecure base urls', () => {
+  const makers = [createOpenRouterRunner, createAnthropicRunner]
+  it.each(makers.map(m => [m.name, m] as const))('%s requires https for a keyed remote base url', (_n, make) => {
+    const fn = async () => new Response('')
+    expect(() => make({ apiKey: KEY, model: 'm', baseUrl: 'http://proxy.example', fetch: fn })).toThrow(TypeError)
+    expect(() => make({ apiKey: KEY, model: 'm', baseUrl: 'http://proxy.example', allowInsecureBaseUrl: true, fetch: fn })).not.toThrow()
+    for (const baseUrl of ['http://localhost:8080', 'http://127.0.0.1:8080', 'http://[::1]:8080', 'https://proxy.example']) {
+      expect(() => make({ apiKey: KEY, model: 'm', baseUrl, fetch: fn }), baseUrl).not.toThrow()
+    }
+  })
+  it('exempts ollama', () => {
+    expect(() => createOllamaRunner({ model: 'm', baseUrl: 'http://gpu-box:11434' })).not.toThrow()
+  })
+})
+
 describe('with correctionLoop', () => {
   it('corrects an invalid answer in the same conversation', async () => {
     const draft = { campaign: { name: 'The Silent Bells', description: 'A village.' }, entries: [], encounters: [], sessions: [] }

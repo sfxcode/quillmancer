@@ -1,6 +1,6 @@
 // Node only (lives in scripts/, not src/, so the package stays free of node imports): checks that a target stays inside the output
 // directory on the real file system. `isSafeRelativePath` is the string check, this is the symlink check.
-import { closeSync, constants, lstatSync, mkdirSync, openSync, realpathSync, writeSync } from 'node:fs'
+import { closeSync, constants, lstatSync, mkdirSync, openSync, realpathSync, statSync, writeSync } from 'node:fs'
 import { join, sep } from 'node:path'
 
 export type TargetCheck = { ok: true, exists: boolean } | { ok: false, reason: string }
@@ -24,7 +24,16 @@ export function checkTarget(root: string, relative: string): TargetCheck {
   const parts = relative.split('/')
   const rootStat = lstatOrNull(root)
   if (!rootStat) return { ok: true, exists: false }
-  const realRoot = realpathSync(root)
+  let realRoot: string
+  try {
+    if (!statSync(root).isDirectory()) return { ok: false, reason: 'the output folder is not a directory' }
+    realRoot = realpathSync(root)
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code
+    if (code === 'ENOENT') return { ok: false, reason: 'the output folder is a dangling symbolic link' }
+    if (code === 'ENOTDIR') return { ok: false, reason: 'the output folder is not a directory' }
+    return { ok: false, reason: `the output folder cannot be read (${code ?? 'error'})` }
+  }
   let current = root
   for (const [i, part] of parts.entries()) {
     current = join(current, part)
@@ -61,4 +70,28 @@ export function writeTarget(root: string, relative: string, content: string, ove
   } finally {
     closeSync(fd)
   }
+}
+
+export interface WriteReport {
+  written: string[]
+  /** The first file that could not be written; later files were not tried */
+  failed?: { path: string, error: string }
+  /** The files not tried after the failure */
+  skipped: string[]
+}
+
+/** Writes the files in order and stops at the first failure; reports what was written, what failed and what was left. Deletes nothing. */
+export function writeFiles(root: string, files: ReadonlyArray<{ path: string, content: string }>, overwrite: boolean): WriteReport {
+  const report: WriteReport = { written: [], skipped: [] }
+  for (const [i, file] of files.entries()) {
+    try {
+      writeTarget(root, file.path, file.content, overwrite)
+      report.written.push(file.path)
+    } catch (error) {
+      report.failed = { path: file.path, error: error instanceof Error ? error.message : String(error) }
+      report.skipped = files.slice(i + 1).map(f => f.path)
+      break
+    }
+  }
+  return report
 }

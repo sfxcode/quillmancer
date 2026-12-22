@@ -4,12 +4,13 @@
 //
 // Writes one note per entry, encounter and session below <out-dir>. Refuses to write outside it, through a symbolic link
 // (a folder or a file, also a dangling one) and to overwrite an existing file unless --force; nothing is written when
-// any file would be refused.
+// any file would be refused. A write that fails halfway stops, lists the files already written and exits non-zero;
+// nothing is deleted.
 import { readFileSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
 import { readDraft } from '@sfxcode/quillmancer-story-format'
 import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
-import { checkTarget, writeTarget } from './fs-guard'
+import { checkTarget, writeFiles } from './fs-guard'
 import { draftToVault, isSafeRelativePath } from '../src/index'
 
 const args = process.argv.slice(2)
@@ -53,8 +54,13 @@ if (existing.length && !args.includes('--force')) {
   existing.slice(0, 10).forEach(t => console.error(`  ${t.file.path}`))
   process.exit(1)
 }
-for (const { file } of targets) {
-  writeTarget(root, file.path, file.content, args.includes('--force'))
+const report = writeFiles(root, targets.map(t => t.file), args.includes('--force'))
+if (report.failed) {
+  console.error(`writing ${report.failed.path} failed: ${report.failed.error}`)
+  console.error(`${report.written.length} file(s) were already written (nothing was deleted):`)
+  report.written.forEach(p => console.error(`  ${p}`))
+  console.error(`${report.skipped.length} file(s) were not written`)
+  process.exit(1)
 }
 console.log(`${targets.length} notes -> ${outDir}`)
 for (const f of vault.findings) {

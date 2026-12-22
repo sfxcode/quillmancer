@@ -1,5 +1,5 @@
 import type { ChatMessage, ConversationRunner, FetchLike } from './shared'
-import { createConversation, buildUrl, collectSecrets, isRecord, requireText } from './shared'
+import { createConversation, buildUrl, collectSecrets, isRecord, requireSecureBaseUrl, requireText } from './shared'
 
 export interface OpenRouterOptions {
   apiKey: string
@@ -7,10 +7,12 @@ export interface OpenRouterOptions {
   system?: string
   /** Default https://openrouter.ai/api/v1 */
   baseUrl?: string
+  /** Allow an http base URL that is not local although a key is sent (only for a trusted local proxy). Default false: https is required. */
+  allowInsecureBaseUrl?: boolean
   fetch?: FetchLike
   /** Extra request headers, merged after the defaults (for example a proxy token). Never logged or put in an error. */
   headers?: Record<string, string>
-  /** Names of the extra headers whose values are redacted from errors. Default: names matching authorization, api key, token or secret. */
+  /** Additional header names (case-insensitive, exact) whose values are redacted from errors, on top of the default pattern (authorization, api key, token, secret, cookie, auth, session, password, credential). */
   secretHeaders?: string[]
   temperature?: number
   maxTokens?: number
@@ -20,9 +22,11 @@ export interface OpenRouterOptions {
 export function createOpenRouterRunner(options: OpenRouterOptions): ConversationRunner {
   const apiKey = requireText('openrouter', 'apiKey', options.apiKey)
   const model = requireText('openrouter', 'model', options.model)
+  const url = buildUrl('openrouter', options.baseUrl ?? 'https://openrouter.ai/api/v1', '/chat/completions')
+  requireSecureBaseUrl('openrouter', url, options.allowInsecureBaseUrl)
   return createConversation({
     provider: 'openrouter',
-    url: buildUrl('openrouter', options.baseUrl ?? 'https://openrouter.ai/api/v1', '/chat/completions'),
+    url,
     headers: { authorization: `Bearer ${apiKey}`, ...options.headers },
     fetch: options.fetch,
     secrets: collectSecrets(apiKey, options.headers, options.secretHeaders),

@@ -38,6 +38,17 @@ export function requireText(provider: string, name: string, value: unknown): str
   return value
 }
 
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
+
+/** A key must go over https, or to a local proxy; `allowInsecureBaseUrl` opts out. Throws a TypeError. Call with the already built URL. */
+export function requireSecureBaseUrl(provider: string, url: string, allowInsecure?: boolean): void {
+  if (allowInsecure) return
+  const parsed = new URL(url)
+  if (parsed.protocol !== 'https:' && !LOCAL_HOSTS.has(parsed.hostname)) {
+    throw new TypeError(`${provider}: option "baseUrl" must use https when an API key is sent (set "allowInsecureBaseUrl" for a local proxy)`)
+  }
+}
+
 const trimSlash = (url: string) => url.replace(/\/+$/, '')
 
 /** The endpoint URL: `path` appended to the pathname of `baseUrl`. Rejects a base URL that is not http(s) or that holds credentials, a query or a fragment. */
@@ -55,11 +66,11 @@ export function buildUrl(provider: string, baseUrl: string, path: string): strin
   return url.toString()
 }
 
-const SECRET_HEADER = /authorization|api[-_]?key|token|secret/i
+const SECRET_HEADER = /authorization|api[-_]?key|token|secret|cookie|auth|session|pass(?:word)?|credential/i
 
-/** What must never show up in an error: the key (as is, without a `Bearer ` prefix, URL-encoded) and the values of secret headers. */
+/** What must never show up in an error: the key (as is, without a `Bearer ` prefix, URL-encoded) and the values of secret headers (those matching the default pattern plus the names in `secretHeaders`). */
 export function collectSecrets(apiKey: string | undefined, headers: Record<string, string> | undefined, secretHeaders?: string[]): string[] {
-  const names = secretHeaders?.map(n => n.toLowerCase())
+  const names = (secretHeaders ?? []).map(n => n.toLowerCase())
   const out = new Set<string>()
   const add = (value: string | undefined) => {
     if (!value) return
@@ -69,7 +80,7 @@ export function collectSecrets(apiKey: string | undefined, headers: Record<strin
   }
   add(apiKey)
   for (const [name, value] of Object.entries(headers ?? {})) {
-    if (names ? names.includes(name.toLowerCase()) : SECRET_HEADER.test(name)) add(value)
+    if (SECRET_HEADER.test(name) || names.includes(name.toLowerCase())) add(value)
   }
   out.delete('')
   return [...out]

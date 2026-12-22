@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { checkTarget, writeTarget } from '../scripts/fs-guard'
+import { checkTarget, writeFiles, writeTarget } from '../scripts/fs-guard'
 
 let base: string
 let root: string
@@ -58,5 +58,46 @@ describe('checkTarget', () => {
     expect(() => writeTarget(root, 'dangling.md', 'z', true)).toThrow(/refusing/)
     expect(() => readFileSync(join(outside, 'x.md'))).toThrow()
     expect(() => readFileSync(join(base, 'missing.md'))).toThrow()
+  })
+})
+
+describe('output root cases', () => {
+  it('refuses a root that is a file', () => {
+    expect(checkTarget(join(root, 'old.md'), 'x.md')).toMatchObject({ ok: false, reason: expect.stringContaining('not a directory') })
+  })
+
+  it('refuses a dangling symlink as the root', (ctx) => {
+    const link = join(base, 'dangling-root')
+    try {
+      symlinkSync(join(base, 'gone'), link, 'dir')
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'EPERM') return ctx.skip()
+      throw error
+    }
+    expect(checkTarget(link, 'x.md')).toMatchObject({ ok: false, reason: expect.stringContaining('dangling') })
+  })
+})
+
+describe('writeFiles', () => {
+  it('writes in order and reports a failing write with what was written and skipped', () => {
+    const dir = join(base, 'report')
+    // a file where the second note wants a folder
+    mkdirSync(dir)
+    writeFileSync(join(dir, 'Places'), 'blocker')
+    const result = writeFiles(dir, [
+      { path: 'a.md', content: 'a' },
+      { path: 'Places/b.md', content: 'b' },
+      { path: 'c.md', content: 'c' }
+    ], false)
+    expect(result.written).toEqual(['a.md'])
+    expect(result.failed?.path).toBe('Places/b.md')
+    expect(result.failed?.error).toBeTruthy()
+    expect(result.skipped).toEqual(['c.md'])
+    expect(readFileSync(join(dir, 'a.md'), 'utf8')).toBe('a')
+  })
+
+  it('reports success without a failure', () => {
+    const result = writeFiles(join(base, 'ok'), [{ path: 'x/y.md', content: 'y' }], false)
+    expect(result).toEqual({ written: ['x/y.md'], skipped: [] })
   })
 })

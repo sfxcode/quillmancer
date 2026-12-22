@@ -1,5 +1,5 @@
 import type { ChatMessage, ConversationRunner, FetchLike } from './shared'
-import { createConversation, buildUrl, collectSecrets, isRecord, requireText } from './shared'
+import { createConversation, buildUrl, collectSecrets, isRecord, requireSecureBaseUrl, requireText } from './shared'
 
 export interface AnthropicOptions {
   apiKey: string
@@ -8,10 +8,12 @@ export interface AnthropicOptions {
   system?: string
   /** Default https://api.anthropic.com */
   baseUrl?: string
+  /** Allow an http base URL that is not local although a key is sent (only for a trusted local proxy). Default false: https is required. */
+  allowInsecureBaseUrl?: boolean
   fetch?: FetchLike
   /** Extra request headers, merged after the defaults (for example a proxy token). Never logged or put in an error. */
   headers?: Record<string, string>
-  /** Names of the extra headers whose values are redacted from errors. Default: names matching authorization, api key, token or secret. */
+  /** Additional header names (case-insensitive, exact) whose values are redacted from errors, on top of the default pattern (authorization, api key, token, secret, cookie, auth, session, password, credential). */
   secretHeaders?: string[]
   /** Default 8192 */
   maxTokens?: number
@@ -23,9 +25,11 @@ export interface AnthropicOptions {
 export function createAnthropicRunner(options: AnthropicOptions): ConversationRunner {
   const apiKey = requireText('anthropic', 'apiKey', options.apiKey)
   const model = requireText('anthropic', 'model', options.model)
+  const url = buildUrl('anthropic', options.baseUrl ?? 'https://api.anthropic.com', '/v1/messages')
+  requireSecureBaseUrl('anthropic', url, options.allowInsecureBaseUrl)
   return createConversation({
     provider: 'anthropic',
-    url: buildUrl('anthropic', options.baseUrl ?? 'https://api.anthropic.com', '/v1/messages'),
+    url,
     headers: { 'x-api-key': apiKey, 'anthropic-version': options.version ?? '2023-06-01', ...options.headers },
     fetch: options.fetch,
     secrets: collectSecrets(apiKey, options.headers, options.secretHeaders),
