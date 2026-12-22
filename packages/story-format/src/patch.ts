@@ -3,7 +3,7 @@
 // findings), `diffDrafts` (the minimal patch between two drafts) and `readPatch` (a patch out of an AI answer).
 //
 // Addressing: an entry by its ref (`npc:priest`), an encounter by its ref (`enc:ambush`), a session by `session:<number>`
-// (the prefix `session` is reserved for this). Only `campaign`, `entries`, `encounters` and `sessions` are patched; the
+// (the prefix `session` is reserved for this: an entry type or ref `session:…` cannot be added to `entries`). Only `campaign`, `entries`, `encounters` and `sessions` are patched; the
 // envelope (`format`, `version`, `extensions`, `idea`) stays as it is.
 import { checkDraft } from './check'
 import type { CheckOptions } from './check'
@@ -33,6 +33,9 @@ export type PatchOp
     | { op: 'unset', ref: string, path: string[] }
   // Changes top-level `campaign` keys: `set` keys are written (whole values), `unset` keys are deleted.
     | { op: 'campaign', set?: Loose, unset?: string[] }
+  // Replaces a whole list (`entries`, `encounters` or `sessions`). The fallback of `diffDrafts` for lists whose items cannot be
+  // addressed one by one (duplicate refs, items without a ref).
+    | { op: 'replaceList', list: 'entries' | 'encounters' | 'sessions', items: Loose[] }
 
 /** A patch: the format id, its version and the operations, applied in order. */
 export interface StoryPatch {
@@ -53,7 +56,7 @@ export interface ApplyPatchResult {
   draft?: StoryDraft
   /** Findings of the operations (path `ops[i]…`) followed by those of `checkDraft` on the result. */
   findings: Finding[]
-  /** The number of operations applied. */
+  /** The number of operations applied. A patch with no operations is allowed and gives `applied === 0` with the draft unchanged (the draft is still checked); so does a refused patch (then `draft` is `undefined`). */
   applied: number
 }
 
@@ -82,7 +85,7 @@ function sameData(a: unknown, b: unknown): boolean {
   if (isObject(a)) {
     if (!isObject(b)) return false
     const keys = Object.keys(a)
-    return keys.length === Object.keys(b).length && keys.every(k => k in b && sameData(a[k], b[k]))
+    return keys.length === Object.keys(b).length && keys.every(k => Object.hasOwn(b, k) && sameData(a[k], b[k]))
   }
   return a === b
 }
@@ -92,13 +95,19 @@ class Run {
   readonly findings = new Findings()
   constructor(readonly draft: Loose) {}
 
+  // The list, created when it is missing. Call it only when something is written, so a failing operation leaves no key behind
   list(name: ListName): Loose[] {
     if (!Array.isArray(this.draft[name])) this.draft[name] = []
     return this.draft[name] as Loose[]
   }
 
+  // The list as it is (an empty list that is not part of the draft when it is missing)
+  peek(name: ListName): Loose[] {
+    return Array.isArray(this.draft[name]) ? this.draft[name] as Loose[] : []
+  }
+
   find(ref: string): { list: Loose[], index: number } | undefined {
-    const list = this.list(listOfRef(ref))
+    const list = this.peek(listOfRef(ref))
     const index = list.findIndex(item => keyOf(listOfRef(ref), item) === ref)
     return index === -1 ? undefined : { list, index }
   }
@@ -119,21 +128,24 @@ function applyOp(run: Run, op: unknown, at: string): boolean {
       const entry = entryOf()
       if (!entry) return false
       // The list follows from the ref (entries, encounters) or the number (sessions)
+      if (typeof entry.ref === 'string' && entry.ref.startsWith(`${SESSION_PREFIX}:`)) return f.error(`${at}.entry.ref`, 'patchReservedRef', { ref: entry.ref }), false
       const name: ListName = 'number' in entry && !('ref' in entry) ? 'sessions' : listOfRef(String(entry.ref))
       const key = keyOf(name, entry)
       if (key === undefined || (name !== 'sessions' && !REF_PATTERN.test(key))) {
         return f.error(`${at}.entry.${name === 'sessions' ? 'number' : 'ref'}`, name === 'sessions' ? 'invalidSessionNumber' : 'invalidRef', { value: String(name === 'sessions' ? entry.number : entry.ref) }), false
       }
       if (run.find(key)) return f.error(`${at}.entry`, 'patchRefExists', { ref: key }), false
-      const list = run.list(name)
+      const list = run.peek(name)
       let index = list.length
-      if (op.first === true) index = 0
-      else if (op.after !== undefined) {
+      if (op.first === true) {
+        if (op.after !== undefined) return f.error(`${at}.first`, 'patchBadPath', { path: 'first, after' }), false
+        index = 0
+      } else if (op.after !== undefined) {
         const after = typeof op.after === 'string' ? run.find(op.after) : undefined
         if (!after || after.list !== list) return f.error(`${at}.after`, 'patchRefNotFound', { ref: String(op.after) }), false
         index = after.index + 1
       }
-      list.splice(index, 0, clone(entry))
+      run.list(name).splice(index, 0, clone(entry))
       return true
     }
     case 'remove': {
@@ -207,6 +219,12 @@ function applyOp(run: Run, op: unknown, at: string): boolean {
       for (const [key, value] of Object.entries(op.set ?? {})) campaign[key] = clone(value)
       return true
     }
+    case 'replaceList': {
+      if (!LISTS.includes(op.list as ListName)) return f.error(`${at}.list`, 'patchBadPath', { path: String(op.list) }), false
+      if (!Array.isArray(op.items) || !op.items.every(isObject)) return f.error(`${at}.items`, 'patchNotAnObject'), false
+      run.draft[op.list as ListName] = clone(op.items)
+      return true
+    }
     default:
       return f.error(`${at}.op`, 'patchUnknownOp', { op: String(op.op) }), false
   }
@@ -221,14 +239,16 @@ function applyOp(run: Run, op: unknown, at: string): boolean {
  *   caller still holds the original). With `options.partial` the failing operations are skipped and the rest applies.
  * - Afterwards `checkDraft` runs on the result with the caller's options and its findings are appended, so a patch that
  *   breaks the draft (a link to a removed entry, a renamed ref) is visible. Those findings do not refuse the patch.
- * - `null` object values in the patch count as missing keys (`stripNulls`).
+ * - `null` object values in the patch and in the draft count as missing keys (`stripNulls`, like `checkDraft`).
+ * - A patch without `ops` (a whole draft, say) is refused with `notAPatch`. A patch with an empty `ops` list is fine: nothing
+ *   changes and `applied` is 0 (compare `applied` with `ops.length` to see what was done).
  */
 export function applyDraftPatch(draft: StoryDraft | Loose, patch: StoryPatch | unknown, options: ApplyPatchOptions = {}): ApplyPatchResult {
   const findings = new Findings()
   let work: Loose
   try {
     if (!isObject(draft)) throw new TypeError('not an object')
-    work = clone(draft)
+    work = stripNulls(clone(draft))
   } catch {
     findings.error('', 'notAnObject')
     return { findings: findings.list, applied: 0 }
@@ -238,8 +258,11 @@ export function applyDraftPatch(draft: StoryDraft | Loose, patch: StoryPatch | u
     findings.error('', 'patchNotAnObject')
     return { findings: findings.list, applied: 0 }
   }
-  if (typeof data.version === 'number' && data.version > PATCH_VERSION) findings.error('version', 'newerVersion', { value: data.version, supported: PATCH_VERSION })
-  if (!Array.isArray(data.ops)) findings.error('ops', 'notAList')
+  // A version as a numeric string counts like a number (see draftVersion)
+  const version = typeof data.version === 'string' && data.version.trim() ? Number(data.version) : data.version
+  if (typeof version === 'number' && version > PATCH_VERSION) findings.error('version', 'newerVersion', { value: data.version, supported: PATCH_VERSION })
+  if (!('ops' in data)) findings.error('ops', 'notAPatch')
+  else if (!Array.isArray(data.ops)) findings.error('ops', 'notAList')
   if (findings.hasErrors) return { findings: findings.list, applied: 0 }
 
   const run = new Run(work)
@@ -255,17 +278,24 @@ export function applyDraftPatch(draft: StoryDraft | Loose, patch: StoryPatch | u
 }
 
 // The changes inside one item as set/unset operations (objects are walked, a list of the same length is walked by index,
-// anything else is one value)
-function changes(ref: string, before: unknown, after: unknown, path: string[], out: PatchOp[]): void {
-  if (sameData(before, after)) return
+// anything else is one value). False when a key cannot be addressed by a path (`__proto__`, …): the caller replaces the entry.
+function changes(ref: string, before: unknown, after: unknown, path: string[], out: PatchOp[]): boolean {
+  if (sameData(before, after)) return true
   if (isObject(before) && isObject(after)) {
-    for (const key of Object.keys(before)) if (!(key in after)) out.push({ op: 'unset', ref, path: [...path, key] })
-    for (const key of Object.keys(after)) changes(ref, before[key], after[key], [...path, key], out)
-  } else if (Array.isArray(before) && Array.isArray(after) && before.length === after.length) {
-    before.forEach((v, i) => changes(ref, v, after[i], [...path, String(i)], out))
-  } else {
-    out.push({ op: 'set', ref, path, value: clone(after) })
+    for (const key of Object.keys(before)) if (!Object.hasOwn(after, key)) out.push({ op: 'unset', ref, path: [...path, key] })
+    let ok = !Object.keys(before).some(k => FORBIDDEN.has(k) && !Object.hasOwn(after, k))
+    for (const key of Object.keys(after)) {
+      if (FORBIDDEN.has(key)) ok = false
+      else ok = changes(ref, Object.hasOwn(before, key) ? before[key] : undefined, after[key], [...path, key], out) && ok
+    }
+    return ok
   }
+  // A null item cannot be a `value` (read as a missing key): the whole list is written
+  if (Array.isArray(before) && Array.isArray(after) && before.length === after.length && !after.includes(null)) {
+    return before.every((v, i) => changes(ref, v, after[i], [...path, String(i)], out))
+  }
+  out.push({ op: 'set', ref, path, value: clone(after) })
+  return true
 }
 
 // The longest run of items whose position agrees in both lists: those stay, the others are removed and added again
@@ -288,50 +318,64 @@ function keptRefs(before: string[], after: string[]): Set<string> {
   return kept
 }
 
+// Items that can be addressed one by one: objects with a ref (a session: a number) of their list, each used once
+function addressable(name: ListName, v: unknown): boolean {
+  if (!Array.isArray(v)) return true
+  const keys = v.map(x => keyOf(name, x))
+  return keys.every(k => k !== undefined && listOfRef(k) === name) && new Set(keys).size === keys.length
+}
+
 function diffList(name: ListName, before: unknown, after: unknown, out: PatchOp[]): void {
-  const items = (v: unknown): Loose[] => (Array.isArray(v) ? v.filter(isObject) : [])
-  const a = items(before)
-  const b = items(after)
-  const keysA = a.map(x => keyOf(name, x)).filter((k): k is string => k !== undefined)
-  const keysB = b.map(x => keyOf(name, x)).filter((k): k is string => k !== undefined)
+  if (!Array.isArray(before) && !Array.isArray(after)) return
+  if (!addressable(name, before) || !addressable(name, after)) {
+    // Duplicate refs, items without a ref: no operation can name them, so the whole list is written
+    if (!sameData(before ?? [], after ?? [])) out.push({ op: 'replaceList', list: name, items: clone(Array.isArray(after) ? after as Loose[] : []) })
+    return
+  }
+  const a = (Array.isArray(before) ? before : []) as Loose[]
+  const b = (Array.isArray(after) ? after : []) as Loose[]
+  const keysA = a.map(x => keyOf(name, x)!)
+  const keysB = b.map(x => keyOf(name, x)!)
   const kept = keptRefs(keysA, keysB)
   for (const k of keysA) if (!kept.has(k)) out.push({ op: 'remove', ref: k })
   for (const k of keysB) {
     if (!kept.has(k)) continue
-    const x = a.find(i => keyOf(name, i) === k)!
-    const y = b.find(i => keyOf(name, i) === k)!
+    const x = a[keysA.indexOf(k)]!
+    const y = b[keysB.indexOf(k)]!
     if (sameData(x, y)) continue
     const sub: PatchOp[] = []
-    changes(k, x, y, [], sub)
+    const ok = changes(k, x, y, [], sub)
     // Small changes as set/unset, otherwise the whole entry
-    if (JSON.stringify(sub).length < JSON.stringify(y).length) out.push(...sub)
+    if (ok && JSON.stringify(sub).length < JSON.stringify(y).length) out.push(...sub)
     else out.push({ op: 'replace', ref: k, entry: clone(y) })
   }
   let previous: string | undefined
-  for (const k of keysB) {
+  b.forEach((item, i) => {
+    const k = keysB[i]!
     if (!kept.has(k)) {
-      const entry = clone(b.find(i => keyOf(name, i) === k)!)
+      const entry = clone(item)
       out.push(previous === undefined ? { op: 'add', entry, first: true } : { op: 'add', entry, after: previous })
     }
     previous = k
-  }
+  })
 }
 
 /**
  * The patch that turns `before` into `after`: per list the removed items, the changed ones (as `set`/`unset` when that is
  * shorter than the whole entry, else `replace`), then the added ones in their order; `campaign` first. Deterministic; the
- * same drafts give the same patch, equal drafts give no operations. For drafts with unique refs (what `checkDraft`
- * accepts), `applyDraftPatch(before, diffDrafts(before, after)).draft` equals `after` (key order aside), except for the
+ * same drafts give the same patch, equal drafts give no operations. `null` object values count as missing keys. A list
+ * whose items cannot be addressed (duplicate refs, items without a ref) is written whole with one `replaceList`.
+ * `applyDraftPatch(before, diffDrafts(before, after)).draft` equals `after` (key order aside), except for the
  * envelope keys, which are not patched. Never throws.
  */
 export function diffDrafts(before: StoryDraft | Loose, after: StoryDraft | Loose): StoryPatch {
   const out: PatchOp[] = []
-  const a = isObject(before) ? before : {}
-  const b = isObject(after) ? after : {}
+  const a = isObject(before) ? stripNulls(before) : {}
+  const b = isObject(after) ? stripNulls(after) : {}
   const ca = isObject(a.campaign) ? a.campaign : {}
   const cb = isObject(b.campaign) ? b.campaign : {}
-  const set = Object.fromEntries(Object.entries(cb).filter(([k, v]) => !sameData(ca[k], v)).map(([k, v]) => [k, clone(v)]))
-  const unset = Object.keys(ca).filter(k => !(k in cb))
+  const set = Object.fromEntries(Object.entries(cb).filter(([k, v]) => !sameData(Object.hasOwn(ca, k) ? ca[k] : undefined, v)).map(([k, v]) => [k, clone(v)]))
+  const unset = Object.keys(ca).filter(k => !Object.hasOwn(cb, k))
   if (Object.keys(set).length || unset.length) out.push({ op: 'campaign', ...(Object.keys(set).length ? { set } : {}), ...(unset.length ? { unset } : {}) })
   for (const name of LISTS) diffList(name, a[name], b[name], out)
   return { format: PATCH_FORMAT_ID, version: PATCH_VERSION, ops: out }
@@ -348,13 +392,20 @@ export interface ReadPatchResult {
 
 /**
  * Reads a patch out of an AI answer like `readDraft` reads a draft: finds the JSON object among prose and code fences
- * (the first with `ops` or the patch `format`), repairs comments and trailing commas, joins a cut-off piece with its
+ * (the last with a non-empty `ops` list, else the last with `ops` or the patch `format`), repairs comments and trailing commas, joins a cut-off piece with its
  * continuation, and reads `null` object values as missing keys. A cut-off patch is `truncated` and gives no patch (a half
  * patch is never applied). Never throws.
  */
 export function readPatch(answer: string): ReadPatchResult {
-  const result = readJsonObject(answer, v => 'ops' in v || v.format === PATCH_FORMAT_ID)
+  // A draft is wanted too (answered by mistake): it is reported as `notAPatch` instead of "no JSON object". Of several
+  // objects the last with operations wins (an example before the real answer), else the last.
+  const result = readJsonObject(
+    answer,
+    v => 'ops' in v || v.format === PATCH_FORMAT_ID || 'entries' in v || 'campaign' in v,
+    v => Array.isArray(v.ops) && v.ops.length > 0
+  )
   if (!result.data) return { findings: result.findings, truncated: result.truncated }
   const data = stripNulls(result.data)
+  if (!Array.isArray(data.ops)) return { findings: [...result.findings, { level: 'error', path: '', code: 'notAPatch', params: {} }], truncated: false }
   return { patch: data as unknown as StoryPatch, findings: result.findings, truncated: false }
 }

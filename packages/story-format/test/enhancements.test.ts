@@ -38,6 +38,6 @@ describe('checkDraft topics', () => {
   it('reports topics that are not a list', () => {
     const draft = { format: 'quillmancer-story', version: 1, campaign: { name: 'C' }, entries: [{ ref: 'npc:a', type: 'npc', name: 'A', conversations: [{ title: 'T', topics: 'x' }] }], encounters: [], sessions: [] }
     const { findings } = checkDraft(draft)
-    expect(findings).toContainEqual(expect.objectContaining({ level: 'error', path: 'entries[0].conversations[0].topics', code: 'notAList' }))
+    expect(findings).toContainEqual(expect.objectContaining({ level: 'hint', path: 'entries[0].conversations[0].topics', code: 'notAList' }))
   })
 })

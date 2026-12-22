@@ -203,7 +203,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
         if (talk.session !== undefined && !wholeFrom1(talk.session)) findings.hint(`${at}.session`, 'invalidConversationSession', { value: String(talk.session) })
         checkMentionKeys('conversation', at, talk)
         if (talk.topics !== undefined) {
-          if (!Array.isArray(talk.topics)) findings.error(`${at}.topics`, 'notAList')
+          if (!Array.isArray(talk.topics)) findings.hint(`${at}.topics`, 'notAList')
           else talk.topics.forEach((topic, k) => {
             if (!isObject(topic)) return
             needs(`${at}.topics[${k}]`, 'topic', topic)

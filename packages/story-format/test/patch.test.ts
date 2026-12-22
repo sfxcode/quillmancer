@@ -241,7 +241,57 @@ describe('readPatch', () => {
   })
   it('does not validate: a draft read as a patch is refused by applyDraftPatch', () => {
     const r = readPatch(JSON.stringify(small()))
-    expect(codes(applyDraftPatch(small(), r.patch))).toEqual(['notAList'])
+    expect(r.patch).toBeUndefined()
+    expect(codes(r)).toEqual(['notAPatch'])
+    expect(codes(applyDraftPatch(small(), small()))).toEqual(['notAPatch'])
+  })
+  it('reads the last object with operations, not an empty example', () => {
+    const r = readPatch('Example: {"ops": []}\nReal: {"ops":[{"op":"remove","ref":"npc:priest"}]}')
+    expect(r.patch!.ops).toHaveLength(1)
+    expect(codes(r)).toContain('severalObjects')
+    expect(readPatch('{"ops":[{"op":"remove","ref":"a:b"}]} and {"ops":[]}').patch!.ops).toHaveLength(1)
+    expect(readPatch('{"ops":[]} {"ops":[]}').patch!.ops).toEqual([])
+  })
+  it('allows an empty patch (applied 0)', () => {
+    const r = applyDraftPatch(small(), { ops: [] })
+    expect(r.applied).toBe(0)
+    expect(r.draft).toEqual(small())
+  })
+  it('does not add list keys when an operation fails', () => {
+    const d = small() as Loose
+    Reflect.deleteProperty(d, 'encounters')
+    const r = applyDraftPatch(d, { ops: [{ op: 'remove', ref: 'enc:nope' }] }, { partial: true })
+    expect(r.draft && 'encounters' in r.draft).toBe(false)
+  })
+  it('checks a version given as a string', () => {
+    expect(codes(applyDraftPatch(small(), { version: '2', ops: [] }))).toContain('newerVersion')
+  })
+  it('rejects first together with after, and a reserved session ref', () => {
+    const entry = { ref: 'note:z', type: 'note', name: 'Z' }
+    expect(codes(applyDraftPatch(small(), { ops: [{ op: 'add', entry, first: true, after: 'npc:priest' }] }))).toContain('patchBadPath')
+    expect(codes(applyDraftPatch(small(), { ops: [{ op: 'add', entry: { ref: 'session:x', type: 'session', name: 'Z' } }] }))).toContain('patchReservedRef')
+  })
+  it('strips nulls from the input draft', () => {
+    const d = small() as Loose
+    d.entries[0].description = null
+    const r = applyDraftPatch(d, { ops: [{ op: 'set', ref: d.entries[0].ref, path: ['description'], value: 'x' }] })
+    expect(r.draft!.entries[0]!.description).toBe('x')
+  })
+  it('diffDrafts: null as unset, own keys only, duplicate refs as replaceList', () => {
+    const a = small() as Loose
+    const b = small() as Loose
+    b.entries[0].name = null
+    const p = diffDrafts(a, b)
+    expect(applyDraftPatch(a, p).findings.filter(f => f.level === 'error' && f.code.startsWith('patch'))).toEqual([])
+    const c = small() as Loose
+    c.entries.push({ ...c.entries[0] })
+    const p2 = diffDrafts(small(), c)
+    expect(p2.ops.map(o => o.op)).toEqual(['replaceList'])
+    expect(applyDraftPatch(small(), p2).draft!.entries).toEqual(c.entries)
+    const d = small() as Loose
+    d.entries[0].toString = 'x'
+    expect(applyDraftPatch(small(), diffDrafts(small(), d)).draft!.entries[0]!.toString).toBe('x')
+    expect(diffDrafts({ campaign: { name: 'C' } }, { campaign: { name: 'C' } }).ops).toEqual([])
   })
   it('recognises a cut-off patch and gives no patch', () => {
     const r = readPatch(`\`\`\`json\n${body.slice(0, body.length - 20)}`)
@@ -265,8 +315,14 @@ describe('patchSchema', () => {
   it('lenient schema names the format and every op', () => {
     const s = patchSchema() as Loose
     expect(s.properties.format.const).toBe(PATCH_FORMAT_ID)
-    expect(s.properties.ops.items.oneOf.map((o: Loose) => o.properties.op.const)).toEqual(['add', 'remove', 'replace', 'set', 'unset', 'campaign'])
+    expect(s.properties.ops.items.oneOf.map((o: Loose) => o.properties.op.const)).toEqual(['add', 'remove', 'replace', 'set', 'unset', 'campaign', 'replaceList'])
     expect(s.required).toEqual(['ops'])
+  })
+  it('strict profile does not wrap a nullable node twice', () => {
+    const s = patchSchema({ strict: true }) as Loose
+    const campaignOp = s.properties.ops.items.anyOf.find((o: Loose) => o.properties.op.enum[0] === 'campaign')
+    const props = campaignOp.properties.set.anyOf[0].properties
+    for (const node of Object.values(props) as Loose[]) expect(node.anyOf.some((n: Loose) => n.anyOf)).toBe(false)
   })
   it('strict profile: closed objects, all keys required, only allowed keywords', () => {
     const allowed = new Set(['type', 'properties', 'required', 'additionalProperties', 'items', 'anyOf', 'enum', 'pattern', 'minimum', 'description', 'title'])

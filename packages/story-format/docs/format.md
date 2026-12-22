@@ -29,7 +29,7 @@ An answer comes as text. A reader finds the draft in it like this:
    A missing part is an error (`missingParts`); a merge is a hint (`partsMerged`).
 3. Otherwise the object is the first complete one that holds a draft key (`campaign`, `entries`, `encounters`,
    `sessions`, `format` or `part`), so braces in a sentence before it do not count; without one it starts at the first
-   `{`. If the answer holds more such objects, only the first is read (`severalObjects`). Text before it (a sentence, a code fence line) is skipped with a hint
+   `{`. If the answer holds more such objects, only the first is read (`severalObjects`; `readPatch` reads the last one with a non-empty `ops` list instead). Text before it (a sentence, a code fence line) is skipped with a hint
    (`textBeforeJson`); the object ends at its closing bracket, found by tracking strings and nesting, and text after it
    is skipped with a hint (`textAfterJson`).
 4. An object that never closes is a **cut-off** answer (`truncated`, error): the AI ran out of room.
@@ -214,7 +214,7 @@ These go beyond the shape; a JSON Schema cannot say them.
 - A **secret** should have at least three clues: links with role `clue` pointing to it, and rumors with the secret as
   `source`. Fewer is a hint (`fewClues`), not an error. The number is an option of the checker.
 - A ref that is not valid is not registered: everything that points to it is unknown as well (each is its own finding).
-- An entry whose `links`, `rumors` or `conversations` is not a list is `notAList`; an item of such a list that is not an object is
+- An entry whose `links`, `rumors` or `conversations` is not a list is `notAList` (a conversation's `topics` that is not a list is a hint only); an item of such a list that is not an object is
   `notAnObject`.
 
 ## 11. Findings
@@ -243,7 +243,7 @@ Every finding has a code. The codes are the contract; the wording of a message i
 | `missingName` | error | a name or title is missing (campaign, entry, encounter, session) |
 | `missingText` | error | a rumor has no text |
 | `unknownTruth` | error | a rumor's `truth` is not `true`, `half` or `false` |
-| `notAList` | error | a value that must be a list is not |
+| `notAList` | error | a value that must be a list is not (a conversation's `topics` and a patch's `ops` aside: `topics` is a hint, see section 10) |
 | `unknownType` | error | an entry's `type` is not known |
 | `invalidRef` | error | an entry's ref is not `type:key` |
 | `invalidEncounterRef` | error | an encounter's ref is not `enc:key` |
@@ -264,10 +264,12 @@ Every finding has a code. The codes are the contract; the wording of a message i
 | `unknownDifficulty` | hint | an encounter's `difficulty` is not `easy`, `medium`, `hard` or `deadly` |
 | `invalidParticipantCount` | hint | a participant's `count` is not a whole number from 1 |
 | `patchNotAnObject` | error | a patch or one of its operations (or an `entry`/`set` value that must be an object) is not an object |
-| `patchUnknownOp` | error | an operation's `op` is none of `add`, `remove`, `replace`, `set`, `unset`, `campaign` |
+| `patchUnknownOp` | error | an operation's `op` is none of `add`, `remove`, `replace`, `set`, `unset`, `campaign`, `replaceList` |
 | `patchRefNotFound` | error | the `ref` (or `after`) of an operation matches no entry, encounter or session |
 | `patchRefExists` | error | `add` or a renaming `replace` would use a ref that exists |
 | `patchBadPath` | error | a `path` is empty, not a list of names, runs through a missing place, touches `ref`, or a `set` has no `value` |
+| `patchReservedRef` | error | `add` of an entry whose ref starts with `session:` (reserved for the sessions list) |
+| `notAPatch` | error | the answer or object read as a patch has no `ops` list (a whole draft, say): use `readDraft` for that |
 | `patchIndexOutOfRange` | error | a list index in a `path` is beyond the end of the list |
 | `patchRefRenamed` | hint | `replace` gave the entry a new ref; links and mentions to the old one were not rewritten |
 
@@ -289,6 +291,7 @@ Long campaigns are revised with a **patch** instead of a whole new draft: `{ "fo
 | set | `{ "op": "set", "ref": "…", "path": ["rooms", "2", "readAloud"], "value": … }` | writes the value at the path |
 | unset | `{ "op": "unset", "ref": "…", "path": ["summary"] }` | deletes the key, or the item at a list index |
 | campaign | `{ "op": "campaign", "set": {…}, "unset": ["key"] }` | writes or deletes top-level `campaign` keys |
+| replaceList | `{ "op": "replaceList", "list": "entries", "items": […] }` | replaces a whole list (what `diffDrafts` writes for duplicate refs or items without a ref) |
 
 - A **path** is a list of names inside the item; list indexes are written as strings (`"2"`) and count from 0. Every step
   but the last must exist; the last key of an object may be new. A `set` on a list index must hit an existing item
@@ -301,9 +304,10 @@ Long campaigns are revised with a **patch** instead of a whole new draft: `{ "fo
   applies the operations that work. After a patch applied, the whole draft is checked (section 10) and its findings are
   appended; they do not refuse the patch.
 - A `null` value counts as a missing key (also in a patch, see section 1), so `null` is no value: use `unset`.
+- A patch with an empty `ops` list is allowed: nothing changes and `applied` is `0`. A patch without `ops` is `notAPatch`. `add` with both `first: true` and `after` is `patchBadPath`; an entry whose ref starts with `session:` cannot be added to `entries` (`patchReservedRef`), so a custom entry type named `session` is not addressable by patch.
 - The envelope (`format`, `version`, `extensions`, `idea`) is not patched.
 - `readPatch(text)` reads a patch out of an answer like `readDraft` does (prose, fences, trailing commas, `truncated`);
-  a cut-off patch is never applied. `diffDrafts(before, after)` gives the patch between two drafts, and `patchSchema()`
+  a cut-off patch is never applied. Of several objects in the answer it reads the last one with a non-empty `ops` list (an example before the real patch is skipped), else the last; a whole draft gives `notAPatch`. `diffDrafts(before, after)` gives the patch between two drafts (a `null` value counts as missing and is written as `unset`; lists with duplicate refs or items without a ref are written whole with `replaceList`), and `patchSchema()`
   its JSON Schema (`strict: true` for structured-output modes, where `set` takes a string, a whole number, a boolean or a
   list of strings; structured values go through `replace`).
 

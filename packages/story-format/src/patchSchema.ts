@@ -8,7 +8,9 @@ import type { Schema, SchemaOptions } from './schema'
 type Node = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any -- schema keywords of any shape
 
 const text: Node = { type: 'string' }
-const nullable = (node: Node): Node => ({ anyOf: [node, { type: 'null' }] })
+// Nodes that allow null already are not wrapped again
+const allowsNull = (node: Node): boolean => node.type === 'null' || (Array.isArray(node.type) && node.type.includes('null')) || (Array.isArray(node.anyOf) && node.anyOf.some((n: Node) => allowsNull(n)))
+const nullable = (node: Node): Node => allowsNull(node) ? node : { anyOf: [node, { type: 'null' }] }
 const listOf = (items: Node): Node => ({ type: 'array', items })
 // The item schema of a list property (in the strict profile an optional list is `anyOf` with `null`)
 const itemsOf = (node: Node): Node => (node.items ?? node.anyOf[0].items) as Node
@@ -54,7 +56,8 @@ export function patchSchema(options: SchemaOptions = {}): Schema {
     operation('replace', { ref, entry: body }),
     operation('set', { ref, path, value }),
     operation('unset', { ref, path }),
-    operation('campaign', {}, { set: campaignSet, unset: listOf(text) })
+    operation('campaign', {}, { set: campaignSet, unset: listOf(text) }),
+    operation('replaceList', { list: strict ? { type: 'string', enum: ['entries', 'encounters', 'sessions'] } : { enum: ['entries', 'encounters', 'sessions'] }, items: listOf(body) })
   ]
   const opsSchema = listOf(strict ? { anyOf: ops } : { oneOf: ops })
   const properties: Record<string, Node> = {

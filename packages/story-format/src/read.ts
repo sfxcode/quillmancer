@@ -180,13 +180,20 @@ function mergeParts(text: string, findings: Findings): ReadResult | undefined {
   }
   if (parsed.length < 2) return undefined
   parsed.sort((a, b) => Number(a.part) - Number(b.part))
-  const total = Math.min(MAX_PARTS, Math.max(...parsed.map(p => Math.floor(asNumber(p.parts) ?? 0)), parsed.length))
-  const have = new Set(parsed.map(p => p.part))
+  const declared = Math.min(MAX_PARTS, Math.max(0, ...parsed.map(p => Math.floor(asNumber(p.parts) ?? 0))))
+  // Without a declared total: the parts 1, 2, … that are there (a stray `{"part": 7}` is not one of them)
+  let run = 0
+  while (parsed.some(p => p.part === run + 1)) run++
+  const total = declared || (run >= 2 ? run : Math.min(MAX_PARTS, parsed.length))
+  // A part outside 1..total does not belong to this answer
+  const inside = parsed.filter(p => Number(p.part) >= 1 && Number(p.part) <= total)
+  const have = new Set(inside.map(p => p.part))
   const missing = Array.from({ length: total }, (_, i) => i + 1).filter(n => !have.has(n))
   if (missing.length) {
     findings.error('', 'missingParts', { missing: missing.join(', '), total })
     return { findings: findings.list, truncated: false }
   }
+  parsed.splice(0, parsed.length, ...inside)
   const { part: _part, parts: _parts, ...first } = parsed[0]!
   const merged: Record<string, unknown> = { ...first }
   for (const list of LISTS) {
@@ -213,21 +220,21 @@ const looksLikeDraft: Wanted = value => DRAFT_KEYS.some(key => key in value)
  * prose and code fences, repairs comments and trailing commas, recognises a cut-off answer and joins a cut-off piece with
  * its continuation. No `part` merging, no `null` stripping. Never throws.
  */
-export function readJsonObject(answer: string, wanted: (value: Record<string, unknown>) => boolean): ReadResult {
-  return readText(answer, wanted, false)
+export function readJsonObject(answer: string, wanted: (value: Record<string, unknown>) => boolean, prefer?: (value: Record<string, unknown>) => boolean): ReadResult {
+  return readText(answer, wanted, false, prefer)
 }
 
-function readText(answer: string, wanted: Wanted = looksLikeDraft, parts = true): ReadResult {
+function readText(answer: string, wanted: Wanted = looksLikeDraft, parts = true, prefer?: Wanted): ReadResult {
   const text = answer.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
   const merged = parts ? mergeParts(text, new Findings()) : undefined
   if (merged) return merged
-  const first = readOne(text, wanted)
+  const first = readOne(text, wanted, prefer)
   if (first.data) return first
   // A cut-off answer with its continuation below it, each in a code fence: join the pieces and read again
   const blocks = fencedBlocks(text).filter(b => b.trim())
   if (blocks.length >= 2 && blocks[0]!.includes('{')) {
     const joined = blocks.reduce(joinContinuation)
-    const again = readOne(joined, wanted)
+    const again = readOne(joined, wanted, prefer)
     if (again.data) {
       return { ...again, findings: [...again.findings, { level: 'hint', path: '', code: 'partsJoined', params: { count: blocks.length } }] }
     }
@@ -253,23 +260,28 @@ function cutOffStart(text: string): number {
 // Where the draft starts: the first complete object that reads as JSON and has a draft key, so braces in a sentence
 // before it (`Here is {your} story: {...}`) don't count. Without such an object: the first `{`, as ever. `others` is
 // the number of further objects that look like a draft: the AI may have answered twice, and only the first is read.
-function draftStart(text: string, wanted: Wanted): { start: number, others: number } {
+// With `prefer`, the last object that is preferred (else the last one) wins instead of the first.
+function draftStart(text: string, wanted: Wanted, prefer?: Wanted): { start: number, others: number } {
   const starts: number[] = []
+  let preferred = -1
   for (const { start } of objects(text)) {
     try {
       const value = JSON.parse(scan(text, start).cleaned) as unknown
-      if (isRecord(value) && wanted(value)) starts.push(start)
+      if (isRecord(value) && wanted(value)) {
+        starts.push(start)
+        if (prefer?.(value)) preferred = start
+      }
     } catch {
       // Not JSON: a brace in the prose
     }
   }
-  if (starts.length) return { start: starts[0]!, others: starts.length - 1 }
+  if (starts.length) return { start: prefer ? (preferred !== -1 ? preferred : starts[starts.length - 1]!) : starts[0]!, others: starts.length - 1 }
   return { start: cutOffStart(text), others: 0 }
 }
 
-function readOne(text: string, wanted: Wanted): ReadResult {
+function readOne(text: string, wanted: Wanted, prefer?: Wanted): ReadResult {
   const findings = new Findings()
-  const { start, others } = draftStart(text, wanted)
+  const { start, others } = draftStart(text, wanted, prefer)
   if (start === -1) {
     findings.error('', 'noJsonObject')
     return { findings: findings.list, truncated: false }
