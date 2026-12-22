@@ -1,6 +1,6 @@
 import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
-import { readDraft } from '../src'
+import { readDraft, stripNulls } from '../src'
 
 // Deterministic: fixed seed, 200 runs
 const params = { seed: 20240607, numRuns: 200 }
@@ -31,10 +31,10 @@ describe('readDraft properties', () => {
     }), params)
   })
 
-  it('agrees with JSON.parse for a valid draft object string', () => {
+  it('agrees with JSON.parse (without null object values) for a valid draft object string', () => {
     fc.assert(fc.property(draftText, (text) => {
       const result = readDraft(text)
-      expect(result.data).toEqual(JSON.parse(text))
+      expect(result.data).toEqual(stripNulls(JSON.parse(text)))
       expect(result.truncated).toBe(false)
     }), params)
   })

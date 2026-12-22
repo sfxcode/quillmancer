@@ -295,7 +295,9 @@ is the first, so no migration exists yet.
   `manifest.json` with the exact findings each must give (level, code, path). Another implementation can run them
   without the TypeScript code. The README there says how.
 - **JSON Schema**, `storySchema()` (draft 2020-12): the shape of section 2 to 9. It is lenient where the reader is: unknown
-  keys are allowed, so a schema-valid draft is never refused for an extra key.
+  keys are allowed, so a schema-valid draft is never refused for an extra key. `storySchema({ strict: true })` is the
+  strict form for providers' structured-output modes: every key required, an unused optional key written as `null`
+  (the reader takes a `null` object value as a missing key), `fields` as one closed object.
 - **Tests:** `test/spec.test.ts` reads this text: the entry types, link roles, rumor truths, session sections and
   difficulties in it must equal the schema's, every finding code of the package must be in section 11 with the level the
   fixtures show, and the worked example in section 16 must pass the check.

@@ -42,6 +42,7 @@ import { describeFormat, storySchema } from '@sfxcode/quillmancer-story-format'
 
 const promptPart = describeFormat(MY_SYSTEM)   // Markdown: envelope, types with fields, links, rules
 const schema = storySchema(MY_SYSTEM)          // JSON Schema for AIs and tools that accept one
+const strict = storySchema({ ...MY_SYSTEM, strict: true }) // for strict structured-output modes: see the README
 ```
 
 ## 3. Check with the same names

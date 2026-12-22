@@ -5,6 +5,7 @@
 // joined again, and an answer split on purpose into objects with `part` and `parts` is merged into one draft.
 import { Findings } from './findings'
 import type { Finding } from './findings'
+import { stripNulls } from './nulls'
 
 /** The result of `readDraft`: the data (when found), the findings, and whether the answer was cut off. */
 export interface ReadResult {
@@ -196,8 +197,14 @@ function mergeParts(text: string, findings: Findings): ReadResult | undefined {
   return { data: merged, findings: findings.list, truncated: false }
 }
 
-/** Reads a draft out of an AI answer: finds the JSON among prose and code fences, repairs comments, trailing commas and cut-off text, and merges split parts. Never throws. */
+/** Reads a draft out of an AI answer (a `null` object value counts as a missing key): finds the JSON among prose and code fences, repairs comments, trailing commas and cut-off text, and merges split parts. Never throws. */
 export function readDraft(answer: string): ReadResult {
+  const result = readText(answer)
+  // A key with `null` (the strict structured-output form of an unused optional key) is a missing key
+  return result.data ? { ...result, data: stripNulls(result.data) } : result
+}
+
+function readText(answer: string): ReadResult {
   const text = answer.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
   const merged = mergeParts(text, new Findings())
   if (merged) return merged

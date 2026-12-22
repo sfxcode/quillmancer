@@ -19,23 +19,90 @@ const list = (items: Schema): Schema => ({ type: 'array', items })
 const object = (properties: Record<string, Schema>, required: string[] = []): Schema =>
   ({ type: 'object', properties, ...(required.length ? { required } : {}) })
 
-/** The story format as a JSON Schema (draft 2020-12). `options.types` replaces the core types in the entry type enum, `options.extraTypes` adds to them. */
-export function storySchema(options: SpecOptions = {}): Schema {
+/** Options of `storySchema`: those of the text spec, and the strict profile for structured-output modes. */
+export interface SchemaOptions extends SpecOptions {
+  /**
+   * The strict structured-output profile (OpenAI-style strict mode and similar): every object closed
+   * (`additionalProperties: false`), every key required, optional keys as `anyOf` with `null`, no `oneOf`/`const`/`allOf`.
+   * Default false: the lenient schema, unchanged.
+   */
+  strict?: boolean
+}
+
+type Node = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any -- schema keywords of any shape
+
+const nullable = (node: Node): Node => {
+  const { description, ...rest } = node
+  const options = Array.isArray(rest.anyOf) ? rest.anyOf as Node[] : [rest]
+  return { ...(description ? { description } : {}), anyOf: [...options, { type: 'null' }] }
+}
+
+// The fields of all types in one closed object (the per-type `if/then` branches have no strict form): the union of the
+// declared keys, a value choice keeps its `enum` only when every type that declares the key lists values. Keys not
+// declared cannot be written; a field without a declared type is text.
+function strictFields(branches: Node[]): Node {
+  const byKey = new Map<string, Node[]>()
+  for (const properties of branches) for (const [key, def] of Object.entries(properties)) byKey.set(key, [...(byKey.get(key) ?? []), def])
+  const properties: Record<string, Node> = {}
+  for (const [key, defs] of byKey) {
+    const types = new Set(defs.map(d => d.type ?? 'string'))
+    const type = types.size === 1 ? [...types][0] : 'string'
+    const description = defs.find(d => d.description)?.description
+    const values = defs.every(d => d.enum) ? [...new Set(defs.flatMap(d => d.enum as string[]))] : undefined
+    const minimum = defs.every(d => d.minimum === defs[0]!.minimum) ? defs[0]!.minimum : undefined
+    properties[key] = nullable({ type, ...(values ? { enum: values } : {}), ...(minimum === undefined ? {} : { minimum }), ...(description ? { description } : {}) })
+  }
+  return { type: 'object', properties, required: Object.keys(properties), additionalProperties: false }
+}
+
+// The lenient schema in its strict form. `fields` is replaced by the merged closed object (see strictFields).
+function strictNode(node: Node, fields?: Node): Node {
+  const out: Node = {}
+  for (const [key, value] of Object.entries(node)) {
+    if (key === 'allOf' || key === 'if' || key === 'then') continue
+    if (key === 'oneOf' || key === 'anyOf') out.anyOf = (value as Node[]).map(n => strictNode(n, fields))
+    else if (key === 'const') Object.assign(out, { type: typeof value === 'number' ? 'integer' : 'string', enum: [value] })
+    else if (key === 'items') out.items = strictNode(value as Node, fields)
+    else if (key === 'type' && Array.isArray(value)) out.anyOf = (value as string[]).map(type => ({ type }))
+    else if (key !== 'properties') out[key] = value
+  }
+  if (out.enum && !out.type && !out.anyOf) out.type = 'string'
+  if (node.properties) {
+    const required = new Set<string>(node.required ?? [])
+    const properties: Record<string, Node> = {}
+    for (const [key, child] of Object.entries(node.properties as Record<string, Node>)) {
+      const strict = key === 'fields' && fields ? fields : strictNode(child, fields)
+      properties[key] = required.has(key) ? strict : nullable(strict)
+    }
+    out.properties = properties
+    out.required = Object.keys(properties)
+    out.additionalProperties = false
+  }
+  return out
+}
+
+/**
+ * The story format as a JSON Schema (draft 2020-12). `options.types` replaces the core types in the entry type enum,
+ * `options.extraTypes` adds to them. With `options.strict` the strict structured-output profile (see `SchemaOptions`).
+ */
+export function storySchema(options: SchemaOptions = {}): Schema {
   const types = specTypes(options).map(t => t.type)
   const link = { oneOf: [ref, object({ target: ref, role: text }, ['target'])] }
   const section = object({ text, links: list(ref) })
 
   // Fields per type: one branch per type with its own `fields`
-  const fieldBranches = types.map((type) => {
+  const fieldProperties = types.map((type) => {
     const fields = options.fields?.[type] ?? []
-    const properties = Object.fromEntries([...Object.entries(CORE_FIELDS[type] ?? {}) as Array<[string, Schema]>, ...fields.map(f => [f.key, {
+    return Object.fromEntries([...Object.entries(CORE_FIELDS[type] ?? {}) as Array<[string, Schema]>, ...fields.map(f => [f.key, {
       description: f.description,
       ...(f.values?.length ? { enum: [...f.values] } : {})
     }] as [string, Schema])])
-    const required = fields.filter(f => f.required).map(f => f.key)
+  })
+  const fieldBranches = types.map((type, i) => {
+    const required = (options.fields?.[type] ?? []).filter(f => f.required).map(f => f.key)
     return {
       if: object({ type: { const: type } }, ['type']),
-      then: object({ fields: object(properties, required) })
+      then: object({ fields: object(fieldProperties[i]!, required) })
     }
   })
 
@@ -86,7 +153,7 @@ export function storySchema(options: SpecOptions = {}): Schema {
     sections: object(Object.fromEntries(CORE_SECTIONS.map(s => [s, section])))
   }, ['number', 'title'])
 
-  return {
+  const full = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: `urn:quillmancer:story:v${FORMAT_VERSION}`,
     title: 'Story draft',
@@ -100,4 +167,8 @@ export function storySchema(options: SpecOptions = {}): Schema {
       sessions: list(session)
     }, ['campaign', 'entries'])
   }
+  if (!options.strict) return full
+  // `$schema` and `$id` are left out: providers take the schema as a parameter and some reject the identifiers
+  const { $schema: _schema, $id: _id, ...rest } = full
+  return strictNode(rest, strictFields(fieldProperties))
 }

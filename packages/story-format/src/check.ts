@@ -5,6 +5,7 @@ import type { Loose, MentionOwner, RefOwner, StoryDraft } from './format'
 import { draftVersion, upgradeDraft } from './migrate'
 import type { Migration } from './migrate'
 import { createMatcher } from './match'
+import { stripNulls } from './nulls'
 import { Findings } from './findings'
 import type { Finding } from './findings'
 
@@ -44,7 +45,8 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
     findings.error('', 'notAnObject')
     return { findings: findings.list }
   }
-  const upgrade = upgradeDraft(answer, options.migrations)
+  // `null` on a key is the same as the key missing (strict structured-output answers fill every key); a `null` in a list stays
+  const upgrade = upgradeDraft(stripNulls(answer), options.migrations)
   const data = upgrade.data
   if (upgrade.unsupported !== undefined) findings.error('version', 'unsupportedVersion', { value: upgrade.unsupported, supported: FORMAT_VERSION })
   if (upgrade.from !== undefined) findings.hint('version', 'migrated', { from: upgrade.from, to: FORMAT_VERSION })
