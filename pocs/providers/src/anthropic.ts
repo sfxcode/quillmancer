@@ -9,6 +9,8 @@ export interface AnthropicOptions {
   /** Default https://api.anthropic.com */
   baseUrl?: string
   fetch?: FetchLike
+  /** Extra request headers, merged after the defaults (for example a proxy token). Never logged or put in an error. */
+  headers?: Record<string, string>
   /** Default 8192 */
   maxTokens?: number
   /** The anthropic-version header, default 2023-06-01 */
@@ -22,9 +24,9 @@ export function createAnthropicRunner(options: AnthropicOptions): ConversationRu
   return createConversation({
     provider: 'anthropic',
     url: `${trimSlash(options.baseUrl ?? 'https://api.anthropic.com')}/v1/messages`,
-    headers: { 'x-api-key': apiKey, 'anthropic-version': options.version ?? '2023-06-01' },
+    headers: { 'x-api-key': apiKey, 'anthropic-version': options.version ?? '2023-06-01', ...options.headers },
     fetch: options.fetch,
-    secrets: [apiKey],
+    secrets: [apiKey, ...Object.values(options.headers ?? {})],
     body: (messages: ChatMessage[]) => ({
       model,
       max_tokens: options.maxTokens ?? 8192,

@@ -7,6 +7,8 @@ export interface OllamaOptions {
   /** Default http://localhost:11434 */
   baseUrl?: string
   fetch?: FetchLike
+  /** Extra request headers, merged after the defaults (for example a proxy token). Never logged or put in an error. */
+  headers?: Record<string, string>
   /** Model options such as `{ temperature: 0.7, num_ctx: 16384 }` */
   options?: Record<string, unknown>
 }
@@ -17,9 +19,9 @@ export function createOllamaRunner(options: OllamaOptions): ConversationRunner {
   return createConversation({
     provider: 'ollama',
     url: `${trimSlash(options.baseUrl ?? 'http://localhost:11434')}/api/chat`,
-    headers: {},
+    headers: { ...options.headers },
     fetch: options.fetch,
-    secrets: [],
+    secrets: Object.values(options.headers ?? {}),
     body: (messages: ChatMessage[]) => ({
       model,
       stream: false,

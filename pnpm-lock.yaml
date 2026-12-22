@@ -168,6 +168,9 @@ importers:
       '@pinia/nuxt':
         specifier: ^1.0.3
         version: 1.0.3(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(mlly@1.8.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.5.0)
+      '@sfxcode/quillmancer-providers':
+        specifier: workspace:*
+        version: link:../../pocs/providers
       '@sfxcode/quillmancer-story-format':
         specifier: workspace:*
         version: link:../../packages/story-format

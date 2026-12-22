@@ -72,6 +72,16 @@ describe.each(providers)('$name runner', (p) => {
     }
   })
 
+  it('sends extra headers after the defaults and keeps them out of errors', async () => {
+    const ok = fakeFetch([{ body: p.ok('a') }])
+    await p.make(ok.fn, { headers: { 'x-proxy-token': 'tok-777', 'content-type': 'application/json; charset=utf-8' } })('hi')
+    expect(headersOf(ok.calls[0]!)['x-proxy-token']).toBe('tok-777')
+    expect(headersOf(ok.calls[0]!)['content-type']).toBe('application/json; charset=utf-8')
+    const failing = fakeFetch([{ status: 403, body: `denied tok-777 ${p.name === 'ollama' ? '' : KEY}` }])
+    const error = await p.make(failing.fn, { headers: { 'x-proxy-token': 'tok-777' } })('hi').catch(e => e)
+    expect(JSON.stringify([error.message, error.body, error.stack])).not.toMatch(/tok-777|sk-secret/)
+  })
+
   it('passes the signal and propagates an abort', async () => {
     const controller = new AbortController()
     let seen: AbortSignal | undefined

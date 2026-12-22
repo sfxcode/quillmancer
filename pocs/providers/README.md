@@ -12,10 +12,11 @@ over.
 
 | Factory | Endpoint | Options |
 |---|---|---|
-| `createOpenRouterRunner` | `POST {baseUrl}/chat/completions` (default `https://openrouter.ai/api/v1`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `temperature?`, `maxTokens?` |
-| `createOllamaRunner` | `POST {baseUrl}/api/chat`, `stream: false` (default `http://localhost:11434`) | `model`, `system?`, `baseUrl?`, `fetch?`, `options?` |
-| `createAnthropicRunner` | `POST {baseUrl}/v1/messages` (default `https://api.anthropic.com`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `maxTokens?` (8192), `version?` (`2023-06-01`) |
+| `createOpenRouterRunner` | `POST {baseUrl}/chat/completions` (default `https://openrouter.ai/api/v1`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `temperature?`, `maxTokens?` |
+| `createOllamaRunner` | `POST {baseUrl}/api/chat`, `stream: false` (default `http://localhost:11434`) | `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `options?` |
+| `createAnthropicRunner` | `POST {baseUrl}/v1/messages` (default `https://api.anthropic.com`) | `apiKey`, `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `maxTokens?` (8192), `version?` (`2023-06-01`) |
 
+`headers` are extra request headers, merged after the defaults, never logged and removed from error excerpts.
 `model` is always required: there is no default, the caller decides. An empty `apiKey` or `model` throws a `TypeError`.
 A non-2xx answer, a body that is not JSON or a body without answer text throws a `ProviderError` (`provider`, `status`,
 `body` excerpt). The key and the request headers never appear in it. An abort rejects with the `AbortError` of `fetch`.
@@ -46,6 +47,8 @@ Call `run.reset()` before starting a new, unrelated conversation. In tests pass 
 ## Security
 - A key in browser code is visible to every visitor. For anything but a private experiment put a proxy in between and
   point `baseUrl` at it (the proxy holds the key).
+- From a browser Anthropic needs `headers: { 'anthropic-dangerous-direct-browser-access': 'true' }` (the runner does not
+  add it for you). Ollama needs `OLLAMA_ORIGINS` set to the page's origin (for example `OLLAMA_ORIGINS=http://localhost:3000 ollama serve`).
 - The runners never log; errors carry a short body excerpt with the key removed, but the response body of a provider is
   still data you should not show blindly.
 - This is a proof of concept: no retries, no rate limiting, no streaming.

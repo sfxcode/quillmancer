@@ -41,6 +41,8 @@ Screenshots from the [demo apps](https://sfxcode.github.io/quillmancer/guide/dem
 The Drowned Bell demo uses SRD 5.2.1 content (CC BY 4.0, Wizards of the Coast); the generators demo uses the Ironsworn
 oracles (CC BY 4.0, Shawn Tomkin). Both credits are shown in the footer of the demos.
 
+The demo apps can call an AI provider (Ollama, OpenRouter, Anthropic) from the browser, opt-in and as a proof of concept; see "Using an AI provider in the demos" in [apps/shell/README.md](apps/shell/README.md).
+
 ## Packages
 
 | Package | What it does |

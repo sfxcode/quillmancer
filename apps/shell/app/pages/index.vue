@@ -11,6 +11,9 @@ const chosen = ref<string[]>([...useAppConfig().shell.rulesetIds])
 const { editing, tab, close } = useWorkshopView()
 const { data: records } = useIdeas()
 const shared = useWorkshopDraft()
+const { storyRunner, reviseRunner, reset: resetConversations } = useAiProvider()
+// A new or another idea starts new conversations
+watch(() => editing.value?.id ?? editing.value?.idea, resetConversations)
 // The checked story of the open idea: the one just checked, else the one saved with the idea
 const ideaDraft = computed(() => {
   const id = editing.value?.id
@@ -71,6 +74,7 @@ function openStory(record: IdeaRecord) {
 <template>
   <div class="space-y-6">
     <WorkshopRulesetPicker v-model="chosen" :locale="locale" />
+    <AiProviderSettings :locale="locale" />
     <template v-if="editing">
       <UTabs
         :items="tabs"
@@ -90,6 +94,7 @@ function openStory(record: IdeaRecord) {
         :ruleset-ids="chosen"
         :locale="locale"
         :idea-id="editing.id"
+        :runner="storyRunner"
         @checked="(answer: { draft?: StoryDraft }) => answer.draft && (tab = 'draft')"
         @draft="tab = 'draft'"
       />
@@ -104,6 +109,13 @@ function openStory(record: IdeaRecord) {
             icon="i-lucide-book-open-text"
             label="View story"
             @click="tab = 'story'"
+          />
+          <WorkshopReviseDialog
+            v-if="reviseRunner"
+            :runner="reviseRunner"
+            :draft="ideaDraft.draft"
+            :ruleset-ids="chosen"
+            :locale="locale"
           />
         </template>
       </WorkshopDraftPanel>

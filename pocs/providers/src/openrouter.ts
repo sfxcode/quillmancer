@@ -8,6 +8,8 @@ export interface OpenRouterOptions {
   /** Default https://openrouter.ai/api/v1 */
   baseUrl?: string
   fetch?: FetchLike
+  /** Extra request headers, merged after the defaults (for example a proxy token). Never logged or put in an error. */
+  headers?: Record<string, string>
   temperature?: number
   maxTokens?: number
 }
@@ -19,9 +21,9 @@ export function createOpenRouterRunner(options: OpenRouterOptions): Conversation
   return createConversation({
     provider: 'openrouter',
     url: `${trimSlash(options.baseUrl ?? 'https://openrouter.ai/api/v1')}/chat/completions`,
-    headers: { authorization: `Bearer ${apiKey}` },
+    headers: { authorization: `Bearer ${apiKey}`, ...options.headers },
     fetch: options.fetch,
-    secrets: [apiKey],
+    secrets: [apiKey, ...Object.values(options.headers ?? {})],
     body: (messages: ChatMessage[]) => ({
       model,
       messages: options.system ? [{ role: 'system', content: options.system }, ...messages] : messages,
