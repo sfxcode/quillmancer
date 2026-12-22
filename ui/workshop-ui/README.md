@@ -32,6 +32,19 @@ The same loop without the panel: `runPrompt({ prompt, runner, rulesets, locale?,
 `@sfxcode/quillmancer-workshop-ui/editor` returns `{ ok, draft?, answer, rounds, reason, error? }` with `reason` one of
 `'valid' | 'maxRounds' | 'aborted' | 'error'`.
 
+### Revising by patch
+
+`WorkshopReviseDialog` (props `runner`, optional `draft`, `rulesetIds`, `locale`; event `draft`) revises the checked story
+with a small patch instead of a whole new draft. It is shown only with a `runner` and a story (the one the prompt panel
+left behind, or `draft`). The user writes a change request, optionally limits it to some items, and runs it; rounds are
+listed live, a valid patch is previewed as added, removed and changed places with ref and path, findings and hints are
+shown, and Accept hands the patched story on like a checked one (shared draft and `draft` event). Discard changes nothing.
+
+Without the dialog: `runRevision({ draft, request, focus?, runner, rulesets?, locale?, maxRounds?, signal?, onRound?, strict?, stateless? })`
+from `@sfxcode/quillmancer-workshop-ui/editor` returns `{ ok, patch?, draft?, diff?, findings, answer, rounds, reason, error? }`;
+`describePatch(draft, patch)` gives the preview list. The loop is a conversation: runners that keep it (the providers
+proof of concept) work best; for a stateless function pass `stateless: true`.
+
 How a game system joins: [docs/building-a-ruleset.md](docs/building-a-ruleset.md).
 
 ## Storage
