@@ -65,6 +65,25 @@ These names do not exist in the catalogue. Use exactly one of the names given or
 
 `correctionPrompt({ truncated: true, errors: [] })` asks the AI to continue where it stopped instead.
 
+To drive an answer to a valid result, `correctionLoop` repeats ask, check, correct. Model call and checker are injected, so
+the kit stays free of providers and of the checker's package:
+
+```ts
+import { correctionLoop } from '@sfxcode/quillmancer-prompt-kit'
+
+const out = await correctionLoop({
+  prompt,
+  run: (p, { signal }) => askModel(p, signal),                 // your conversation with the AI
+  evaluate: (answer) => { const d = readDraft(answer); return { ok: d.ok, result: d.draft, findings: checkDraft(d).errors, truncated: d.truncated } },
+  maxRounds: 3,                                                // default 3, integer >= 1
+  onRound: info => showProgress(info.round)
+})
+out.reason // 'valid' | 'maxRounds' | 'aborted' | 'error'; out.rounds is the history, out.result the checked value
+```
+
+It stops at the first `ok`, never makes more than `maxRounds` calls and does not throw for `run`/`evaluate` errors. A
+truncated answer gets the continue request and the new part is appended before the next check.
+
 ## Documentation
 
 - [docs/architecture.md](docs/architecture.md) – the modules and the rules they follow.

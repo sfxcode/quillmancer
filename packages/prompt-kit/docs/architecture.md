@@ -57,6 +57,23 @@ Texts come from `CORRECTION_TEXTS.en` / `.de`, or the caller passes its own `Cor
 `storyOnlySection({ minClues, locale })` reuses the same table for its clue rule (`clues`, optional in own tables; English
 is the fallback). `minClues` defaults to 3 and should equal the checker's `minClues`; the rest of the block stays English.
 
+## The correction loop (`correctionLoop.ts`)
+
+`correctionLoop({ prompt, run, evaluate, buildCorrection?, maxRounds = 3, signal?, onRound? })` resolves to
+`{ ok, result?, answer, rounds, reason, error? }`. Everything with side effects is injected: `run(prompt, { round, signal })`
+calls the model (a conversation, since later prompts refer to the previous answer), `evaluate(answer)` returns
+`{ ok, result?, findings, truncated? }`.
+
+- Round 1 sends `prompt`; after a failed check `buildCorrection({ answer, findings, round, truncated })` words the next one.
+  The default `defaultCorrection` uses `correctionPrompt` (English; findings may be strings or `{ path?, text }` objects).
+- It stops at the first `ok` (`reason: 'valid'`). After `maxRounds` failed rounds: `'maxRounds'`; no extra correction is built.
+- `truncated`: the next prompt is the continue request and the new part is appended to the answer before `evaluate` runs
+  again; otherwise the new answer replaces the old. `rounds[i].answer` holds only the part of that round, `answer` the whole.
+- `run`, `evaluate`, `buildCorrection` and `onRound` errors end the loop with `reason: 'error'` and `error`; an aborted signal
+  (checked before and after each model call) ends it with `'aborted'`. Finished rounds stay in `rounds`.
+- An invalid `maxRounds` (not an integer >= 1) throws a `RangeError` before anything runs.
+- `onRound` gets each round plus `ok` after its check, for progress display.
+
 ## Why this split
 
 The package holds what every AI feature of a roleplaying tool repeats; the prompts themselves (what to ask for a

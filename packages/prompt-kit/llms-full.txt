@@ -71,6 +71,25 @@ These names do not exist in the catalogue. Use exactly one of the names given or
 
 `correctionPrompt({ truncated: true, errors: [] })` asks the AI to continue where it stopped instead.
 
+To drive an answer to a valid result, `correctionLoop` repeats ask, check, correct. Model call and checker are injected, so
+the kit stays free of providers and of the checker's package:
+
+```ts
+import { correctionLoop } from '@sfxcode/quillmancer-prompt-kit'
+
+const out = await correctionLoop({
+  prompt,
+  run: (p, { signal }) => askModel(p, signal),                 // your conversation with the AI
+  evaluate: (answer) => { const d = readDraft(answer); return { ok: d.ok, result: d.draft, findings: checkDraft(d).errors, truncated: d.truncated } },
+  maxRounds: 3,                                                // default 3, integer >= 1
+  onRound: info => showProgress(info.round)
+})
+out.reason // 'valid' | 'maxRounds' | 'aborted' | 'error'; out.rounds is the history, out.result the checked value
+```
+
+It stops at the first `ok`, never makes more than `maxRounds` calls and does not throw for `run`/`evaluate` errors. A
+truncated answer gets the continue request and the new part is appended before the next check.
+
 ## Documentation
 
 - [docs/architecture.md](docs/architecture.md) – the modules and the rules they follow.
@@ -152,6 +171,23 @@ Texts come from `CORRECTION_TEXTS.en` / `.de`, or the caller passes its own `Cor
 
 `storyOnlySection({ minClues, locale })` reuses the same table for its clue rule (`clues`, optional in own tables; English
 is the fallback). `minClues` defaults to 3 and should equal the checker's `minClues`; the rest of the block stays English.
+
+## The correction loop (`correctionLoop.ts`)
+
+`correctionLoop({ prompt, run, evaluate, buildCorrection?, maxRounds = 3, signal?, onRound? })` resolves to
+`{ ok, result?, answer, rounds, reason, error? }`. Everything with side effects is injected: `run(prompt, { round, signal })`
+calls the model (a conversation, since later prompts refer to the previous answer), `evaluate(answer)` returns
+`{ ok, result?, findings, truncated? }`.
+
+- Round 1 sends `prompt`; after a failed check `buildCorrection({ answer, findings, round, truncated })` words the next one.
+  The default `defaultCorrection` uses `correctionPrompt` (English; findings may be strings or `{ path?, text }` objects).
+- It stops at the first `ok` (`reason: 'valid'`). After `maxRounds` failed rounds: `'maxRounds'`; no extra correction is built.
+- `truncated`: the next prompt is the continue request and the new part is appended to the answer before `evaluate` runs
+  again; otherwise the new answer replaces the old. `rounds[i].answer` holds only the part of that round, `answer` the whole.
+- `run`, `evaluate`, `buildCorrection` and `onRound` errors end the loop with `reason: 'error'` and `error`; an aborted signal
+  (checked before and after each model call) ends it with `'aborted'`. Finished rounds stay in `rounds`.
+- An invalid `maxRounds` (not an integer >= 1) throws a `RangeError` before anything runs.
+- `onRound` gets each round plus `ok` after its check, for progress display.
 
 ## Why this split
 
