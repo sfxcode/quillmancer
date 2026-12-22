@@ -16,7 +16,17 @@ const connections = new Map<string, Promise<IDBPDatabase>>()
 function open(database: string): Promise<IDBPDatabase> {
   let connection = connections.get(database)
   if (!connection) {
-    connection = openDB(database, 1, { upgrade: db => void db.createObjectStore(STORE) }).catch((error) => {
+    // Another tab that upgrades or deletes the database must not wait for this connection: close it, a later call reopens
+    const release = () => {
+      connections.delete(database)
+      void opened.then(db => db.close(), () => {})
+    }
+    const opened: Promise<IDBPDatabase> = openDB(database, 1, {
+      upgrade: db => void db.createObjectStore(STORE),
+      blocking: release,
+      terminated: () => void connections.delete(database)
+    })
+    connection = opened.catch((error) => {
       connections.delete(database)
       throw error
     })
@@ -54,7 +64,8 @@ export async function clearWorkshopCache(database: string = WORKSHOP_DATABASE): 
     if (connection) (await connection).close()
   } catch { /* already closed */ }
   connections.delete(database)
-  await deleteDB(database)
+  // `blocked` only fires while another connection is open; the delete then waits and settles once it closes
+  await deleteDB(database, { blocked: () => {} })
 }
 
 // For a filter of the application's own persister: true for a cache entry that belongs to the workshop

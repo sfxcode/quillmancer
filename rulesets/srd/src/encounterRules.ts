@@ -16,9 +16,10 @@ export const XP_BUDGET: readonly (readonly [number, number, number])[] = [
 
 const DANGER_COLUMN: Record<EncounterDanger, 0 | 1 | 2> = { low: 0, moderate: 1, high: 2 }
 
-// The XP budget of one character; a level outside 1 to 20 counts as the nearest one
+// The XP budget of one character; a level outside 1 to 20 counts as the nearest one, a non-finite one as 1
 export function xpBudgetPerCharacter(level: number, danger: EncounterDanger): number {
-  const row = XP_BUDGET[Math.min(20, Math.max(1, Math.round(level))) - 1]!
+  const clamped = Number.isFinite(level) ? Math.min(20, Math.max(1, Math.round(level))) : 1
+  const row = XP_BUDGET[clamped - 1]!
   return row[DANGER_COLUMN[danger]]
 }
 
