@@ -149,6 +149,11 @@ function objects(text: string): Array<{ start: number, end: number }> {
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 // More parts than this are not an answer split on purpose; the number comes from the pasted text, so it is capped
 const MAX_PARTS = 100
+// AIs write numbers as 1 or "1" (like the version, see draftVersion)
+const asNumber = (v: unknown): number | undefined => {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v) : Number.NaN
+  return Number.isFinite(n) ? n : undefined
+}
 const LISTS = ['entries', 'encounters', 'sessions'] as const
 
 // An answer split on purpose: objects with `part` (1, 2, …) and `parts` (the total). The first part brings the
@@ -160,14 +165,15 @@ function mergeParts(text: string, findings: Findings): ReadResult | undefined {
   for (const { start } of found) {
     try {
       const value = JSON.parse(scan(text, start).cleaned) as unknown
-      if (!isRecord(value) || typeof value.part !== 'number') return undefined
-      parsed.push(value)
+      const part = isRecord(value) ? asNumber(value.part) : undefined
+      if (!isRecord(value) || part === undefined) return undefined
+      parsed.push({ ...value, part, parts: asNumber(value.parts) })
     } catch {
       return undefined
     }
   }
   parsed.sort((a, b) => Number(a.part) - Number(b.part))
-  const total = Math.min(MAX_PARTS, Math.max(...parsed.map(p => (typeof p.parts === 'number' && Number.isFinite(p.parts) ? Math.floor(p.parts) : 0)), parsed.length))
+  const total = Math.min(MAX_PARTS, Math.max(...parsed.map(p => Math.floor(asNumber(p.parts) ?? 0)), parsed.length))
   const have = new Set(parsed.map(p => p.part))
   const missing = Array.from({ length: total }, (_, i) => i + 1).filter(n => !have.has(n))
   if (missing.length) {
@@ -205,6 +211,18 @@ export function readDraft(answer: string): ReadResult {
 // The keys that make a JSON object look like a story draft
 const DRAFT_KEYS = ['campaign', 'entries', 'encounters', 'sessions', 'format', 'part'] as const
 
+// Without a complete draft object: a cut-off answer may follow prose with braces (`Here is {your} story: {"campaign":…`).
+// Prefer the first `{` that never closes and opens a JSON key; then any `{` that never closes; else the first `{`.
+function cutOffStart(text: string): number {
+  let unclosed = -1
+  for (let i = text.indexOf('{'); i !== -1; i = text.indexOf('{', i + 1)) {
+    if (scan(text, i).end !== -1) continue
+    if (/^\{\s*"/.test(text.slice(i, i + 200))) return i
+    if (unclosed === -1) unclosed = i
+  }
+  return unclosed === -1 ? text.indexOf('{') : unclosed
+}
+
 // Where the draft starts: the first complete object that reads as JSON and has a draft key, so braces in a sentence
 // before it (`Here is {your} story: {...}`) don't count. Without such an object: the first `{`, as ever. `others` is
 // the number of further objects that look like a draft: the AI may have answered twice, and only the first is read.
@@ -218,7 +236,8 @@ function draftStart(text: string): { start: number, others: number } {
       // Not JSON: a brace in the prose
     }
   }
-  return starts.length ? { start: starts[0]!, others: starts.length - 1 } : { start: text.indexOf('{'), others: 0 }
+  if (starts.length) return { start: starts[0]!, others: starts.length - 1 }
+  return { start: cutOffStart(text), others: 0 }
 }
 
 function readOne(text: string): ReadResult {
