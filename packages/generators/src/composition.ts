@@ -2,7 +2,7 @@
 // units by shares, filling a person's or a place's things up to a budget, and trying again until a name is free.
 // The catalogues, chances, shares and budgets are the ruleset's; these are only the draws, in a fixed order.
 import type { Rng } from './random.ts'
-import { weightedBy } from './random.ts'
+import { weightedByOrUndefined } from './random.ts'
 
 export interface FeatureOptions<K> {
   // Exactly these features (a choice of the user) instead of the chances
@@ -81,7 +81,7 @@ export function drawToBudget<D>(sources: readonly BudgetSource<D>[], options: Bu
   const upper = options.budget * (1 + options.tolerance)
   const attempts = options.attempts ?? 40
   for (let attempt = 0; attempt < attempts && taken.length + (options.startCount ?? 0) < options.maxItems && sum < options.budget * (1 - options.tolerance); attempt++) {
-    const drawn = (weightedBy(sources, s => s.weight, rng) as BudgetSource<D> | undefined)?.draw()
+    const drawn = weightedByOrUndefined(sources, s => s.weight, rng)?.draw()
     if (drawn === undefined || sum + options.valueOf(drawn) > upper) continue
     if (!options.accept(drawn)) continue
     sum += options.valueOf(drawn)

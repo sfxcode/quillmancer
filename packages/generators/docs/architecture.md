@@ -32,6 +32,9 @@ A game system lives entirely in its ruleset: names, catalogues, chances, tables 
 - `diceDistribution` gives exact probabilities (used by `rowChance` to show "17 %" next to a row).
 - Tables are rows with `from`–`to`. `checkRows` reports findings as codes – `notInteger`, `reversed`, `outOfRange`,
   `overlap`, `gaps` – that the caller words in its language. `rangesByWeight` builds rows from weights.
+- `checkChainTables(tables, { dice? })` checks chain tables without rolling them: `unknownTable` (a follow-up names a table
+  that does not exist, which `chainRoller` skips silently), `invalidDice`, `invalidCount` and `rows` (a `checkRows` finding
+  with the table's `source`).
 
 ## Generators and rulesets (`generator.ts`)
 

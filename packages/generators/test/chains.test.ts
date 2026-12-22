@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chainRoller, createRegistry, createRng, defineGenerator, keptBefore, UnknownGeneratorError } from '../src'
+import { chainRoller, checkChainTables, createRegistry, createRng, defineGenerator, keptBefore, UnknownGeneratorError } from '../src'
 import type { NamedChainTable, Ruleset } from '../src'
 
 // An own-design harbour table: a crew rolled before, a fight leading to a named table, a count per row
@@ -81,5 +81,36 @@ describe('invalid dice notation', () => {
   it('throws instead of rolling a silent 1', () => {
     const broken: Record<string, NamedChainTable<never>> = { a: { key: 'a', dice: 'two dice', rows: [{ from: 1, to: 1, text: 'x' }] } }
     expect(() => chainRoller(broken, createRng(1)).rollNamed(broken.a!)).toThrow('"two dice" is not valid dice notation')
+  })
+})
+
+describe('checkChainTables', () => {
+  it('accepts valid tables', () => {
+    expect(checkChainTables(tables).filter(f => f.code !== 'rows')).toEqual([])
+  })
+
+  it('reports unknown follow-ups, unreadable dice and counts, and gaps in nested tables', () => {
+    const bad: Record<string, NamedChainTable<string>> = {
+      a: {
+        key: 'a', dice: '1d4',
+        before: [{ dice: 'oops', rows: [{ from: 1, to: 1, text: 'x' }] }],
+        rows: [
+          { from: 1, to: 2, text: 'x', count: 'many', next: { table: 'missing' } },
+          { from: 3, to: 4, text: 'y', next: { dice: '1d2', rows: [{ from: 1, to: 1, text: 'z' }] } }
+        ]
+      }
+    }
+    const findings = checkChainTables(bad)
+    expect(findings).toContainEqual({ code: 'unknownTable', source: 'a', row: 1, table: 'missing' })
+    expect(findings).toContainEqual({ code: 'invalidDice', source: 'a#0', dice: 'oops' })
+    expect(findings).toContainEqual({ code: 'invalidCount', source: 'a', row: 1, count: 'many' })
+    expect(findings).toContainEqual({ code: 'rows', source: 'a>3', finding: { code: 'gaps', gaps: [{ from: 2, to: 2 }] } })
+  })
+
+  it('does not change the roller: an unknown follow-up is still skipped', () => {
+    const t: Record<string, NamedChainTable<string>> = { a: { key: 'a', dice: '1d2', rows: [{ from: 1, to: 2, text: 'x', next: { table: 'nope' } }] } }
+    const roller = chainRoller(t, createRng(1))
+    roller.rollNamed(t.a!)
+    expect(roller.steps).toHaveLength(1)
   })
 })

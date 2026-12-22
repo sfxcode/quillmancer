@@ -5,6 +5,8 @@
 import type { DiceOptions } from './dice.ts'
 import { parseDice, rollDice } from './dice.ts'
 import type { Rng } from './random.ts'
+import type { TableFinding } from './table.ts'
+import { checkRows } from './table.ts'
 
 export interface ChainRow<A> {
   from: number
@@ -121,4 +123,42 @@ export function keptBefore(steps: readonly ChainStep[], index: number): FixedRes
     ...(s.gaps ?? []).map(result => ({ result })),
     { result: s.result, ...(s.count !== undefined ? { count: s.count } : {}) }
   ])
+}
+
+export type ChainFinding
+  // A follow-up names a table that is not among the tables (the roller skips it silently)
+  = | { code: 'unknownTable', source: string, row: number, table: string }
+    // The dice of a table cannot be read (the roller throws when it rolls it)
+    | { code: 'invalidDice', source: string, dice: string }
+    // The count of a row cannot be read as dice or as a number (the roller falls back to 1)
+    | { code: 'invalidCount', source: string, row: number, count: string }
+    // A gap, overlap or range problem of a table's rows (see checkRows); `row` counts from 1
+    | { code: 'rows', source: string, finding: TableFinding }
+
+// Checks chain tables without rolling them. `source` names the table as a step does: the key, `key#i` for the i-th
+// `before` table, and `parent>from` for an inline follow-up of the row starting at `from`.
+export function checkChainTables<A>(tables: Readonly<Record<string, NamedChainTable<A>>>, options: { dice?: DiceOptions } = {}): ChainFinding[] {
+  const findings: ChainFinding[] = []
+  const checkTable = (table: ChainTable<A>, source: string) => {
+    const dice = parseDice(table.dice, options.dice)
+    if (!dice) findings.push({ code: 'invalidDice', source, dice: table.dice })
+    for (const finding of checkRows(table.rows, dice ?? undefined)) findings.push({ code: 'rows', source, finding })
+    table.rows.forEach((row, index) => {
+      if (row.count && !parseDice(row.count, options.dice) && !Number.isFinite(Number(row.count))) {
+        findings.push({ code: 'invalidCount', source, row: index + 1, count: row.count })
+      }
+      if (!row.next) return
+      if ('table' in row.next) {
+        if (!Object.hasOwn(tables, row.next.table)) findings.push({ code: 'unknownTable', source, row: index + 1, table: row.next.table })
+      } else {
+        checkTable(row.next, `${source}>${row.from}`)
+      }
+    })
+  }
+  for (const [mapKey, table] of Object.entries(tables)) {
+    const key = table.key ?? mapKey
+    ;(table.before ?? []).forEach((b, i) => checkTable(b, `${key}#${i}`))
+    checkTable(table, key)
+  }
+  return findings
 }

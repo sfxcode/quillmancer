@@ -200,3 +200,18 @@ describe('nearest ref in findings', () => {
     expect(findingText(typo, 'de')).toMatch(/Meinst du .place:old-mill.\?/)
   })
 })
+
+describe('nearest ref for an unknown parent', () => {
+  it('suggests the closest ref of the draft for a typo in parent', () => {
+    const draft = {
+      campaign: { name: 'x' },
+      entries: [
+        { ref: 'npc:zz1', type: 'npc', name: 'Zed' },
+        { ref: 'npc:zz2', type: 'npc', name: 'Zee', parent: 'npc:zz11' }
+      ]
+    }
+    const f = checkDraft(draft).findings.find(x => x.code === 'unknownRef' && x.path === 'entries[1].parent')
+    expect(f?.params).toEqual({ ref: 'npc:zz11', nearest: 'npc:zz1' })
+    expect(findingText(f!)).toContain('Did you mean "npc:zz1"?')
+  })
+})

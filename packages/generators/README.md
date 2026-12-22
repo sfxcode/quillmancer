@@ -65,7 +65,7 @@ Run it with a ruleset that lacks `omens` and you get a `MissingCapabilityError` 
 
 | Module | Contents |
 |---|---|
-| `random` | `createRng`, `seedFrom`, `between`, `d100`, `chance`, `pick`, `pickOne`, `weighted`, `weightedBy`, `weightedValue`, `weightedDistinct`, `shuffle`, `sample` |
+| `random` | `createRng`, `seedFrom`, `between`, `d100`, `chance`, `pick`, `pickOne`, `weighted`, `weightedBy`, `weightedByOrUndefined`, `weightedValue`, `weightedDistinct`, `shuffle`, `sample` |
 | `dice` | `parseDice` (`2d6+1`, `d100`, `d%`, own letters such as `W`), `formatDice`, `rollDice`, `diceRange`, `diceDistribution` |
 | `table` | `rowFor`, `rollTable`, `checkRows` (gaps, overlaps, range), `rowChance`, `rangePerResult`, `rangesByWeight` |
 | `ids` | `randomIds`, `seededIds`, `nextId`, `withIds`, `currentIds` |
@@ -74,7 +74,7 @@ Run it with a ruleset that lacks `omens` and you get a `MissingCapabilityError` 
 | `places` | `settlementGenerator`, `shopGenerator`, `innGenerator`, `PLACE_GENERATORS` |
 | `neutral` | `NEUTRAL`, `NEUTRAL_DATA`, `NEUTRAL_NAMES`, `NEUTRAL_STYLES` – a small ruleset of our own design |
 | `conformance` | `checkRulesetData`, `checkGenerators`, `checkEncounterRules`, `checkNpcRules`, `checkConformance`, `validateRuleset` |
-| building blocks | `forage`, `rollWeather`, `createTrap(s)`, `fillBudget`, `drawSingles`, `rollFeatures`, `splitByShares`, `drawToBudget`, `retryWhile`, `rollStock`, `bestOf`, `assignByPriority`, `meetBounds`, `chainRoller`, `gatherHearsay`, `rollTruth`, `pickTeller`, `layersFrom`, `placeInRows`, `rollEncounter`, `rerollEncounterPart`, `encounterGenerator`, `rollNpc`, `rollNpcs`, `rerollNpcPart`, `npcGenerator`, `checkNpcRules` |
+| building blocks | `forage`, `rollWeather`, `createTrap(s)`, `fillBudget`, `drawSingles`, `rollFeatures`, `splitByShares`, `drawToBudget`, `retryWhile`, `rollStock`, `bestOf`, `assignByPriority`, `meetBounds`, `chainRoller`, `checkChainTables`, `gatherHearsay`, `rollTruth`, `pickTeller`, `layersFrom`, `placeInRows`, `rollEncounter`, `rerollEncounterPart`, `encounterGenerator`, `rollNpc`, `rollNpcs`, `rerollNpcPart`, `npcGenerator`, `checkNpcRules` |
 
 ## Documentation
 

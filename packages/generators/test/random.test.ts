@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { seededIds, between, createRng, pick, sample, seedFrom, shuffle, weighted, weightedBy } from '../src'
+import { seededIds, between, createRng, pick, sample, seedFrom, shuffle, weighted, weightedBy, weightedByOrUndefined } from '../src'
 
 describe('seeded randomness', () => {
   it('gives the same numbers for the same seed, text or number', () => {
@@ -54,5 +54,16 @@ describe('rngs at the edges of [0, 1]', () => {
   })
   it('ids only use the alphabet', () => {
     for (const value of edges) expect(seededIds(() => value, 6)()).toMatch(/^[0-9a-z]{6}$/)
+  })
+})
+
+describe('weightedByOrUndefined', () => {
+  it('returns undefined for an empty list without drawing, and draws like weightedBy otherwise', () => {
+    const rng = createRng(3)
+    const before = createRng(3)()
+    expect(weightedByOrUndefined<{ w: number }>([], x => x.w, rng)).toBeUndefined()
+    expect(rng()).toBe(before)
+    const list = [{ w: 1, n: 'a' }, { w: 5, n: 'b' }, { w: 2, n: 'c' }]
+    expect(weightedByOrUndefined(list, x => x.w, createRng(9))).toBe(weightedBy(list, x => x.w, createRng(9)))
   })
 })

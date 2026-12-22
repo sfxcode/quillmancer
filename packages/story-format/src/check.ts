@@ -154,7 +154,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
     if (!isObject(entry)) return
     const path = `entries[${i}]`
     if (entry.parent !== undefined) {
-      if (!entryTypes.has(entry.parent)) findings.error(`${path}.parent`, 'unknownRef', { ref: String(entry.parent) })
+      if (!entryTypes.has(entry.parent)) findings.error(`${path}.parent`, 'unknownRef', { ref: String(entry.parent), ...(typeof entry.parent === 'string' ? nearest(entry.parent) : {}) })
       else if (entryTypes.get(entry.parent) !== entry.type) findings.error(`${path}.parent`, 'parentTypeMismatch', { ref: entry.parent })
       else if (entry.parent === entry.ref) findings.error(`${path}.parent`, 'parentSelf')
     }

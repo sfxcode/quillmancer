@@ -128,7 +128,7 @@ export function createMatcher(items: ReadonlyArray<string | CatalogItem>, option
         for (const a of inputs) for (const b of own) score = Math.max(score, similarity(a, b))
         const shared = (item.tags ?? []).filter(t => tags.has(normalizeName(t))).length
         return { name: item.name, score: Math.min(1, score + Math.min(shared, 2) * 0.1) }
-      }).filter(c => c.score > 0).sort((x, y) => y.score - x.score || x.name.localeCompare(y.name))
+      }).filter(c => c.score > 0).sort((x, y) => y.score - x.score || (x.name < y.name ? -1 : x.name > y.name ? 1 : 0))
       const candidates = scored.slice(0, limit).map(c => ({ name: c.name, score: Math.round(c.score * 100) / 100 }))
       const [best, second] = scored
       if (best && best.score >= minScore && (!second || best.score - second.score >= margin)) {
