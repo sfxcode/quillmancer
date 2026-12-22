@@ -2,17 +2,23 @@ import type { StoryIdea } from './idea'
 import type { WorkshopRuleset } from './workshop'
 import { workshopBlockOffered, workshopBlocks } from './workshop'
 
-// How complete an idea is, in four steps. Pure; the numbers are the thresholds below.
-//  minimum: title, premise and every `minimum` block are filled
-//  medium:  minimum, and at least 3 of 4 `medium` blocks
-//  optimum: medium, and at least half of the extra blocks (the ones without a tier)
-// A tier without any block is skipped (see below).
+/**
+ * How complete an idea is, in four steps. Pure; the numbers are the thresholds below.
+ *  minimum: title, premise and every `minimum` block are filled
+ *  medium:  minimum, and at least 3 of 4 `medium` blocks
+ *  optimum: medium, and at least half of the extra blocks (the ones without a tier)
+ * A tier without any block is skipped (see below).
+ */
 export type CompletenessLevel = 'none' | 'minimum' | 'medium' | 'optimum'
 
+/** The completeness levels of an idea, from the lowest to the highest. */
 export const COMPLETENESS_LEVELS: readonly CompletenessLevel[] = ['none', 'minimum', 'medium', 'optimum']
+/** Share of the wanted blocks an idea needs to reach the medium level. */
 export const MEDIUM_SHARE = 0.75
+/** Share of the wanted blocks an idea needs to reach the optimum level. */
 export const OPTIMUM_SHARE = 0.5
 
+/** One level of completeness with the blocks it asks for. */
 export interface CompletenessTier {
   // Blocks (or `title`, `premise`) of the tier, how many are filled, how many are needed for the step
   keys: string[]
@@ -21,6 +27,7 @@ export interface CompletenessTier {
   missing: string[]
 }
 
+/** How complete an idea is: its level and the blocks still missing. */
 export interface IdeaCompleteness {
   level: CompletenessLevel
   tiers: { minimum: CompletenessTier, medium: CompletenessTier, optimum: CompletenessTier }
@@ -33,6 +40,7 @@ const tier = (keys: string[], filledKeys: Set<string>, share: number): Completen
   return { keys, filled: filled.length, needed: Math.ceil(keys.length * share), missing: keys.filter(k => !filledKeys.has(k)) }
 }
 
+/** Rates how complete an idea is for the workshop, from its filled blocks. */
 export function workshopCompleteness(idea: StoryIdea, rulesets: readonly WorkshopRuleset[]): IdeaCompleteness {
   const offered = workshopBlocks(rulesets).filter(b => workshopBlockOffered(b, idea, rulesets))
   const filledKeys = new Set(idea.blocks.filter(b => b.text.trim()).map(b => b.key))

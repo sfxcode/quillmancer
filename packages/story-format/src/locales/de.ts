@@ -1,7 +1,7 @@
 import type { FormatTexts } from '../spec'
 import type { MessageParams } from './index'
 
-// German texts of all findings (the only place in the package where German is allowed).
+/** German texts of all findings (the only place in the package where German is allowed). */
 export const de = {
   noJsonObject: () => 'Kein JSON-Objekt gefunden: Die Antwort enthält keine öffnende geschweifte Klammer „{“.',
   textBeforeJson: (p: MessageParams) => `Text vor dem JSON übergangen: „${p.excerpt}“`,
@@ -53,7 +53,7 @@ export const de = {
   ideaUnknownCreature: (p: MessageParams) => `„${p.name}“ steht nicht im Wesen-Katalog; die KI bekommt es als Wunsch, beim Import ist vielleicht eine Zuordnung nötig.`
 } satisfies Record<keyof typeof import('./en').en, (p: MessageParams) => string>
 
-// German texts of the neutral workshop (workshop.ts): the block catalogue and the label
+/** German texts of the neutral workshop (workshop.ts): the block catalogue and the label */
 export const NEUTRAL_WORKSHOP_DE = {
   label: 'Neutral',
   plot: { title: 'Handlung', hint: 'Die Hauptlinie der Geschichte in wenigen Schritten.' },
@@ -73,6 +73,7 @@ export const NEUTRAL_WORKSHOP_DE = {
 // The explanations of the format description for an AI (`describeFormat`); keys, values and shapes stay English
 const code = (s: string) => `\`${s}\``
 
+/** The German texts of the format description. */
 export const FORMAT_DE: FormatTexts = {
   except: 'außer',
   oneObject: 'Ein JSON-Objekt',

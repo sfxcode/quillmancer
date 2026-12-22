@@ -7,8 +7,10 @@ import type { WorkshopStoryCheck } from './workshop'
 
 // ---- Names of a catalogue in a draft -------------------------------------------------------------------------------
 
-// A name of a catalogue that the draft uses, with the path it stands at: in an entry's ref (`ref:kind:name`) or in a
-// mention inside a text (`@[kind:name]`)
+/**
+ * A name of a catalogue that the draft uses, with the path it stands at: in an entry's ref (`ref:kind:name`) or in a
+ * mention inside a text (`@[kind:name]`)
+ */
 export interface CatalogueRef {
   path: string
   kind: string
@@ -18,6 +20,7 @@ export interface CatalogueRef {
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
+/** The external refs of a draft with their kind and name, for resolving against catalogues. */
 export function draftCatalogueRefs(draft: unknown, kinds: readonly string[]): CatalogueRef[] {
   const alternatives = kinds.map(escape).join('|')
   const ref = new RegExp(`^(?:ref:)?(${alternatives}):(.+)$`)
@@ -38,19 +41,23 @@ export function draftCatalogueRefs(draft: unknown, kinds: readonly string[]): Ca
   return found
 }
 
+/** The names of one catalogue kind. */
 export interface CatalogueList {
   names: readonly string[]
   // What kind of name, in the language of the check (e.g. "creature")
   label: string
 }
 
+/** Options of `checkCatalogueRefs`. */
 export interface CatalogueCheckOptions extends Pick<MatcherOptions, 'variants'> {
   // The hint for a name that matched a catalogue name only closely
   matched: (input: string, match: string) => string
 }
 
-// Checks every catalogue name of the draft against its list: a close match gives a hint, an unknown name goes to
-// `names` with the closest candidates. Kinds without a list are left alone.
+/**
+ * Checks every catalogue name of the draft against its list: a close match gives a hint, an unknown name goes to
+ * `names` with the closest candidates. Kinds without a list are left alone.
+ */
 export function checkCatalogueRefs(draft: unknown, lists: Readonly<Record<string, CatalogueList>>, options: CatalogueCheckOptions): WorkshopStoryCheck {
   const matchers = new Map<string, ReturnType<typeof createMatcher>>()
   const result: WorkshopStoryCheck = { lines: [], names: [] }
@@ -70,10 +77,13 @@ export function checkCatalogueRefs(draft: unknown, lists: Readonly<Record<string
 
 // ---- Scope ---------------------------------------------------------------------------------------------------------
 
+/** The part of a story the workshop works on. */
 export type WorkshopScope = 'short' | 'medium' | 'long'
 
-// How much the story should hold: up to 2 sessions short, up to 4 medium, else long; a brief idea one step smaller,
-// a detailed one one step larger
+/**
+ * How much the story should hold: up to 2 sessions short, up to 4 medium, else long; a brief idea one step smaller,
+ * a detailed one one step larger
+ */
 export function workshopScope(idea: Pick<StoryIdea, 'sessions' | 'detail'>): WorkshopScope {
   const steps = ['short', 'medium', 'long'] as const
   const base = idea.sessions <= 2 ? 0 : idea.sessions <= 4 ? 1 : 2
@@ -83,11 +93,13 @@ export function workshopScope(idea: Pick<StoryIdea, 'sessions' | 'detail'>): Wor
 
 // ---- Entries of a catalogue that fit a group -----------------------------------------------------------------------
 
+/** An entry with a level, for `entriesForLevels`. */
 export interface LevelledEntry {
   name: string
   level?: number
 }
 
+/** Options of `entriesForLevels`. */
 export interface FitOptions<T> {
   // At most this many go in (default 80)
   limit?: number
@@ -97,8 +109,10 @@ export interface FitOptions<T> {
   filter?: (entry: T) => boolean
 }
 
-// The entries whose level lies between the group's lowest level and `above` levels over its highest, sorted by level
-// and name. Over the limit an even sample across all levels comes back instead of the first in alphabetical order.
+/**
+ * The entries whose level lies between the group's lowest level and `above` levels over its highest, sorted by level
+ * and name. Over the limit an even sample across all levels comes back instead of the first in alphabetical order.
+ */
 export function entriesForLevels<T extends LevelledEntry>(all: readonly T[], from: number, to: number, options: FitOptions<T> = {}): T[] {
   const limit = options.limit ?? 80
   const above = options.above ?? 3

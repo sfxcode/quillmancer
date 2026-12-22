@@ -10,15 +10,17 @@ import type { Locale } from './locales'
 import { NEUTRAL_WORKSHOP_DE } from './locales/de'
 import type { SpecOptions } from './spec'
 
-// A text in one or more languages; a plain string counts for every language
+/** A text in one or more languages; a plain string counts for every language */
 export type Localized = string | Readonly<Partial<Record<Locale, string>>>
 
+/** Picks the text for a locale from a plain string or a per-locale map. */
 export function localized(text: Localized | undefined, locale: Locale = 'en'): string {
   if (text === undefined) return ''
   if (typeof text === 'string') return text
   return text[locale] || text.en || Object.values(text).find(Boolean) || ''
 }
 
+/** A choice offered in the workshop. */
 export interface WorkshopOption {
   value: string
   label: Localized
@@ -26,7 +28,7 @@ export interface WorkshopOption {
   prompt?: Localized
 }
 
-// One setting of the system, stored under `idea.extensions[ruleset.id][key]`
+/** One setting of the system, stored under `idea.extensions[ruleset.id][key]` */
 export interface WorkshopSetting {
   key: string
   label: Localized
@@ -44,7 +46,7 @@ export interface WorkshopSetting {
   default?: string | number | boolean | readonly string[]
 }
 
-// A building block the system offers in the editor, e.g. "main opponents" or "healing sources"
+/** A building block the system offers in the editor, e.g. "main opponents" or "healing sources" */
 export interface WorkshopBlock {
   key: string
   title: Localized
@@ -67,25 +69,26 @@ export interface WorkshopBlock {
   tier?: 'minimum' | 'medium'
 }
 
-// A condition on one setting of the system: the value is one of `is`, or (without `is`) true or non-empty
+/** A condition on one setting of the system: the value is one of `is`, or (without `is`) true or non-empty */
 export interface WorkshopCondition {
   setting: string
   is?: readonly (string | number | boolean)[]
 }
 
-// A named group of blocks in the editor
+/** A named group of blocks in the editor */
 export interface WorkshopBlockGroup {
   key: string
   title: Localized
   hint?: Localized
 }
 
-// A titled part of the prompt; the application turns it into text with its own prompt blocks
+/** A titled part of the prompt; the application turns it into text with its own prompt blocks */
 export interface WorkshopPromptSection {
   title: string
   body: string
 }
 
+/** What the workshop prompt sections are built from. */
 export interface WorkshopPromptContext {
   idea: StoryIdea
   locale: Locale
@@ -93,14 +96,14 @@ export interface WorkshopPromptContext {
   settings: Loose
 }
 
-// One finding of a system's own check, already worded in the locale
+/** One finding of a system's own check, already worded in the locale */
 export interface WorkshopLine {
   level: 'error' | 'hint'
   path: string
   text: string
 }
 
-// A name in the draft that the system's catalogue does not know, with the closest names to choose from
+/** A name in the draft that the system's catalogue does not know, with the closest names to choose from */
 export interface WorkshopName {
   path: string
   input: string
@@ -109,11 +112,13 @@ export interface WorkshopName {
   candidates: readonly string[]
 }
 
+/** A check the workshop runs on a written story. */
 export interface WorkshopStoryCheck {
   lines: WorkshopLine[]
   names: WorkshopName[]
 }
 
+/** The workshop configuration of a ruleset: blocks, settings, templates and examples. */
 export interface WorkshopRuleset {
   // Key of the system's settings in `idea.extensions` and the extension name in the story envelope
   id: string
@@ -145,7 +150,7 @@ export interface WorkshopRuleset {
   examples?: readonly WorkshopExample[]
 }
 
-// A ready-made idea the user can copy and change
+/** A ready-made idea the user can copy and change */
 export interface WorkshopExample {
   id: string
   title: Localized
@@ -189,7 +194,7 @@ function settingValue(setting: WorkshopSetting, raw: unknown): unknown {
   }
 }
 
-// The settings of one system as a complete object: unknown keys dropped, values coerced, defaults filled in
+/** The settings of one system as a complete object: unknown keys dropped, values coerced, defaults filled in */
 export function normalizeWorkshopSettings(ruleset: WorkshopRuleset, input: unknown): Loose {
   const raw = isObject(input) ? input : {}
   const out: Loose = {}
@@ -200,7 +205,7 @@ export function normalizeWorkshopSettings(ruleset: WorkshopRuleset, input: unkno
   return out
 }
 
-// What `normalizeIdea` and `checkIdea` need to know about the installed systems
+/** What `normalizeIdea` and `checkIdea` need to know about the installed systems */
 export function workshopIdeaOptions(rulesets: readonly WorkshopRuleset[]): IdeaOptions {
   const levels = rulesets.flatMap(r => r.levels ? [r.levels] : [])
   const creatures = rulesets.flatMap(r => r.creatures ?? [])
@@ -211,13 +216,16 @@ export function workshopIdeaOptions(rulesets: readonly WorkshopRuleset[]): IdeaO
   }
 }
 
+/** The result of `checkWorkshopIdea`: the idea and the findings. */
 export interface WorkshopIdeaResult {
   idea?: StoryIdea
   findings: Finding[]
 }
 
-// Checks an idea and normalizes the settings of every installed system; a system without settings leaves no
-// extension entry behind
+/**
+ * Checks an idea and normalizes the settings of every installed system; a system without settings leaves no
+ * extension entry behind
+ */
 export function checkWorkshopIdea(input: unknown, rulesets: readonly WorkshopRuleset[]): WorkshopIdeaResult {
   const result = checkIdea(input, workshopIdeaOptions(rulesets))
   if (!result.idea) return result
@@ -229,7 +237,7 @@ export function checkWorkshopIdea(input: unknown, rulesets: readonly WorkshopRul
   return { idea, findings: result.findings }
 }
 
-// Does the condition hold for the settings (already normalized)?
+/** Does the condition hold for the settings (already normalized)? */
 export function workshopConditionHolds(condition: WorkshopCondition | undefined, settings: Loose): boolean {
   if (!condition) return true
   const value = settings[condition.setting]
@@ -240,7 +248,7 @@ export function workshopConditionHolds(condition: WorkshopCondition | undefined,
   return Array.isArray(value) ? value.length > 0 : !!value
 }
 
-// Is the block offered for this idea: it has no condition, the condition holds in its system's settings, or it has text
+/** Is the block offered for this idea: it has no condition, the condition holds in its system's settings, or it has text */
 export function workshopBlockOffered(block: WorkshopBlock, idea: StoryIdea, rulesets: readonly WorkshopRuleset[]): boolean {
   if (!block.when) return true
   if (idea.blocks.some(b => b.key === block.key && b.text.trim())) return true
@@ -248,12 +256,12 @@ export function workshopBlockOffered(block: WorkshopBlock, idea: StoryIdea, rule
   return !owner || workshopConditionHolds(block.when, normalizeWorkshopSettings(owner, idea.extensions[owner.id]))
 }
 
-// The prompt sentence of the chosen option of a setting, or '' when the setting, the option or its sentence is missing
+/** The prompt sentence of the chosen option of a setting, or '' when the setting, the option or its sentence is missing */
 export function workshopOptionPrompt(settings: readonly WorkshopSetting[], key: string, value: unknown, locale: Locale = 'en'): string {
   const option = settings.find(s => s.key === key)?.options?.find(o => o.value === value)
   return localized(option?.prompt, locale)
 }
-// The block groups of all installed systems, the first definition of a key wins
+/** The block groups of all installed systems, the first definition of a key wins */
 export function workshopBlockGroups(rulesets: readonly WorkshopRuleset[]): WorkshopBlockGroup[] {
   const seen = new Set<string>()
   return rulesets.flatMap(r => r.blockGroups ?? []).filter((g) => {
@@ -263,12 +271,12 @@ export function workshopBlockGroups(rulesets: readonly WorkshopRuleset[]): Works
   })
 }
 
-// The default texts of all installed systems' blocks, by block key, for a new idea
+/** The default texts of all installed systems' blocks, by block key, for a new idea */
 export function workshopTemplates(rulesets: readonly WorkshopRuleset[], locale: Locale = 'en'): Record<string, string> {
   return Object.fromEntries(workshopBlocks(rulesets).flatMap(b => b.template === undefined ? [] : [[b.key, localized(b.template, locale)]]))
 }
 
-// The idea with the values its systems derive from the settings (levels and group size from a group's members)
+/** The idea with the values its systems derive from the settings (levels and group size from a group's members) */
 export function workshopDerivedIdea(idea: StoryIdea, rulesets: readonly WorkshopRuleset[]): StoryIdea {
   let derived = idea
   for (const ruleset of rulesets) {
@@ -278,19 +286,19 @@ export function workshopDerivedIdea(idea: StoryIdea, rulesets: readonly Workshop
   return derived
 }
 
-// The examples of all installed systems with their title in the locale
+/** The examples of all installed systems with their title in the locale */
 export function workshopExamples(rulesets: readonly WorkshopRuleset[], locale: Locale = 'en'): Array<{ id: string, title: string, idea: Partial<StoryIdea> }> {
   return rulesets.flatMap(r => (r.examples ?? []).map(e => ({ id: e.id, title: localized(e.title, locale), idea: e.idea })))
 }
 
-// A new idea from an example: checked and normalized for the installed systems, without the example's id
+/** A new idea from an example: checked and normalized for the installed systems, without the example's id */
 export function ideaFromExample(example: { idea: Partial<StoryIdea> }, rulesets: readonly WorkshopRuleset[]): StoryIdea | undefined {
   const { id: _id, ...rest } = example.idea
   // A JSON round trip, not structuredClone: an example may come from Vue state, and structuredClone throws on reactive proxies
   return checkWorkshopIdea(JSON.parse(JSON.stringify(rest)), rulesets).idea
 }
 
-// The blocks of all installed systems for the editor, the first definition of a key wins
+/** The blocks of all installed systems for the editor, the first definition of a key wins */
 export function workshopBlocks(rulesets: readonly WorkshopRuleset[]): WorkshopBlock[] {
   const seen = new Set<string>()
   return rulesets.flatMap(r => r.blocks ?? []).filter((b) => {
@@ -300,7 +308,7 @@ export function workshopBlocks(rulesets: readonly WorkshopRuleset[]): WorkshopBl
   })
 }
 
-// The sections every selected system adds, in the order of the systems
+/** The sections every selected system adds, in the order of the systems */
 export function workshopPromptSections(idea: StoryIdea, rulesets: readonly WorkshopRuleset[], locale: Locale = 'en'): WorkshopPromptSection[] {
   return rulesets.flatMap((ruleset) => {
     const settings = normalizeWorkshopSettings(ruleset, idea.extensions[ruleset.id])
@@ -311,8 +319,10 @@ export function workshopPromptSections(idea: StoryIdea, rulesets: readonly Works
   })
 }
 
-// The story options of all installed systems, merged: types, fields per type, roles and prefixes together, the
-// highest clue minimum wins. `extensions` lists the systems with settings.
+/**
+ * The story options of all installed systems, merged: types, fields per type, roles and prefixes together, the
+ * highest clue minimum wins. `extensions` lists the systems with settings.
+ */
 export function workshopStoryOptions(rulesets: readonly WorkshopRuleset[]): { spec: SpecOptions, check: CheckOptions } {
   const types = new Map<string, { type: string, description: string }>()
   const fields: Record<string, Array<NonNullable<SpecOptions['fields']>[string][number]>> = {}
@@ -355,8 +365,10 @@ export function workshopStoryOptions(rulesets: readonly WorkshopRuleset[]): { sp
   }
 }
 
-// The small system-neutral workshop: no settings of its own, a general catalogue of building blocks. It is the
-// default when no system is installed and the example for tests and docs.
+/**
+ * The small system-neutral workshop: no settings of its own, a general catalogue of building blocks. It is the
+ * default when no system is installed and the example for tests and docs.
+ */
 export const NEUTRAL_WORKSHOP: WorkshopRuleset = {
   id: 'neutral',
   label: { en: 'Neutral', de: NEUTRAL_WORKSHOP_DE.label },

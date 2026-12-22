@@ -3,6 +3,7 @@
 // shared tags, a minimum score and a margin so that close calls go to the user instead of being guessed.
 // Language-specific forms (plurals, inflections) come in through the `variants` option.
 
+/** An item of a catalogue to match names against: name, aliases and tags. */
 export interface CatalogItem {
   // The name the application stores
   name: string
@@ -12,6 +13,7 @@ export interface CatalogItem {
   tags?: readonly string[]
 }
 
+/** Options of `createMatcher`: remembered choices, limits and weights. */
 export interface MatcherOptions {
   // Best score needed for a fuzzy match (0–1, default 0.8)
   minScore?: number
@@ -25,11 +27,13 @@ export interface MatcherOptions {
   candidates?: number
 }
 
+/** A catalogue item that may be meant, with its score. */
 export interface MatchCandidate {
   name: string
   score: number
 }
 
+/** The result of matching one name: the match, or the candidates. */
 export interface MatchResult {
   input: string
   // The catalogue name, when the match is exact or clear enough
@@ -39,6 +43,7 @@ export interface MatchResult {
   candidates: MatchCandidate[]
 }
 
+/** Matches names an AI wrote against a catalogue. */
 export interface Matcher {
   match: (input: string, clues?: { tags?: readonly string[] }) => MatchResult
 }
@@ -46,9 +51,11 @@ export interface Matcher {
 // The longest input a match looks at: the edit distance costs the product of two lengths
 const MAX_NAME = 120
 
-// Lower case, accents and umlaut dots removed from Latin, Greek and Cyrillic letters (e acute → e, o umlaut → o; the
-// marks of other scripts carry meaning, as the voicing marks of kana, and stay), sharp s → ss, ligatures split,
-// punctuation as spaces, spaces collapsed
+/**
+ * Lower case, accents and umlaut dots removed from Latin, Greek and Cyrillic letters (e acute → e, o umlaut → o; the
+ * marks of other scripts carry meaning, as the voicing marks of kana, and stay), sharp s → ss, ligatures split,
+ * punctuation as spaces, spaces collapsed
+ */
 export function normalizeName(text: string): string {
   return text.normalize('NFKD')
     .replace(/([\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}])\p{M}+/gu, '$1')
@@ -59,7 +66,7 @@ export function normalizeName(text: string): string {
     .trim()
 }
 
-// Optimal string alignment distance (Levenshtein with swapped neighbours)
+/** Optimal string alignment distance (Levenshtein with swapped neighbours) */
 export function editDistance(a: string, b: string): number {
   const rows = a.length + 1
   const cols = b.length + 1
@@ -75,9 +82,11 @@ export function editDistance(a: string, b: string): number {
   return d[a.length]![b.length]!
 }
 
-// Similarity of two normalised names, 0–1: edit distance relative to the longer one, or containment of the shorter
-// in the longer: from 4 letters anywhere (e.g. inside a compound); with 3 letters only as a whole word or the end of
-// a compound, and scored lower so it is offered as a candidate but never matched on its own
+/**
+ * Similarity of two normalised names, 0–1: edit distance relative to the longer one, or containment of the shorter
+ * in the longer: from 4 letters anywhere (e.g. inside a compound); with 3 letters only as a whole word or the end of
+ * a compound, and scored lower so it is offered as a candidate but never matched on its own
+ */
 export function similarity(a: string, b: string): number {
   if (a === b) return 1
   if (!a || !b) return 0
@@ -92,6 +101,7 @@ export function similarity(a: string, b: string): number {
   return Math.max(byEdits, byContainment)
 }
 
+/** Creates a matcher for a catalogue (exact, alias, remembered and close names). */
 export function createMatcher(items: ReadonlyArray<string | CatalogItem>, options: MatcherOptions = {}): Matcher {
   const minScore = options.minScore ?? 0.8
   const margin = options.margin ?? 0.05

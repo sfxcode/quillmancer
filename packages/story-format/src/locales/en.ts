@@ -1,6 +1,6 @@
 import type { MessageParams } from './index'
 
-// English texts of all findings. Every message code needs a text here and in every other locale (a unit test checks it).
+/** English texts of all findings. Every message code needs a text here and in every other locale (a unit test checks it). */
 export const en = {
   noJsonObject: () => 'No JSON object found: the answer contains no opening brace "{".',
   textBeforeJson: (p: MessageParams) => `Skipped text before the JSON: "${p.excerpt}"`,

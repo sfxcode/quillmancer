@@ -8,6 +8,7 @@ import { createMatcher } from './match'
 import { Findings } from './findings'
 import type { Finding } from './findings'
 
+/** Options of `checkDraft`: what the application adds to the core (types, roles, external prefixes). */
 export interface CheckOptions {
   // Entry types beyond the core ones
   types?: readonly string[]
@@ -22,6 +23,7 @@ export interface CheckOptions {
   minClues?: number
 }
 
+/** The result of `checkDraft`: the draft with missing lists filled in, and the findings. */
 export interface CheckResult {
   // The draft with missing lists filled in; undefined when the shape is unusable
   draft?: StoryDraft
@@ -34,6 +36,7 @@ const FIELD_REF = /^ref:([a-z][a-zA-Z0-9]*:.+)$/
 
 const isObject = (v: unknown): v is Loose => !!v && typeof v === 'object' && !Array.isArray(v)
 
+/** Checks a draft (already parsed) for shape, refs, links, mentions and clues; never throws. Findings carry a path and a code. */
 export function checkDraft(answer: Record<string, unknown>, options: CheckOptions = {}): CheckResult {
   const findings = new Findings()
   // Anything but a plain object (null, a list, a string, a number) has no envelope to check
@@ -197,8 +200,9 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
         needs(at, 'title', talk)
         if (talk.session !== undefined && !wholeFrom1(talk.session)) findings.hint(`${at}.session`, 'invalidConversationSession', { value: String(talk.session) })
         checkMentionKeys('conversation', at, talk)
-        if (Array.isArray(talk.topics)) {
-          talk.topics.forEach((topic, k) => {
+        if (talk.topics !== undefined) {
+          if (!Array.isArray(talk.topics)) findings.error(`${at}.topics`, 'notAList')
+          else talk.topics.forEach((topic, k) => {
             if (!isObject(topic)) return
             needs(`${at}.topics[${k}]`, 'topic', topic)
             checkMentionKeys('topic', `${at}.topics[${k}]`, topic)

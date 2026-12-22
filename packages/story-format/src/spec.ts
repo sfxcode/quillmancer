@@ -5,6 +5,7 @@ import type { Locale } from './locales'
 import { FORMAT_DE } from './locales/de'
 import { CORE_ROLES, CORE_SECTIONS, CORE_TYPES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, RUMOR_TRUTHS } from './format'
 
+/** A field of an entry type described for the AI (and the schema). */
 export interface FieldSpec {
   key: string
   // What goes in, e.g. "number 1-10" or "one of: poor, middle, rich"
@@ -14,9 +15,18 @@ export interface FieldSpec {
   values?: readonly string[]
 }
 
+/** What an extension adds to the story format; the same options serve `describeFormat` and `storySchema`. Note: `types` replaces the core types, `extraTypes` adds to them. */
 export interface SpecOptions {
-  // Entry types with a short description; default: the core types without description
+  /**
+   * Entry types with a short description. REPLACES the core types (default: the core types without description), so
+   * pass the core types too when you want to keep them. To add types to the core ones use `extraTypes`.
+   */
   types?: ReadonlyArray<{ type: string, description: string }>
+  /**
+   * Entry types added to the core types (or to `types`), like `CheckOptions.types`: a plain name or a type with a short
+   * description. A type that is already there is not repeated.
+   */
+  extraTypes?: ReadonlyArray<string | { type: string, description: string }>
   // Fields per entry type (inside `fields`)
   fields?: Readonly<Record<string, readonly FieldSpec[]>>
   // Ref prefixes the application resolves (e.g. `creature` → "a creature of the bestiary, exact name")
@@ -29,10 +39,29 @@ export interface SpecOptions {
   extensions?: readonly string[]
 }
 
+/**
+ * The entry types of the options: `types` (default: the core types) plus `extraTypes`, without repeats.
+ * @internal
+ */
+export function specTypes(options: SpecOptions): Array<{ type: string, description: string }> {
+  const base = options.types ?? CORE_TYPES.map(type => ({ type, description: '' }))
+  const seen = new Set(base.map(t => t.type))
+  const added: Array<{ type: string, description: string }> = []
+  for (const extra of options.extraTypes ?? []) {
+    const item = typeof extra === 'string' ? { type: extra, description: '' } : extra
+    if (seen.has(item.type)) continue
+    seen.add(item.type)
+    added.push(item)
+  }
+  return [...base, ...added]
+}
+
 const code = (s: string) => `\`${s}\``
 
-// The prose of the format description per locale. Keys, values, roles and the JSON shapes stay English (they are the
-// format), only the explanations around them are translated.
+/**
+ * The prose of the format description per locale. Keys, values, roles and the JSON shapes stay English (they are the
+ * format), only the explanations around them are translated.
+ */
 export interface FormatTexts {
   except: string
   oneObject: string
@@ -102,10 +131,10 @@ function coreFieldsText(options: SpecOptions, t: FormatTexts): string {
   return parts.length ? t.coreFields(parts) : ''
 }
 
-// `locale` translates the explanations; keys, values and the descriptions an extension passes stay as they are
+/** `locale` translates the explanations; keys, values and the descriptions an extension passes stay as they are */
 export function describeFormat(options: SpecOptions = {}, locale: Locale = 'en'): string {
   const t = FORMAT_TEXTS[locale]
-  const types = options.types ?? CORE_TYPES.map(type => ({ type, description: '' }))
+  const types = specTypes(options)
   const minClues = options.minClues ?? 3
   const roles = [...CORE_ROLES, ...(options.roles ?? [])]
   const external = Object.entries(options.externalPrefixes ?? {})

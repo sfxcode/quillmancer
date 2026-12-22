@@ -4,8 +4,10 @@
 import type { Locale, MessageCode, MessageParams } from './locales'
 import { message } from './locales'
 
+/** How serious a finding is: `error`, `warning` or `hint`. */
 export type FindingLevel = 'error' | 'hint'
 
+/** One finding of a check: level, path into the data, message code and its parameters. */
 export interface Finding {
   level: FindingLevel
   path: string
@@ -13,6 +15,7 @@ export interface Finding {
   params?: MessageParams
 }
 
+/** Collects findings while a check runs. */
 export class Findings {
   readonly list: Finding[] = []
 
@@ -29,11 +32,12 @@ export class Findings {
   }
 }
 
+/** The text of a finding in a locale, from its code and parameters. */
 export function findingText(f: Finding, locale: Locale = 'en'): string {
   return message(f.code, f.params ?? {}, locale)
 }
 
-// One line per finding, for lists and correction prompts: `entries[3].links[0].target: …`
+/** One line per finding, for lists and correction prompts: `entries[3].links[0].target: …` */
 export function findingLine(f: Finding, locale: Locale = 'en'): string {
   const text = findingText(f, locale)
   return f.path ? `${f.path}: ${text}` : text

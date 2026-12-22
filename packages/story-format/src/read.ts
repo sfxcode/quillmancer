@@ -6,6 +6,7 @@
 import { Findings } from './findings'
 import type { Finding } from './findings'
 
+/** The result of `readDraft`: the data (when found), the findings, and whether the answer was cut off. */
 export interface ReadResult {
   // The parsed object; undefined when the answer can't be read
   data?: Record<string, unknown>
@@ -119,8 +120,10 @@ function fencedBlocks(text: string): string[] {
   return blocks
 }
 
-// Joins a cut-off piece and its continuation. A continuation often starts again at the line that was cut off, or
-// repeats the last characters: that overlap is dropped. Whitespace at the seam is kept (the cut may be inside a text).
+/**
+ * Joins a cut-off piece and its continuation. A continuation often starts again at the line that was cut off, or
+ * repeats the last characters: that overlap is dropped. Whitespace at the seam is kept (the cut may be inside a text).
+ */
 export function joinContinuation(first: string, next: string): string {
   const head = first.replace(/\n+$/, '')
   const tail = next.replace(/^\n+/, '')
@@ -157,7 +160,8 @@ const asNumber = (v: unknown): number | undefined => {
 const LISTS = ['entries', 'encounters', 'sessions'] as const
 
 // An answer split on purpose: objects with `part` (1, 2, …) and `parts` (the total). The first part brings the
-// envelope and the campaign; the lists are concatenated (duplicate refs are left for checkDraft to report).
+// envelope and the campaign; the lists are concatenated (duplicate refs are left for checkDraft to report). Objects
+// that are no part (prose with braces before part 1) are skipped; fewer than two parts left is no split answer.
 function mergeParts(text: string, findings: Findings): ReadResult | undefined {
   const found = objects(text)
   if (found.length < 2) return undefined
@@ -166,12 +170,14 @@ function mergeParts(text: string, findings: Findings): ReadResult | undefined {
     try {
       const value = JSON.parse(scan(text, start).cleaned) as unknown
       const part = isRecord(value) ? asNumber(value.part) : undefined
-      if (!isRecord(value) || part === undefined) return undefined
+      // Braces in prose (`{your}`) or any other object that is no part are skipped
+      if (!isRecord(value) || part === undefined) continue
       parsed.push({ ...value, part, parts: asNumber(value.parts) })
     } catch {
-      return undefined
+      continue
     }
   }
+  if (parsed.length < 2) return undefined
   parsed.sort((a, b) => Number(a.part) - Number(b.part))
   const total = Math.min(MAX_PARTS, Math.max(...parsed.map(p => Math.floor(asNumber(p.parts) ?? 0)), parsed.length))
   const have = new Set(parsed.map(p => p.part))
@@ -190,6 +196,7 @@ function mergeParts(text: string, findings: Findings): ReadResult | undefined {
   return { data: merged, findings: findings.list, truncated: false }
 }
 
+/** Reads a draft out of an AI answer: finds the JSON among prose and code fences, repairs comments, trailing commas and cut-off text, and merges split parts. Never throws. */
 export function readDraft(answer: string): ReadResult {
   const text = answer.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
   const merged = mergeParts(text, new Findings())

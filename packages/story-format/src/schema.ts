@@ -2,10 +2,12 @@
 // take a schema for structured output, and for editors. It describes the shape, not the rules across the draft (refs
 // that resolve, clues per secret); those stay with checkDraft. Lenient where the reader is lenient: unknown keys are
 // allowed, so a schema-valid draft is never refused for an extra key.
-import { CORE_FIELDS, CORE_SECTIONS, CORE_TYPES, DIFFICULTIES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, REF_KEYS, RUMOR_TRUTHS } from './format'
+import { CORE_FIELDS, CORE_SECTIONS, DIFFICULTIES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, REF_KEYS, RUMOR_TRUTHS } from './format'
 import type { RefOwner } from './format'
+import { specTypes } from './spec'
 import type { SpecOptions } from './spec'
 
+/** A JSON Schema as plain data. */
 export type Schema = Record<string, unknown>
 
 const text = { type: 'string' }
@@ -17,8 +19,9 @@ const list = (items: Schema): Schema => ({ type: 'array', items })
 const object = (properties: Record<string, Schema>, required: string[] = []): Schema =>
   ({ type: 'object', properties, ...(required.length ? { required } : {}) })
 
+/** The story format as a JSON Schema (draft 2020-12). `options.types` replaces the core types in the entry type enum, `options.extraTypes` adds to them. */
 export function storySchema(options: SpecOptions = {}): Schema {
-  const types = (options.types ?? CORE_TYPES.map(type => ({ type, description: '' }))).map(t => t.type)
+  const types = specTypes(options).map(t => t.type)
   const link = { oneOf: [ref, object({ target: ref, role: text }, ['target'])] }
   const section = object({ text, links: list(ref) })
 
