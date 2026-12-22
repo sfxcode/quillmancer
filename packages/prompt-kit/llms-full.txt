@@ -92,7 +92,7 @@ It stops at the first `ok`, never makes more than `maxRounds` calls and does not
 truncated answer gets the continue request and the new part is appended before the next check. Plain concatenation breaks
 when the continuation starts with a code fence, splits a string or repeats the last line; pass `join?: (answer, part) => string`
 (used only for a continuation; if it throws the loop ends with reason `'error'`). `stripFences(text)` removes a leading
-```` ```json ````/```` ``` ```` fence line and a trailing ```` ``` ```` fence line and trims nothing else:
+code fence line (with or without a language tag such as `json`) and a trailing code fence line and trims nothing else:
 
 ```ts
 join: (answer, part) => answer + stripFences(part)
