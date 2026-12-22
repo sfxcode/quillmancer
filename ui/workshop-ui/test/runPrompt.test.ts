@@ -100,4 +100,15 @@ describe('runPrompt', () => {
     await runPrompt({ ...base, runner: Object.assign(async () => good, { reset: () => void resets++ }), keepConversation: true })
     expect(resets).toBe(1)
   })
+
+  it('returns a throwing reset as an error result', async () => {
+    const runner = Object.assign(async () => good, { reset: () => {
+      throw new Error('no reset')
+    } })
+    const result = await runPrompt({ ...base, runner })
+    expect(result.ok).toBe(false)
+    expect(result.reason).toBe('error')
+    expect((result.error as Error).message).toBe('no reset')
+    expect(result.rounds).toEqual([])
+  })
 })

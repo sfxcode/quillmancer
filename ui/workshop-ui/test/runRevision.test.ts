@@ -1,3 +1,4 @@
+import { CORRECTION_TEXTS } from '@sfxcode/quillmancer-prompt-kit'
 import { checkDraft, ideaSkeleton, NEUTRAL_WORKSHOP } from '@sfxcode/quillmancer-story-format'
 import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { describe, expect, it } from 'vitest'
@@ -123,6 +124,63 @@ describe('runRevision', () => {
     expect(result.findings.some(f => f.level === 'error' && f.preexisting)).toBe(true)
   })
 
+  it('a new error is not pre-existing when the patch fixes the same text elsewhere', async () => {
+    const ghost = (e: { ref: string }) => e.ref === 'npc:priest'
+    const broken = { ...base, entries: base.entries.map(e => ghost(e) ? { ...e, description: 'See @[npc:ghost].' } : e) } as StoryDraft
+    const swap = patch(
+      { op: 'set', ref: 'npc:priest', path: ['description'], value: 'A priest.' },
+      { op: 'set', ref: 'npc:smith', path: ['description'], value: 'See @[npc:ghost].' }
+    )
+    const result = await runRevision({ draft: broken, request: 'x', runner: runner(swap), maxRounds: 1 })
+    expect(result.ok).toBe(false)
+    expect(result.findings.some(f => f.level === 'error' && !f.preexisting && f.path.includes('entries[2]'))).toBe(true)
+  })
+
+  it('keeps an old error pre-existing when its path shifts, and fails a new nameless item', async () => {
+    const nameless = { type: 'npc', name: 'Nobody', fields: {}, description: 'See @[npc:ghost].' }
+    const broken = { ...base, entries: [...base.entries, nameless] } as unknown as StoryDraft
+    const own = (await runRevision({ draft: broken, request: 'x', runner: runner(patch({ op: 'set', ref: 'npc:smith', path: ['description'], value: 'Quiet.' })), maxRounds: 1 }))
+    const oldErrors = own.findings.filter(f => f.level === 'error')
+    expect(oldErrors.length).toBeGreaterThan(0)
+    const first = (entry: unknown) => patch({ op: 'add', entry, first: true })
+    // an old error shifted by an item added before it stays pre-existing
+    const shifted = await runRevision({ draft: broken, request: 'x', runner: runner(first({ ref: 'npc:new', type: 'npc', name: 'New', fields: {}, description: 'Fine.' })), maxRounds: 1 })
+    expect(shifted.findings.filter(f => f.level === 'error').every(f => f.preexisting)).toBe(true)
+    expect(shifted.ok).toBe(true)
+    // another nameless broken item added first is a new error
+    const added = await runRevision({ draft: broken, request: 'x', runner: runner(first({ ...nameless, name: 'Other' })), maxRounds: 1 })
+    expect(added.ok).toBe(false)
+    expect(added.findings.some(f => f.level === 'error' && !f.preexisting)).toBe(true)
+  })
+
+  it('words the correction in the run locale', async () => {
+    const r = runner('no patch here', patch(setOp))
+    await runRevision({ draft: base, request: 'x', runner: r, locale: 'de' })
+    expect(r.prompts[1]).toContain(CORRECTION_TEXTS.de.patch!.intro)
+    const en = runner('no patch here', patch(setOp))
+    await runRevision({ draft: base, request: 'x', runner: en })
+    expect(en.prompts[1]).toContain(CORRECTION_TEXTS.en.patch!.intro)
+  })
+
+  it('a patch that sets the same value is not ok', async () => {
+    const same = patch({ op: 'set', ref: 'npc:priest', path: ['description'], value: 'A tired priest.' })
+    const result = await runRevision({ draft: base, request: 'x', runner: runner(same), maxRounds: 1 })
+    expect(result.ok).toBe(false)
+    expect(result.findings.map(f => f.text)).toContain('The patch contains no changes.')
+  })
+
+  it('returns a throwing reset as an error result', async () => {
+    const r = Object.assign(runner(patch(setOp)), { reset: () => {
+      throw new Error('no reset')
+    } })
+    const result = await runRevision({ draft: base, request: 'x', runner: r })
+    expect(result.ok).toBe(false)
+    expect(result.reason).toBe('error')
+    expect((result.error as Error).message).toBe('no reset')
+    expect(result.rounds).toEqual([])
+    expect(r.prompts).toHaveLength(0)
+  })
+
   it('a patch without changes is not ok', async () => {
     const result = await runRevision({ draft: base, request: 'x', runner: runner(patch()), maxRounds: 1 })
     expect(result.ok).toBe(false)
@@ -142,6 +200,20 @@ describe('runRevision', () => {
     const r = runner('```json\n' + full.slice(0, 40), '```json\n' + full.slice(40) + '\n```')
     const result = await runRevision({ draft: base, request: 'x', runner: r })
     expect(result.ok).toBe(true)
+  })
+
+  it('joins a continuation that starts with prose', async () => {
+    const full = patch(setOp)
+    const r = runner(full.slice(0, 40), 'Continuing:\n```json\n' + full.slice(40) + '\n```')
+    expect((await runRevision({ draft: base, request: 'x', runner: r })).ok).toBe(true)
+  })
+
+  it('uses a continuation that restarts the whole answer', async () => {
+    const full = patch(setOp)
+    const r = runner(full.slice(0, 40), full)
+    const result = await runRevision({ draft: base, request: 'x', runner: r })
+    expect(result.ok).toBe(true)
+    expect(result.rounds).toHaveLength(2)
   })
 
   it('lists refs and excerpts', () => {

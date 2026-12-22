@@ -43,7 +43,11 @@ shown, and Accept hands the patched story on like a checked one (shared draft an
 Without the dialog: `runRevision({ draft, request, focus?, runner, rulesets?, locale?, maxRounds?, signal?, onRound?, strict?, stateless?, keepConversation? })`
 from `@sfxcode/quillmancer-workshop-ui/editor` returns `{ ok, patch?, draft?, diff?, findings, answer, rounds, reason, error? }`;
 `describePatch(draft, patch)` gives the preview list. The loop is a conversation: runners that keep it (the providers
-proof of concept) work best; for a stateless function pass `stateless: true`.
+proof of concept) work best; for a stateless function pass `stateless: true`. Errors the story already had are matched to the
+patched story by the item's ref (not its list position), so a shifted old error stays `preexisting` and a new one fails the
+patch; a patch that changes nothing (also a `set` to the same value) is not ok. The correction prompts use the run's
+`locale`. A continuation may start with prose, re-open the fence or restart the whole answer. A `reset` that throws gives
+`reason: 'error'` with `error` set and no rounds (also in `runPrompt`).
 
 How a game system joins: [docs/building-a-ruleset.md](docs/building-a-ruleset.md).
 

@@ -43,7 +43,8 @@ export interface RunPromptResult {
 
 export async function runPrompt(options: RunPromptOptions): Promise<RunPromptResult> {
   const { rulesets, locale = 'en' } = options
-  resetRunner(options.runner, options.keepConversation)
+  const failed = resetRunner(options.runner, options.keepConversation)
+  if (failed) return { ok: false, answer: '', rounds: [], reason: 'error', error: failed.error }
   const loop = await correctionLoop<StoryDraft, RunFinding>({
     prompt: options.prompt,
     run: (prompt, ctx) => options.runner(prompt, ctx),

@@ -5,9 +5,9 @@
 // keeps the conversation (the providers proof of concept does) works best; for a stateless function pass `stateless: true`
 // and every later round repeats the first prompt and the previous answer.
 import type { CorrectionLocale, CorrectionRound } from '@sfxcode/quillmancer-prompt-kit'
-import { correctionLoop, patchCorrectionFor, revisePrompt } from '@sfxcode/quillmancer-prompt-kit'
+import { correctionLoop, patchCorrectionForLocale, revisePrompt } from '@sfxcode/quillmancer-prompt-kit'
 import type { Finding, Locale, Loose, StoryDraft, StoryPatch, WorkshopRuleset } from '@sfxcode/quillmancer-story-format'
-import { applyDraftPatch, checkDraft, findingText, readPatch, workshopStoryOptions } from '@sfxcode/quillmancer-story-format'
+import { applyDraftPatch, checkDraft, diffDrafts, findingText, readPatch, workshopStoryOptions } from '@sfxcode/quillmancer-story-format'
 import { describePatch } from './describePatch'
 import type { PatchChange } from './describePatch'
 import type { PromptRunner } from './prompt'
@@ -102,7 +102,8 @@ export async function runRevision(options: RunRevisionOptions): Promise<RunRevis
     locale: locale as CorrectionLocale
   })
   const text = (f: Finding) => ({ level: f.level, path: f.path, text: findingText(f, locale) })
-  resetRunner(options.runner, options.keepConversation)
+  const failed = resetRunner(options.runner, options.keepConversation)
+  if (failed) return { ok: false, findings: [], answer: '', rounds: [], reason: 'error', error: failed.error }
   // The rulesets' own checks of a story
   const ownFindings = (story: StoryDraft): RevisionFinding[] => {
     const out: RevisionFinding[] = []
@@ -114,21 +115,35 @@ export async function runRevision(options: RunRevisionOptions): Promise<RunRevis
     }
     return out
   }
-  // The errors the story has before any patch. An error of the patched story is pre-existing when the baseline has an
-  // unused error with the same path and text; failing that, one with the same text at another path (the path of an item
-  // shifts when the patch adds or removes items before it). Every baseline error is used at most once.
-  const baseline = [...checkDraft(draft as Loose, checkOptions).findings.map(text), ...ownFindings(draft)].filter(f => f.level === 'error')
-  const markPreexisting = (findings: RevisionFinding[]): RevisionFinding[] => {
+  // The errors the story has before any patch. The leading `entries[i]` of a finding's path is rewritten to the item's
+  // stable identity (its ref, the session number, else its content) in the draft the finding belongs to, so a path that
+  // shifts when the patch adds or removes items still matches. An error of the patched story is pre-existing when the
+  // baseline has an unused error with the same normalised path and text; every baseline error is used at most once.
+  const normalise = (story: StoryDraft | Loose, f: RevisionFinding): string => {
+    const m = /^(entries|encounters|sessions)\[(\d+)\]/.exec(f.path)
+    if (!m) return f.path
+    const list = (story as Loose)[m[1]!]
+    const item = Array.isArray(list) ? list[Number(m[2])] as unknown : undefined
+    let id: string
+    if (!isObject(item)) id = `#${m[2]}`
+    else if (m[1] === 'sessions' && Number.isInteger(item.number)) id = `:${item.number}`
+    else if (typeof item.ref === 'string' && item.ref) id = `:${item.ref}`
+    else id = `#${JSON.stringify(item)}`
+    return `${m[1]}{${id}}${f.path.slice(m[0].length)}`
+  }
+  const baseline = [...checkDraft(draft as Loose, checkOptions).findings.map(text), ...ownFindings(draft)]
+    .filter(f => f.level === 'error').map(f => ({ key: normalise(draft, f), text: f.text }))
+  const markPreexisting = (findings: RevisionFinding[], story: StoryDraft | Loose): RevisionFinding[] => {
     const unused = [...baseline]
-    const take = (match: (b: RevisionFinding) => boolean) => {
-      const i = unused.findIndex(match)
-      if (i < 0) return false
-      unused.splice(i, 1)
-      return true
-    }
     const old = new Set<RevisionFinding>()
-    for (const f of findings) if (f.level === 'error' && take(b => b.path === f.path && b.text === f.text)) old.add(f)
-    for (const f of findings) if (f.level === 'error' && !old.has(f) && take(b => b.text === f.text)) old.add(f)
+    for (const f of findings) {
+      if (f.level !== 'error') continue
+      const key = normalise(story, f)
+      const i = unused.findIndex(b => b.key === key && b.text === f.text)
+      if (i < 0) continue
+      unused.splice(i, 1)
+      old.add(f)
+    }
     return findings.map(f => old.has(f) ? { ...f, preexisting: true } : f)
   }
   let last: { patch?: StoryPatch, draft?: StoryDraft, findings: RevisionFinding[] } = { findings: [] }
@@ -153,16 +168,16 @@ export async function runRevision(options: RunRevisionOptions): Promise<RunRevis
       const applied = applyDraftPatch(draft, read.patch, checkOptions)
       let findings: RevisionFinding[] = [...readFindings, ...applied.findings.map(text)]
       if (applied.draft) {
-        if (applied.applied === 0) findings.push({ level: 'error', path: 'ops', text: workshopText('revise.noChanges', locale) })
+        if (diffDrafts(draft, applied.draft).ops.length === 0) findings.push({ level: 'error', path: 'ops', text: workshopText('revise.noChanges', locale) })
         findings.push(...ownFindings(applied.draft))
       }
-      findings = markPreexisting(findings)
+      findings = markPreexisting(findings, applied.draft ?? draft)
       const errors = findings.filter(f => f.level === 'error' && !f.preexisting)
       const ok = !!applied.draft && !errors.length
       last = { patch: read.patch, ...(ok ? { draft: applied.draft } : {}), findings }
       return ok ? { ok: true, result: applied.draft!, findings: [] } : { ok: false, findings: errors }
     },
-    buildCorrection: patchCorrectionFor,
+    buildCorrection: patchCorrectionForLocale(locale === 'de' ? 'de' : 'en'),
     join: joinAnswer,
     maxRounds: options.maxRounds,
     signal: options.signal,
