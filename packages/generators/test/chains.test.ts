@@ -35,6 +35,27 @@ describe('table chains', () => {
     expect(again.steps).toEqual(a.steps)
     expect(a.steps[1]!.count).toBeGreaterThanOrEqual(1)
   })
+  it('replays a chain with a gapped table from any step', () => {
+    const gapped: Record<string, NamedChainTable<string>> = {
+      g: {
+        key: 'g', dice: '1d6',
+        before: [{ title: 'A', dice: '1d6', rows: [{ from: 1, to: 3, text: 'a' }] }, { title: 'B', dice: '1d6', rows: [{ from: 1, to: 3, text: 'b' }] }],
+        rows: [{ from: 1, to: 2, text: 'low' }]
+      }
+    }
+    // A rolls 4 (a gap, no step), B rolls 1, the table rolls 2
+    const dice = [4, 1, 2]
+    let n = 0
+    const rng = () => (dice[n++]! - 0.5) / 6
+    const a = chainRoller(gapped, rng)
+    a.rollNamed(gapped.g!)
+    expect(a.steps.map(s => s.text)).toEqual(['b', 'low'])
+    for (let from = 0; from <= a.steps.length; from++) {
+      const again = chainRoller(gapped, createRng(7), { fixed: keptBefore(a.steps, from) })
+      again.rollNamed(gapped.g!)
+      expect(again.steps.slice(0, from)).toEqual(a.steps.slice(0, from))
+    }
+  })
   it('reads the ruleset dice letters and stops at the depth limit', () => {
     const loop: Record<string, NamedChainTable<never>> = { a: { key: 'a', dice: '1W1+0', rows: [] }, b: { key: 'b', dice: '1d2', rows: [{ from: 1, to: 2, text: 'again', next: { table: 'b' } }] } }
     const r = chainRoller(loop, createRng(2), { dice: { letters: ['w'] }, maxDepth: 3 })

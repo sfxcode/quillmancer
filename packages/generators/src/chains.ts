@@ -36,6 +36,8 @@ export interface ChainStep {
   count?: number
   // The table's key, or the parent's key and the path of an inline table, or a source the caller chose
   source: string
+  // Results of rolls just before this step that found no row (a gap in the table), so a replay keeps its roll order
+  gaps?: number[]
 }
 
 // A kept result of an earlier step
@@ -67,7 +69,14 @@ export function chainRoller<A>(tables: Readonly<Record<string, NamedChainTable<A
   const actions: A[] = []
   const fixed = options.fixed ?? []
   const maxDepth = options.maxDepth ?? 8
-  const nextFixed = () => fixed[steps.length]
+  // Fixed results are indexed by roll, not by step: a roll that finds no row adds no step
+  let rollIndex = 0
+  let pendingGaps: number[] = []
+  const nextFixed = () => fixed[rollIndex]
+  const addStep = (step: ChainStep) => {
+    steps.push(pendingGaps.length ? { ...step, gaps: pendingGaps } : step)
+    pendingGaps = []
+  }
   const rollNotation = (notation: string) => {
     const dice = parseDice(notation, options.dice)
     return dice ? rollDice(dice, rng) : undefined
@@ -75,6 +84,7 @@ export function chainRoller<A>(tables: Readonly<Record<string, NamedChainTable<A
   const roll = (dice: string) => {
     const result = nextFixed()?.result ?? rollNotation(dice)
     if (result === undefined) throw new Error(`Chain table: "${dice}" is not valid dice notation.`)
+    rollIndex++
     return result
   }
 
@@ -83,9 +93,12 @@ export function chainRoller<A>(tables: Readonly<Record<string, NamedChainTable<A
     const kept = nextFixed()
     const result = roll(table.dice)
     const row = table.rows.find(r => r.from <= result && result <= r.to)
-    if (!row) return
+    if (!row) {
+      pendingGaps.push(result)
+      return
+    }
     const count = row.count ? (kept?.count ?? Math.max(1, rollNotation(row.count) ?? (Number(row.count) || 1))) : undefined
-    steps.push({ title: table.title ?? '', dice: table.dice, result, text: row.text, ...(count !== undefined ? { count } : {}), source })
+    addStep({ title: table.title ?? '', dice: table.dice, result, text: row.text, ...(count !== undefined ? { count } : {}), source })
     actions.push(...(row.actions ?? []))
     if (!row.next) return
     if ('table' in row.next) {
@@ -99,10 +112,13 @@ export function chainRoller<A>(tables: Readonly<Record<string, NamedChainTable<A
     (table.before ?? []).forEach((b, i) => rollTable(b, `${table.key}#${i}`, depth))
     rollTable(table, table.key, depth)
   }
-  return { steps, actions, roll, push: step => steps.push(step), rollNamed: table => rollNamed(table, 0) }
+  return { steps, actions, roll, push: addStep, rollNamed: table => rollNamed(table, 0) }
 }
 
-// The kept results for a reroll from step `index` on
+// The kept results for a reroll from step `index` on, one per roll (a gap roll before a kept step is kept as well)
 export function keptBefore(steps: readonly ChainStep[], index: number): FixedResult[] {
-  return steps.slice(0, Math.max(0, index)).map(s => ({ result: s.result, ...(s.count !== undefined ? { count: s.count } : {}) }))
+  return steps.slice(0, Math.max(0, index)).flatMap(s => [
+    ...(s.gaps ?? []).map(result => ({ result })),
+    { result: s.result, ...(s.count !== undefined ? { count: s.count } : {}) }
+  ])
 }

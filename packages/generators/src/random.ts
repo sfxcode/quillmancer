@@ -102,7 +102,7 @@ export function weightedDistinct<T>(list: readonly WeightedValue<T>[], n: number
 export function shuffle<T>(list: readonly T[], rng: Rng): T[] {
   const copy = [...list]
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1))
+    const j = Math.min(i, Math.floor(rng() * (i + 1)))
     ;[copy[i], copy[j]] = [copy[j]!, copy[i]!]
   }
   return copy
@@ -112,6 +112,6 @@ export function shuffle<T>(list: readonly T[], rng: Rng): T[] {
 export function sample<T>(list: readonly T[], n: number, rng: Rng): T[] {
   const rest = [...list]
   const result: T[] = []
-  while (result.length < n && rest.length) result.push(rest.splice(Math.floor(rng() * rest.length), 1)[0]!)
+  while (result.length < n && rest.length) result.push(rest.splice(Math.min(rest.length - 1, Math.floor(rng() * rest.length)), 1)[0]!)
   return result
 }

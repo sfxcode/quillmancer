@@ -92,6 +92,8 @@ export interface RangeOptions {
 export function rangesByWeight(rawWeights: readonly number[], options: RangeOptions = {}): TableRow[] {
   const size = options.size ?? 100
   const minimum = options.minimum ?? 1
+  if (!Number.isInteger(size) || size < 1) throw new RangeError(`rangesByWeight: size must be an integer of at least 1, got ${size}`)
+  if (!Number.isInteger(minimum) || minimum < 1) throw new RangeError(`rangesByWeight: minimum must be an integer of at least 1, got ${minimum}`)
   if (!rawWeights.length) return []
   if (rawWeights.length * minimum > size) throw new RangeError(`rangesByWeight: ${rawWeights.length} rows of at least ${minimum} do not fit into ${size}`)
   const usable = rawWeights.every(w => Number.isFinite(w) && w >= 0) && rawWeights.some(w => w > 0)
