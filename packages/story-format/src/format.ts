@@ -21,6 +21,7 @@ export const CORE_FIELDS: Readonly<Record<string, Readonly<Record<string, { type
   table: { die: { type: 'string' } }
 }
 export const RUMOR_TRUTHS = ['true', 'half', 'false'] as const
+export const DIFFICULTIES = ['easy', 'medium', 'hard', 'deadly'] as const
 
 // Sections of a session's preparation (one evening), each `{ text, links }`
 export const CORE_SECTIONS = ['characters', 'opening', 'scenes', 'secrets', 'places', 'npcs', 'encounters', 'rewards'] as const
@@ -43,6 +44,8 @@ export const REF_KEYS = {
 export const MENTION_KEYS = {
   entry: ['description', 'playerInfo'],
   row: ['text'],
+  rumor: ['text'],
+  room: ['readAloud', 'notes'],
   conversation: ['occasion', 'goal', 'opening', 'ending', 'playerText'],
   topic: ['topic', 'answer', 'withholds'],
   encounter: ['notes'],

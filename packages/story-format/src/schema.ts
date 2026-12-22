@@ -2,7 +2,7 @@
 // take a schema for structured output, and for editors. It describes the shape, not the rules across the draft (refs
 // that resolve, clues per secret); those stay with checkDraft. Lenient where the reader is lenient: unknown keys are
 // allowed, so a schema-valid draft is never refused for an extra key.
-import { CORE_FIELDS, CORE_SECTIONS, CORE_TYPES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, REF_KEYS, RUMOR_TRUTHS } from './format'
+import { CORE_FIELDS, CORE_SECTIONS, CORE_TYPES, DIFFICULTIES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, REF_KEYS, RUMOR_TRUTHS } from './format'
 import type { RefOwner } from './format'
 import type { SpecOptions } from './spec'
 
@@ -71,8 +71,8 @@ export function storySchema(options: SpecOptions = {}): Schema {
     ref: { type: 'string', pattern: `^${ENCOUNTER_PREFIX}:[a-z0-9][a-z0-9-]*$` },
     name: text,
     ...refKeys('encounter'),
-    participants: list(object({ target: ref, count: { type: 'integer', minimum: 1 }, name: text }, ['target'])),
-    difficulty: { enum: ['easy', 'medium', 'hard', 'deadly'] },
+    participants: list({ oneOf: [ref, object({ target: ref, count: { type: 'integer', minimum: 1 }, name: text }, ['target'])] }),
+    difficulty: { enum: [...DIFFICULTIES] },
     notes: text
   }, ['ref', 'name'])
 
