@@ -23,6 +23,7 @@ application only builds prompts and reads answers – no API keys, no model call
 | Text helpers | `slugify` (file names), `shortenAtWord` (one context line), `promptSize` (characters, words) |
 | Take an answer back | `cleanAnswer`, `markdownToHtml`, `markdownToText`, `htmlWithAnswer`, `textWithAnswer` |
 | Correct an answer | `correctionPrompt` – errors with JSON paths, unknown names with candidates, or "continue" |
+| Story only | `storyOnlySection({ minClues?, locale? })` – rules block for campaigns without a ruleset; `minClues` (default 3) should match your checker, `locale` (`en`/`de`) words the clue rule |
 | Texts | `CORRECTION_TEXTS` in English and German, or your own `CorrectionTexts` |
 
 ## Quick start
@@ -148,6 +149,9 @@ interface CorrectionInput {
 
 Texts come from `CORRECTION_TEXTS.en` / `.de`, or the caller passes its own `CorrectionTexts` object (`truncated`,
 `intro`, `names`, `possible`, `quote`). The checker supplies the error texts in the same language.
+
+`storyOnlySection({ minClues, locale })` reuses the same table for its clue rule (`clues`, optional in own tables; English
+is the fallback). `minClues` defaults to 3 and should equal the checker's `minClues`; the rest of the block stays English.
 
 ## Why this split
 

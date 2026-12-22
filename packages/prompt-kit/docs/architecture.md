@@ -54,6 +54,9 @@ interface CorrectionInput {
 Texts come from `CORRECTION_TEXTS.en` / `.de`, or the caller passes its own `CorrectionTexts` object (`truncated`,
 `intro`, `names`, `possible`, `quote`). The checker supplies the error texts in the same language.
 
+`storyOnlySection({ minClues, locale })` reuses the same table for its clue rule (`clues`, optional in own tables; English
+is the fallback). `minClues` defaults to 3 and should equal the checker's `minClues`; the rest of the block stays English.
+
 ## Why this split
 
 The package holds what every AI feature of a roleplaying tool repeats; the prompts themselves (what to ask for a

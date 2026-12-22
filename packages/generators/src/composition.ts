@@ -91,8 +91,10 @@ export function drawToBudget<D>(sources: readonly BudgetSource<D>[], options: Bu
   return taken
 }
 
-// One of the hooks, or undefined for none. One draw even without hooks, so a ruleset without hooks keeps the stream of
-// the others.
+/**
+ * One of the hooks, or undefined for none. One draw even without hooks, so a ruleset without hooks keeps the stream of
+ * the others.
+ */
 export function pickHook(hooks: readonly string[] | undefined, rng: Rng): string | undefined {
   const u = rng()
   return hooks?.length ? hooks[Math.min(hooks.length - 1, Math.floor(u * hooks.length))] : undefined

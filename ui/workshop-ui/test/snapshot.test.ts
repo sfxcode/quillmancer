@@ -29,6 +29,11 @@ describe('snapshotName', () => {
 })
 
 describe('summarizeIdea', () => {
+  it('does not throw for a block without text', () => {
+    const i = { ...idea('T'), blocks: [{ id: 'b1' }, { id: 'b2', text: ' a  b ' }] } as unknown as Parameters<typeof summarizeIdea>[0]
+    expect(summarizeIdea(i).blocks).toBe(1)
+    expect(summarizeIdea(i).characters).toBe(3)
+  })
   it('counts only blocks with text', () => {
     const i = idea('Reeds', { blocks: [{ key: 'a', title: 'A', text: 'Two  words' }, { key: 'b', title: 'B', text: '   ' }, { key: 'c', title: 'C', text: 'More' }] })
     expect(summarizeIdea(i)).toEqual({ sessions: 4, levelFrom: 2, levelTo: 5, blocks: 2, characters: 13 })

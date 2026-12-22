@@ -8,6 +8,8 @@ export interface CorrectionTexts {
   names: string
   possible: string
   quote: (text: string) => string
+  // The story-only rule on clues for a secret, for the given minimum (optional so own tables stay valid; English is used when missing)
+  clues?: (count: number) => string
 }
 
 export type CorrectionLocale = 'en' | 'de'

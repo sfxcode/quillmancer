@@ -16,7 +16,10 @@ export type TableFinding
     | { code: 'overlap', row: number, other: number }
     | { code: 'gaps', gaps: Array<{ from: number, to: number }> }
 
-// The first row whose range holds the result
+/**
+ * The row whose range holds the result. When rows overlap, the first matching row in array order wins; `checkRows`
+ * reports overlaps. Returns undefined when no row holds the result.
+ */
 export function rowFor<R extends TableRow>(rows: readonly R[], result: number): R | undefined {
   return rows.find(row => row.from <= result && result <= row.to)
 }
@@ -85,10 +88,12 @@ export interface RangeOptions {
   minimum?: number
 }
 
-// Rows over 1..size in proportion to the weights, each at least `minimum` wide: rounded first, then the rounding is
-// fixed one step at a time on the widest rows (never below the minimum), so the last row ends exactly at `size`.
-// No randomness. No rows give no rows; weights that are not positive and finite count as even; rows × minimum must not
-// exceed size (a RangeError otherwise, instead of a loop that never ends).
+/**
+ * Rows over 1..size in proportion to the weights, each at least `minimum` wide: rounded first, then the rounding is
+ * fixed one step at a time on the widest rows (never below the minimum), so the last row ends exactly at `size`.
+ * No randomness. No rows give no rows; weights that are not positive and finite count as even.
+ * @throws RangeError when `size` or `minimum` is not an integer of at least 1, or when rows × minimum exceed size
+ */
 export function rangesByWeight(rawWeights: readonly number[], options: RangeOptions = {}): TableRow[] {
   const size = options.size ?? 100
   const minimum = options.minimum ?? 1

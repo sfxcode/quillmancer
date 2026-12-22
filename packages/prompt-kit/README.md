@@ -17,6 +17,7 @@ application only builds prompts and reads answers – no API keys, no model call
 | Text helpers | `slugify` (file names), `shortenAtWord` (one context line), `promptSize` (characters, words) |
 | Take an answer back | `cleanAnswer`, `markdownToHtml`, `markdownToText`, `htmlWithAnswer`, `textWithAnswer` |
 | Correct an answer | `correctionPrompt` – errors with JSON paths, unknown names with candidates, or "continue" |
+| Story only | `storyOnlySection({ minClues?, locale? })` – rules block for campaigns without a ruleset; `minClues` (default 3) should match your checker, `locale` (`en`/`de`) words the clue rule |
 | Texts | `CORRECTION_TEXTS` in English and German, or your own `CorrectionTexts` |
 
 ## Quick start

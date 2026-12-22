@@ -37,7 +37,7 @@ export function snapshotName(name: unknown): string | undefined {
 }
 
 export function summarizeIdea(idea: StoryIdea): SnapshotSummary {
-  const texts = idea.blocks.map(b => b.text.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  const texts = idea.blocks.map(b => (b.text ?? '').replace(/\s+/g, ' ').trim()).filter(Boolean)
   return {
     sessions: idea.sessions,
     levelFrom: idea.levelFrom,

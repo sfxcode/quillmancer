@@ -21,6 +21,8 @@ the data, chances and texts are the caller's. All examples run as written (`rng 
 ```ts
 const rows = rangesByWeight([3, 1, 1])                  // [{ from: 1, to: 60 }, { from: 61, to: 80 }, { from: 81, to: 100 }]
 rangesByWeight(weights, { size: 20, minimum: 2 })       // a d20 table, every row at least 2 wide
+// rowFor(rows, n) returns the first matching row when rows overlap; checkRows reports the overlap.
+// rangesByWeight throws a RangeError for a size or minimum below 1 or rows that cannot fit (rows × minimum > size).
 rollTable(myRows, parseDice('d100')!, rng)              // { result, row }
 checkRows([{ from: 1, to: 50 }, { from: 60, to: 100 }], parseDice('d100'))
 // [{ code: 'gaps', gaps: [{ from: 51, to: 59 }] }]

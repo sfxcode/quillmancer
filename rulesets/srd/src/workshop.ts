@@ -16,6 +16,7 @@ const OWN_CODES = new Set<string>(Object.keys(EN.story))
 
 const isDanger = (value: unknown): value is EncounterDanger => DANGERS.includes(value as EncounterDanger)
 
+/** The SRD ruleset as a workshop ruleset: story checks, catalogue names, generators and prompt facts for the workshop UI. */
 export function srdWorkshop(): WorkshopRuleset {
   const creatures = [...new Set([...srdCreatureNames('en'), ...srdCreatureNames('de')])]
   return {
