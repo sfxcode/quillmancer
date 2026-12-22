@@ -74,6 +74,20 @@ calls the model (a conversation, since later prompts refer to the previous answe
 - An invalid `maxRounds` (not an integer >= 1) throws a `RangeError` before anything runs.
 - `onRound` gets each round plus `ok` after its check, for progress display.
 
+## Revising by patch (`revise.ts`)
+
+`revisePrompt` is pure: it joins the sections Task, Current draft, Focus, Valid refs, Patch format and Rules, then `extra`;
+empty parts drop out. The draft and the refs are opaque strings and lists from the caller; the kit does not import the
+format's package. The patch format is plain text, `DEFAULT_PATCH_SPEC` (id `quillmancer/story-patch`, version 1), and
+`patchSpec` replaces it. `strict` appends the strict-mode note. Only the language rule uses the locale table
+(`CorrectionTexts.patch.language`, optional; the instructions stay English).
+
+`patchCorrection({ findings, truncated, locale? })` words the next prompt of a patch conversation (`CorrectionTexts.patch`,
+English fallback): fix the PATCH, list the findings, or continue the same JSON object when cut off. Findings are formatted
+like in `defaultCorrection` (shared internal helper). `patchCorrectionFor` has the `buildCorrection` signature of
+`correctionLoop`. The checker (`evaluate`) is the caller's: read the patch with `readPatch`, apply it with
+`applyDraftPatch`, and return its errors as findings.
+
 ## Why this split
 
 The package holds what every AI feature of a roleplaying tool repeats; the prompts themselves (what to ask for a

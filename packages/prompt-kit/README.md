@@ -17,6 +17,7 @@ application only builds prompts and reads answers – no API keys, no model call
 | Text helpers | `slugify` (file names), `shortenAtWord` (one context line), `promptSize` (characters, words) |
 | Take an answer back | `cleanAnswer`, `markdownToHtml`, `markdownToText`, `htmlWithAnswer`, `textWithAnswer` |
 | Correct an answer | `correctionPrompt` – errors with JSON paths, unknown names with candidates, or "continue" |
+| Revise by patch | `revisePrompt` – asks for a patch instead of the whole draft; `patchCorrection` / `patchCorrectionFor` – correction wording for a patch conversation |
 | Story only | `storyOnlySection({ minClues?, locale? })` – rules block for campaigns without a ruleset; `minClues` (default 3) should match your checker, `locale` (`en`/`de`) words the clue rule |
 | Texts | `CORRECTION_TEXTS` in English and German, or your own `CorrectionTexts` |
 
@@ -83,6 +84,30 @@ out.reason // 'valid' | 'maxRounds' | 'aborted' | 'error'; out.rounds is the his
 
 It stops at the first `ok`, never makes more than `maxRounds` calls and does not throw for `run`/`evaluate` errors. A
 truncated answer gets the continue request and the new part is appended before the next check.
+
+## Revising by patch
+
+For a long draft, ask for a patch instead of the whole draft. `revisePrompt({ request, draft?, refs?, focus?, patchSpec?, strict?, locale?, extra? })`
+builds the prompt: the task, the draft (or excerpt), the valid refs, the patch format in compact text, and the rules (one
+JSON object, `set`/`unset` for small edits, `replace` for large ones, no `null`, keep refs and mentions valid). `draft` is an
+opaque string: send the whole draft, or only the focused entries plus the `refs` list, which saves tokens. `strict: true`
+adds the note that `set` takes only strings, whole numbers, booleans or lists of strings and structured values need
+`replace`. `patchSpec` replaces the built-in format text (`DEFAULT_PATCH_SPEC`), so a format change needs no kit release.
+`locale: 'de'` only adds the rule to write new text in German; the instructions stay English.
+
+```ts
+import { correctionLoop, patchCorrectionFor, revisePrompt } from '@sfxcode/quillmancer-prompt-kit'
+
+const out = await correctionLoop({
+  prompt: revisePrompt({ request: 'Make the priest a villain.', draft: excerpt, refs, focus: ['npc:priest'] }),
+  run: (p, { signal }) => askModel(p, signal),
+  evaluate,                          // your checker: readPatch, then applyDraftPatch from story-format; findings = its errors
+  buildCorrection: patchCorrectionFor
+})
+```
+
+`patchCorrectionFor` asks the model to fix its PATCH (not to resend a draft) and lists the findings; for a cut-off answer it
+asks to continue the same JSON object. `patchCorrection({ findings, truncated, locale? })` is the same with a language.
 
 ## Documentation
 

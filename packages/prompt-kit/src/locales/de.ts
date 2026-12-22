@@ -10,5 +10,10 @@ export const de: CorrectionTexts = {
   quote: text => `„${text}“`,
   clues: count => count === 1
     ? 'Ein Geheimnis braucht mindestens einen Hinweis, der in anderen Einträgen vorkommt.'
-    : `Ein Geheimnis braucht mindestens ${NUMBERS[count] ?? count} Hinweise, die in anderen Einträgen vorkommen.`
+    : `Ein Geheimnis braucht mindestens ${NUMBERS[count] ?? count} Hinweise, die in anderen Einträgen vorkommen.`,
+  patch: {
+    intro: 'Dein Patch hat Probleme. Korrigiere nur diese Stellen und antworte noch einmal mit dem korrigierten PATCH als EIN JSON-Objekt – nicht mit dem ganzen Entwurf, ohne Erklärung.',
+    truncated: 'Dein Patch wurde abgeschnitten. Schreib dasselbe JSON-Objekt genau an der Stelle weiter, an der es endet – ohne etwas zu wiederholen und ohne Einleitung.',
+    language: 'Schreibe alle neuen Texte auf Deutsch.'
+  }
 }

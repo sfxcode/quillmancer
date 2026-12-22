@@ -1,7 +1,7 @@
 // The correction loop: send a prompt, check the answer, and send what is wrong back until the answer is valid. Pure and
 // provider-agnostic: the model call and the checker are injected, there are no timers and no globals.
-import type { CorrectionError } from './correction'
 import { correctionPrompt } from './correction'
+import { asError } from './findings'
 import { CORRECTION_TEXTS } from './locales'
 
 /** One finished round: the prompt sent, the answer received (for a continuation only the new part) and the verdict. */
@@ -48,16 +48,6 @@ export interface CorrectionLoopResult<TResult, TFinding> {
   reason: 'valid' | 'maxRounds' | 'aborted' | 'error'
   /** The thrown value when `reason` is `'error'` */
   error?: unknown
-}
-
-const asError = (finding: unknown): CorrectionError => {
-  if (typeof finding === 'string') return { path: '', text: finding }
-  if (finding && typeof finding === 'object') {
-    const f = finding as { path?: unknown, text?: unknown, message?: unknown }
-    const text = typeof f.text === 'string' ? f.text : typeof f.message === 'string' ? f.message : undefined
-    if (text !== undefined) return { path: typeof f.path === 'string' ? f.path : '', text }
-  }
-  return { path: '', text: String(finding) }
 }
 
 /**
