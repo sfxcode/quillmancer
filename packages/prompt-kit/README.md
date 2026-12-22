@@ -6,7 +6,7 @@ take the AI's answer back into a text or editor field, and ask the AI to correct
 It suits the "copy the prompt, paste the answer" workflow: the user talks to any chat AI they like, and the
 application only builds prompts and reads answers – no API keys, no model calls.
 
-> **Status:** version `0.5.0`, part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
+> **Status:** part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
 > Licence: MIT (see `LICENSE`).
 
 ## What it does

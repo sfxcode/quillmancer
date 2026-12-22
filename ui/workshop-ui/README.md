@@ -4,7 +4,7 @@ Nuxt UI module for the campaign workshop of the Quillmancer packages: collect an
 versions, and build a prompt from the rulesets that are installed. It knows no game system: an application registers
 its rulesets (`WorkshopRuleset` of `@sfxcode/quillmancer-story-format`) and the components work with those.
 
-> **Status:** version `0.1.0`, work in progress. Built with the Nuxt module builder; the workspace uses the TypeScript source.
+> **Status:** work in progress. Built with the Nuxt module builder; the workspace uses the TypeScript source.
 
 ```ts
 // nuxt.config.ts

@@ -8,7 +8,7 @@ trailing commas, stops in the middle, invents references and misspells names. Th
 forgivingly, says precisely what is wrong (with JSON paths, in English or German), and gives you the texts to ask
 the AI for a correction.
 
-> **Status:** version `0.5.0`, part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
+> **Status:** part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
 > Licence: MIT (see `LICENSE`).
 
 ## Who writes what

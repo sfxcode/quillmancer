@@ -15,7 +15,7 @@ runGenerator(settlementGenerator, { type: 'village', home: 'riverland' }, { rule
 
 Same seed, same input, same ruleset version → the same village, every time.
 
-> **Status:** version `0.5.0`, part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
+> **Status:** part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
 > In the workspace the source is plain TypeScript (relative imports carry `.ts`, only erasable syntax), so Node with built-in
 > type stripping runs it directly. Licence: MIT (see `LICENSE`).
 

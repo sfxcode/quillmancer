@@ -10,6 +10,10 @@ const errors = (data: Record<string, unknown>, o: CheckOptions = options) =>
   findings(data, o).filter(f => f.level === 'error').map(f => `${f.path} ${f.code}`)
 
 describe('checkDraft', () => {
+  it.each([null, [], 'text', 42])('reports %j as notAnObject instead of throwing', (value) => {
+    expect(checkDraft(value as unknown as Record<string, unknown>).findings).toEqual([{ level: 'error', path: '', code: 'notAnObject' }])
+  })
+
   it('accepts the small sample without findings', () => {
     const result = checkDraft(readDraft(JSON.stringify(small())).data!, options)
     expect(result.findings).toEqual([])

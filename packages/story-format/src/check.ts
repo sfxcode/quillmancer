@@ -36,6 +36,11 @@ const isObject = (v: unknown): v is Loose => !!v && typeof v === 'object' && !Ar
 
 export function checkDraft(answer: Record<string, unknown>, options: CheckOptions = {}): CheckResult {
   const findings = new Findings()
+  // Anything but a plain object (null, a list, a string, a number) has no envelope to check
+  if (!isObject(answer)) {
+    findings.error('', 'notAnObject')
+    return { findings: findings.list }
+  }
   const upgrade = upgradeDraft(answer, options.migrations)
   const data = upgrade.data
   if (upgrade.unsupported !== undefined) findings.error('version', 'unsupportedVersion', { value: upgrade.unsupported, supported: FORMAT_VERSION })

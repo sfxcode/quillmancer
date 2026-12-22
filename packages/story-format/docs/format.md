@@ -231,7 +231,7 @@ Every finding has a code. The codes are the contract; the wording of a message i
 | `trailingCommasRemoved` | hint | commas before a closing bracket were removed |
 | `commentsRemoved` | hint | comments were removed |
 | `invalidJson` | error | not JSON, even after repair |
-| `notAnObject` | error | the JSON, a list item or an entry is not an object |
+| `notAnObject` | error | the JSON (also when handed to `checkDraft` directly), a list item or an entry is not an object |
 | `partsJoined` | hint | a cut-off answer and its continuation were joined |
 | `partsMerged` | hint | the parts of an answer were merged |
 | `missingParts` | error | a part of `parts` is missing |
