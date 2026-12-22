@@ -260,8 +260,9 @@ function cutOffStart(text: string): number {
 // Where the draft starts: the first complete object that reads as JSON and has a draft key, so braces in a sentence
 // before it (`Here is {your} story: {...}`) don't count. Without such an object: the first `{`, as ever. `others` is
 // the number of further objects that look like a draft: the AI may have answered twice, and only the first is read.
-// With `prefer`, the last object that is preferred (else the last one) wins instead of the first.
-function draftStart(text: string, wanted: Wanted, prefer?: Wanted): { start: number, others: number } {
+// With `prefer`, the last object that is preferred (else the last one) wins instead of the first, unless a cut-off object
+// (an unclosed `{"`) starts after it: then the answer is cut off (`cutOff`).
+function draftStart(text: string, wanted: Wanted, prefer?: Wanted): { start: number, others: number, cutOff?: boolean } {
   const starts: number[] = []
   let preferred = -1
   for (const { start } of objects(text)) {
@@ -275,13 +276,23 @@ function draftStart(text: string, wanted: Wanted, prefer?: Wanted): { start: num
       // Not JSON: a brace in the prose
     }
   }
-  if (starts.length) return { start: prefer ? (preferred !== -1 ? preferred : starts[starts.length - 1]!) : starts[0]!, others: starts.length - 1 }
+  if (starts.length) {
+    const start = prefer ? (preferred !== -1 ? preferred : starts[starts.length - 1]!) : starts[0]!
+    // With `prefer` the last answer wins, so a cut-off object after the chosen one is the real answer: not the one chosen
+    const end = scan(text, start).end
+    const cutOff = !!prefer && end !== -1 && [...text.matchAll(/\{\s*"/g)].some(m => m.index > end && scan(text, m.index).end === -1)
+    return { start, others: starts.length - 1, ...(cutOff ? { cutOff } : {}) }
+  }
   return { start: cutOffStart(text), others: 0 }
 }
 
 function readOne(text: string, wanted: Wanted, prefer?: Wanted): ReadResult {
   const findings = new Findings()
-  const { start, others } = draftStart(text, wanted, prefer)
+  const { start, others, cutOff } = draftStart(text, wanted, prefer)
+  if (cutOff) {
+    findings.error('', 'truncated')
+    return { findings: findings.list, truncated: true }
+  }
   if (start === -1) {
     findings.error('', 'noJsonObject')
     return { findings: findings.list, truncated: false }

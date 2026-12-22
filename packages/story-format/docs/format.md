@@ -29,7 +29,7 @@ An answer comes as text. A reader finds the draft in it like this:
    A missing part is an error (`missingParts`); a merge is a hint (`partsMerged`).
 3. Otherwise the object is the first complete one that holds a draft key (`campaign`, `entries`, `encounters`,
    `sessions`, `format` or `part`), so braces in a sentence before it do not count; without one it starts at the first
-   `{`. If the answer holds more such objects, only the first is read (`severalObjects`; `readPatch` reads the last one with a non-empty `ops` list instead). Text before it (a sentence, a code fence line) is skipped with a hint
+   `{`. If the answer holds more such objects, only the first is read (`severalObjects`; `readPatch` reads the last one with an `ops` list instead). Text before it (a sentence, a code fence line) is skipped with a hint
    (`textBeforeJson`); the object ends at its closing bracket, found by tracking strings and nesting, and text after it
    is skipped with a hint (`textAfterJson`).
 4. An object that never closes is a **cut-off** answer (`truncated`, error): the AI ran out of room.
@@ -291,7 +291,7 @@ Long campaigns are revised with a **patch** instead of a whole new draft: `{ "fo
 | set | `{ "op": "set", "ref": "…", "path": ["rooms", "2", "readAloud"], "value": … }` | writes the value at the path |
 | unset | `{ "op": "unset", "ref": "…", "path": ["summary"] }` | deletes the key, or the item at a list index |
 | campaign | `{ "op": "campaign", "set": {…}, "unset": ["key"] }` | writes or deletes top-level `campaign` keys |
-| replaceList | `{ "op": "replaceList", "list": "entries", "items": […] }` | replaces a whole list (what `diffDrafts` writes for duplicate refs or items without a ref) |
+| replaceList | `{ "op": "replaceList", "list": "entries", "items": […] }` | replaces a whole list (what `diffDrafts` writes for duplicate refs or items without a ref); each item is checked like `add` (`patchReservedRef`, `invalidRef`, `invalidSessionNumber`, and its ref must belong to the list; an item without a ref is left to `checkDraft`); `diffDrafts` leaves `null` list items out |
 
 - A **path** is a list of names inside the item; list indexes are written as strings (`"2"`) and count from 0. Every step
   but the last must exist; the last key of an object may be new. A `set` on a list index must hit an existing item
@@ -306,8 +306,9 @@ Long campaigns are revised with a **patch** instead of a whole new draft: `{ "fo
 - A `null` value counts as a missing key (also in a patch, see section 1), so `null` is no value: use `unset`.
 - A patch with an empty `ops` list is allowed: nothing changes and `applied` is `0`. A patch without `ops` is `notAPatch`. `add` with both `first: true` and `after` is `patchBadPath`; an entry whose ref starts with `session:` cannot be added to `entries` (`patchReservedRef`), so a custom entry type named `session` is not addressable by patch.
 - The envelope (`format`, `version`, `extensions`, `idea`) is not patched.
+- `replaceList` was added without raising `PATCH_VERSION` (still 1): a reader of an older release reports `patchUnknownOp` for it, not `newerVersion`.
 - `readPatch(text)` reads a patch out of an answer like `readDraft` does (prose, fences, trailing commas, `truncated`);
-  a cut-off patch is never applied. Of several objects in the answer it reads the last one with a non-empty `ops` list (an example before the real patch is skipped), else the last; a whole draft gives `notAPatch`. `diffDrafts(before, after)` gives the patch between two drafts (a `null` value counts as missing and is written as `unset`; lists with duplicate refs or items without a ref are written whole with `replaceList`), and `patchSchema()`
+  a cut-off patch is never applied. Of several objects in the answer it reads the last one with an `ops` list (empty allowed: an example before the real patch is skipped, also when the real patch is `{"ops":[]}`, "nothing to change"); a draft (no `ops`) after it is skipped, and a draft alone gives `notAPatch`. When an object is cut off after the chosen one (an example, then the real patch cut off) the answer is `truncated` and gives no patch, so the continue flow runs; a cut-off object before a complete one changes nothing. `diffDrafts(before, after)` gives the patch between two drafts (a `null` value counts as missing and is written as `unset`; lists with duplicate refs or items without a ref are written whole with `replaceList`), and `patchSchema()`
   its JSON Schema (`strict: true` for structured-output modes, where `set` takes a string, a whole number, a boolean or a
   list of strings; structured values go through `replace`).
 

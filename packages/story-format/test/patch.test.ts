@@ -249,8 +249,42 @@ describe('readPatch', () => {
     const r = readPatch('Example: {"ops": []}\nReal: {"ops":[{"op":"remove","ref":"npc:priest"}]}')
     expect(r.patch!.ops).toHaveLength(1)
     expect(codes(r)).toContain('severalObjects')
-    expect(readPatch('{"ops":[{"op":"remove","ref":"a:b"}]} and {"ops":[]}').patch!.ops).toHaveLength(1)
     expect(readPatch('{"ops":[]} {"ops":[]}').patch!.ops).toEqual([])
+  })
+  it('reads a real empty patch after an example with operations, and an empty patch before a draft', () => {
+    expect(readPatch('Example: {"ops":[{"op":"remove","ref":"a:b"}]}\nNothing to change: {"ops":[]}').patch!.ops).toEqual([])
+    const r = readPatch('{"ops":[]}\n' + JSON.stringify(small()))
+    expect(r.patch!.ops).toEqual([])
+    expect(codes(r)).not.toContain('notAPatch')
+    expect(readPatch('{"ops":[{"op":"remove","ref":"a:b"}]} ' + JSON.stringify(small())).patch!.ops).toHaveLength(1)
+  })
+  it('is truncated when a cut-off patch follows a complete example', () => {
+    const example = '{"format":"' + PATCH_FORMAT_ID + '","version":1,"ops":[{"op":"remove","ref":"npc:smith"}]}'
+    const real = '{"format":"' + PATCH_FORMAT_ID + '","version":1,"ops":[{"op":"set","ref":"npc:smith","path":["name"],"value":"X"'
+    const r = readPatch(`Example: ${example}\nAnswer: ${real}`)
+    expect(r.truncated).toBe(true)
+    expect(r.patch).toBeUndefined()
+    // A cut-off piece before a complete object keeps today's reading (the later object sits inside the unclosed one)
+    const before = readPatch(`Start: ${real}\nThen: ${example}`)
+    expect(before.truncated).toBe(true)
+    expect(before.patch).toBeUndefined()
+  })
+  it('replaceList checks each item like add', () => {
+    const run = (list: string, items: unknown[]) => codes(applyDraftPatch(small(), { ops: [{ op: 'replaceList', list, items }] }))
+    expect(run('entries', [{ ref: 'session:1', type: 'npc', name: 'X' }])).toEqual(['patchReservedRef'])
+    expect(run('entries', [{ ref: 'bad ref', type: 'npc', name: 'X' }])).toEqual(['invalidRef'])
+    expect(run('entries', [{ ref: 'enc:a' }])).toEqual(['invalidRef'])
+    expect(run('encounters', [{ ref: 'npc:a' }])).toEqual(['invalidRef'])
+    expect(run('sessions', [{ number: 1.5 }])).toEqual(['invalidSessionNumber'])
+    expect(run('entries', [null])).toEqual(['patchNotAnObject'])
+    expect(applyDraftPatch(small(), { ops: [{ op: 'replaceList', list: 'sessions', items: [{ number: 1 }] }] }).draft).toBeDefined()
+  })
+  it('diffDrafts never writes a null list item into replaceList', () => {
+    const before = small() as Loose
+    const after = { ...small(), entries: [...(before.entries as Loose[]), null, ...(before.entries as Loose[]).slice(0, 1)] } as Loose
+    const p = diffDrafts(before, after)
+    expect(p.ops.some(o => o.op === 'replaceList' && o.items.includes(null as unknown as Loose))).toBe(false)
+    expect(applyDraftPatch(before, p).draft).toBeDefined()
   })
   it('allows an empty patch (applied 0)', () => {
     const r = applyDraftPatch(small(), { ops: [] })
