@@ -84,8 +84,10 @@ format's package. The patch format is plain text, `DEFAULT_PATCH_SPEC` (id `quil
 
 `patchCorrection({ findings, truncated, locale? })` words the next prompt of a patch conversation (`CorrectionTexts.patch`,
 English fallback): fix the PATCH, list the findings, or continue the same JSON object when cut off. Findings are formatted
-like in `defaultCorrection` (shared internal helper). `patchCorrectionFor` has the `buildCorrection` signature of
-`correctionLoop`. The checker (`evaluate`) is the caller's: read the patch with `readPatch`, apply it with
+like in `defaultCorrection` (shared internal helper). `patchCorrectionFor` (English) has the `buildCorrection` signature of
+`correctionLoop`; `patchCorrectionForLocale(locale)` returns the same for `'en'`, `'de'` or own `CorrectionTexts`.
+`correctionLoop`'s optional `join(answer, part)` replaces the plain concatenation of a cut-off answer with its continuation
+(only then; a throw gives reason `'error'`); `stripFences(text)` removes a leading and a trailing code fence line for use in it. The checker (`evaluate`) is the caller's: read the patch with `readPatch`, apply it with
 `applyDraftPatch`, and return its errors as findings.
 
 ## Why this split

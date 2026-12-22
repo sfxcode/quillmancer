@@ -32,6 +32,12 @@ export interface CorrectionLoopOptions<TResult, TFinding> {
   evaluate: (answer: string) => CorrectionLoopEvaluation<TResult, TFinding>
   /** Words the next prompt. Default: `defaultCorrection` (the English `correctionPrompt` / continue wording). */
   buildCorrection?: (args: { answer: string, findings: TFinding[], round: number, truncated: boolean }) => string
+  /**
+   * Joins the answer so far with the next part after a cut-off answer (only then). Default: plain concatenation
+   * `answer + part`. Use it when a continuation starts with a code fence, breaks a string or repeats the last line, e.g.
+   * `(a, p) => joinContinuation(a, stripFences(p))`. If it throws, the loop ends with reason `'error'`.
+   */
+  join?: (answer: string, part: string) => string
   /** Integer >= 1, default 3: the most model calls the loop makes */
   maxRounds?: number
   signal?: AbortSignal
@@ -63,8 +69,8 @@ export function defaultCorrection(args: { findings: readonly unknown[], truncate
 /**
  * Drives an AI answer to a valid result. Round 1 sends `prompt`; each later round sends the correction. Stops as soon as
  * `evaluate` is ok. When the checker reports `truncated`, the next prompt asks the model to continue, and the new part
- * is appended to the answer before the next check; otherwise the new answer replaces the old one.
- * Never throws for `run`, `evaluate`, `buildCorrection` or `onRound` errors (reason `'error'`, rounds so far kept);
+ * is joined to the answer (`join`, default plain concatenation) before the next check; otherwise the new answer replaces the old one.
+ * Never throws for `run`, `evaluate`, `buildCorrection`, `join` or `onRound` errors (reason `'error'`, rounds so far kept);
  * an aborted signal gives reason `'aborted'`. Never makes more than `maxRounds` model calls.
  */
 export async function correctionLoop<TResult, TFinding = unknown>(
@@ -74,6 +80,7 @@ export async function correctionLoop<TResult, TFinding = unknown>(
   const maxRounds = options.maxRounds ?? 3
   if (!Number.isInteger(maxRounds) || maxRounds < 1) throw new RangeError(`maxRounds must be an integer >= 1, got ${String(maxRounds)}`)
   const buildCorrection = options.buildCorrection ?? defaultCorrection
+  const join = options.join ?? ((a: string, p: string) => a + p)
   const rounds: CorrectionRound<TFinding>[] = []
   let answer = ''
   let prompt = options.prompt
@@ -86,7 +93,7 @@ export async function correctionLoop<TResult, TFinding = unknown>(
     try {
       const part = await run(prompt, { round, signal })
       if (signal?.aborted) return done('aborted')
-      answer = wasTruncated ? answer + part : part
+      answer = wasTruncated ? join(answer, part) : part
       const verdict = evaluate(answer)
       const truncated = !verdict.ok && verdict.truncated === true
       const entry: CorrectionRound<TFinding> = { round, prompt, answer: part, findings: verdict.findings, truncated }
@@ -100,4 +107,12 @@ export async function correctionLoop<TResult, TFinding = unknown>(
     }
   }
   return done('maxRounds')
+}
+
+/**
+ * Removes a leading code fence line (```json or ```) and a trailing ``` fence line from a model answer; nothing else is
+ * trimmed. Handy inside `correctionLoop`'s `join` for a continuation that arrives fenced. Text without fences is unchanged.
+ */
+export function stripFences(text: string): string {
+  return text.replace(/^[ \t]*```[\w-]*[ \t]*\r?\n/, '').replace(/\r?\n[ \t]*```[ \t]*$/, '')
 }

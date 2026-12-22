@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CORRECTION_TEXTS, correctionLoop, correctionPrompt, DEFAULT_PATCH_SPEC, patchCorrection, patchCorrectionFor, revisePrompt, storyOnlySection } from '../src'
+import { CORRECTION_TEXTS, correctionLoop, correctionPrompt, DEFAULT_PATCH_SPEC, patchCorrection, patchCorrectionFor, patchCorrectionForLocale, revisePrompt, storyOnlySection } from '../src'
 
 describe('revisePrompt', () => {
   const p = revisePrompt({ request: 'Make the priest older.' })
@@ -64,6 +64,15 @@ describe('patchCorrection', () => {
 
   it('patchCorrectionFor has the buildCorrection signature', () => {
     expect(patchCorrectionFor({ answer: 'a', findings: ['f'], round: 1, truncated: false })).toContain('- f')
+  })
+
+  it('patchCorrectionForLocale words the correction in the given locale', () => {
+    const args = { answer: 'a', findings: ['f'], round: 1, truncated: false }
+    expect(patchCorrectionForLocale('de')(args)).toBe(patchCorrection({ findings: ['f'], truncated: false, locale: 'de' }))
+    expect(patchCorrectionForLocale('de')(args)).toContain(CORRECTION_TEXTS.de.patch!.intro)
+    expect(patchCorrectionForLocale('de')({ ...args, truncated: true })).toBe(CORRECTION_TEXTS.de.patch!.truncated)
+    expect(patchCorrectionForLocale('en')(args)).toBe(patchCorrectionFor(args))
+    expect(patchCorrectionForLocale({ ...CORRECTION_TEXTS.en, patch: { intro: 'X', truncated: 'Y', language: '' } })(args)).toBe('X\n\n- f')
   })
 })
 

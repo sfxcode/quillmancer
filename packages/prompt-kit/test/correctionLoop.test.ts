@@ -1,6 +1,6 @@
 import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
-import { CORRECTION_TEXTS, correctionLoop, defaultCorrection } from '../src'
+import { CORRECTION_TEXTS, correctionLoop, defaultCorrection, stripFences } from '../src'
 
 const scripted = (answers: string[]) => {
   const prompts: string[] = []
@@ -155,7 +155,7 @@ describe('correctionLoop', () => {
       expect(r.rounds.length).toBeLessThanOrEqual(maxRounds)
       expect(calls).toBe(r.rounds.length)
       expect(r.ok).toBe(validAt >= 1 && validAt <= maxRounds)
-    }), { numRuns: 50 })
+    }), { seed: 20240607, numRuns: 50 })
   })
 })
 
@@ -165,5 +165,68 @@ describe('defaultCorrection', () => {
       .toBe(`${CORRECTION_TEXTS.en.intro}\n\n- a\n- \`x.y\`: b\n- c\n- 7`)
     expect(defaultCorrection({ truncated: false, findings: [] })).toBe(CORRECTION_TEXTS.en.intro)
     expect(defaultCorrection({ truncated: true, findings: ['a'] })).toBe(CORRECTION_TEXTS.en.truncated)
+  })
+})
+
+describe('correctionLoop join', () => {
+  const partial = (answer: string) => answer.endsWith('}')
+    ? { ok: true, result: JSON.parse(answer), findings: [] as string[] }
+    : { ok: false, truncated: true, findings: ['cut off'] }
+
+  it('joins plainly by default', async () => {
+    const { run } = scripted(['{"a":', '1}'])
+    const r = await correctionLoop({ prompt: 'p', run, evaluate: partial })
+    expect(r).toMatchObject({ ok: true, answer: '{"a":1}', result: { a: 1 } })
+  })
+
+  it('uses a custom join with stripFences for a fenced continuation', async () => {
+    const { run } = scripted(['{"a":', '```json\n1}\n```'])
+    const plain = await correctionLoop({ prompt: 'p', run: scripted(['{"a":', '```json\n1}\n```']).run, evaluate: partial, maxRounds: 2 })
+    expect(plain.reason).toBe('maxRounds')
+    const calls: string[][] = []
+    const r = await correctionLoop({
+      prompt: 'p', run, evaluate: partial,
+      join: (a, p) => {
+        calls.push([a, p])
+        return a + stripFences(p)
+      }
+    })
+    expect(r).toMatchObject({ ok: true, answer: '{"a":1}', reason: 'valid' })
+    expect(calls).toEqual([['{"a":', '```json\n1}\n```']])
+    expect(r.rounds[1]?.answer).toBe('```json\n1}\n```')
+  })
+
+  it('is not used for a replacement answer', async () => {
+    let used = 0
+    const { run } = scripted(['bad', 'good'])
+    const r = await correctionLoop({ prompt: 'p', run, evaluate, join: (a, p) => {
+      used++
+      return a + p
+    }
+    })
+    expect(r.ok).toBe(true)
+    expect(used).toBe(0)
+  })
+
+  it('returns reason error when join throws', async () => {
+    const boom = new Error('join failed')
+    const { run } = scripted(['{"a":', '1}'])
+    const r = await correctionLoop({ prompt: 'p', run, evaluate: partial, join: () => {
+      throw boom
+    }
+    })
+    expect(r).toMatchObject({ ok: false, reason: 'error', error: boom })
+    expect(r.rounds).toHaveLength(1)
+  })
+})
+
+describe('stripFences', () => {
+  it('strips a leading fence line and a trailing fence line only', () => {
+    expect(stripFences('```json\n{"a":1}\n```')).toBe('{"a":1}')
+    expect(stripFences('```\n{"a":1}\n```')).toBe('{"a":1}')
+    expect(stripFences('```json\n{"a":1')).toBe('{"a":1')
+    expect(stripFences('1}\n```')).toBe('1}')
+    expect(stripFences('  x  \n')).toBe('  x  \n')
+    expect(stripFences('plain')).toBe('plain')
   })
 })

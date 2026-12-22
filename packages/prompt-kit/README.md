@@ -83,7 +83,14 @@ out.reason // 'valid' | 'maxRounds' | 'aborted' | 'error'; out.rounds is the his
 ```
 
 It stops at the first `ok`, never makes more than `maxRounds` calls and does not throw for `run`/`evaluate` errors. A
-truncated answer gets the continue request and the new part is appended before the next check.
+truncated answer gets the continue request and the new part is appended before the next check. Plain concatenation breaks
+when the continuation starts with a code fence, splits a string or repeats the last line; pass `join?: (answer, part) => string`
+(used only for a continuation; if it throws the loop ends with reason `'error'`). `stripFences(text)` removes a leading
+```` ```json ````/```` ``` ```` fence line and a trailing ```` ``` ```` fence line and trims nothing else:
+
+```ts
+join: (answer, part) => answer + stripFences(part)
+```
 
 ## Revising by patch
 
@@ -107,7 +114,8 @@ const out = await correctionLoop({
 ```
 
 `patchCorrectionFor` asks the model to fix its PATCH (not to resend a draft) and lists the findings; for a cut-off answer it
-asks to continue the same JSON object. `patchCorrection({ findings, truncated, locale? })` is the same with a language.
+asks to continue the same JSON object. `patchCorrection({ findings, truncated, locale? })` is the same with a language, and `patchCorrectionForLocale(locale)`
+(`'en'`, `'de'` or own `CorrectionTexts`) returns a ready `buildCorrection` for that language.
 
 ## Documentation
 

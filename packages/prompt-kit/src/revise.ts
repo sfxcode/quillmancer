@@ -90,3 +90,11 @@ export function patchCorrection(args: { findings: readonly unknown[], truncated:
 export function patchCorrectionFor(args: { answer: string, findings: readonly unknown[], round: number, truncated: boolean }): string {
   return patchCorrection({ findings: args.findings, truncated: args.truncated })
 }
+
+/**
+ * Like `patchCorrectionFor` in another language: returns a function with the `buildCorrection` signature that words the
+ * patch correction with the given locale (`'en'`, `'de'` or own `CorrectionTexts`). `patchCorrectionFor` stays English.
+ */
+export function patchCorrectionForLocale(locale: CorrectionLocale | CorrectionTexts): (args: { answer: string, findings: readonly unknown[], round: number, truncated: boolean }) => string {
+  return args => patchCorrection({ findings: args.findings, truncated: args.truncated, locale })
+}

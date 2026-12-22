@@ -89,7 +89,14 @@ out.reason // 'valid' | 'maxRounds' | 'aborted' | 'error'; out.rounds is the his
 ```
 
 It stops at the first `ok`, never makes more than `maxRounds` calls and does not throw for `run`/`evaluate` errors. A
-truncated answer gets the continue request and the new part is appended before the next check.
+truncated answer gets the continue request and the new part is appended before the next check. Plain concatenation breaks
+when the continuation starts with a code fence, splits a string or repeats the last line; pass `join?: (answer, part) => string`
+(used only for a continuation; if it throws the loop ends with reason `'error'`). `stripFences(text)` removes a leading
+```` ```json ````/```` ``` ```` fence line and a trailing ```` ``` ```` fence line and trims nothing else:
+
+```ts
+join: (answer, part) => answer + stripFences(part)
+```
 
 ## Revising by patch
 
@@ -113,7 +120,8 @@ const out = await correctionLoop({
 ```
 
 `patchCorrectionFor` asks the model to fix its PATCH (not to resend a draft) and lists the findings; for a cut-off answer it
-asks to continue the same JSON object. `patchCorrection({ findings, truncated, locale? })` is the same with a language.
+asks to continue the same JSON object. `patchCorrection({ findings, truncated, locale? })` is the same with a language, and `patchCorrectionForLocale(locale)`
+(`'en'`, `'de'` or own `CorrectionTexts`) returns a ready `buildCorrection` for that language.
 
 ## Documentation
 
@@ -224,8 +232,10 @@ format's package. The patch format is plain text, `DEFAULT_PATCH_SPEC` (id `quil
 
 `patchCorrection({ findings, truncated, locale? })` words the next prompt of a patch conversation (`CorrectionTexts.patch`,
 English fallback): fix the PATCH, list the findings, or continue the same JSON object when cut off. Findings are formatted
-like in `defaultCorrection` (shared internal helper). `patchCorrectionFor` has the `buildCorrection` signature of
-`correctionLoop`. The checker (`evaluate`) is the caller's: read the patch with `readPatch`, apply it with
+like in `defaultCorrection` (shared internal helper). `patchCorrectionFor` (English) has the `buildCorrection` signature of
+`correctionLoop`; `patchCorrectionForLocale(locale)` returns the same for `'en'`, `'de'` or own `CorrectionTexts`.
+`correctionLoop`'s optional `join(answer, part)` replaces the plain concatenation of a cut-off answer with its continuation
+(only then; a throw gives reason `'error'`); `stripFences(text)` removes a leading and a trailing code fence line for use in it. The checker (`evaluate`) is the caller's: read the patch with `readPatch`, apply it with
 `applyDraftPatch`, and return its errors as findings.
 
 ## Why this split
