@@ -2,6 +2,7 @@ import { CORRECTION_TEXTS } from '@sfxcode/quillmancer-prompt-kit'
 import { checkDraft, ideaSkeleton, NEUTRAL_WORKSHOP } from '@sfxcode/quillmancer-story-format'
 import type { StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { describe, expect, it } from 'vitest'
+import { reactive } from 'vue'
 import { blankIdea } from '../src/editor'
 import { describePatch } from '../src/describePatch'
 import { draftExcerpt, draftRefs, runRevision } from '../src/runRevision'
@@ -46,6 +47,17 @@ describe('runRevision', () => {
     expect(result.diff).toEqual([expect.objectContaining({ kind: 'changed', op: 'set', ref: 'npc:priest', before: 'A tired priest.', after: 'A cheerful priest.' })])
     expect(r.prompts[0]).toContain('Make the priest cheerful')
     expect(r.prompts[0]).toContain('`npc:smith`')
+  })
+
+  it('revises a reactive draft, also over several rounds', async () => {
+    const one = await runRevision({ draft: reactive(structuredClone(base)) as StoryDraft, request: 'x', runner: runner(patch(setOp)) })
+    expect(one.ok).toBe(true)
+    expect(one.draft!.entries.find(e => e.ref === 'npc:priest')!.description).toBe('A cheerful priest.')
+    expect(one.diff).toHaveLength(1)
+    const many = await runRevision({ draft: reactive(structuredClone(base)) as StoryDraft, request: 'x', focus: ['npc:priest'], runner: runner(patch({ ...setOp, ref: 'npc:nobody' }), patch(setOp)) })
+    expect(many.ok).toBe(true)
+    expect(many.rounds).toHaveLength(2)
+    expect(many.draft!.entries.find(e => e.ref === 'npc:priest')!.description).toBe('A cheerful priest.')
   })
 
   it('sends the unknown ref back and is fixed in round 2', async () => {

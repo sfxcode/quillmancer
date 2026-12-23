@@ -29,7 +29,8 @@ export function draftVersion(data: Record<string, unknown>): number | undefined 
 export function upgradeDraft(data: Record<string, unknown>, migrations: Readonly<Record<number, Migration>> = MIGRATIONS, current = FORMAT_VERSION): Upgrade {
   const from = draftVersion(data)
   if (from === undefined || from >= current) return { data }
-  let draft = structuredClone(data)
+  // A JSON round trip, not structuredClone: that throws on a reactive Proxy
+  let draft = JSON.parse(JSON.stringify(data)) as Record<string, unknown>
   for (let v = Math.floor(from); v < current; v++) {
     const step = migrations[v]
     if (!step) return { data, unsupported: from }

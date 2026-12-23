@@ -105,7 +105,11 @@ describe('applyDraftPatch errors', () => {
     expect(codes(applyDraftPatch(small(), null))).toEqual(['patchNotAnObject'])
     expect(codes(applyDraftPatch(small(), { ops: 'x' }))).toEqual(['notAList'])
     expect(codes(applyDraftPatch(null as never, patchOf()))).toEqual(['notAnObject'])
-    expect(codes(applyDraftPatch({ f: () => 1 }, patchOf()))).toEqual(['notAnObject'])
+    // Not JSON data (a cycle, a bigint) is refused too
+    const cycle: Loose = {}
+    cycle.self = cycle
+    expect(codes(applyDraftPatch(cycle, patchOf()))).toEqual(['notAnObject'])
+    expect(codes(applyDraftPatch({ n: 1n }, patchOf()))).toEqual(['notAnObject'])
   })
   it('error paths point at the operation', () => {
     const r = applyDraftPatch(small(), patchOf({ op: 'remove', ref: 'item:candle' }, { op: 'remove', ref: 'npc:ghost' }))
@@ -133,6 +137,20 @@ describe('applyDraftPatch semantics', () => {
     const r2 = applyDraftPatch(d, patchOf({ op: 'add', entry }))
     ;(r2.draft!.entries as Loose[]).at(-1)!.fields.a = 2
     expect(entry.fields.a).toBe(1)
+  })
+  it('accepts a reactive draft (a Proxy), also a deeply proxied one', () => {
+    const p = patchOf({ op: 'set', ref: 'npc:priest', path: ['name'], value: 'Z' })
+    const deep = (v: unknown): unknown => v && typeof v === 'object'
+      ? new Proxy(v, { get: (t, k, r) => deep(Reflect.get(t, k, r)) })
+      : v
+    for (const d of [new Proxy(small(), {}), deep(small()) as Loose]) {
+      const r = applyDraftPatch(d, p, { externalPrefixes: ['creature'] })
+      expect(codes(r)).not.toContain('notAnObject')
+      expect(find(r.draft, 'npc:priest')!.name).toBe('Z')
+      const partial = applyDraftPatch(d, patchOf({ op: 'remove', ref: 'npc:ghost' }, p.ops[0]!), { partial: true })
+      expect(codes(partial)).not.toContain('notAnObject')
+      expect(find(partial.draft, 'npc:priest')!.name).toBe('Z')
+    }
   })
   it('is all or nothing by default, partial on request', () => {
     const p = patchOf({ op: 'remove', ref: 'item:candle' }, { op: 'remove', ref: 'npc:ghost' })

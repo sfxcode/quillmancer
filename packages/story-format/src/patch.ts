@@ -79,7 +79,8 @@ function keyOf(list: ListName, item: unknown): string | undefined {
 }
 
 function clone<T>(value: T): T {
-  return structuredClone(value)
+  // A JSON round trip, not structuredClone: that throws on a reactive Proxy, and drafts and patch values are JSON data
+  return value === undefined ? value : JSON.parse(JSON.stringify(value))
 }
 
 /** The key order does not matter: two values are equal when they hold the same data. */

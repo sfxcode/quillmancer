@@ -91,7 +91,9 @@ export function draftExcerpt(draft: StoryDraft | Loose, focus: readonly string[]
 }
 
 export async function runRevision(options: RunRevisionOptions): Promise<RunRevisionResult> {
-  const { draft, locale = 'en', rulesets = [], stateless = false } = options
+  const { locale = 'en', rulesets = [], stateless = false } = options
+  // One plain JSON copy: a reactive draft (a Proxy) never reaches a clone or a comparison during the run
+  const draft: StoryDraft = JSON.parse(JSON.stringify(options.draft))
   const checkOptions = workshopStoryOptions(rulesets).check
   const prompt = revisePrompt({
     request: options.request,
