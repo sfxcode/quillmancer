@@ -5,6 +5,7 @@ import type { IdeaRecord } from '@sfxcode/quillmancer-workshop-ui/storage'
 import { de } from '../locales/de'
 import { en } from '../locales/en'
 import { chipText } from '../utils/aiPage'
+import { commitIdeaOnLeave } from '../utils/ideaTabs'
 
 // The workshop: collect an idea, keep versions, build the prompt (the module's components)
 const locale = useAppLocale()
@@ -16,8 +17,11 @@ const { data: records } = useIdeas()
 const shared = useWorkshopDraft()
 const { selection, storyRunner, reviseRunner, reset: resetConversations } = useAiProvider()
 const chip = computed(() => chipText(selection.value, locale.value === 'de' ? de : en))
-// A new or another idea starts new conversations
-watch(() => editing.value?.id ?? editing.value?.idea, resetConversations)
+// A new or another idea starts new conversations (open, create and save replace the editing object)
+watch(() => editing.value, resetConversations)
+// Leaving the Idea tab keeps its unsaved edits, so the other tabs show them and the editor shows them again
+const editor = ref<{ current: () => StoryIdea } | null>(null)
+watch(tab, (to, from) => commitIdeaOnLeave(editing.value, editor.value, from, to), { flush: 'sync' })
 // The checked story of the open idea: the one just checked, else the one saved with the idea
 const ideaDraft = computed(() => {
   const id = editing.value?.id
@@ -144,6 +148,7 @@ function openStory(record: IdeaRecord) {
       <IdeaExport v-else-if="tab === 'export'" :idea="editing.idea" />
       <WorkshopIdeaEditor
         v-else
+        ref="editor"
         :idea="editing.idea"
         :ruleset-ids="chosen"
         :locale="locale"
