@@ -50,7 +50,7 @@ features:
     link: /packages/workshop-ui/
     linkText: workshop-ui
   - title: No AI service inside
-    details: The application builds the prompt, the user pastes it into any chat AI and pastes the answer back. Nothing here calls a model.
+    details: The application builds the prompt, the user pastes it into any chat AI and pastes the answer back. Nothing in the libraries calls a model; the demo apps can, optionally, through their own server.
     link: /guide/
     linkText: How it works
 ---
