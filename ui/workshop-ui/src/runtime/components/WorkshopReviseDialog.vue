@@ -204,8 +204,8 @@ function discard() {
         />
         <ul :aria-label="t('revise.diff')" class="space-y-1 text-sm">
           <li v-for="(change, index) in outcome.diff" :key="index">
-            <span class="font-medium">{{ kindLabel(change) }}</span>
-            <span class="font-mono"> {{ where(change) }}</span>
+            <span class="mr-1.5 font-medium">{{ kindLabel(change) }}</span>
+            <span class="font-mono">{{ where(change) }}</span>
             <template v-if="change.before !== undefined || change.after !== undefined">
               <span v-if="change.before !== undefined" class="text-error"> − {{ change.before }}</span>
               <span v-if="change.after !== undefined" class="text-success"> + {{ change.after }}</span>
