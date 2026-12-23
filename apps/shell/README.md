@@ -56,6 +56,10 @@ available when its key (OpenRouter, Anthropic) or URL (Ollama) is set **and** it
 a comma list: it is the allowlist, and the first entry is the default model. Other variables: `NUXT_AI_DEFAULT_PROVIDER`,
 `NUXT_AI_OPENROUTER_BASE_URL`, `NUXT_AI_ANTHROPIC_BASE_URL` (https unless local), `NUXT_AI_MAX_PROMPT_CHARS` (default 400000,
 413 above), `NUXT_AI_RATE_LIMIT_PER_HOUR` (default 60, 0 = off).
+`NUXT_AI_OPENROUTER_SERVICE_TIER` (`flex`, `priority` or `ultrafast`, case-insensitive; anything else is ignored) sets
+`service_tier` for OpenRouter only, never from the client. With `flex`, a request that fails before any text was streamed
+(408, 429, 5xx, or a stream that ends empty) is retried once without the tier; auth, credit and client errors, a client abort
+and a failure after text was sent are not retried. A retry counts as one request for the rate limit.
 
 Guards: a cross-site `Origin` or `Sec-Fetch-Site` is refused with 403; the request body is capped before it is parsed; at
 most 64 messages. The rate limit is a sliding window per client IP held **in memory of one instance** (behind a reverse proxy

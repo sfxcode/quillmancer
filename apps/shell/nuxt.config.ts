@@ -29,6 +29,7 @@ export default defineNuxtConfig({
       ollamaModels: '',
       openrouterBaseUrl: '',
       anthropicBaseUrl: '',
+      openrouterServiceTier: '',
       maxPromptChars: 400000,
       rateLimitPerHour: 60
     }

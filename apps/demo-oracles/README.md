@@ -29,5 +29,5 @@ pnpm --filter @sfxcode/quillmancer-demo-oracles build      # static site in apps
 
 The AI routes (`/api/ai/*`) take their keys from environment variables, never from the browser: `NUXT_AI_OPENROUTER_API_KEY`
 and `NUXT_AI_OPENROUTER_MODELS`, `NUXT_AI_ANTHROPIC_API_KEY` and `NUXT_AI_ANTHROPIC_MODELS`, `NUXT_AI_OLLAMA_URL` and
-`NUXT_AI_OLLAMA_MODELS` (and more, see `apps/shell/.env.example` and the shell README). They need `dev` or a Node server build
+`NUXT_AI_OLLAMA_MODELS`, `NUXT_AI_OPENROUTER_SERVICE_TIER` (`flex` is cheaper; a rejected flex request is retried once without it) (and more, see `apps/shell/.env.example` and the shell README). They need `dev` or a Node server build
 (`nuxt build`, `node .output/server/index.mjs`); the static site has no AI.

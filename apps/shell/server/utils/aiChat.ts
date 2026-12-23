@@ -19,6 +19,7 @@ export interface AiConfig {
   ollamaModels?: string
   openrouterBaseUrl?: string
   anthropicBaseUrl?: string
+  openrouterServiceTier?: string
   maxPromptChars?: number | string
   rateLimitPerHour?: number | string
 }
@@ -209,12 +210,20 @@ const withHistory = (fetchImpl: FetchLike, history: ChatRequest['messages']): Fe
   return fetchImpl(url, { ...init, body: JSON.stringify({ ...body, messages: history }) })
 }
 
-function createRunner(config: AiConfig, request: ChatRequest, fetchImpl: FetchLike): ConversationRunner {
+export type ServiceTier = 'flex' | 'priority' | 'ultrafast'
+
+/** The configured OpenRouter service tier (trimmed, case-insensitive); anything else means no tier. */
+export function parseServiceTier(value: unknown): ServiceTier | undefined {
+  const v = text(value).toLowerCase()
+  return v === 'flex' || v === 'priority' || v === 'ultrafast' ? v : undefined
+}
+
+function createRunner(config: AiConfig, request: ChatRequest, fetchImpl: FetchLike, serviceTier?: ServiceTier): ConversationRunner {
   const fetch = withHistory(fetchImpl, request.messages)
   const { model } = request
   switch (request.provider) {
     case 'openrouter':
-      return createOpenRouterRunner({ apiKey: text(config.openrouterApiKey), model, baseUrl: text(config.openrouterBaseUrl) || undefined, fetch, jsonMode: request.jsonMode })
+      return createOpenRouterRunner({ apiKey: text(config.openrouterApiKey), model, baseUrl: text(config.openrouterBaseUrl) || undefined, fetch, jsonMode: request.jsonMode, serviceTier })
     case 'anthropic':
       return createAnthropicRunner({ apiKey: text(config.anthropicApiKey), model, baseUrl: text(config.anthropicBaseUrl) || undefined, fetch })
     case 'ollama':
@@ -241,9 +250,11 @@ export async function handleChat(config: AiConfig, input: AiChatInput, deps: AiD
   const request = parseChat(config, input.body)
   if ('status' in request) return request
 
+  const fetchImpl = deps.fetch ?? ((url, init) => globalThis.fetch(url, init))
+  const tier = request.provider === 'openrouter' ? parseServiceTier(config.openrouterServiceTier) : undefined
   let runner: ConversationRunner
   try {
-    runner = createRunner(config, request, deps.fetch ?? ((url, init) => globalThis.fetch(url, init)))
+    runner = createRunner(config, request, fetchImpl, tier)
   } catch {
     // a base URL that breaks the https rule or is not a URL
     return aiError('unconfigured')
@@ -274,7 +285,8 @@ export async function handleChat(config: AiConfig, input: AiChatInput, deps: AiD
     if (!closed) controller.enqueue(encoder.encode(chunk))
   }
 
-  const settled = runner(request.messages[request.messages.length - 1]!.content, {
+  const prompt = request.messages[request.messages.length - 1]!.content
+  const run = (r: ConversationRunner) => r(prompt, {
     signal: abort.signal,
     onPartial: (soFar) => {
       const delta = soFar.slice(sent)
@@ -284,7 +296,25 @@ export async function handleChat(config: AiConfig, input: AiChatInput, deps: AiD
       write(delta)
       onFirst()
     }
-  }).then(() => undefined, (error: unknown) => failureKind(error)).then((failure) => {
+  }).then(() => undefined, (error: unknown) => ({ error }))
+
+  // flex may be rejected under load: one retry without the tier, only while nothing reached the client
+  const retryable = (failed: { error: unknown } | undefined) => {
+    if (!failed) return true // the stream ended before any text
+    const e = failed.error
+    return e instanceof ProviderError && (e.kind === 'rate' || e.kind === 'server' || e.status === 0)
+  }
+
+  const settled = run(runner).then(async (failed) => {
+    if (tier === 'flex' && !started && !abort.signal.aborted && retryable(failed)) {
+      try {
+        failed = await run(createRunner(config, request, fetchImpl))
+      } catch {
+        return { error: undefined }
+      }
+    }
+    return failed
+  }).then(failed => (failed ? failureKind(failed.error) : undefined)).then((failure) => {
     input.signal?.removeEventListener('abort', onClientAbort)
     if (!started) return failure
     if (failure) write(formatAiErrorMarker(failure))
