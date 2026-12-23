@@ -23,6 +23,17 @@ export type ConversationRunner = PromptRunner & {
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
 
+/** Class of a failure by HTTP status: 401/403 auth, 402 credit, 408/429 rate, 5xx server, anything else (also non-HTTP errors) other. */
+export type ProviderErrorKind = 'auth' | 'credit' | 'rate' | 'server' | 'other'
+
+export function errorKind(status: number): ProviderErrorKind {
+  if (status === 401 || status === 403) return 'auth'
+  if (status === 402) return 'credit'
+  if (status === 408 || status === 429) return 'rate'
+  if (status >= 500 && status <= 599) return 'server'
+  return 'other'
+}
+
 /** A provider answered with an error status or with a body that has no answer text. Never holds the key or headers. */
 export class ProviderError extends Error {
   readonly provider: string
@@ -30,6 +41,8 @@ export class ProviderError extends Error {
   readonly status: number
   /** Short excerpt of the response body */
   readonly body: string
+  /** Class of the failure derived from the status; 'other' for errors that are not an HTTP status */
+  readonly kind: ProviderErrorKind
 
   constructor(provider: string, status: number, message: string, body = '') {
     super(`${provider}: ${message}`)
@@ -37,6 +50,7 @@ export class ProviderError extends Error {
     this.provider = provider
     this.status = status
     this.body = body
+    this.kind = errorKind(status)
   }
 }
 
@@ -108,6 +122,17 @@ export function collectSecrets(apiKey: string | undefined, headers: Record<strin
   }
   out.delete('')
   return [...out]
+}
+
+// An `{error:{message}}` body (OpenRouter) is reduced to its message; anything else stays as is
+const errorText = (text: string): string => {
+  try {
+    const json: unknown = JSON.parse(text)
+    if (isRecord(json) && isRecord(json.error) && typeof json.error.message === 'string' && json.error.message) return json.error.message
+  } catch {
+    // not JSON: keep the text
+  }
+  return text
 }
 
 const excerpt = (text: string, secrets: string[]) => {
@@ -198,7 +223,7 @@ export function createConversation(config: ConversationConfig): ConversationRunn
     }
     const text = await response.text()
     if (!response.ok) {
-      throw new ProviderError(config.provider, response.status, `request failed with status ${response.status}`, excerpt(text, config.secrets))
+      throw new ProviderError(config.provider, response.status, `request failed with status ${response.status}`, excerpt(errorText(text), config.secrets))
     }
     let json: unknown
     try {

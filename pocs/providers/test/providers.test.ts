@@ -128,7 +128,7 @@ describe('request shapes', () => {
     const call = calls[0]!
     expect(call.url).toBe('https://openrouter.ai/api/v1/chat/completions')
     expect(headersOf(call).authorization).toBe(`Bearer ${KEY}`)
-    expect(call.body).toEqual({ model: 'a/b', messages: [{ role: 'system', content: 'sys' }, { role: 'user', content: 'hi' }], temperature: 0.2, max_tokens: 100 })
+    expect(call.body).toEqual({ model: 'a/b', messages: [{ role: 'system', content: 'sys' }, { role: 'user', content: 'hi' }], temperature: 0.2, max_tokens: 256 })
   })
 
   it('ollama', async () => {

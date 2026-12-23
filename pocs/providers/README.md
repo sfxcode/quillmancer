@@ -12,7 +12,7 @@ over.
 
 | Factory | Endpoint | Options |
 |---|---|---|
-| `createOpenRouterRunner` | `POST {baseUrl}/chat/completions` (default `https://openrouter.ai/api/v1`) | `apiKey`, `model`, `system?`, `baseUrl?`, `allowInsecureBaseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `temperature?`, `maxTokens?` |
+| `createOpenRouterRunner` | `POST {baseUrl}/chat/completions` (default `https://openrouter.ai/api/v1`) | `apiKey`, `model`, `system?`, `baseUrl?`, `allowInsecureBaseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `temperature?`, `maxTokens?` (8192, clamped 256..16384), `jsonMode?`, `serviceTier?`, `extraBody?` |
 | `createOllamaRunner` | `POST {baseUrl}/api/chat`, `stream: false` (NDJSON stream with `onPartial`) (default `http://localhost:11434`) | `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `options?` |
 | `createAnthropicRunner` | `POST {baseUrl}/v1/messages` (default `https://api.anthropic.com`) | `apiKey`, `model`, `system?`, `baseUrl?`, `allowInsecureBaseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `maxTokens?` (8192), `version?` (`2023-06-01`) |
 
@@ -30,7 +30,24 @@ host and no credentials, query or fragment), `isLocalHost(hostname)` (exactly `l
 `URL.hostname`; `localhost.`, `127.0.0.2` and `[::ffff:127.0.0.1]` are not local) and `requireSecureBaseUrl(provider, url, allowInsecure?)`.
 `model` is always required: there is no default, the caller decides. An empty `apiKey` or `model` throws a `TypeError`.
 A non-2xx answer, a body that is not JSON or a body without answer text throws a `ProviderError` (`provider`, `status`,
-`body` excerpt). The key and the request headers never appear in it. An abort rejects with the `AbortError` of `fetch`.
+`body` excerpt, `kind`). The key and the request headers never appear in it. An abort rejects with the `AbortError` of `fetch`.
+
+## OpenRouter specifics
+- Default headers `X-Title: Quillmancer` and `HTTP-Referer: https://github.com/sfxcode/quillmancer` (exported as
+  `OPENROUTER_DEFAULT_HEADERS`). The `headers` option merges after them and wins, compared case-insensitively. They never hold a key.
+- `jsonMode: true` adds `response_format: { type: 'json_object' }`. `serviceTier` (`'flex'`, `'priority'`, `'ultrafast'`) adds
+  `service_tier`; any other value is ignored.
+- `extraBody` is merged into the request body for fields such as `models`, `provider`, `reasoning` and `plugins`. It cannot
+  override `model`, `messages` or `stream`; those always come from the runner.
+- `maxTokens` defaults to 8192 and a given value is clamped to 256..16384.
+- A key used in a browser is visible to the page and to anyone who opens the dev tools. Set a per-key credit limit at
+  OpenRouter: that limit is the hard cost cap, nothing in this package replaces it.
+
+## Error kinds
+`ProviderError.kind` (type `ProviderErrorKind`, all three adapters) is derived from the HTTP status: `auth` (401, 403),
+`credit` (402), `rate` (408, 429), `server` (500 and above), otherwise `other`. Errors that are not an HTTP status (bad stream,
+limits, unusable body) are `other`. The `body` excerpt stays redacted and bounded; for an OpenRouter body `{ error: { code, message } }`
+it holds the `message`.
 
 ## Streaming
 Pass `ctx.onPartial(textSoFar)` and the runner streams (fetch and `ReadableStream`, no SDK): server-sent events for
