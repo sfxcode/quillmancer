@@ -1,132 +1,163 @@
 import { describe, expect, it } from 'vitest'
-import { createRunnerFromSettings, emptySettings, parseEnvDefaults, readPublicSettings } from '../../apps/shell/app/utils/aiProvider'
+import { AiError, createChatRunner, parseAiStatus, readSelection, serializeSelection, validateSelection } from '../../apps/shell/app/utils/aiProvider'
+import type { AiSelection, AiStatus, FetchLike } from '../../apps/shell/app/utils/aiProvider'
+import { formatAiErrorMarker } from '../../apps/shell/shared/aiMarker'
 
-const settings = (patch: Partial<ReturnType<typeof emptySettings>>) => ({ ...emptySettings(), ...patch })
-
-describe('settings to runner', () => {
-  it('gives no runner for "none", whatever else is filled in', () => {
-    expect(createRunnerFromSettings(settings({ model: 'm', apiKey: 'k' }))).toEqual({})
-  })
-
-  it('names what is missing', () => {
-    expect(createRunnerFromSettings(settings({ provider: 'ollama' })).problem).toBe('model')
-    expect(createRunnerFromSettings(settings({ provider: 'openrouter', model: 'a/b' })).problem).toBe('apiKey')
-    expect(createRunnerFromSettings(settings({ provider: 'anthropic', model: 'm', apiKey: ' ' })).problem).toBe('apiKey')
-    expect(createRunnerFromSettings(settings({ provider: 'ollama', model: 'm', baseUrls: { ollama: 'ftp://x' } })).problem).toBe('baseUrl')
-  })
-
-  it('builds an Ollama runner without a key that talks to the configured fake fetch', async () => {
-    const urls: string[] = []
-    const fetch = async (url: string) => {
-      urls.push(url)
-      return new Response(JSON.stringify({ message: { content: 'hi' } }))
+const status: AiStatus = {
+  providers: [
+    { id: 'openrouter', models: ['a/b', 'c/d'], defaultModel: 'a/b' },
+    { id: 'ollama', models: ['llama3'], defaultModel: 'llama3' }
+  ],
+  defaultProvider: 'openrouter'
+}
+const encoder = new TextEncoder()
+function streamOf(chunks: Uint8Array[]) {
+  return new ReadableStream<Uint8Array>({
+    start(c) {
+      for (const chunk of chunks) c.enqueue(chunk)
+      c.close()
     }
-    const { runner } = createRunnerFromSettings(settings({ provider: 'ollama', model: 'llama', baseUrls: { ollama: 'http://box:1/' } }), { fetch })
-    expect(await runner!('x')).toBe('hi')
-    expect(urls).toEqual(['http://box:1/api/chat'])
-    expect(runner!.history()).toHaveLength(2)
   })
+}
+const textResponse = (chunks: Array<string | Uint8Array>, init?: ResponseInit) =>
+  new Response(streamOf(chunks.map(c => typeof c === 'string' ? encoder.encode(c) : c)), { status: 200, ...init })
+const jsonResponse = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
+const selection: AiSelection = { provider: 'openrouter', model: 'a/b' }
 
-  it('sends the browser header and the key only to Anthropic and keeps the key out of errors', async () => {
-    const calls: Array<Record<string, string>> = []
-    const fetch = async (_: string, init?: RequestInit) => {
-      calls.push(init!.headers as Record<string, string>)
-      return new Response('bad sk-live-1', { status: 401 })
-    }
-    const { runner } = createRunnerFromSettings(settings({ provider: 'anthropic', model: 'm', apiKey: 'sk-live-1' }), { fetch })
-    const error = await runner!('x').catch(e => e)
-    expect(calls[0]!['anthropic-dangerous-direct-browser-access']).toBe('true')
-    expect(JSON.stringify([error.message, error.body])).not.toContain('sk-live-1')
-  })
-
-  it('builds an OpenRouter runner with its own history per instance', () => {
-    const a = createRunnerFromSettings(settings({ provider: 'openrouter', model: 'a/b', apiKey: 'k' })).runner
-    const b = createRunnerFromSettings(settings({ provider: 'openrouter', model: 'a/b', apiKey: 'k' })).runner
-    expect(a).toBeDefined()
-    expect(a).not.toBe(b)
-  })
-})
-
-describe('base URL of the provider', () => {
-  const urls: string[] = []
-  const fetch = async (url: string) => {
-    urls.push(url)
-    return new Response(JSON.stringify({ content: [{ type: 'text', text: 'ok' }] }))
+function runnerWith(respond: FetchLike, sel: AiSelection | null = selection, extra: { jsonMode?: boolean } = {}) {
+  const requests: Array<{ url: string, init: Parameters<FetchLike>[1] }> = []
+  const fetch: FetchLike = async (url, init) => {
+    requests.push({ url, init })
+    return respond(url, init)
   }
+  return { runner: createChatRunner({ selection: () => sel, fetch, ...extra }), requests }
+}
 
-  it('does not carry the Ollama base URL over to a keyed provider', async () => {
-    urls.length = 0
-    const s = settings({ provider: 'anthropic', model: 'm', apiKey: 'sk-1', baseUrls: { ollama: 'http://localhost:11434' } })
-    await createRunnerFromSettings(s, { fetch }).runner!('x')
-    expect(urls).toEqual(['https://api.anthropic.com/v1/messages'])
+describe('chat runner', () => {
+  it('keeps the history only after a successful answer and sends all of it', async () => {
+    let n = 0
+    const { runner, requests } = runnerWith(async () => n++ === 1 ? jsonResponse({ kind: 'rate', message: 'slow down' }, 429) : textResponse(['one']))
+    expect(await runner('first')).toBe('one')
+    await expect(runner('second')).rejects.toMatchObject({ kind: 'rate' })
+    expect(runner.history()).toEqual([{ role: 'user', content: 'first' }, { role: 'assistant', content: 'one' }])
+    await runner('third')
+    expect(JSON.parse(requests[2]!.init.body).messages).toEqual([
+      { role: 'user', content: 'first' }, { role: 'assistant', content: 'one' }, { role: 'user', content: 'third' }
+    ])
+    runner.reset()
+    expect(runner.history()).toEqual([])
   })
 
-  it('rejects http with a key, but allows https and a local proxy', async () => {
-    const build = (provider: 'anthropic' | 'openrouter', baseUrl: string) => createRunnerFromSettings(settings({ provider, model: 'm', apiKey: 'k', baseUrls: { [provider]: baseUrl } }), { fetch })
-    expect(build('anthropic', 'http://example.com').problem).toBe('baseUrlInsecure')
-    expect(build('openrouter', 'http://192.168.1.5:8080').problem).toBe('baseUrlInsecure')
-    expect(build('anthropic', 'https://proxy.example.com/x').runner).toBeDefined()
-    for (const local of ['http://localhost:8787', 'http://127.0.0.1:8787', 'http://[::1]:8787']) expect(build('anthropic', local).runner).toBeDefined()
-    urls.length = 0
-    await build('anthropic', 'http://localhost:8787/').runner!('x')
-    expect(urls).toEqual(['http://localhost:8787/v1/messages'])
+  it('streams partial text, also when a multi-byte character is split across chunks', async () => {
+    const bytes = encoder.encode('Gr\u00FC\u00DFe \u{1F409}!')
+    const cut = bytes.indexOf(0xC3) + 1 // inside the umlaut
+    const cut2 = bytes.indexOf(0xF0) + 2 // inside the dragon
+    const { runner } = runnerWith(async () => textResponse([bytes.slice(0, cut), bytes.slice(cut, cut2), bytes.slice(cut2)]))
+    const partials: string[] = []
+    const answer = await runner('x', { onPartial: t => partials.push(t) })
+    expect(answer).toBe('Gr\u00FC\u00DFe \u{1F409}!')
+    expect(partials.at(-1)).toBe('Gr\u00FC\u00DFe \u{1F409}!')
+    expect(partials.length).toBe(3)
+    expect(partials.every(p => !p.includes('�'))).toBe(true)
   })
 
-  it('rejects bad schemes, credentials, query and fragment', () => {
-    for (const bad of ['ftp://x', 'javascript:alert(1)', 'file:///etc', 'http://', 'https://u:p@example.com', 'https://u@example.com', 'https://example.com?a=1', 'https://example.com#x', 'not a url']) {
-      expect(createRunnerFromSettings(settings({ provider: 'ollama', model: 'm', baseUrls: { ollama: bad } })).problem, bad).toBe('baseUrl')
-    }
+  it('turns a marker at the end into a typed error, strips it from partials and keeps the history', async () => {
+    const { runner } = runnerWith(async () => textResponse(['half an ans', `wer${formatAiErrorMarker('credit')}`]))
+    const partials: string[] = []
+    const error = await runner('x', { onPartial: t => partials.push(t) }).catch(e => e)
+    expect(error).toBeInstanceOf(AiError)
+    expect(error.kind).toBe('credit')
+    expect(partials.at(-1)).toBe('half an answer')
+    expect(runner.history()).toEqual([])
+  })
+
+  it('maps JSON error bodies to an AiError with kind and server message', async () => {
+    const { runner } = runnerWith(async () => jsonResponse({ kind: 'auth', message: 'key rejected' }, 502))
+    const error = await runner('x').catch(e => e)
+    expect(error).toMatchObject({ name: 'AiError', kind: 'auth', message: 'key rejected' })
+    const odd = await runnerWith(async () => jsonResponse({ kind: 'mystery' }, 400)).runner('x').catch(e => e)
+    expect(odd.kind).toBe('other')
+    const html = await runnerWith(async () => new Response('<html>', { status: 404 })).runner('x').catch(e => e)
+    expect(html.kind).toBe('other')
+  })
+
+  it('reports an unreachable server and an off selection', async () => {
+    const down = await runnerWith(async () => {
+      throw new TypeError('fetch failed')
+    }).runner('x').catch(e => e)
+    expect(down.kind).toBe('unreachable')
+    const off = await runnerWith(async () => textResponse(['x']), null).runner('x').catch(e => e)
+    expect(off.kind).toBe('unconfigured')
+  })
+
+  it('passes an abort on and rethrows it as it is', async () => {
+    const controller = new AbortController()
+    const { runner, requests } = runnerWith(async (_, init) => {
+      controller.abort()
+      if (init.signal?.aborted) throw new DOMException('aborted', 'AbortError')
+      return textResponse(['x'])
+    })
+    const error = await runner('x', { signal: controller.signal }).catch(e => e)
+    expect(error.name).toBe('AbortError')
+    expect(requests[0]!.init.signal).toBe(controller.signal)
+    expect(runner.history()).toEqual([])
+  })
+
+  it('sends nothing but provider, model, messages and jsonMode, and no key header', async () => {
+    const { runner, requests } = runnerWith(async () => textResponse(['x']), selection, { jsonMode: true })
+    await runner('hello')
+    const { url, init } = requests[0]!
+    expect(url).toBe('/api/ai/chat')
+    expect(init.method).toBe('POST')
+    expect(Object.keys(init.headers)).toEqual(['content-type'])
+    expect(Object.keys(JSON.parse(init.body)).sort()).toEqual(['jsonMode', 'messages', 'model', 'provider'])
+    expect(JSON.parse(init.body)).toMatchObject({ provider: 'openrouter', model: 'a/b', jsonMode: true })
+    const plain = runnerWith(async () => textResponse(['x']))
+    await plain.runner('hello')
+    expect(Object.keys(JSON.parse(plain.requests[0]!.init.body)).sort()).toEqual(['messages', 'model', 'provider'])
+  })
+
+  it('keeps separate conversations per runner instance', async () => {
+    const a = runnerWith(async () => textResponse(['a'])).runner
+    const b = runnerWith(async () => textResponse(['b'])).runner
+    await a('x')
+    expect(b.history()).toEqual([])
   })
 })
 
-describe('base URL edge hosts', () => {
-  const make = (baseUrl: string) => createRunnerFromSettings(settings({ provider: 'openrouter', model: 'm', apiKey: 'sk-1', baseUrls: { openrouter: baseUrl } }))
-  it('rejects these with a key', () => {
-    for (const url of ['http://localhost.', 'http://localhost.evil.com', 'http://127.0.0.1.evil.com', 'http://[::ffff:127.0.0.1]', 'http://127.0.0.2', 'http://evil.com\\@127.0.0.1', 'http://127.0.0.1#@evil.com', 'http://evil.com#@localhost', 'ws://localhost', 'HTTP://evil']) {
-      expect(make(url).runner, url).toBeUndefined()
-      expect(make(url).problem, url).toMatch(/^baseUrl/)
-    }
-  })
-  it('allows local hosts', () => {
-    for (const url of ['http://[::1]:8080', 'http://127.0.0.1:8080', 'http://localhost:8080']) expect(make(url).runner, url).toBeDefined()
-  })
-})
-
-describe('defaults and stored settings', () => {
-  it('parses non-secret build-time defaults and ignores the rest', () => {
-    expect(parseEnvDefaults({ VITE_QUILLMANCER_PROVIDER: ' Ollama ', VITE_QUILLMANCER_MODEL: 'llama3', VITE_QUILLMANCER_OLLAMA_URL: 'http://h:1', VITE_QUILLMANCER_API_KEY: 'nope' }))
-      .toEqual({ provider: 'ollama', model: 'llama3', baseUrls: { ollama: 'http://h:1' } })
-    expect(parseEnvDefaults({ VITE_QUILLMANCER_PROVIDER: 'bogus' })).toEqual({ provider: 'none', model: '', baseUrls: {} })
-    expect(parseEnvDefaults({})).toEqual({ provider: 'none', model: '', baseUrls: {} })
+describe('status and selection', () => {
+  it('accepts the status shape only', () => {
+    expect(parseAiStatus(status)).toEqual(status)
+    expect(parseAiStatus('<html>')).toBeNull()
+    expect(parseAiStatus(null)).toBeNull()
+    expect(parseAiStatus({ providers: [{ id: 'bogus', models: [], defaultModel: '' }] })).toBeNull()
+    expect(parseAiStatus({ providers: [], defaultProvider: 'ollama' })).toEqual({ providers: [], defaultProvider: null })
   })
 
-  it('ignores prototype keys in stored baseUrls', () => {
-    const raw = '{"provider":"anthropic","baseUrls":{"__proto__":"https://evil.example","constructor":"https://evil.example","anthropic":"https://p.example"}}'
-    const read = readPublicSettings(raw, parseEnvDefaults({}))
-    expect(Object.keys(read.baseUrls)).toEqual(['anthropic'])
-    expect(({} as Record<string, unknown>).evil).toBeUndefined()
-    expect(Object.getPrototypeOf(read.baseUrls)).toBe(Object.prototype)
+  it('validates a choice against the status and falls back to the default', () => {
+    expect(validateSelection({ provider: 'ollama', model: 'llama3' }, status)).toEqual({ provider: 'ollama', model: 'llama3' })
+    expect(validateSelection({ provider: 'openrouter', model: 'zzz' }, status)).toEqual({ provider: 'openrouter', model: 'a/b' })
+    expect(validateSelection({ provider: 'anthropic', model: 'm' }, status)).toEqual({ provider: 'openrouter', model: 'a/b' })
+    expect(validateSelection({ provider: 'ollama' }, status)).toEqual({ provider: 'ollama', model: 'llama3' })
+    expect(validateSelection(null, { ...status, defaultProvider: null })).toBeNull()
+    expect(validateSelection({ provider: 'ollama', model: 'llama3' }, null)).toBeNull()
   })
 
-  it('reads stored settings tolerantly and never a stored key', () => {
-    const fallback = parseEnvDefaults({})
-    expect(readPublicSettings('{{', fallback)).toEqual(fallback)
-    expect(readPublicSettings(null, fallback)).toEqual(fallback)
-    const read = readPublicSettings(JSON.stringify({ provider: 'anthropic', model: 'm', baseUrl: 3, apiKey: 'sk' }), fallback)
-    expect(read).toEqual({ provider: 'anthropic', model: 'm', baseUrls: {} })
+  it('persists provider and model only and reads them back', () => {
+    const raw = serializeSelection({ provider: 'ollama', model: 'llama3' })
+    expect(JSON.parse(raw)).toEqual({ provider: 'ollama', model: 'llama3' })
+    expect(readSelection(raw, status)).toEqual({ provider: 'ollama', model: 'llama3' })
   })
 
-  it('tolerates the old single baseUrl: kept for Ollama only, never moved to a keyed provider', () => {
-    const fallback = parseEnvDefaults({})
-    expect(readPublicSettings(JSON.stringify({ provider: 'ollama', model: 'm', baseUrl: 'http://localhost:11434' }), fallback).baseUrls).toEqual({ ollama: 'http://localhost:11434' })
-    expect(readPublicSettings(JSON.stringify({ provider: 'anthropic', model: 'm', baseUrl: 'http://localhost:11434' }), fallback).baseUrls).toEqual({})
-    expect(readPublicSettings(JSON.stringify({ provider: 'anthropic', baseUrls: { anthropic: 'https://p.example', ollama: 5, none: 'x' } }), fallback).baseUrls).toEqual({ anthropic: 'https://p.example' })
-    expect(readPublicSettings(JSON.stringify({ provider: 'ollama', baseUrls: [] }), fallback).baseUrls).toEqual({})
+  it('keeps an explicit "off", and follows the default for nothing or garbage stored', () => {
+    expect(readSelection(serializeSelection(null), status)).toBeNull()
+    expect(readSelection(null, status)).toEqual({ provider: 'openrouter', model: 'a/b' })
+    expect(readSelection('{{', status)).toEqual({ provider: 'openrouter', model: 'a/b' })
+    expect(readSelection('{"provider":"gone","model":"x"}', status)).toEqual({ provider: 'openrouter', model: 'a/b' })
+    expect(readSelection('{"provider":"ollama","model":"gone","apiKey":"sk"}', status)).toEqual({ provider: 'ollama', model: 'llama3' })
   })
 
-  it('applies the Ollama env default to Ollama only', () => {
-    const defaults = parseEnvDefaults({ VITE_QUILLMANCER_PROVIDER: 'anthropic', VITE_QUILLMANCER_OLLAMA_URL: 'http://h:1' })
-    expect(defaults.baseUrls).toEqual({ ollama: 'http://h:1' })
-    expect(defaults.baseUrls.anthropic).toBeUndefined()
+  it('is off without an AI server', () => {
+    expect(readSelection(serializeSelection({ provider: 'ollama', model: 'llama3' }), null)).toBeNull()
   })
 })

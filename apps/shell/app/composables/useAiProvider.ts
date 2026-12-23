@@ -1,40 +1,61 @@
-import { createRunnerFromSettings, emptySettings, parseEnvDefaults, readPublicSettings } from '../utils/aiProvider'
-import type { ProviderSettings } from '../utils/aiProvider'
+import { createChatRunner, parseAiStatus, readSelection, serializeSelection, validateSelection } from '../utils/aiProvider'
+import type { AiProviderId, AiRunner, AiSelection, AiStatus } from '../utils/aiProvider'
 
-const STORAGE_KEY = 'quillmancer-ai-provider'
-const STORY_SYSTEM = 'You write story drafts as JSON, exactly in the format the prompt asks for.'
-const REVISE_SYSTEM = 'You revise a story draft with a small JSON patch, exactly in the format the prompt asks for.'
+const STORAGE_KEY = 'quillmancer-ai-selection'
 
-// The optional AI provider: settings (the key in memory only), and one runner per flow. "None" gives no runner at all.
+// The optional AI: the server tells what is configured, the browser keeps only the choice (provider id and model).
+// One runner per flow (the prompt panel and the revise dialog), each with its own conversation. No runner without a choice.
 export function useAiProvider() {
-  const settings = useState<ProviderSettings>('ai-provider', emptySettings)
-  const generation = useState('ai-provider-generation', () => 0)
-  const defaults = parseEnvDefaults(import.meta.env)
+  const status = useState<AiStatus | null>('ai-status', () => null)
+  const loaded = useState('ai-status-loaded', () => false)
+  const checked = useState('ai-status-checked', () => false)
+  const selection = useState<AiSelection | null>('ai-selection', () => null)
+  const runners = useState<{ story: AiRunner, revise: AiRunner } | null>('ai-runners', () => null)
+  const baseURL = useRuntimeConfig().app.baseURL.replace(/\/?$/, '/')
 
-  // The non-secret part comes back from localStorage (else the build-time defaults); the key never does
-  const loaded = useState('ai-provider-loaded', () => false)
-  if (import.meta.client && !loaded.value) {
-    loaded.value = true
-    Object.assign(settings.value, readPublicSettings(localStorage.getItem(STORAGE_KEY), defaults))
-    watch(() => [settings.value.provider, settings.value.model, JSON.stringify(settings.value.baseUrls)], () => {
-      const { provider, model, baseUrls } = settings.value
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ provider, model, baseUrls }))
-    })
+  if (!runners.value) {
+    const make = () => createChatRunner({ selection: () => selection.value, endpoint: `${baseURL}api/ai/chat` })
+    runners.value = { story: make(), revise: make() }
   }
 
-  // Changed settings or a new conversation give fresh runners, each with its own history
-  const built = computed(() => {
-    void generation.value
-    const s = { ...settings.value }
-    const story = createRunnerFromSettings(s, { system: STORY_SYSTEM })
-    return { story, revise: createRunnerFromSettings(s, { system: REVISE_SYSTEM }) }
-  })
+  // Once per session: ask the server; anything but the expected JSON means there is no AI server
+  if (import.meta.client && !loaded.value) {
+    loaded.value = true
+    const stored = localStorage.getItem(STORAGE_KEY)
+    $fetch(`${baseURL}api/ai/status`, { responseType: 'json' })
+      .then(parseAiStatus, () => null)
+      .catch(() => null)
+      .then((result) => {
+        status.value = result
+        checked.value = true
+        selection.value = readSelection(stored, result)
+        watch(selection, (value) => {
+          localStorage.setItem(STORAGE_KEY, serializeSelection(value))
+          runners.value?.story.reset()
+          runners.value?.revise.reset()
+        })
+      })
+  }
+
+  function select(provider: AiProviderId | 'off', model?: string) {
+    selection.value = provider === 'off' ? null : validateSelection({ provider, model }, status.value)
+  }
+
   return {
-    settings,
-    storyRunner: computed(() => built.value.story.runner),
-    reviseRunner: computed(() => built.value.revise.runner),
-    problem: computed(() => built.value.story.problem),
+    status,
+    /** False until the status request has finished */
+    checked,
+    /** True when the server answered with the status shape */
+    available: computed(() => !!status.value),
+    providers: computed(() => status.value?.providers ?? []),
+    selection,
+    select,
+    storyRunner: computed(() => selection.value ? runners.value?.story : undefined),
+    reviseRunner: computed(() => selection.value ? runners.value?.revise : undefined),
     /** Starts both conversations over (a new idea, or the button) */
-    reset: () => { generation.value++ }
+    reset: () => {
+      runners.value?.story.reset()
+      runners.value?.revise.reset()
+    }
   }
 }

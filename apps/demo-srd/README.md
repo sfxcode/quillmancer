@@ -26,3 +26,10 @@ pnpm --filter @sfxcode/quillmancer-demo-srd build      # static site in apps/dem
 
 Ideas are kept in the browser (IndexedDB through the workshop's cache persister), so a cleared browser is a lost
 workshop. Set `NUXT_APP_BASE_URL` (for example `/quillmancer/demo-srd/`) to build for a sub-path.
+
+## AI provider (server, optional)
+
+The AI routes (`/api/ai/*`) take their keys from environment variables, never from the browser: `NUXT_AI_OPENROUTER_API_KEY`
+and `NUXT_AI_OPENROUTER_MODELS`, `NUXT_AI_ANTHROPIC_API_KEY` and `NUXT_AI_ANTHROPIC_MODELS`, `NUXT_AI_OLLAMA_URL` and
+`NUXT_AI_OLLAMA_MODELS` (and more, see `apps/shell/.env.example` and the shell README). They need `dev` or a Node server build
+(`nuxt build`, `node .output/server/index.mjs`); the static site has no AI.

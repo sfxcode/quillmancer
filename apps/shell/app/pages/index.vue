@@ -2,6 +2,9 @@
 import type { StoryDraft, StoryIdea } from '@sfxcode/quillmancer-story-format'
 import { blankIdea } from '@sfxcode/quillmancer-workshop-ui/editor'
 import type { IdeaRecord } from '@sfxcode/quillmancer-workshop-ui/storage'
+import { de } from '../locales/de'
+import { en } from '../locales/en'
+import { chipText } from '../utils/aiPage'
 
 // The workshop: collect an idea, keep versions, build the prompt (the module's components)
 const locale = useAppLocale()
@@ -11,7 +14,8 @@ const chosen = ref<string[]>([...useAppConfig().shell.rulesetIds])
 const { editing, tab, close } = useWorkshopView()
 const { data: records } = useIdeas()
 const shared = useWorkshopDraft()
-const { storyRunner, reviseRunner, reset: resetConversations } = useAiProvider()
+const { selection, storyRunner, reviseRunner, reset: resetConversations } = useAiProvider()
+const chip = computed(() => chipText(selection.value, locale.value === 'de' ? de : en))
 // A new or another idea starts new conversations
 watch(() => editing.value?.id ?? editing.value?.idea, resetConversations)
 // The checked story of the open idea: the one just checked, else the one saved with the idea
@@ -74,7 +78,20 @@ function openStory(record: IdeaRecord) {
 <template>
   <div class="space-y-6">
     <WorkshopRulesetPicker v-model="chosen" :locale="locale" />
-    <AiProviderSettings :locale="locale" />
+    <div class="flex justify-end">
+      <NuxtLink
+        to="/ai"
+        class="text-xs text-muted hover:text-default"
+        data-testid="ai-chip"
+      >
+        <UBadge
+          :label="chip"
+          :color="selection ? 'success' : 'neutral'"
+          variant="subtle"
+          icon="i-lucide-sparkles"
+        />
+      </NuxtLink>
+    </div>
     <template v-if="editing">
       <UTabs
         :items="tabs"

@@ -1,17 +1,34 @@
-// Strings of the AI provider settings (the rest of the shell is English only)
+// Strings of the AI page and the status chip (the rest of the shell is English only)
 export const en = {
-  title: 'AI provider (optional)',
-  none: 'None',
+  nav: 'AI',
+  chipOn: 'AI: {provider} · {model}',
+  chipOff: 'AI off',
+  title: 'AI provider',
+  intro: 'Let the workshop run the prompt and revise the story itself. This is optional: with "Off" you copy the prompt and paste the answer as before.',
+  serverOn: 'An AI server is available.',
+  serverOff: 'No AI server is available.',
+  serverOffHint: 'A static build has no server, so it cannot call an AI. To enable it, run the app with a server (nuxt dev, or a node build) and set these environment variables, then read the section "Using an AI provider in the demos" in the README of the shell.',
+  checking: 'Checking the server ...',
   provider: 'Provider',
+  off: 'Off',
+  notConfigured: 'not configured on the server',
   model: 'Model',
-  baseUrl: 'Base URL (optional)',
-  apiKey: 'API key',
-  keyWarning: 'A key typed into a browser page is exposed to that page and to every script on it. For more than a private experiment, point the base URL at a proxy that holds the key. The key is kept in memory only and is gone when you reload.',
-  ollamaHint: 'Ollama needs no key. Start it with OLLAMA_ORIGINS set to this page\'s origin, or the browser blocks the call.',
   newConversation: 'New conversation',
-  proofOfConcept: 'Proof of concept: the AI runs from this browser.',
-  active: 'Active',
-  incomplete: 'Incomplete',
-  problem: { model: 'Enter a model.', apiKey: 'Enter an API key.', baseUrl: 'The base URL must be an http:// or https:// address without credentials, query or fragment.', baseUrlInsecure: 'With an API key, use https or a local proxy.' }
+  testConnection: 'Test connection',
+  testing: 'Testing ...',
+  testOk: 'The connection works.',
+  keysNote: 'The API keys live only on the server. This page and the browser never see or store a key; only your choice of provider and model is kept in this browser.',
+  envNames: 'Environment variables',
+  error: {
+    'auth': 'The server\'s key was rejected.',
+    'credit': 'The account behind the server\'s key has no credit left.',
+    'rate': 'The provider is rate limiting requests. Try again in a moment.',
+    'server': 'The provider had a problem. Try again later.',
+    'other': 'The request failed.',
+    'bad-request': 'The server did not accept the request.',
+    'too-large': 'The prompt is too large for the server.',
+    'unconfigured': 'This provider is not configured on the server.',
+    'unreachable': 'The AI server could not be reached.'
+  }
 }
 export type AiStrings = typeof en

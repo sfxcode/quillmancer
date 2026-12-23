@@ -24,3 +24,10 @@ The credit text for the Ironsworn oracle tables (CC BY 4.0) is shown in the foot
 pnpm --filter @sfxcode/quillmancer-demo-oracles dev        # development server
 pnpm --filter @sfxcode/quillmancer-demo-oracles build      # static site in apps/demo-oracles/.output/public
 ```
+
+## AI provider (server, optional)
+
+The AI routes (`/api/ai/*`) take their keys from environment variables, never from the browser: `NUXT_AI_OPENROUTER_API_KEY`
+and `NUXT_AI_OPENROUTER_MODELS`, `NUXT_AI_ANTHROPIC_API_KEY` and `NUXT_AI_ANTHROPIC_MODELS`, `NUXT_AI_OLLAMA_URL` and
+`NUXT_AI_OLLAMA_MODELS` (and more, see `apps/shell/.env.example` and the shell README). They need `dev` or a Node server build
+(`nuxt build`, `node .output/server/index.mjs`); the static site has no AI.

@@ -20,21 +20,44 @@ game system.
 
 ## Using an AI provider in the demos
 
-The Prompt tab can run the prompt itself and the Draft tab can revise the story by patch, when an AI provider is set. This is
-opt-in and a **proof of concept**: open "AI provider (optional)" above the workshop (en/de strings live in `app/locales`).
-With "None" (the default) nothing changes and no runner exists. The settings component is `app/components/AiProviderSettings.vue`,
-the runner logic `app/utils/aiProvider.ts` (settings to runner), the state `app/composables/useAiProvider.ts`. The story
-flow and the revise dialog get separate runners (own conversations); both start over when another idea is opened or on
-"New conversation", and whenever a setting changes.
+The Prompt tab can run the prompt itself and the Draft tab can revise the story by patch, when an AI is selected. This is
+opt-in. Provider and model are chosen on their own page, `/ai` (linked in the header and by the "AI: ..." chip above the
+workshop; en/de strings live in `app/locales`). The browser never calls a provider and never holds a key: it talks to the
+server routes of the app (`GET /api/ai/status`, `POST /api/ai/chat`), which hold the keys (`NUXT_AI_*` environment
+variables, see `.env.example`).
 
-- **Ollama (local, no key).** Start it so the browser may call it: `OLLAMA_ORIGINS=http://localhost:3000 ollama serve`
-  (use the origin of the page), pick "Ollama" and a model you pulled, for example `llama3.1`.
-- **OpenRouter or Anthropic.** Pick the provider, enter a model and the API key in the form. The Anthropic runner sends
-  `anthropic-dangerous-direct-browser-access: true`, which a direct browser call needs.
-- **Security.** The key is held in memory only: never written to localStorage, IndexedDB, the query cache or a snapshot,
-  and gone on reload. A key typed into a browser page is exposed to that page and its scripts; for more than a private
-  experiment set the base URL to a proxy that holds the key. Provider, model and base URL (not the key) are stored in
-  localStorage.
-- **Build-time defaults** (non-secret only): `VITE_QUILLMANCER_PROVIDER` (`ollama`, `openrouter`, `anthropic`),
-  `VITE_QUILLMANCER_MODEL`, `VITE_QUILLMANCER_OLLAMA_URL`. A key is deliberately never read from the environment: it would
-  be baked into the public bundle.
+- **Static builds have no server**, so the page shows "No AI server is available" and the workshop works as before
+  (copy the prompt, paste the answer).
+- **With a server** (`nuxt dev` or a node build) set `NUXT_AI_DEFAULT_PROVIDER`, `NUXT_AI_OPENROUTER_API_KEY`,
+  `NUXT_AI_ANTHROPIC_API_KEY`, `NUXT_AI_OLLAMA_URL` and the `NUXT_AI_*_MODELS` allowlists for the providers you use.
+- **State.** `app/composables/useAiProvider.ts` loads the status once and keeps the choice (provider id and model only) in
+  localStorage, checked against the status. The story flow and the revise dialog get separate runners
+  (`app/utils/aiProvider.ts`, `createChatRunner`) with their own conversations, kept only after a successful answer.
+
+
+## AI through server routes (keys in the environment)
+
+The layer ships two Nitro routes, so the browser never sees or types a key. They exist under `nuxt dev` and in a Node
+server build (`nuxt build`, then `node .output/server/index.mjs`). A static `nuxt generate` has no server and so no AI.
+
+- `GET /api/ai/status` lists the configured providers, their model allowlist and default model, plus the default provider.
+  It never holds a key, a URL or a host.
+- `POST /api/ai/chat` takes `{ provider, model, messages: [{ role, content }], jsonMode? }` (the browser sends the whole
+  history each call; the last message is a user message). The answer is a `text/plain` stream of the answer text only. An
+  error before the first byte is JSON `{ kind, message }` with a short constant text (status 400, 403, 404, 405, 413, 429 or 502;
+  an upstream 401/403 is a 502 `auth` so the client does not treat it as a logout). An error after bytes were sent ends the
+  stream with a final line `\n⟦ai-error:<kind>⟧` (`apps/shell/shared/aiMarker.ts`: `formatAiErrorMarker`, `parseAiErrorMarker`).
+- The upstream calls use the adapters of `@sfxcode/quillmancer-providers` (https rule, error kinds, redaction, stream limits).
+  The base URL comes from the environment only; a base URL or header in the request body is ignored. The upstream call is
+  aborted when the client disconnects.
+
+Configure with `NUXT_AI_*` variables (all private runtime config, nothing public); `.env.example` lists them. A provider is
+available when its key (OpenRouter, Anthropic) or URL (Ollama) is set **and** its model list is not empty. The model list is
+a comma list: it is the allowlist, and the first entry is the default model. Other variables: `NUXT_AI_DEFAULT_PROVIDER`,
+`NUXT_AI_OPENROUTER_BASE_URL`, `NUXT_AI_ANTHROPIC_BASE_URL` (https unless local), `NUXT_AI_MAX_PROMPT_CHARS` (default 400000,
+413 above), `NUXT_AI_RATE_LIMIT_PER_HOUR` (default 60, 0 = off).
+
+Guards: a cross-site `Origin` or `Sec-Fetch-Site` is refused with 403; the request body is capped before it is parsed; at
+most 64 messages. The rate limit is a sliding window per client IP held **in memory of one instance** (behind a reverse proxy
+every client shares the proxy's address unless the proxy is the peer you trust, and several instances each count on their own).
+It is a courtesy, not a cost cap: set a real credit limit on the provider key, that is the hard cap.

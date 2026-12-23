@@ -19,6 +19,7 @@
     "typecheck:vue": "pnpm --filter @sfxcode/quillmancer-workshop-ui --filter @sfxcode/quillmancer-demo-srd --filter @sfxcode/quillmancer-demo-oracles run typecheck:vue",
     "verify:pack": "pnpm --filter @sfxcode/quillmancer-workshop-ui run verify:pack",
     "test:e2e": "pnpm --filter @sfxcode/quillmancer-workshop-ui run test:e2e",
+    "ui:dev": "pnpm --filter @sfxcode/quillmancer-demo-srd run dev",
     "eval": "jiti scripts/eval/run.ts",
     "lint": "eslint .",
     "changeset": "changeset",
