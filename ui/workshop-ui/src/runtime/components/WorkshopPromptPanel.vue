@@ -12,6 +12,7 @@ import type { PromptRunner } from '../../prompt'
 import { runPrompt } from '../../runPrompt'
 import type { RunRound } from '../../runPrompt'
 import { useWorkshop } from '../composables/useWorkshop'
+import WorkshopStreamMarkdown from './WorkshopStreamMarkdown.vue'
 
 // The prompt for a chat AI built from the idea and the chosen rulesets, with copy and download, and the way back: the
 // pasted answer is read and checked, errors become a correction request for the AI. With a `runner` the panel asks
@@ -44,11 +45,59 @@ const running = ref(false)
 // The rounds of the running or last run, and how it ended (empty while running or when it was valid)
 const rounds = ref<RunRound[]>([])
 const runNote = ref('')
+// The answer text of the running round while it streams; updates are batched to one per animation frame
+const partial = ref('')
+const partialRound = ref(0)
+let pending: string | undefined
+let pendingRound = 0
+let frame: number | undefined
+let frameKind: 'raf' | 'timeout' | undefined
 let controller: AbortController | undefined
 let unmounted = false
 
+function showPartial(text: string, round: number) {
+  // A new round starts with an empty box: the text of the round before must not stay on screen
+  if (round !== pendingRound && round !== partialRound.value) {
+    partial.value = ''
+  }
+  pending = text
+  pendingRound = round
+  if (frame !== undefined) return
+  const flush = () => {
+    frame = undefined
+    frameKind = undefined
+    if (pending !== undefined && !unmounted) {
+      partial.value = pending
+      partialRound.value = pendingRound
+    }
+    pending = undefined
+  }
+  if (typeof requestAnimationFrame === 'function') {
+    frameKind = 'raf'
+    frame = requestAnimationFrame(flush)
+  } else {
+    frameKind = 'timeout'
+    frame = setTimeout(flush, 16) as unknown as number
+  }
+}
+
+function dropPartial() {
+  if (frame !== undefined) {
+    // cancel with the scheduler that made the id: the two id spaces are not the same
+    if (frameKind === 'raf') cancelAnimationFrame(frame)
+    else clearTimeout(frame)
+  }
+  frame = undefined
+  frameKind = undefined
+  pending = undefined
+  pendingRound = 0
+  partial.value = ''
+  partialRound.value = 0
+}
+
 onBeforeUnmount(() => {
   unmounted = true
+  dropPartial()
   controller?.abort()
 })
 
@@ -82,6 +131,7 @@ async function run() {
   running.value = true
   rounds.value = []
   runNote.value = ''
+  dropPartial()
   controller = new AbortController()
   try {
     const outcome = await runPrompt({
@@ -91,10 +141,17 @@ async function run() {
       locale: props.locale,
       maxRounds: props.maxRounds,
       signal: controller.signal,
+      onPartial: (text, info) => {
+        if (!unmounted) showPartial(text, info.round)
+      },
       onRound: (round) => {
-        if (!unmounted) rounds.value.push(round)
+        if (unmounted) return
+        rounds.value.push(round)
+        // The round is checked: its text is stale while the next round is pending
+        dropPartial()
       }
     })
+    dropPartial()
     if (unmounted) return
     // The answer goes the same way as a pasted one, valid or not
     if (outcome.answer) {
@@ -105,6 +162,7 @@ async function run() {
     else if (outcome.reason === 'aborted') runNote.value = t('panel.run.aborted')
     else if (outcome.reason === 'error') runNote.value = t('panel.run.error', { message: outcome.error instanceof Error ? outcome.error.message : String(outcome.error) })
   } finally {
+    dropPartial()
     if (!unmounted) running.value = false
     controller = undefined
   }
@@ -172,6 +230,20 @@ function cancel() {
           {{ runNote }}
         </p>
       </div>
+    </div>
+
+    <div
+      v-if="running && partial"
+      role="region"
+      aria-busy="true"
+      :aria-label="t('panel.partial', { round: partialRound })"
+      class="max-h-96 overflow-auto rounded-md border border-default p-3 text-sm"
+      data-testid="partial-answer"
+    >
+      <p class="mb-2 text-xs text-muted" data-testid="partial-label">
+        {{ t('panel.partial', { round: partialRound }) }}
+      </p>
+      <WorkshopStreamMarkdown :text="partial" />
     </div>
 
     <div class="space-y-2">

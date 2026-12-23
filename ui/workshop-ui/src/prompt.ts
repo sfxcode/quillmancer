@@ -7,8 +7,9 @@ import { workshopText } from './locales'
 import type { WorkshopTextKey } from './locales'
 
 // An AI behind the prompt, for a later integration: the prompt goes in, the answer comes out. The application passes
-// one to the prompt panel; without one the user copies the prompt and pastes the answer.
-export type PromptRunner = (prompt: string, ctx?: { round: number, signal?: AbortSignal }) => Promise<string>
+// one to the prompt panel; without one the user copies the prompt and pastes the answer. A runner that can stream calls
+// `ctx.onPartial` with the answer text so far (it is only passed on when somebody listens) and still returns the whole answer.
+export type PromptRunner = (prompt: string, ctx?: { round: number, signal?: AbortSignal, onPartial?: (textSoFar: string) => void }) => Promise<string>
 
 // What the idea leaves open; the AI proposes values for these
 export function openPoints(idea: StoryIdea): WorkshopTextKey[] {

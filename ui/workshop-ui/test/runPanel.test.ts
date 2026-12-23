@@ -97,4 +97,57 @@ describe('WorkshopPromptPanel with a runner', () => {
     await flush()
     expect(calls).toBe(1)
   })
+
+  it('shows the streaming answer as safe Markdown and hands the final text on', async () => {
+    let release: (() => void) | undefined
+    let signal: AbortSignal | undefined
+    const evil = '<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>\n\n[x](javascript:alert(1))\n\n```js\nlet a\n```\n\n**bold'
+    const runner = (_p: string, ctx?: { signal?: AbortSignal, onPartial?: (t: string) => void }) => new Promise<string>((resolve) => {
+      signal = ctx?.signal
+      ctx?.onPartial?.(evil)
+      release = () => resolve(good)
+    })
+    const wrapper = await mountPanel({ runner })
+    await wrapper.findAll('button').find(b => b.text() === 'Ask the AI')!.trigger('click')
+    for (let i = 0; i < 30; i++) await new Promise(r => setTimeout(r, 10))
+    const box = wrapper.find('[data-testid="partial-answer"]')
+    expect(box.exists()).toBe(true)
+    expect(box.find('strong').exists()).toBe(true)
+    expect(box.find('pre').exists()).toBe(true)
+    expect(box.find('script').exists()).toBe(false)
+    expect(box.find('img').exists()).toBe(false)
+    expect([...box.element.querySelectorAll('*')].flatMap(el => el.getAttributeNames())).not.toContain('onerror')
+    expect(box.find('a').exists()).toBe(false)
+    release!()
+    await flush()
+    expect(wrapper.find('[data-testid="partial-answer"]').exists()).toBe(false)
+    expect(signal?.aborted).toBe(false)
+    expect(wrapper.emitted('checked')).toHaveLength(1)
+  })
+
+  it('labels the partial box with the round and drops the text of the round before', async () => {
+    let second: (() => void) | undefined
+    const runner = (_p: string, ctx?: { round?: number, onPartial?: (t: string) => void }) => new Promise<string>((resolve) => {
+      if (ctx?.round === 1) {
+        ctx.onPartial?.('first round text')
+        setTimeout(() => resolve('not json'), 200)
+      } else {
+        second = () => resolve(good)
+      }
+    })
+    const wrapper = await mountPanel({ runner })
+    await wrapper.findAll('button').find(b => b.text() === 'Ask the AI')!.trigger('click')
+    for (let i = 0; i < 10; i++) await new Promise(r => setTimeout(r, 10))
+    let box = wrapper.find('[data-testid="partial-answer"]')
+    expect(box.attributes('aria-busy')).toBe('true')
+    expect(box.attributes('aria-label')).toBe('Round 1: answer so far')
+    expect(box.text()).toContain('first round text')
+    for (let i = 0; i < 40; i++) await new Promise(r => setTimeout(r, 10))
+    // round 2 is pending and has not streamed yet: no stale text of round 1
+    expect(wrapper.text()).not.toContain('first round text')
+    box = wrapper.find('[data-testid="partial-answer"]')
+    expect(box.exists()).toBe(false)
+    second?.()
+    await flush()
+  })
 })

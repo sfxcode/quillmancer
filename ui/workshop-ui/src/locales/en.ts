@@ -145,6 +145,7 @@ export const en = {
   'panel.running': 'Waiting for the AI …',
   'panel.cancel': 'Cancel',
   'panel.rounds': 'Rounds',
+  'panel.partial': 'Round {round}: answer so far',
   'panel.round': 'Round {round}: {state}',
   'panel.round.valid': 'valid',
   'panel.round.truncated': 'cut off, asking to continue',

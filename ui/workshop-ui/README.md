@@ -18,17 +18,20 @@ export default defineNuxtPlugin(() => { useWorkshop().register(myRuleset) })
 
 `WorkshopRulesetPicker`, `WorkshopIdeaList` (with examples and a `row-meta` slot), `WorkshopIdeaEditor` (settings, blocks
 in groups, a `block-editor` slot for the host's own text editor, `current()` and `replace()` for the host to change the
-draft), `WorkshopPromptPanel` (the prompt, an optional `runner`, a checked `draft` event, keeps a valid story for the draft panel), `WorkshopStoryViewer` (every item of the checked story: list with search, detail with texts, rooms, rumours, conversations and clickable links), `WorkshopDraftPanel` (the checked story: save it with its idea, copy, download; slots `actions` and `empty`, any page of the application) and `WorkshopSnapshotPanel`
+draft), `WorkshopPromptPanel` (the prompt, an optional `runner`, a checked `draft` event, keeps a valid story for the draft panel), `WorkshopStoryViewer` (every item of the checked story: list with search, detail with texts, rooms, rumours, conversations and clickable links; the texts render as safe Markdown through Comark, raw HTML and components stay text), `WorkshopDraftPanel` (the checked story: save it with its idea, copy, download; slots `actions` and `empty`, any page of the application) and `WorkshopSnapshotPanel`
 (versions). The pure helpers are in `@sfxcode/quillmancer-workshop-ui/editor` (`blankIdea`, `buildPrompt`, …).
 
 ### Running the prompt
 
-Pass a `runner` to `WorkshopPromptPanel` and the panel asks the AI itself: `(prompt, ctx?: { round, signal }) => Promise<string>`.
+Pass a `runner` to `WorkshopPromptPanel` and the panel asks the AI itself: `(prompt, ctx?: { round, signal, onPartial? }) => Promise<string>`.
+A runner that streams (the providers of the shell do) calls `ctx.onPartial(textSoFar)` and the panel shows the arriving answer
+as Markdown (Comark with auto-close, raw HTML and components stay text, one update per animation frame) until the run ends;
+the answer textarea receives the final text.
 It shows a cancel button while running and a live list of rounds, sends findings back (or asks to continue a cut-off
 answer) through the prompt kit's `correctionLoop`, and hands the last answer to the same check as a pasted one. A note
 tells when the run stopped on `maxRounds`, was cancelled or failed. Without a `runner` nothing changes. Cost: one Run makes up to 3 AI calls (a wrong answer is sent back with its findings); the `maxRounds` prop of the panel and of the revise dialog lowers or raises that. A runner with a `reset` function is reset at the start of each run (`keepConversation: true` keeps it); the loop itself is one conversation. A continuation that re-opens a code fence is joined into one answer. `runRevision` ignores errors the story already had (flagged `preexisting`), and Accept refuses to overwrite a story that changed while the patch was prepared.
 
-The same loop without the panel: `runPrompt({ prompt, runner, rulesets, locale?, maxRounds?, keepConversation?, signal?, onRound? })` from
+The same loop without the panel: `runPrompt({ prompt, runner, rulesets, locale?, maxRounds?, keepConversation?, signal?, onRound?, onPartial? })` from
 `@sfxcode/quillmancer-workshop-ui/editor` returns `{ ok, draft?, answer, rounds, reason, error? }` with `reason` one of
 `'valid' | 'maxRounds' | 'aborted' | 'error'`.
 
@@ -70,3 +73,7 @@ The cache is the store here, so a cleared cache is a lost workshop: for data tha
 the workshop out with `isWorkshopEntry`. Use the module client-side only (`ssr: false`).
 
 `pnpm --filter @sfxcode/quillmancer-workshop-ui playground:build` builds the playground app in `playground/`.
+
+## Markdown and streaming
+
+Story texts and the streaming answer are rendered with Comark (`comark/core`, no plugins). Raw HTML, Comark components, attributes and frontmatter stay plain text; only an allowlist of plain tags and http(s)/mailto links is kept, and a host's `Prose*` components are not used. A text the parser cannot handle is shown as one plain paragraph. While a run streams, the answer so far is shown in a box labelled `Round N: answer so far` (`aria-busy`); it is cleared when the round ends and a continuation round shows only its own part.

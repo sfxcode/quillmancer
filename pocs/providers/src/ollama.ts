@@ -15,7 +15,7 @@ export interface OllamaOptions {
   options?: Record<string, unknown>
 }
 
-/** A conversation with a local Ollama server (POST {baseUrl}/api/chat, stream false). */
+/** A conversation with a local Ollama server (POST {baseUrl}/api/chat, NDJSON stream with `onPartial`, else stream false). */
 export function createOllamaRunner(options: OllamaOptions): ConversationRunner {
   const model = requireText('ollama', 'model', options.model)
   return createConversation({
@@ -24,12 +24,21 @@ export function createOllamaRunner(options: OllamaOptions): ConversationRunner {
     headers: { ...options.headers },
     fetch: options.fetch,
     secrets: collectSecrets(undefined, options.headers, options.secretHeaders),
-    body: (messages: ChatMessage[]) => ({
+    body: (messages: ChatMessage[], stream) => ({
       model,
-      stream: false,
+      stream,
       messages: options.system ? [{ role: 'system', content: options.system }, ...messages] : messages,
       ...(options.options && { options: options.options })
     }),
+    stream: {
+      format: 'ndjson',
+      step: (event) => {
+        if (!isRecord(event)) return {}
+        if (typeof event.error === 'string') return { error: event.error }
+        const delta = isRecord(event.message) && typeof event.message.content === 'string' ? event.message.content : undefined
+        return { ...(delta && { delta }), ...(event.done === true && { done: true }) }
+      }
+    },
     extract: (json) => {
       const message = isRecord(json) ? json.message : undefined
       return isRecord(message) && typeof message.content === 'string' ? message.content : undefined

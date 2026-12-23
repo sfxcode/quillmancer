@@ -33,12 +33,23 @@ export function createAnthropicRunner(options: AnthropicOptions): ConversationRu
     headers: { 'x-api-key': apiKey, 'anthropic-version': options.version ?? '2023-06-01', ...options.headers },
     fetch: options.fetch,
     secrets: collectSecrets(apiKey, options.headers, options.secretHeaders),
-    body: (messages: ChatMessage[]) => ({
+    body: (messages: ChatMessage[], stream) => ({
       model,
+      ...(stream && { stream: true }),
       max_tokens: options.maxTokens ?? 8192,
       messages,
       ...(options.system && { system: options.system })
     }),
+    stream: {
+      format: 'sse',
+      step: (event) => {
+        if (!isRecord(event)) return {}
+        if (event.type === 'error') return { error: isRecord(event.error) && typeof event.error.message === 'string' ? event.error.message : 'unknown error' }
+        if (event.type === 'message_stop') return { done: true }
+        if (event.type === 'content_block_delta' && isRecord(event.delta) && event.delta.type === 'text_delta' && typeof event.delta.text === 'string') return { delta: event.delta.text }
+        return {}
+      }
+    },
     extract: (json) => {
       const content = isRecord(json) ? json.content : undefined
       if (!Array.isArray(content)) return undefined

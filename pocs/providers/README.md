@@ -5,7 +5,7 @@ Ollama and Anthropic. No SDKs, no runtime dependencies, no timers. All provider 
 
 > **Proof of concept.** It is `private` and has no stable API.
 
-Each factory returns a runner `(prompt, ctx?: { round?, signal? }) => Promise<string>` that is a **conversation**: it keeps
+Each factory returns a runner `(prompt, ctx?: { round?, signal?, onPartial? }) => Promise<string>` that is a **conversation**: it keeps
 the messages in its closure and appends the prompt and the answer only after a successful call (the correction prompts of
 the loop refer to the previous answer and do not repeat it). `runner.history()` returns a copy, `runner.reset()` starts
 over.
@@ -13,7 +13,7 @@ over.
 | Factory | Endpoint | Options |
 |---|---|---|
 | `createOpenRouterRunner` | `POST {baseUrl}/chat/completions` (default `https://openrouter.ai/api/v1`) | `apiKey`, `model`, `system?`, `baseUrl?`, `allowInsecureBaseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `temperature?`, `maxTokens?` |
-| `createOllamaRunner` | `POST {baseUrl}/api/chat`, `stream: false` (default `http://localhost:11434`) | `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `options?` |
+| `createOllamaRunner` | `POST {baseUrl}/api/chat`, `stream: false` (NDJSON stream with `onPartial`) (default `http://localhost:11434`) | `model`, `system?`, `baseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `options?` |
 | `createAnthropicRunner` | `POST {baseUrl}/v1/messages` (default `https://api.anthropic.com`) | `apiKey`, `model`, `system?`, `baseUrl?`, `allowInsecureBaseUrl?`, `fetch?`, `headers?`, `secretHeaders?`, `maxTokens?` (8192), `version?` (`2023-06-01`) |
 
 `headers` are extra request headers, merged after the defaults and never logged. Error excerpts lose the key (as is, without
@@ -31,6 +31,19 @@ host and no credentials, query or fragment), `isLocalHost(hostname)` (exactly `l
 `model` is always required: there is no default, the caller decides. An empty `apiKey` or `model` throws a `TypeError`.
 A non-2xx answer, a body that is not JSON or a body without answer text throws a `ProviderError` (`provider`, `status`,
 `body` excerpt). The key and the request headers never appear in it. An abort rejects with the `AbortError` of `fetch`.
+
+## Streaming
+Pass `ctx.onPartial(textSoFar)` and the runner streams (fetch and `ReadableStream`, no SDK): server-sent events for
+OpenRouter and Anthropic, NDJSON for Ollama. `onPartial` is called after every text delta with the whole text so far; the
+returned string is the same as the plain call would return. Without `onPartial` nothing changes (one plain request). A
+stream that reports an error, holds a line that is not JSON or ends before the provider's end marker (`[DONE]`/finish
+reason, `message_stop`, `done: true`) rejects with a `ProviderError` and keeps no history; an abort rejects with the
+`AbortError` and keeps none either. The same redaction and https rules apply.
+
+- The reader stops at the end marker and cancels the body; it does not wait for the server to close the connection.
+- Limits: a single line of 1 MiB and an answer of 16 MiB (`MAX_STREAM_LINE`, `MAX_STREAM_ANSWER`, in characters); more is a `ProviderError` and keeps no history.
+- An empty answer is valid on both paths: the plain path (`''` as answer text) and a stream that ends properly without a text delta return `''` and record it in the history.
+- A proxy that ignores `stream: true` and answers with `Content-Type: application/json` is handled as a plain response; `onPartial` is then called once with the final text. Any other content type (or none) is read as a stream.
 
 ## With correctionLoop
 ```ts
@@ -62,4 +75,4 @@ Call `run.reset()` before starting a new, unrelated conversation. In tests pass 
   add it for you). Ollama needs `OLLAMA_ORIGINS` set to the page's origin (for example `OLLAMA_ORIGINS=http://localhost:3000 ollama serve`).
 - The runners never log; errors carry a short body excerpt with the key removed, but the response body of a provider is
   still data you should not show blindly.
-- This is a proof of concept: no retries, no rate limiting, no streaming.
+- This is a proof of concept: no retries, no rate limiting.

@@ -28,6 +28,9 @@ export interface RunPromptOptions {
   keepConversation?: boolean
   // After each round has been checked, e.g. to show progress
   onRound?: (round: RunRound) => void
+  // The answer text of the running round so far, for a runner that streams (it receives `ctx.onPartial` only when this is set;
+  // a runner that does not stream never calls it). Each call holds the whole text of that round's reply, not only the new part.
+  onPartial?: (textSoFar: string, info: { round: number }) => void
 }
 
 export interface RunPromptResult {
@@ -47,7 +50,10 @@ export async function runPrompt(options: RunPromptOptions): Promise<RunPromptRes
   if (failed) return { ok: false, answer: '', rounds: [], reason: 'error', error: failed.error }
   const loop = await correctionLoop<StoryDraft, RunFinding>({
     prompt: options.prompt,
-    run: (prompt, ctx) => options.runner(prompt, ctx),
+    run: (prompt, ctx) => {
+      const { onPartial } = options
+      return options.runner(prompt, onPartial ? { ...ctx, onPartial: text => onPartial(text, { round: ctx.round }) } : ctx)
+    },
     evaluate: (answer) => {
       const read = readWorkshopAnswer(answer, rulesets, locale)
       const findings: RunFinding[] = [

@@ -30,12 +30,24 @@ export function createOpenRouterRunner(options: OpenRouterOptions): Conversation
     headers: { authorization: `Bearer ${apiKey}`, ...options.headers },
     fetch: options.fetch,
     secrets: collectSecrets(apiKey, options.headers, options.secretHeaders),
-    body: (messages: ChatMessage[]) => ({
+    body: (messages: ChatMessage[], stream) => ({
       model,
+      ...(stream && { stream: true }),
       messages: options.system ? [{ role: 'system', content: options.system }, ...messages] : messages,
       ...(options.temperature !== undefined && { temperature: options.temperature }),
       ...(options.maxTokens !== undefined && { max_tokens: options.maxTokens })
     }),
+    stream: {
+      format: 'sse',
+      step: (event) => {
+        if (event === '[DONE]') return { done: true }
+        if (!isRecord(event)) return {}
+        if (event.error !== undefined) return { error: isRecord(event.error) && typeof event.error.message === 'string' ? event.error.message : 'unknown error' }
+        const choice = Array.isArray(event.choices) && isRecord(event.choices[0]) ? event.choices[0] : undefined
+        const delta = choice && isRecord(choice.delta) && typeof choice.delta.content === 'string' ? choice.delta.content : undefined
+        return { ...(delta && { delta }), ...(choice && typeof choice.finish_reason === 'string' && { done: true }) }
+      }
+    },
     extract: (json) => {
       const choices = isRecord(json) ? json.choices : undefined
       const message = Array.isArray(choices) && isRecord(choices[0]) ? choices[0].message : undefined

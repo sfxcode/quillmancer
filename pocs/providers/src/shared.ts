@@ -1,7 +1,14 @@
 // Shared parts of the provider runners: the error type, option checks and one conversation that keeps its history.
 
 /** What `correctionLoop` (prompt-kit) and the workshop UI call: one prompt in, the answer text out. */
-export type PromptRunner = (prompt: string, ctx?: { round?: number, signal?: AbortSignal }) => Promise<string>
+export type PromptRunner = (prompt: string, ctx?: PromptContext) => Promise<string>
+
+/** The second argument of a runner. With `onPartial` a provider streams and reports the answer text received so far; without it, one plain request. */
+export interface PromptContext {
+  round?: number
+  signal?: AbortSignal
+  onPartial?: (textSoFar: string) => void
+}
 
 export interface ChatMessage {
   role: 'user' | 'assistant'
@@ -114,12 +121,61 @@ export interface ConversationConfig {
   url: string
   headers: Record<string, string>
   fetch?: FetchLike
-  /** The request body for the messages to send */
-  body: (messages: ChatMessage[]) => Record<string, unknown>
+  /** The request body for the messages to send; `stream` is true when the answer is streamed */
+  body: (messages: ChatMessage[], stream: boolean) => Record<string, unknown>
   /** The answer text of a parsed response body, undefined when there is none */
   extract: (json: unknown) => string | undefined
   /** Strings that must never show up in an error (the key) */
   secrets: string[]
+  /** How the streamed body is framed and read; without it the runner never streams */
+  stream?: StreamConfig
+}
+
+/** One decoded stream event as seen by a provider */
+export interface StreamStep {
+  /** Answer text to append */
+  delta?: string
+  /** The provider marked the answer as complete */
+  done?: boolean
+  /** The provider reported an error inside the stream */
+  error?: string
+}
+
+export interface StreamConfig {
+  /** `sse`: `data:` lines (`[DONE]` is passed as the string `[DONE]`); `ndjson`: one JSON object per line */
+  format: 'sse' | 'ndjson'
+  /** Reads one parsed event (or the raw `[DONE]` marker) */
+  step: (event: unknown) => StreamStep
+}
+
+/** Longest line (characters) the stream reader holds while waiting for its end */
+export const MAX_STREAM_LINE = 1024 * 1024
+/** Longest answer (characters) a stream may add up to */
+export const MAX_STREAM_ANSWER = 16 * 1024 * 1024
+
+// Reads the body as lines (the decoder keeps a character that is split across chunks together) and hands each payload on.
+// `onLine` returns true to stop: the reader is cancelled without waiting for the server to close the body.
+async function readLines(provider: string, body: ReadableStream<Uint8Array>, onLine: (line: string) => boolean): Promise<void> {
+  const reader = body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      buffer += decoder.decode(value, { stream: !done })
+      let index = buffer.indexOf('\n')
+      while (index >= 0) {
+        if (onLine(buffer.slice(0, index).replace(/\r$/, ''))) return
+        buffer = buffer.slice(index + 1)
+        index = buffer.indexOf('\n')
+      }
+      if (buffer.length > MAX_STREAM_LINE) throw new ProviderError(provider, 0, 'the stream holds a line that is too long')
+      if (done) break
+    }
+    if (buffer.trim()) onLine(buffer.replace(/\r$/, ''))
+  } finally {
+    reader.cancel().catch(() => {})
+  }
 }
 
 export function createConversation(config: ConversationConfig): ConversationRunner {
@@ -127,12 +183,19 @@ export function createConversation(config: ConversationConfig): ConversationRunn
   const run: PromptRunner = async (prompt, ctx) => {
     const doFetch: FetchLike = config.fetch ?? ((input, init) => globalThis.fetch(input, init))
     const next: ChatMessage[] = [...messages, { role: 'user', content: prompt }]
+    const onPartial = config.stream ? ctx?.onPartial : undefined
     const response = await doFetch(config.url, {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...config.headers },
-      body: JSON.stringify(config.body(next)),
+      body: JSON.stringify(config.body(next, !!onPartial)),
       signal: ctx?.signal
     })
+    // A proxy may ignore `stream: true` and answer with plain JSON: that goes the plain way
+    if (onPartial && response.ok && !isPlainJson(response)) {
+      const answer = await readStream(config, response, onPartial)
+      messages = [...next, { role: 'assistant', content: answer }]
+      return answer
+    }
     const text = await response.text()
     if (!response.ok) {
       throw new ProviderError(config.provider, response.status, `request failed with status ${response.status}`, excerpt(text, config.secrets))
@@ -146,12 +209,59 @@ export function createConversation(config: ConversationConfig): ConversationRunn
     const answer = config.extract(json)
     if (typeof answer !== 'string') throw new ProviderError(config.provider, 0, 'the response has no answer text', excerpt(text, config.secrets))
     messages = [...next, { role: 'assistant', content: answer }]
+    onPartial?.(answer)
     return answer
   }
   return Object.assign(run, {
     reset: () => { messages = [] },
     history: () => messages.map(m => ({ ...m }))
   })
+}
+
+// Only an explicit `application/json` (not `application/x-ndjson`, not `text/event-stream`, not a missing type) is plain JSON
+const isPlainJson = (response: Response) => /^\s*application\/json\b/i.test(response.headers.get('content-type') ?? '')
+
+async function readStream(config: ConversationConfig, response: Response, onPartial: (text: string) => void): Promise<string> {
+  const { provider, secrets } = config
+  const stream = config.stream!
+  if (!response.body) throw new ProviderError(provider, 0, 'the response has no stream body')
+  let answer = ''
+  let finished = false
+  const handle = (event: unknown, raw: string) => {
+    const step = stream.step(event)
+    if (step.error !== undefined) throw new ProviderError(provider, 0, `the stream reported an error: ${excerpt(step.error, secrets)}`, excerpt(raw, secrets))
+    if (step.delta) {
+      answer += step.delta
+      if (answer.length > MAX_STREAM_ANSWER) throw new ProviderError(provider, 0, 'the stream answer is too long')
+      onPartial(answer)
+    }
+    if (step.done) finished = true
+  }
+  await readLines(provider, response.body, (line) => {
+    let payload: string
+    if (stream.format === 'sse') {
+      // Comments, `event:` and other fields carry no answer text
+      if (!line.startsWith('data:')) return finished
+      payload = line.slice(5).trim()
+      if (payload === '[DONE]') {
+        handle('[DONE]', payload)
+        return finished
+      }
+    } else {
+      payload = line.trim()
+    }
+    if (!payload) return finished
+    let event: unknown
+    try {
+      event = JSON.parse(payload)
+    } catch {
+      throw new ProviderError(provider, 0, 'the stream holds a line that is not JSON', excerpt(payload, secrets))
+    }
+    handle(event, payload)
+    return finished
+  })
+  if (!finished) throw new ProviderError(provider, 0, 'the stream ended before the answer was complete', excerpt(answer.slice(-100), secrets))
+  return answer
 }
 
 export const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)

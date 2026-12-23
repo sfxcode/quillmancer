@@ -147,6 +147,7 @@ export const de: Record<keyof typeof en, string> = {
   'panel.running': 'Warte auf die KI …',
   'panel.cancel': 'Abbrechen',
   'panel.rounds': 'Runden',
+  'panel.partial': 'Runde {round}: Antwort bisher',
   'panel.round': 'Runde {round}: {state}',
   'panel.round.valid': 'gültig',
   'panel.round.truncated': 'abgeschnitten, bitte weiterschreiben',

@@ -111,4 +111,33 @@ describe('runPrompt', () => {
     expect((result.error as Error).message).toBe('no reset')
     expect(result.rounds).toEqual([])
   })
+
+  it('passes a partial callback to the runner only when asked and reports the round', async () => {
+    const parts: Array<[string, number]> = []
+    let received: unknown
+    const runner = async (_p: string, ctx?: { round: number, onPartial?: (t: string) => void }) => {
+      received = ctx?.onPartial
+      ctx?.onPartial?.(good.slice(0, 10))
+      ctx?.onPartial?.(good)
+      return good
+    }
+    const result = await runPrompt({ ...base, runner, onPartial: (t, info) => parts.push([t, info.round]) })
+    expect(result.ok).toBe(true)
+    expect(parts).toEqual([[good.slice(0, 10), 1], [good, 1]])
+    await runPrompt({ ...base, runner })
+    expect(received).toBeUndefined()
+  })
+
+  it('reports the partial text of every round', async () => {
+    const answers = [broken(), good]
+    const rounds: number[] = []
+    const runner = async (_p: string, ctx?: { onPartial?: (t: string) => void }) => {
+      const answer = answers.shift()!
+      ctx?.onPartial?.(answer)
+      return answer
+    }
+    const result = await runPrompt({ ...base, runner, onPartial: (_t, info) => rounds.push(info.round) })
+    expect(result.rounds).toHaveLength(2)
+    expect(rounds).toEqual([1, 2])
+  })
 })
