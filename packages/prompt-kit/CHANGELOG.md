@@ -1,5 +1,15 @@
 # @sfxcode/quillmancer-prompt-kit
 
+## 0.9.0
+
+### Minor Changes
+
+- ebb183e: Add `correctionLoop`, a pure and provider-agnostic loop that sends a prompt, checks the answer with an injected checker and sends corrections (or a continue request for a cut-off answer) until the answer is valid, with `maxRounds`, abort support and a round history. Also exports `defaultCorrection`.
+- 7a293f7: Add the optional `join(answer, part)` hook to `correctionLoop` for joining a cut-off answer with its continuation (default stays plain concatenation), the pure helper `stripFences` that removes a leading and a trailing code fence line, and `patchCorrectionForLocale(locale)`, a `buildCorrection` for patch conversations in `'en'`, `'de'` or own `CorrectionTexts`.
+- 5ea5cd2: `markdownToHtml` takes an optional second argument `{ render }` (type `HtmlRenderer`) and `markdownToText` takes `{ renderText }` (type `TextRenderer`) to plug in a full Markdown renderer; both must be synchronous, the dependency-free implementations stay the default. Also exports `MarkdownHtmlOptions` and `MarkdownTextOptions`. HTML from a custom `render` is used as is, so it must sanitise.
+- 345c1c5: Add `revisePrompt`, a pure prompt builder that asks an AI to revise a draft with a patch instead of the whole draft (optional refs and focus, strict variant, overridable `patchSpec`), and `patchCorrection` / `patchCorrectionFor` to drive a patch conversation with `correctionLoop`. Also exports `DEFAULT_PATCH_SPEC`; `CorrectionTexts` gets an optional `patch` entry.
+- 482a496: `storyOnlySection` takes optional `{ minClues, locale }` (default output unchanged); `summarizeIdea` tolerates blocks without text; JSDoc for `rowFor` overlap behaviour and previously undocumented exports.
+
 ## 0.8.1
 
 ### Patch Changes
