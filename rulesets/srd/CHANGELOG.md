@@ -1,5 +1,11 @@
 # @sfxcode/quillmancer-ruleset-srd
 
+## 0.2.2
+
+### Patch Changes
+
+- 2260718: Workshop UI: create idea ids without `crypto.randomUUID` in insecure contexts and close the IndexedDB connection when another tab needs the database, so clearing the cache no longer hangs. SRD: `xpBudgetPerCharacter` treats a non-finite level as 1 instead of throwing.
+
 ## 0.2.1
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @sfxcode/quillmancer-generators
 
+## 0.9.0
+
+### Minor Changes
+
+- ce6ae9c: Add `checkChainTables` and its `ChainFinding` type (unknown follow-up tables, unreadable dice and counts, gaps and overlaps) and `weightedByOrUndefined` for possibly empty lists to generators; suggest the nearest ref for an unknown `parent` and order equal match scores by code point in story-format. Add the optional `ChainStep.gaps` for chain replay over tables with gaps. `rangesByWeight` now throws a `RangeError` for every size below 1, even `size: 0` with empty weights (it used to return `[]`).
+
+### Patch Changes
+
+- 3d7f2e3: Fix `rangesByWeight` hanging on a non-integer size (it now throws a `RangeError`), chain replay with table gaps (adds an optional `ChainStep.gaps`; the new API is noted in the minor changeset), `shuffle`, `sample` and ids for an rng that returns 1, `readDraft` reporting a cut-off answer after prose with braces as invalid JSON, and split answers whose `part` is a string.
+
 ## 0.8.1
 
 ### Patch Changes
