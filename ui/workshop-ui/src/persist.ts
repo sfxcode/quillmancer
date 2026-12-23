@@ -16,7 +16,17 @@ const connections = new Map<string, Promise<IDBPDatabase>>()
 function open(database: string): Promise<IDBPDatabase> {
   let connection = connections.get(database)
   if (!connection) {
-    connection = openDB(database, 1, { upgrade: db => void db.createObjectStore(STORE) }).catch((error) => {
+    // Another tab that upgrades or deletes the database must not wait for this connection: close it, a later call reopens
+    const release = () => {
+      connections.delete(database)
+      void opened.then(db => db.close(), () => {})
+    }
+    const opened: Promise<IDBPDatabase> = openDB(database, 1, {
+      upgrade: db => void db.createObjectStore(STORE),
+      blocking: release,
+      terminated: () => void connections.delete(database)
+    })
+    connection = opened.catch((error) => {
       connections.delete(database)
       throw error
     })
@@ -25,21 +35,33 @@ function open(database: string): Promise<IDBPDatabase> {
   return connection
 }
 
+// A call that meets a connection which is closing (another tab upgraded the database) throws an InvalidStateError:
+// it reopens once and tries again
+async function withDb<T>(database: string, fn: (db: IDBPDatabase) => Promise<T>): Promise<T> {
+  try {
+    return await fn(await open(database))
+  } catch (error) {
+    if (!(error instanceof Error) || error.name !== 'InvalidStateError') throw error
+    connections.delete(database)
+    return await fn(await open(database))
+  }
+}
+
 // One key/value store in an IndexedDB database (default: the workshop's own), opened on first use; without IndexedDB
 // (server, blocked storage) it stores nothing. Applications that share an origin give each its own database name.
 export function createWorkshopIdbStorage(database: string = WORKSHOP_DATABASE): PiniaColadaStorage {
   return {
     async getItem(key) {
       if (typeof indexedDB === 'undefined') return null
-      return ((await (await open(database)).get(STORE, key)) as string | undefined) ?? null
+      return ((await withDb(database, db => db.get(STORE, key))) as string | undefined) ?? null
     },
     async setItem(key, value) {
       if (typeof indexedDB === 'undefined') return
-      await (await open(database)).put(STORE, value, key)
+      await withDb(database, db => db.put(STORE, value, key))
     },
     async removeItem(key) {
       if (typeof indexedDB === 'undefined') return
-      await (await open(database)).delete(STORE, key)
+      await withDb(database, db => db.delete(STORE, key))
     }
   }
 }
@@ -54,7 +76,8 @@ export async function clearWorkshopCache(database: string = WORKSHOP_DATABASE): 
     if (connection) (await connection).close()
   } catch { /* already closed */ }
   connections.delete(database)
-  await deleteDB(database)
+  // `blocked` only fires while another connection is open; the delete then waits and settles once it closes
+  await deleteDB(database, { blocked: () => {} })
 }
 
 // For a filter of the application's own persister: true for a cache entry that belongs to the workshop

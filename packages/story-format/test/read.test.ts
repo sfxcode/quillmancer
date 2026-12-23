@@ -68,3 +68,31 @@ describe('an answer with several story objects', () => {
     expect(readDraft('{"campaign":{"name":"One"},"entries":[]}').findings.map(f => f.code)).not.toContain('severalObjects')
   })
 })
+
+describe('a cut-off answer after prose with braces', () => {
+  it('is reported as truncated, not as invalid JSON', () => {
+    const result = readDraft('Here is {your} story: {"campaign":{"name":"A"},"entries":[{"ref":"x"')
+    expect(result.truncated).toBe(true)
+    expect(result.findings.map(f => f.code)).toContain('truncated')
+    expect(result.findings.map(f => f.code)).not.toContain('invalidJson')
+  })
+
+  it('still reads prose with braces before a complete object', () => {
+    const result = readDraft('Here is {your} story: {"campaign":{"name":"A"},"entries":[]}')
+    expect(result.data).toMatchObject({ campaign: { name: 'A' } })
+  })
+})
+
+describe('parts numbered as strings', () => {
+  it('merges the entries of every part', () => {
+    const result = readDraft('{"part":"1","parts":"2","campaign":{"name":"A"},"entries":[{"ref":"a"}]}\n{"part":"2","parts":"2","entries":[{"ref":"b"}]}')
+    expect(result.data?.entries).toEqual([{ ref: 'a' }, { ref: 'b' }])
+    expect(result.findings.map(f => f.code)).toContain('partsMerged')
+    expect(result.findings.map(f => f.code)).not.toContain('severalObjects')
+  })
+
+  it('does not treat a non-numeric part as a part', () => {
+    const result = readDraft('{"part":"one","campaign":{"name":"A"}}\n{"part":2}')
+    expect(result.findings.map(f => f.code)).not.toContain('partsMerged')
+  })
+})

@@ -1,13 +1,15 @@
 // Core checks of a read draft: envelope, refs, types, parents, links, mentions and the clue rule. System-neutral:
 // an extension adds its own types, link roles and external prefixes (e.g. `creature:` for a bestiary) via options.
-import { CORE_ROLES, CORE_TYPES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, MENTION_KEYS, REF_KEYS, REF_PATTERN, RUMOR_TRUTHS } from './format'
+import { CORE_ROLES, CORE_TYPES, DIFFICULTIES, ENCOUNTER_PREFIX, FORMAT_ID, FORMAT_VERSION, MENTION_KEYS, REF_KEYS, REF_PATTERN, RUMOR_TRUTHS } from './format'
 import type { Loose, MentionOwner, RefOwner, StoryDraft } from './format'
 import { draftVersion, upgradeDraft } from './migrate'
 import type { Migration } from './migrate'
 import { createMatcher } from './match'
+import { stripNulls } from './nulls'
 import { Findings } from './findings'
 import type { Finding } from './findings'
 
+/** Options of `checkDraft`: what the application adds to the core (types, roles, external prefixes). */
 export interface CheckOptions {
   // Entry types beyond the core ones
   types?: readonly string[]
@@ -22,6 +24,7 @@ export interface CheckOptions {
   minClues?: number
 }
 
+/** The result of `checkDraft`: the draft with missing lists filled in, and the findings. */
 export interface CheckResult {
   // The draft with missing lists filled in; undefined when the shape is unusable
   draft?: StoryDraft
@@ -34,9 +37,16 @@ const FIELD_REF = /^ref:([a-z][a-zA-Z0-9]*:.+)$/
 
 const isObject = (v: unknown): v is Loose => !!v && typeof v === 'object' && !Array.isArray(v)
 
+/** Checks a draft (already parsed) for shape, refs, links, mentions and clues; never throws. Findings carry a path and a code. */
 export function checkDraft(answer: Record<string, unknown>, options: CheckOptions = {}): CheckResult {
   const findings = new Findings()
-  const upgrade = upgradeDraft(answer, options.migrations)
+  // Anything but a plain object (null, a list, a string, a number) has no envelope to check
+  if (!isObject(answer)) {
+    findings.error('', 'notAnObject')
+    return { findings: findings.list }
+  }
+  // `null` on a key is the same as the key missing (strict structured-output answers fill every key); a `null` in a list stays
+  const upgrade = upgradeDraft(stripNulls(answer), options.migrations)
   const data = upgrade.data
   if (upgrade.unsupported !== undefined) findings.error('version', 'unsupportedVersion', { value: upgrade.unsupported, supported: FORMAT_VERSION })
   if (upgrade.from !== undefined) findings.hint('version', 'migrated', { from: upgrade.from, to: FORMAT_VERSION })
@@ -109,15 +119,22 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
   const checkRefKeys = (owner: RefOwner, at: string, object: Loose): void => {
     for (const key of REF_KEYS[owner]) if (object[key] !== undefined) checkRef(`${at}.${key}`, object[key])
   }
+  // Texts that were not checked before (rumors, rooms) only get a hint, so an older draft stays valid
+  const hintOnly: ReadonlySet<MentionOwner> = new Set<MentionOwner>(['rumor', 'room'])
   const checkMentionKeys = (owner: MentionOwner, at: string, object: Loose): void => {
-    for (const key of MENTION_KEYS[owner]) checkMentions(`${at}.${key}`, object[key])
+    for (const key of MENTION_KEYS[owner]) checkMentions(`${at}.${key}`, object[key], hintOnly.has(owner))
   }
-  const checkMentions = (path: string, text: unknown): void => {
+  const checkMentions = (path: string, text: unknown, soft = false): void => {
     if (typeof text !== 'string') return
     for (const m of text.matchAll(MENTION)) {
-      if (!resolves(m[1]!, true)) findings.error(path, 'unknownMention', { ref: m[1]!, ...nearest(m[1]!) })
+      if (!resolves(m[1]!, true)) findings[soft ? 'hint' : 'error'](path, 'unknownMention', { ref: m[1]!, ...nearest(m[1]!) })
     }
   }
+  // A key that the JSON schema requires but the reader tolerates: a hint
+  const needs = (path: string, key: string, object: Loose): void => {
+    if (typeof object[key] !== 'string' || !object[key].trim()) findings.hint(`${path}.${key}`, 'missingKey', { key })
+  }
+  const wholeFrom1 = (value: unknown): boolean => Number.isInteger(value) && (value as number) >= 1
   // Clues per secret: links with role `clue` pointing to it and rumors naming it as their source
   const clues = new Map<string, Set<string>>()
   const clue = (ref: unknown, from: string): void => {
@@ -142,7 +159,7 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
     if (!isObject(entry)) return
     const path = `entries[${i}]`
     if (entry.parent !== undefined) {
-      if (!entryTypes.has(entry.parent)) findings.error(`${path}.parent`, 'unknownRef', { ref: String(entry.parent) })
+      if (!entryTypes.has(entry.parent)) findings.error(`${path}.parent`, 'unknownRef', { ref: String(entry.parent), ...(typeof entry.parent === 'string' ? nearest(entry.parent) : {}) })
       else if (entryTypes.get(entry.parent) !== entry.type) findings.error(`${path}.parent`, 'parentTypeMismatch', { ref: entry.parent })
       else if (entry.parent === entry.ref) findings.error(`${path}.parent`, 'parentSelf')
     }
@@ -164,7 +181,16 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
           findings.error(`${at}.truth`, 'unknownTruth', { value: String(rumor.truth), allowed: RUMOR_TRUTHS.join(', ') })
         }
         checkRefKeys('rumor', at, rumor)
+        checkMentionKeys('rumor', at, rumor)
         if (rumor.source !== undefined) clue(rumor.source, at)
+      })
+    }
+    if (Array.isArray(entry.rooms)) {
+      entry.rooms.forEach((room, j) => {
+        if (!isObject(room)) return
+        const at = `${path}.rooms[${j}]`
+        needs(at, 'name', room)
+        checkMentionKeys('room', at, room)
       })
     }
     if (entry.conversations !== undefined) {
@@ -173,10 +199,14 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
         const at = `${path}.conversations[${j}]`
         if (!isObject(talk)) return findings.error(at, 'notAnObject')
         checkRefKeys('conversation', at, talk)
+        needs(at, 'title', talk)
+        if (talk.session !== undefined && !wholeFrom1(talk.session)) findings.hint(`${at}.session`, 'invalidConversationSession', { value: String(talk.session) })
         checkMentionKeys('conversation', at, talk)
-        if (Array.isArray(talk.topics)) {
-          talk.topics.forEach((topic, k) => {
+        if (talk.topics !== undefined) {
+          if (!Array.isArray(talk.topics)) findings.hint(`${at}.topics`, 'notAList')
+          else talk.topics.forEach((topic, k) => {
             if (!isObject(topic)) return
+            needs(`${at}.topics[${k}]`, 'topic', topic)
             checkMentionKeys('topic', `${at}.topics[${k}]`, topic)
           })
         }
@@ -223,6 +253,14 @@ export function checkDraft(answer: Record<string, unknown>, options: CheckOption
     checkRefKeys('encounter', path, enc)
     checkLinks(`${path}.participants`, enc.participants, path)
     checkMentionKeys('encounter', path, enc)
+    if (enc.difficulty !== undefined && !(DIFFICULTIES as readonly unknown[]).includes(enc.difficulty)) {
+      findings.hint(`${path}.difficulty`, 'unknownDifficulty', { value: String(enc.difficulty), allowed: DIFFICULTIES.join(', ') })
+    }
+    if (Array.isArray(enc.participants)) {
+      enc.participants.forEach((p, j) => {
+        if (isObject(p) && p.count !== undefined && !wholeFrom1(p.count)) findings.hint(`${path}.participants[${j}].count`, 'invalidParticipantCount', { value: String(p.count) })
+      })
+    }
   })
 
   // Sessions: unique numbers, linked entries and encounters in their sections

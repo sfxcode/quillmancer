@@ -1,10 +1,10 @@
 import type { MessageParams } from './index'
 
-// English texts of all findings. Every message code needs a text here and in every other locale (a unit test checks it).
+/** English texts of all findings. Every message code needs a text here and in every other locale (a unit test checks it). */
 export const en = {
   noJsonObject: () => 'No JSON object found: the answer contains no opening brace "{".',
   textBeforeJson: (p: MessageParams) => `Skipped text before the JSON: "${p.excerpt}"`,
-  severalObjects: (p: MessageParams) => `The answer holds ${p.count} more story object(s); only the first was read.`,
+  severalObjects: (p: MessageParams) => `The answer holds ${p.count} more story object(s); only one of them was read.`,
   textAfterJson: (p: MessageParams) => `Skipped text after the JSON: "${p.excerpt}"`,
   truncated: () => 'Answer cut off: the JSON ends in the middle of the object. Ask the AI to "continue" and append the continuation directly to the answer.',
   trailingCommasRemoved: (p: MessageParams) => `Removed ${p.count} comma(s) before a closing bracket.`,
@@ -18,6 +18,15 @@ export const en = {
   partsJoined: (p: MessageParams) => `Joined ${p.count} pieces of a cut-off answer.`,
   partsMerged: (p: MessageParams) => `Merged ${p.count} parts of the answer.`,
   missingParts: (p: MessageParams) => `Parts missing: ${p.missing} (of ${p.total}). Paste every part below each other.`,
+  patchNotAnObject: () => 'The patch, or this operation, is not an object.',
+  patchUnknownOp: (p: MessageParams) => `Unknown patch operation "${p.op}" (allowed: add, remove, replace, set, unset, campaign, replaceList).`,
+  patchRefNotFound: (p: MessageParams) => `No entry with the ref "${p.ref}" in the draft.`,
+  patchRefExists: (p: MessageParams) => `An entry with the ref "${p.ref}" exists already.`,
+  patchBadPath: (p: MessageParams) => `Bad path or value "${p.path}": write a list of key names that lead to an existing place (the ref itself cannot be changed here).`,
+  patchReservedRef: (p: MessageParams) => `The ref "${p.ref}" is reserved for sessions (session:<number>) and cannot be added to the entries.`,
+  notAPatch: () => 'This is not a patch: it has no "ops" list (a whole draft is read with readDraft).',
+  patchIndexOutOfRange: (p: MessageParams) => `List index ${p.index} is out of range (the list has ${p.length} item(s)) in "${p.path}".`,
+  patchRefRenamed: (p: MessageParams) => `Entry "${p.from}" was renamed to "${p.to}"; links and mentions that point to "${p.from}" were not changed.`,
   missingCampaign: () => 'The "campaign" object is missing.',
   missingName: () => 'Name or title is missing.',
   missingText: () => 'Text is missing.',
@@ -38,6 +47,10 @@ export const en = {
   invalidNumber: (p: MessageParams) => `"${p.key}" must be a whole number from ${p.min}${p.max === undefined ? '' : ` to ${p.max}`}, not "${p.value}".`,
   invalidSessionNumber: (p: MessageParams) => `Session number "${p.value}" is not a whole number from 1.`,
   duplicateSessionNumber: (p: MessageParams) => `Session number ${p.value} is used twice.`,
+  missingKey: (p: MessageParams) => `"${p.key}" is missing.`,
+  invalidConversationSession: (p: MessageParams) => `Conversation session "${p.value}" is not a whole number from 1.`,
+  unknownDifficulty: (p: MessageParams) => `Unknown difficulty "${p.value}" (allowed: ${p.allowed}).`,
+  invalidParticipantCount: (p: MessageParams) => `Participant count "${p.value}" is not a whole number from 1.`,
   ideaNotAnObject: () => 'The idea is not an object.',
   ideaWrongFormat: (p: MessageParams) => `Unexpected format "${p.value}"; read as an idea anyway.`,
   ideaLevelAdjusted: (p: MessageParams) => `Level "${p.value}" is not usable; ${p.level} is used instead.`,

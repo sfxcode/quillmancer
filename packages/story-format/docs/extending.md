@@ -25,6 +25,16 @@ export const MY_SYSTEM: SpecOptions = {
 }
 ```
 
+`types` **replaces** the core types (hence the spread of `CORE_TYPES` above), while `CheckOptions.types` **adds** to them.
+To add types the same way in the spec and the schema, use `extraTypes` instead: it adds a name, or a name with a
+description, to the core types.
+
+```ts
+export const MY_SYSTEM: SpecOptions = {
+  extraTypes: [{ type: 'shop', description: 'a shop with its keeper and goods' }, 'guild']
+}
+```
+
 ## 2. Use it in the prompt and for structured output
 
 ```ts
@@ -32,6 +42,7 @@ import { describeFormat, storySchema } from '@sfxcode/quillmancer-story-format'
 
 const promptPart = describeFormat(MY_SYSTEM)   // Markdown: envelope, types with fields, links, rules
 const schema = storySchema(MY_SYSTEM)          // JSON Schema for AIs and tools that accept one
+const strict = storySchema({ ...MY_SYSTEM, strict: true }) // for strict structured-output modes: see the README
 ```
 
 ## 3. Check with the same names

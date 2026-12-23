@@ -10,6 +10,10 @@ const errors = (data: Record<string, unknown>, o: CheckOptions = options) =>
   findings(data, o).filter(f => f.level === 'error').map(f => `${f.path} ${f.code}`)
 
 describe('checkDraft', () => {
+  it.each([null, [], 'text', 42])('reports %j as notAnObject instead of throwing', (value) => {
+    expect(checkDraft(value as unknown as Record<string, unknown>).findings).toEqual([{ level: 'error', path: '', code: 'notAnObject' }])
+  })
+
   it('accepts the small sample without findings', () => {
     const result = checkDraft(readDraft(JSON.stringify(small())).data!, options)
     expect(result.findings).toEqual([])
@@ -194,5 +198,20 @@ describe('nearest ref in findings', () => {
     const typo = result.find(f => f.code === 'unknownRef')!
     expect(findingText(typo)).toBe('Unknown ref "place:old-mil". Did you mean "place:old-mill"?')
     expect(findingText(typo, 'de')).toMatch(/Meinst du .place:old-mill.\?/)
+  })
+})
+
+describe('nearest ref for an unknown parent', () => {
+  it('suggests the closest ref of the draft for a typo in parent', () => {
+    const draft = {
+      campaign: { name: 'x' },
+      entries: [
+        { ref: 'npc:zz1', type: 'npc', name: 'Zed' },
+        { ref: 'npc:zz2', type: 'npc', name: 'Zee', parent: 'npc:zz11' }
+      ]
+    }
+    const f = checkDraft(draft).findings.find(x => x.code === 'unknownRef' && x.path === 'entries[1].parent')
+    expect(f?.params).toEqual({ ref: 'npc:zz11', nearest: 'npc:zz1' })
+    expect(findingText(f!)).toContain('Did you mean "npc:zz1"?')
   })
 })

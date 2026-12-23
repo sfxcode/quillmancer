@@ -17,5 +17,22 @@ export default defineNuxtConfig({
     }
   },
   css: [fileURLToPath(new URL('./app/assets/css/main.css', import.meta.url))],
+  // Private, server only (nothing public): override with NUXT_AI_* variables, see .env.example
+  runtimeConfig: {
+    ai: {
+      defaultProvider: '',
+      openrouterApiKey: '',
+      anthropicApiKey: '',
+      ollamaUrl: '',
+      openrouterModels: '',
+      anthropicModels: '',
+      ollamaModels: '',
+      openrouterBaseUrl: '',
+      anthropicBaseUrl: '',
+      openrouterServiceTier: '',
+      maxPromptChars: 400000,
+      rateLimitPerHour: 60
+    }
+  },
   compatibilityDate: '2026-12-01'
 })

@@ -144,3 +144,12 @@ export function blockOutline(rows: ReturnType<typeof blockRows>): BlockOutline[]
 
 // The prompt of an idea and the file name it is saved under, next to the other pure helpers
 export { buildPrompt, promptFileName } from './prompt'
+export type { PromptRunner } from './prompt'
+// Run the prompt through an AI with the correction loop
+export { runPrompt } from './runPrompt'
+export type { RunFinding, RunPromptOptions, RunPromptResult, RunRound } from './runPrompt'
+// Revise a story by patch through an AI, and the preview of a patch
+export { describePatch } from './describePatch'
+export type { PatchChange } from './describePatch'
+export { runRevision } from './runRevision'
+export type { RevisionFinding, RevisionRound, RunRevisionOptions, RunRevisionResult } from './runRevision'

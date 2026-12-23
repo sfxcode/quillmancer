@@ -38,7 +38,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./workshop": "./src/workshopEntry.ts",
-    "./story.schema.json": "./story.schema.json"
+    "./story.schema.json": "./story.schema.json",
+    "./story.strict.schema.json": "./story.strict.schema.json"
   },
   "files": [
     "dist",
@@ -47,7 +48,8 @@
     "LICENSE",
     "llms.txt",
     "llms-full.txt",
-    "story.schema.json"
+    "story.schema.json",
+    "story.strict.schema.json"
   ],
   "scripts": {
     "build": "tsdown"
@@ -66,7 +68,8 @@
         "types": "./dist/workshop.d.ts",
         "default": "./dist/workshop.js"
       },
-      "./story.schema.json": "./story.schema.json"
+      "./story.schema.json": "./story.schema.json",
+      "./story.strict.schema.json": "./story.strict.schema.json"
     },
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts"

@@ -120,3 +120,17 @@ describe('a database of its own', () => {
     await clearWorkshopCache('app-two')
   })
 })
+
+describe('database connection handling', () => {
+  it('lets another connection delete or upgrade the database while the workshop one is open', async () => {
+    const name = 'quillmancer-blocking-test'
+    const storage = createWorkshopIdbStorage(name)
+    await storage.setItem!('k', 'v')
+    // A deletion from "another tab" does not hang: the open connection closes on `blocking`
+    const { deleteDB } = await import('idb')
+    await deleteDB(name)
+    // The next call reopens a fresh database
+    expect(await storage.getItem('k')).toBeNull()
+    await clearWorkshopCache(name)
+  })
+})

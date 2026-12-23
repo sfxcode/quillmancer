@@ -4,7 +4,7 @@ Reference ruleset for the Quillmancer packages, built from the **System Referenc
 complete second system next to the neutral example ruleset, with creatures, equipment, goods with prices and magic
 items, in English and German.
 
-Status: version `0.1.0`. Sources pinned, data imported, the ruleset runs the engine's generators in English and German,
+Status: Sources pinned, data imported, the ruleset runs the engine's generators in English and German,
 and the story-format extension checks AI-written campaigns against the SRD.
 
 ## Documentation

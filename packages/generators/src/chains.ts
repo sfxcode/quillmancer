@@ -5,6 +5,8 @@
 import type { DiceOptions } from './dice.ts'
 import { parseDice, rollDice } from './dice.ts'
 import type { Rng } from './random.ts'
+import type { TableFinding } from './table.ts'
+import { checkRows } from './table.ts'
 
 export interface ChainRow<A> {
   from: number
@@ -36,6 +38,8 @@ export interface ChainStep {
   count?: number
   // The table's key, or the parent's key and the path of an inline table, or a source the caller chose
   source: string
+  // Results of rolls just before this step that found no row (a gap in the table), so a replay keeps its roll order
+  gaps?: number[]
 }
 
 // A kept result of an earlier step
@@ -67,7 +71,14 @@ export function chainRoller<A>(tables: Readonly<Record<string, NamedChainTable<A
   const actions: A[] = []
   const fixed = options.fixed ?? []
   const maxDepth = options.maxDepth ?? 8
-  const nextFixed = () => fixed[steps.length]
+  // Fixed results are indexed by roll, not by step: a roll that finds no row adds no step
+  let rollIndex = 0
+  let pendingGaps: number[] = []
+  const nextFixed = () => fixed[rollIndex]
+  const addStep = (step: ChainStep) => {
+    steps.push(pendingGaps.length ? { ...step, gaps: pendingGaps } : step)
+    pendingGaps = []
+  }
   const rollNotation = (notation: string) => {
     const dice = parseDice(notation, options.dice)
     return dice ? rollDice(dice, rng) : undefined
@@ -75,6 +86,7 @@ export function chainRoller<A>(tables: Readonly<Record<string, NamedChainTable<A
   const roll = (dice: string) => {
     const result = nextFixed()?.result ?? rollNotation(dice)
     if (result === undefined) throw new Error(`Chain table: "${dice}" is not valid dice notation.`)
+    rollIndex++
     return result
   }
 
@@ -83,9 +95,12 @@ export function chainRoller<A>(tables: Readonly<Record<string, NamedChainTable<A
     const kept = nextFixed()
     const result = roll(table.dice)
     const row = table.rows.find(r => r.from <= result && result <= r.to)
-    if (!row) return
+    if (!row) {
+      pendingGaps.push(result)
+      return
+    }
     const count = row.count ? (kept?.count ?? Math.max(1, rollNotation(row.count) ?? (Number(row.count) || 1))) : undefined
-    steps.push({ title: table.title ?? '', dice: table.dice, result, text: row.text, ...(count !== undefined ? { count } : {}), source })
+    addStep({ title: table.title ?? '', dice: table.dice, result, text: row.text, ...(count !== undefined ? { count } : {}), source })
     actions.push(...(row.actions ?? []))
     if (!row.next) return
     if ('table' in row.next) {
@@ -99,10 +114,51 @@ export function chainRoller<A>(tables: Readonly<Record<string, NamedChainTable<A
     (table.before ?? []).forEach((b, i) => rollTable(b, `${table.key}#${i}`, depth))
     rollTable(table, table.key, depth)
   }
-  return { steps, actions, roll, push: step => steps.push(step), rollNamed: table => rollNamed(table, 0) }
+  return { steps, actions, roll, push: addStep, rollNamed: table => rollNamed(table, 0) }
 }
 
-// The kept results for a reroll from step `index` on
+// The kept results for a reroll from step `index` on, one per roll (a gap roll before a kept step is kept as well)
 export function keptBefore(steps: readonly ChainStep[], index: number): FixedResult[] {
-  return steps.slice(0, Math.max(0, index)).map(s => ({ result: s.result, ...(s.count !== undefined ? { count: s.count } : {}) }))
+  return steps.slice(0, Math.max(0, index)).flatMap(s => [
+    ...(s.gaps ?? []).map(result => ({ result })),
+    { result: s.result, ...(s.count !== undefined ? { count: s.count } : {}) }
+  ])
+}
+
+export type ChainFinding
+  // A follow-up names a table that is not among the tables (the roller skips it silently)
+  = | { code: 'unknownTable', source: string, row: number, table: string }
+    // The dice of a table cannot be read (the roller throws when it rolls it)
+    | { code: 'invalidDice', source: string, dice: string }
+    // The count of a row cannot be read as dice or as a number (the roller falls back to 1)
+    | { code: 'invalidCount', source: string, row: number, count: string }
+    // A gap, overlap or range problem of a table's rows (see checkRows); `row` counts from 1
+    | { code: 'rows', source: string, finding: TableFinding }
+
+// Checks chain tables without rolling them. `source` names the table as a step does: the key, `key#i` for the i-th
+// `before` table, and `parent>from` for an inline follow-up of the row starting at `from`.
+export function checkChainTables<A>(tables: Readonly<Record<string, NamedChainTable<A>>>, options: { dice?: DiceOptions } = {}): ChainFinding[] {
+  const findings: ChainFinding[] = []
+  const checkTable = (table: ChainTable<A>, source: string) => {
+    const dice = parseDice(table.dice, options.dice)
+    if (!dice) findings.push({ code: 'invalidDice', source, dice: table.dice })
+    for (const finding of checkRows(table.rows, dice ?? undefined)) findings.push({ code: 'rows', source, finding })
+    table.rows.forEach((row, index) => {
+      if (row.count && !parseDice(row.count, options.dice) && !Number.isFinite(Number(row.count))) {
+        findings.push({ code: 'invalidCount', source, row: index + 1, count: row.count })
+      }
+      if (!row.next) return
+      if ('table' in row.next) {
+        if (!Object.hasOwn(tables, row.next.table)) findings.push({ code: 'unknownTable', source, row: index + 1, table: row.next.table })
+      } else {
+        checkTable(row.next, `${source}>${row.from}`)
+      }
+    })
+  }
+  for (const [mapKey, table] of Object.entries(tables)) {
+    const key = table.key ?? mapKey
+    ;(table.before ?? []).forEach((b, i) => checkTable(b, `${key}#${i}`))
+    checkTable(table, key)
+  }
+  return findings
 }

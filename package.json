@@ -19,6 +19,9 @@
     "typecheck:vue": "pnpm --filter @sfxcode/quillmancer-workshop-ui --filter @sfxcode/quillmancer-demo-srd --filter @sfxcode/quillmancer-demo-oracles run typecheck:vue",
     "verify:pack": "pnpm --filter @sfxcode/quillmancer-workshop-ui run verify:pack",
     "test:e2e": "pnpm --filter @sfxcode/quillmancer-workshop-ui run test:e2e",
+    "demo:srd:dev": "pnpm --filter @sfxcode/quillmancer-demo-srd run dev",
+    "demo:oracles:dev": "pnpm --filter @sfxcode/quillmancer-demo-oracles run dev",
+    "demo:fantasy:dev": "pnpm --filter @sfxcode/quillmancer-demo-fantasy run dev",
     "eval": "jiti scripts/eval/run.ts",
     "lint": "eslint .",
     "changeset": "changeset",
@@ -31,24 +34,25 @@
     "docs:api": "typedoc"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/cli": "^0.18.6",
     "@changesets/cli": "^3.2.0",
     "@nuxt/eslint-config": "^1.17.0",
     "@sfxcode/quillmancer-ruleset-oracles": "workspace:*",
     "@sfxcode/quillmancer-ruleset-srd": "workspace:*",
     "@sfxcode/quillmancer-story-format": "workspace:*",
     "@types/node": "^26.6.12",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
     "jiti": "^2.7.0",
     "publint": "^0.3.25",
-    "tsdown": "^0.23.10",
+    "tsdown": "^0.23.11",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",
     "typedoc-vitepress-theme": "^1.1.4",
-    "typescript": "^6.0.3",
+    "typescript": "~6.0.3",
     "vitepress": "2.0.0-alpha.21",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.4"
   }
 }

@@ -69,5 +69,79 @@ pnpm exec jiti pocs/manuscript/scripts/chapter.ts list|prompt|check <answer.txt|
 `list` prints the chapter ids, `prompt` the prompt for one chapter, `check` prints a correction prompt and exits with code 1
 when the answer has problems.
 
+## Obsidian vault export
+`draftToVault(draft, options?)` turns a draft into `{ files: [{ path, content }], findings }`: one note per entry,
+encounter and session, plus an index note. Pure and deterministic (no files, clock or randomness); English headings only.
+
+```ts
+import { draftToVault } from '@sfxcode/quillmancer-manuscript'
+
+const { files, findings } = draftToVault(draft, { includeIndex: true, frontmatter: true, folders: { npc: 'People' } })
+```
+
+```
+pnpm exec jiti pocs/manuscript/scripts/export-vault.ts <answer.txt|draft.json> <out-dir> [--force] [--no-index] [--no-frontmatter]
+```
+
+The script re-checks every path (`safeJoin`) and refuses to write outside `<out-dir>`; it refuses to overwrite existing
+files unless `--force` (then nothing is written at all). To use the result, open `<out-dir>` in Obsidian
+("Open folder as vault").
+
+**Layout.** `<Campaign name>.md` (index, notes grouped by folder) at the root; `Places/`, `NPCs/`, `Factions/`, `Quests/`,
+`Secrets/`, `Items/`, `Clocks/`, `Events/`, `Notes/`, `Tables/`, `Adventures/` per entry type (`TYPE_FOLDERS`; an unknown
+type gets its title-cased plural, `caravanStop` becomes `Caravan stops`; override with `folders`), `Encounters/` and
+`Sessions/Session NN.md`.
+
+```markdown
+---
+ref: "place:chapel"
+type: place
+name: "The Chapel: Old"
+tags:
+  - place
+parent: "[[Greyford]]"
+---
+Home of [[Anselm]].
+
+## Rumors
+
+- #rumor/half Lights in [[The Chapel Old]]. (told by [[Anselm]]; about [[The crypt]])
+```
+
+**Mapping.**
+- `@[type:key]`, link targets, `parent`, rumor `source`/`carrier`, conversation `place`/`quest`/`session`, encounter
+  `place`, session `adventure` and section links, and `ref:` field values become `[[Note name]]`. The mention syntax has
+  no display text, so no `[[Name|text]]` alias is written.
+- A ref that points to no note stays as written and is reported as a hint (`unknownMention`, `unknownLink`,
+  `unknownParent`). External refs (`creature:Wolf`) are kept as text without a finding.
+- Frontmatter: `ref`, `type`, `name`, `tags` (type plus entry tags, spaces become `-`), `parent`, and the entry's `fields`
+  as properties (`field_` prefix if a name clashes). `aliases` is not written: the format has no alternate names. With
+  `frontmatter: false` the same facts are a list at the top of the note.
+- Body: description, players' knowledge as a quote, rooms as headings (read-aloud as a quote), rumors as a list with
+  `#rumor/<truth>` tags, conversations and topics, table rows, encounter participants, `## Links` with the role.
+- Names: illegal characters (`\ / : * ? " < > | # ^ [ ]`) become spaces, whitespace is collapsed, dots and spaces are
+  trimmed, `..` never survives, Windows device names get `_` (`CON_`), at most 80 characters. One shared table gives every
+  note a name that is unique case-insensitively across the vault (Obsidian links by name); a clash is solved by
+  `Name (key)`, first come first served, and reported as a `renamedNote` hint. Links read the same table, so none dangle.
+
+**Not exported.** `format`, `version`, `extensions`, `idea`, campaign keys other than `name`, `description` and
+`playerDescription`, entry keys that the format does not define, and a session's backlinks (Obsidian shows them itself).
+
+The output folder itself must be a directory: a file or a dangling symbolic link there is refused with a reason. When a
+write fails halfway the script stops, lists the files already written and the ones not written, and exits non-zero; it
+deletes nothing.
+
+**Limitations.** The export script refuses to write through a symbolic link (a folder below the output folder, or a file,
+also a dangling one) and to leave the output folder; the output folder itself may be a link. Before writing it checks the target, creates
+folders one level at a time (each must be a real directory under the real output folder), checks the parent again right
+before `open` (`O_NOFOLLOW`, plus `O_EXCL` without `--force`), and after writing compares the open file with its path (same
+device and inode, real path under the real output folder). **Not prevented:** a process that swaps a folder for a symlink
+in the short gap between the last check and `open` (Node has no `openat`); with `--force` the target is truncated at `open`,
+so a redirected write may overwrite a file outside. **Detected:** such a swap is found after the write; the script then
+stops with an "escaped the output directory" error that names the file, counts it as failed, and deletes nothing (check
+where the file went). Note names lose Unicode format characters (bidi overrides, zero-width, BOM) and control
+characters, are NFC, and avoid Windows device names (`CON`, `con .txt`, fullwidth `Ｃｏｎ`, `COM¹`) in the part before the
+first dot. Folders that differ only in case (`NPCs`, `Npcs`) are one folder, the first spelling wins. Text is copied as Markdown; a literal `[[x]]` typed into a text is not checked. No import back.
+
 ## Licence
 MIT (see `LICENSE`).

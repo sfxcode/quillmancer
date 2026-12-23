@@ -26,6 +26,11 @@ describe('upgradeDraft', () => {
     expect(r.data).toMatchObject({ version: 3, campaign: { name: 'Osk' }, entries: [{ ref: 'npc:a' }] })
   })
 
+  it('migrates a reactive draft (a Proxy)', () => {
+    const r = upgradeDraft(new Proxy({ version: 1, campaign: { name: 'Osk' }, items: [{ ref: 'npc:a' }] }, {}), migrations, 3)
+    expect(r.data).toMatchObject({ version: 3, campaign: { name: 'Osk' }, entries: [{ ref: 'npc:a' }] })
+  })
+
   it('leaves current and newer drafts alone and reports a gap', () => {
     expect(upgradeDraft({ version: 3 }, migrations, 3)).toEqual({ data: { version: 3 } })
     expect(upgradeDraft({ version: 0 }, migrations, 3)).toEqual({ data: { version: 0 }, unsupported: 0 })

@@ -40,6 +40,7 @@ export function srdNames(locale: SrdLocale): NameRules {
   }
 }
 
+/** Capabilities of the SRD ruleset: the place capabilities plus creatures, encounter and NPC rules, magic items and coins. */
 export interface SrdCapabilities extends PlaceCapabilities {
   'creatures': readonly NamedCreature[]
   'encounter.rules': EncounterRules<NamedCreature>
@@ -49,6 +50,7 @@ export interface SrdCapabilities extends PlaceCapabilities {
   'coins': readonly NamedCoin[]
 }
 
+/** The SRD capabilities in the given language (names and texts follow `language`). */
 export function srdCapabilities(language: SrdLanguage): SrdCapabilities {
   const locale = SRD_LOCALES[language]
   const types: SettlementType[] = (Object.keys(SETTLEMENTS) as SettlementKey[]).map(key => ({ key, label: locale.settlementTypes[key], ...SETTLEMENTS[key] }))

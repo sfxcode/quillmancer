@@ -8,7 +8,7 @@ trailing commas, stops in the middle, invents references and misspells names. Th
 forgivingly, says precisely what is wrong (with JSON paths, in English or German), and gives you the texts to ask
 the AI for a correction.
 
-> **Status:** version `0.5.0`, part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
+> **Status:** part of the core packages of `sfxcode/quillmancer`. ES module with bundled type declarations.
 > Licence: MIT (see `LICENSE`).
 
 ## Who writes what
@@ -30,6 +30,43 @@ Only the first layer is the format. The others are optional helpers that use it.
 a valid example in one file to paste into a chat; [`story.schema.json`](story.schema.json) is the JSON Schema. The last
 two are generated: `pnpm exec jiti packages/story-format/scripts/llms.ts` (a test fails when they are stale).
 
+### Strict structured output
+Providers' strict JSON modes (OpenAI-style `strict: true`, Anthropic and Gemini structured outputs) accept a smaller
+JSON Schema. `storySchema({ ...options, strict: true })` (also committed as [`story.strict.schema.json`](story.strict.schema.json))
+is the profile for them; pass it as the provider's response schema, e.g. `response_format: { type: 'json_schema',
+json_schema: { name: 'story', strict: true, schema } }`. The reader takes the answer as it comes:
+
+- Every object has `additionalProperties: false` and lists all its keys in `required`. A key the model has nothing for is
+  `null`: an optional key is `{ "anyOf": [T, { "type": "null" }] }` (`anyOf`, not `type: [T, "null"]`, because every
+  strict provider takes it, also for enums and unions).
+- `readDraft` and `checkDraft` read a `null` object value as a missing key, at any depth (`stripNulls` does the same on
+  its own). A `null` on a required key is still the error it was (`missingName`); a `null` in a list is still a wrong item.
+- Keywords used: `type`, `properties`, `required`, `additionalProperties`, `items`, `anyOf`, `enum`, `pattern`, `minimum`,
+  `description`, `title`. Left out: `$schema`, `$id`, `const` (a one-value `enum`), `oneOf` (`anyOf`: a ref or a
+  `{ target }` object for links and participants), `allOf`/`if`/`then`, and `format`, `minLength`, `maxLength`. Providers
+  that do not take `pattern` or `minimum` (some SDKs strip them) still get a draft that `checkDraft` judges.
+- Limitation: `fields` is an open object per type in the lenient schema, which strict modes cannot express. In the strict
+  profile it is one closed object with every field key declared for any type (`segments`, `filled`, `when`, `die` and
+  the keys of `options.fields`), each nullable, with `enum` where every declaring type lists values and `string`
+  where no type is declared. A field that no type declares cannot be written, and a key shared by types with different
+  definitions is merged (a string unless all agree).
+- Limitation: the rules across the draft (refs that resolve, clues per secret) stay with `checkDraft`, as ever.
+
+## Editing by patch
+Revise a long campaign with a small answer: a patch is `{ format: 'quillmancer/story-patch', version: 1, ops }` with the
+operations `add`, `remove`, `replace`, `set`, `unset` (by ref and path) and `campaign`; the specification is section 11a of
+[`docs/format.md`](docs/format.md).
+
+```ts
+const { patch } = readPatch(answer) // prose, fences and cut-off answers as with readDraft
+const { draft, findings, applied } = applyDraftPatch(current, patch, { externalPrefixes: ['creature'] })
+// draft is a copy; undefined when an operation failed (all or nothing, `partial: true` to skip bad ones).
+// findings: the operations' errors, then checkDraft's on the result (a link to a removed entry shows up).
+const changes = diffDrafts(before, after) // the smallest patch; apply(before, changes) equals after
+```
+
+Renaming an entry (`replace` with another ref) or removing one does not rewrite links and mentions: the check reports them.
+
 ## What it does
 
 | Step | Function | Result |
@@ -39,6 +76,7 @@ two are generated: `pnpm exec jiti packages/story-format/scripts/llms.ts` (a tes
 | Join a cut-off answer | `joinContinuation(first, next)` | one text without the repeated overlap |
 | Lift older versions | `upgradeDraft(data)` | the draft in the current version |
 | Check it | `checkDraft(data, options)` | a normalised `StoryDraft` and findings |
+| Edit by patch | `readPatch(answer)`, `applyDraftPatch(draft, patch, options)`, `diffDrafts(a, b)`, `patchSchema()` | a revised copy of the draft, findings (see "Editing by patch") |
 | Restore fixed names | `fixNames(data, names)` | names in their exact spelling |
 | Match names to a catalogue | `createMatcher(items).match(input)` | exact, fuzzy or candidates |
 | Plan before writing | `normalizeIdea`, `checkIdea`, `ideaSkeleton` | the campaign idea as a second document |

@@ -2,8 +2,8 @@ import { PiniaColada, useQueryCache } from '@pinia/colada'
 import { createPinia } from 'pinia'
 import { normalizeIdea } from '@sfxcode/quillmancer-story-format'
 import { createApp } from 'vue'
-import { describe, expect, it } from 'vitest'
-import { createCacheIdeaStorage } from '../src/cacheStorage'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createCacheIdeaStorage, randomId } from '../src/cacheStorage'
 
 function setup() {
   const pinia = createPinia()
@@ -64,5 +64,34 @@ describe('createCacheIdeaStorage', () => {
     const third = await storage.save(idea('Reeds, again'), first.id, { status: 'ready', campaign: 'c1' })
     expect(third.meta).toEqual({ status: 'ready', campaign: 'c1' })
     expect((await storage.save(idea('No meta ever'))).meta).toBeUndefined()
+  })
+})
+
+describe('randomId', () => {
+  afterEach(() => vi.unstubAllGlobals())
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+
+  it('builds a UUID from getRandomValues when randomUUID is missing', () => {
+    const getRandomValues = vi.fn(<T extends ArrayBufferView>(array: T) => {
+      new Uint8Array(array.buffer).forEach((_, i) => (array as unknown as Uint8Array)[i] = i * 17)
+      return array
+    })
+    vi.stubGlobal('crypto', { getRandomValues })
+    const id = randomId()
+    expect(id).toMatch(uuid)
+    expect(getRandomValues).toHaveBeenCalledOnce()
+  })
+
+  it('saves an idea without randomUUID', async () => {
+    vi.stubGlobal('crypto', { getRandomValues: <T extends ArrayBufferView>(a: T) => a })
+    const pinia = createPinia()
+    createApp({}).use(pinia).use(PiniaColada)
+    const record = await createCacheIdeaStorage(useQueryCache(pinia)).save(idea('Insecure'))
+    expect(record.id).toMatch(uuid)
+  })
+
+  it('uses randomUUID when there is one', () => {
+    vi.stubGlobal('crypto', { randomUUID: () => 'fixed' })
+    expect(randomId()).toBe('fixed')
   })
 })

@@ -67,6 +67,11 @@ export function weightedBy<T>(list: readonly T[], weightOf: (item: T) => number,
   return list[list.length - 1]!
 }
 
+// Like weightedBy (same draw, same rng use), typed for a list that can be empty: undefined then, without a draw
+export function weightedByOrUndefined<T>(list: readonly T[], weightOf: (item: T) => number, rng: Rng): T | undefined {
+  return list.length ? weightedBy(list, weightOf, rng) : undefined
+}
+
 // One element by its `weight` (default 1). The list must not be empty.
 export function weighted<T extends { weight?: number }>(list: readonly T[], rng: Rng): T {
   return weightedBy(list, item => item.weight ?? 1, rng)
@@ -102,7 +107,7 @@ export function weightedDistinct<T>(list: readonly WeightedValue<T>[], n: number
 export function shuffle<T>(list: readonly T[], rng: Rng): T[] {
   const copy = [...list]
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1))
+    const j = Math.min(i, Math.floor(rng() * (i + 1)))
     ;[copy[i], copy[j]] = [copy[j]!, copy[i]!]
   }
   return copy
@@ -112,6 +117,6 @@ export function shuffle<T>(list: readonly T[], rng: Rng): T[] {
 export function sample<T>(list: readonly T[], n: number, rng: Rng): T[] {
   const rest = [...list]
   const result: T[] = []
-  while (result.length < n && rest.length) result.push(rest.splice(Math.floor(rng() * rest.length), 1)[0]!)
+  while (result.length < n && rest.length) result.push(rest.splice(Math.min(rest.length - 1, Math.floor(rng() * rest.length)), 1)[0]!)
   return result
 }

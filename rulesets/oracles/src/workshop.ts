@@ -9,6 +9,7 @@ import { createOraclesRuleset } from './ruleset.ts'
 const PEOPLE_LABELS: Record<typeof PEOPLES[number], string> = { ironlander: 'Ironlanders', elf: 'Elves', giant: 'Giants', varou: 'Varou', troll: 'Trolls' }
 const EXAMPLES = 6
 
+/** The oracles ruleset as a workshop ruleset: story checks, oracle generators and prompt facts for the workshop UI. */
 export function oraclesWorkshop(): WorkshopRuleset {
   const ruleset = createOraclesRuleset()
   return {

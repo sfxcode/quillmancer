@@ -4,12 +4,13 @@
 import type { Finding } from './findings'
 import { Findings } from './findings'
 
+/** The result of `fixNames`: the corrected draft and what was changed. */
 export interface FixNamesResult {
   data: Record<string, unknown>
   findings: Finding[]
 }
 
-// Spelling-neutral form: no case, no accents, ligatures and special letters spelled out, no spaces or hyphens
+/** Spelling-neutral form: no case, no accents, ligatures and special letters spelled out, no spaces or hyphens */
 export function nameKey(name: string): string {
   return name.normalize('NFKD')
     .replace(/\p{M}/gu, '')
@@ -100,6 +101,7 @@ function walk(value: unknown, fix: (s: string) => string): unknown {
   return value
 }
 
+/** Replaces names of external refs that are close to a catalogue name with the exact name. */
 export function fixNames(data: Record<string, unknown>, names: readonly string[]): FixNamesResult {
   const findings = new Findings()
   const exact = new Set(names.map(n => n.trim()).filter(Boolean))

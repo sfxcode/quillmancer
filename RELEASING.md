@@ -7,11 +7,12 @@
 | `story-format`, `generators`, `prompt-kit` (core) | one shared version, always bumped together (Changesets `fixed` group) |
 | `ruleset-srd`, `ruleset-oracles` | each its own version; `private: true` until their first release (remove it then) |
 | `workshop-ui` | its own version |
-| `foundry`, `manuscript` (proofs of concept) | each its own version, private, never published |
+| `foundry`, `manuscript`, `providers` (proofs of concept) | each its own version, private, never published |
 
 Rulesets and the UI module list the core packages as peer dependencies with the range `>=0.5.0 <1.0.0`, so a core
 release does not force a release of them. While the core is below 1.0 a minor release may break; when it breaks a
-ruleset or the UI, add a changeset for that package too, and raise its peer range if it needs the new core.
+ruleset or the UI, add a changeset for that package too, and raise its peer range if it needs the new core. Raise the peer ranges of `workshop-ui` on `prompt-kit` and `story-format`
+whenever it starts using a new core API.
 
 ## Day to day
 

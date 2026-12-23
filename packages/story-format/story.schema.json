@@ -526,22 +526,30 @@
           "participants": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "target": {
+              "oneOf": [
+                {
                   "type": "string",
                   "pattern": "^[a-z][a-zA-Z0-9]*:.+$"
                 },
-                "count": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "name": {
-                  "type": "string"
+                {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-zA-Z0-9]*:.+$"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "target"
+                  ]
                 }
-              },
-              "required": [
-                "target"
               ]
             }
           },

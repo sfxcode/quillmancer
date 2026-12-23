@@ -7,11 +7,13 @@ import { checkDraft } from './check'
 import { CORE_FIELDS, CORE_TYPES, REF_PATTERN } from './format'
 import { describeFormat } from './spec'
 
+/** The spec options of the story-only profile (no game system). */
 export const STORY_ONLY_PROFILE = 'story-only'
 
-// Ref of the credits entry added by attachCredits
+/** Ref of the credits entry added by attachCredits */
 export const CREDITS_REF = 'note:credits'
 
+/** A source to credit in the story-only profile. */
 export interface CreditSource {
   // What the source is, e.g. "Ironsworn oracle tables"
   name: string
@@ -19,18 +21,21 @@ export interface CreditSource {
   text: string
 }
 
-// The format description for the profile: the core spec, nothing else
+/** The format description for the profile: the core spec, nothing else */
 export function describeStoryOnly(): string {
   return describeFormat({ types: CORE_TYPES.map(type => ({ type, description: '' })) })
 }
 
+/** The result of `checkStoryOnlyDraft`: the draft and the findings. */
 export interface StoryOnlyResult extends CheckResult {
   // Things the profile does not allow, found outside the normal findings (path and what)
   outside: Array<{ path: string, what: 'extensions' | 'fields' | 'rules' | 'externalRef' }>
 }
 
-// The normal check with no options, plus a list of what lies outside the profile: an extension id, `fields` on an entry,
-// `rules` on an encounter, or a ref with a prefix that is neither a core type nor the encounter prefix
+/**
+ * The normal check with no options, plus a list of what lies outside the profile: an extension id, `fields` on an entry,
+ * `rules` on an encounter, or a ref with a prefix that is neither a core type nor the encounter prefix
+ */
 export function checkStoryOnlyDraft(answer: Record<string, unknown>): StoryOnlyResult {
   const result = checkDraft(answer)
   const outside: StoryOnlyResult['outside'] = []
@@ -55,8 +60,10 @@ export function checkStoryOnlyDraft(answer: Record<string, unknown>): StoryOnlyR
   return { ...result, outside }
 }
 
-// Adds (or replaces) the credits entry with one line per source, in the order given. Does nothing without sources.
-// Returns a new draft; the input is not changed.
+/**
+ * Adds (or replaces) the credits entry with one line per source, in the order given. Does nothing without sources.
+ * Returns a new draft; the input is not changed.
+ */
 export function attachCredits(draft: StoryDraft, sources: readonly CreditSource[]): StoryDraft {
   const entries = draft.entries.filter(e => e?.ref !== CREDITS_REF)
   if (!sources.length) return { ...draft, entries }

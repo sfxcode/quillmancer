@@ -61,3 +61,11 @@ test('the prompt tab builds a prompt', async ({ page }) => {
   await page.getByRole('tab', { name: 'Prompt' }).click()
   await expect(page.locator('textarea').first()).toHaveValue(/Output only the JSON/)
 })
+
+test('the story viewer renders the Markdown of a story text', async ({ page }) => {
+  await open(page)
+  const text = page.locator('.workshop-markdown').filter({ hasText: 'A windy waystation.' })
+  await expect(text).toBeVisible()
+  await expect(text.locator('strong')).toHaveText('windy')
+  await expect(text.locator('li')).toHaveCount(2)
+})

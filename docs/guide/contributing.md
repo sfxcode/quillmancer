@@ -11,6 +11,7 @@ pnpm typecheck
 pnpm build       # compile the publishable packages
 pnpm check:packages
 pnpm docs:dev    # this site, with live reload
+pnpm demo:srd:dev  # a demo app (also demo:oracles:dev, demo:fantasy:dev); copy the app's .env.example to .env for an AI
 ```
 
 ## Rules

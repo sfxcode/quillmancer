@@ -4,7 +4,7 @@ Oracle ruleset for the Quillmancer packages, built from the **oracle tables of I
 reference ruleset of a very different kind than the SRD 5.2.1 – no prices or creature levels, but chained tables for
 names, places, characters, actions and themes.
 
-Status: version `0.1.0`. Source pinned, the oracle tables imported and running on the engine as chain tables, with
+Status: Source pinned, the oracle tables imported and running on the engine as chain tables, with
 name styles and generators.
 
 ## Documentation

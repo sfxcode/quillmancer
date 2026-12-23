@@ -68,3 +68,13 @@ describe('checkRows overlap', () => {
     for (let seed = 0; seed < 20; seed++) expect(weightedDistinct(list, 1, createRng(seed))).toEqual(['b'])
   })
 })
+
+describe('rangesByWeight with an invalid size or minimum', () => {
+  it('throws a RangeError instead of looping', () => {
+    expect(() => rangesByWeight([1, 1], { size: 100.5 })).toThrow(RangeError)
+    expect(() => rangesByWeight([1, 1], { size: Number.NaN })).toThrow(RangeError)
+    expect(() => rangesByWeight([1, 1], { size: 0 })).toThrow(RangeError)
+    expect(() => rangesByWeight([1, 1], { minimum: 0 })).toThrow(RangeError)
+    expect(() => rangesByWeight([1, 1], { minimum: 1.5 })).toThrow(RangeError)
+  })
+})

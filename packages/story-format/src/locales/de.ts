@@ -1,11 +1,11 @@
 import type { FormatTexts } from '../spec'
 import type { MessageParams } from './index'
 
-// German texts of all findings (the only place in the package where German is allowed).
+/** German texts of all findings (the only place in the package where German is allowed). */
 export const de = {
   noJsonObject: () => 'Kein JSON-Objekt gefunden: Die Antwort enthält keine öffnende geschweifte Klammer „{“.',
   textBeforeJson: (p: MessageParams) => `Text vor dem JSON übergangen: „${p.excerpt}“`,
-  severalObjects: (p: MessageParams) => `Die Antwort enthält ${p.count} weitere(s) Story-Objekt(e); gelesen wurde nur das erste.`,
+  severalObjects: (p: MessageParams) => `Die Antwort enthält ${p.count} weitere(s) Story-Objekt(e); gelesen wurde nur eines davon.`,
   textAfterJson: (p: MessageParams) => `Text nach dem JSON übergangen: „${p.excerpt}“`,
   truncated: () => 'Antwort abgeschnitten: Das JSON endet mitten im Objekt. Schreib der KI „weiter“ und füge die Fortsetzung direkt an die Antwort an.',
   trailingCommasRemoved: (p: MessageParams) => `${p.count} Komma${p.count === 1 ? '' : 's'} vor einer schließenden Klammer entfernt.`,
@@ -19,6 +19,15 @@ export const de = {
   partsJoined: (p: MessageParams) => `${p.count} Stücke einer abgeschnittenen Antwort zusammengefügt.`,
   partsMerged: (p: MessageParams) => `${p.count} Teile der Antwort zusammengeführt.`,
   missingParts: (p: MessageParams) => `Teile fehlen: ${p.missing} (von ${p.total}). Füge alle Teile untereinander ein.`,
+  patchNotAnObject: () => 'Der Patch oder diese Operation ist kein Objekt.',
+  patchUnknownOp: (p: MessageParams) => `Unbekannte Patch-Operation „${p.op}“ (erlaubt: add, remove, replace, set, unset, campaign, replaceList).`,
+  patchRefNotFound: (p: MessageParams) => `Kein Eintrag mit dem Verweis „${p.ref}“ im Entwurf.`,
+  patchRefExists: (p: MessageParams) => `Ein Eintrag mit dem Verweis „${p.ref}“ gibt es schon.`,
+  patchBadPath: (p: MessageParams) => `Ungültiger Pfad oder Wert „${p.path}“: eine Liste von Schlüsseln schreiben, die zu einer vorhandenen Stelle führt (der Verweis selbst lässt sich hier nicht ändern).`,
+  patchReservedRef: (p: MessageParams) => `Der Verweis „${p.ref}“ ist für Sitzungen reserviert (session:<Nummer>) und kann nicht zu den Einträgen hinzugefügt werden.`,
+  notAPatch: () => 'Das ist kein Patch: es fehlt die Liste „ops“ (ein ganzer Entwurf wird mit readDraft gelesen).',
+  patchIndexOutOfRange: (p: MessageParams) => `Listenindex ${p.index} liegt außerhalb (die Liste hat ${p.length} Element(e)) in „${p.path}“.`,
+  patchRefRenamed: (p: MessageParams) => `Eintrag „${p.from}“ wurde in „${p.to}“ umbenannt; Links und Erwähnungen auf „${p.from}“ wurden nicht geändert.`,
   missingCampaign: () => 'Das Objekt „campaign“ fehlt.',
   missingName: () => 'Name oder Titel fehlt.',
   missingText: () => 'Text fehlt.',
@@ -39,6 +48,10 @@ export const de = {
   invalidNumber: (p: MessageParams) => `"${p.key}" muss eine ganze Zahl von ${p.min}${p.max === undefined ? '' : ` bis ${p.max}`} sein, nicht "${p.value}".`,
   invalidSessionNumber: (p: MessageParams) => `Sitzungsnummer „${p.value}“ ist keine ganze Zahl ab 1.`,
   duplicateSessionNumber: (p: MessageParams) => `Sitzungsnummer ${p.value} kommt doppelt vor.`,
+  missingKey: (p: MessageParams) => `„${p.key}“ fehlt.`,
+  invalidConversationSession: (p: MessageParams) => `Sitzung „${p.value}“ des Gesprächs ist keine ganze Zahl ab 1.`,
+  unknownDifficulty: (p: MessageParams) => `Unbekannter Schwierigkeitsgrad „${p.value}“ (erlaubt: ${p.allowed}).`,
+  invalidParticipantCount: (p: MessageParams) => `Anzahl „${p.value}“ des Teilnehmers ist keine ganze Zahl ab 1.`,
   ideaNotAnObject: () => 'Die Idee ist kein Objekt.',
   ideaWrongFormat: (p: MessageParams) => `Unerwartetes Format „${p.value}“; trotzdem als Idee gelesen.`,
   ideaLevelAdjusted: (p: MessageParams) => `Grad „${p.value}“ ist nicht verwendbar; stattdessen ${p.level}.`,
@@ -49,7 +62,7 @@ export const de = {
   ideaUnknownCreature: (p: MessageParams) => `„${p.name}“ steht nicht im Wesen-Katalog; die KI bekommt es als Wunsch, beim Import ist vielleicht eine Zuordnung nötig.`
 } satisfies Record<keyof typeof import('./en').en, (p: MessageParams) => string>
 
-// German texts of the neutral workshop (workshop.ts): the block catalogue and the label
+/** German texts of the neutral workshop (workshop.ts): the block catalogue and the label */
 export const NEUTRAL_WORKSHOP_DE = {
   label: 'Neutral',
   plot: { title: 'Handlung', hint: 'Die Hauptlinie der Geschichte in wenigen Schritten.' },
@@ -69,6 +82,7 @@ export const NEUTRAL_WORKSHOP_DE = {
 // The explanations of the format description for an AI (`describeFormat`); keys, values and shapes stay English
 const code = (s: string) => `\`${s}\``
 
+/** The German texts of the format description. */
 export const FORMAT_DE: FormatTexts = {
   except: 'außer',
   oneObject: 'Ein JSON-Objekt',

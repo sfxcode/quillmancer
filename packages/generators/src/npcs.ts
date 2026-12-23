@@ -95,7 +95,7 @@ const SECRET_CHANCE = 0.4
 const ref = (e: NpcEntry): NpcRef => ({ id: e.id, text: e.text })
 const weightOf = (e: NpcEntry): number => Math.max(0, e.weight ?? 1)
 
-// Two entries that cannot go together: one excludes the id or a tag of the other
+/** True when two NPC entries cannot go together: one excludes the id or a tag of the other. */
 export function npcConflict(a: NpcEntry, b: NpcEntry): boolean {
   const hits = (x: NpcEntry, y: NpcEntry): boolean => x.excludes?.some(t => t === y.id || y.tags?.includes(t) === true) ?? false
   return hits(a, b) || hits(b, a)

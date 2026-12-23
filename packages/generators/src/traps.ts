@@ -28,12 +28,16 @@ export interface TrapRules<T, I, K, G> {
 // One draw even for an empty list (then undefined): a ruleset without hints or triggers for a type keeps the stream
 const choose = <T>(list: readonly T[], rng: Rng): T | undefined => list[Math.min(list.length - 1, Math.floor(rng() * list.length))]
 
+/** One trap type from the weighted candidates. Throws when there are none. */
 export function pickTrapType<K>(candidates: readonly WeightedValue<K>[], rng: Rng): K {
   if (!candidates.length) throw new Error('pickTrapType: no trap type to choose from')
   return weightedBy(candidates, c => c.weight, rng).value
 }
 
-// A warning or a way out: forced, for a deadly trap, or at the hint share
+/**
+ * Adds a warning or a way out to the trap: forced (`force`), for a deadly trap, or at the hint share. Otherwise the trap
+ * goes through `withHint` with no hint.
+ */
 export function addTrapHint<T>(trap: T, rules: Pick<TrapRules<T, unknown, unknown, unknown>, 'deadly' | 'warnings' | 'wayOuts' | 'withHint' | 'hintShare' | 'warningShare'>, rng: Rng, force: boolean): T {
   if (force || rules.deadly(trap) || rng() < (rules.hintShare ?? 0.5)) {
     return rng() < (rules.warningShare ?? 0.6)

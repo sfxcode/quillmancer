@@ -12,6 +12,7 @@ a text mentions another entry as `@[type:key]`.
 ## Start here
 - [Full reference in one file](llms-full.txt): specification, story-only profile and a valid example draft. Paste this into a chat.
 - [JSON Schema](story.schema.json): the shape of a draft (draft 2020-12). Rules across the draft (refs that resolve, clues per secret) are in the specification, not in the schema.
+- [Strict JSON Schema](story.strict.schema.json): the same for strict structured-output modes (all keys required, unused optional keys `null`).
 - [Specification](docs/format.md): every key, type and rule, with the findings a check reports.
 - [Example drafts](test/fixtures/drafts/valid/): valid drafts, from the smallest (`minimal.json`) to a full campaign (`full-campaign.json`).
 

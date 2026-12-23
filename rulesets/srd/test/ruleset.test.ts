@@ -114,6 +114,9 @@ describe('encounters on the XP budget (E2)', () => {
     expect(srdEncounterBudget({ level: 1, danger: 'low', partySize: 4 })).toBe(200)
     expect(xpBudgetPerCharacter(0, 'low')).toBe(50)
     expect(xpBudgetPerCharacter(25, 'high')).toBe(22000)
+    expect(xpBudgetPerCharacter(Number.NaN, 'low')).toBe(50)
+    expect(xpBudgetPerCharacter(Number.POSITIVE_INFINITY, 'moderate')).toBe(75)
+    expect(srdEncounterBudget({ level: Number.NaN, danger: 'high', partySize: 2 } as never)).toBe(200)
   })
 
   it('keeps the budget for every level, danger and party size', () => {

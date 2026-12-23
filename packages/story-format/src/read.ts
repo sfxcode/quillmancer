@@ -5,7 +5,9 @@
 // joined again, and an answer split on purpose into objects with `part` and `parts` is merged into one draft.
 import { Findings } from './findings'
 import type { Finding } from './findings'
+import { stripNulls } from './nulls'
 
+/** The result of `readDraft`: the data (when found), the findings, and whether the answer was cut off. */
 export interface ReadResult {
   // The parsed object; undefined when the answer can't be read
   data?: Record<string, unknown>
@@ -119,8 +121,10 @@ function fencedBlocks(text: string): string[] {
   return blocks
 }
 
-// Joins a cut-off piece and its continuation. A continuation often starts again at the line that was cut off, or
-// repeats the last characters: that overlap is dropped. Whitespace at the seam is kept (the cut may be inside a text).
+/**
+ * Joins a cut-off piece and its continuation. A continuation often starts again at the line that was cut off, or
+ * repeats the last characters: that overlap is dropped. Whitespace at the seam is kept (the cut may be inside a text).
+ */
 export function joinContinuation(first: string, next: string): string {
   const head = first.replace(/\n+$/, '')
   const tail = next.replace(/^\n+/, '')
@@ -149,10 +153,16 @@ function objects(text: string): Array<{ start: number, end: number }> {
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 // More parts than this are not an answer split on purpose; the number comes from the pasted text, so it is capped
 const MAX_PARTS = 100
+// AIs write numbers as 1 or "1" (like the version, see draftVersion)
+const asNumber = (v: unknown): number | undefined => {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v) : Number.NaN
+  return Number.isFinite(n) ? n : undefined
+}
 const LISTS = ['entries', 'encounters', 'sessions'] as const
 
 // An answer split on purpose: objects with `part` (1, 2, …) and `parts` (the total). The first part brings the
-// envelope and the campaign; the lists are concatenated (duplicate refs are left for checkDraft to report).
+// envelope and the campaign; the lists are concatenated (duplicate refs are left for checkDraft to report). Objects
+// that are no part (prose with braces before part 1) are skipped; fewer than two parts left is no split answer.
 function mergeParts(text: string, findings: Findings): ReadResult | undefined {
   const found = objects(text)
   if (found.length < 2) return undefined
@@ -160,20 +170,30 @@ function mergeParts(text: string, findings: Findings): ReadResult | undefined {
   for (const { start } of found) {
     try {
       const value = JSON.parse(scan(text, start).cleaned) as unknown
-      if (!isRecord(value) || typeof value.part !== 'number') return undefined
-      parsed.push(value)
+      const part = isRecord(value) ? asNumber(value.part) : undefined
+      // Braces in prose (`{your}`) or any other object that is no part are skipped
+      if (!isRecord(value) || part === undefined) continue
+      parsed.push({ ...value, part, parts: asNumber(value.parts) })
     } catch {
-      return undefined
+      continue
     }
   }
+  if (parsed.length < 2) return undefined
   parsed.sort((a, b) => Number(a.part) - Number(b.part))
-  const total = Math.min(MAX_PARTS, Math.max(...parsed.map(p => (typeof p.parts === 'number' && Number.isFinite(p.parts) ? Math.floor(p.parts) : 0)), parsed.length))
-  const have = new Set(parsed.map(p => p.part))
+  const declared = Math.min(MAX_PARTS, Math.max(0, ...parsed.map(p => Math.floor(asNumber(p.parts) ?? 0))))
+  // Without a declared total: the parts 1, 2, … that are there (a stray `{"part": 7}` is not one of them)
+  let run = 0
+  while (parsed.some(p => p.part === run + 1)) run++
+  const total = declared || (run >= 2 ? run : Math.min(MAX_PARTS, parsed.length))
+  // A part outside 1..total does not belong to this answer
+  const inside = parsed.filter(p => Number(p.part) >= 1 && Number(p.part) <= total)
+  const have = new Set(inside.map(p => p.part))
   const missing = Array.from({ length: total }, (_, i) => i + 1).filter(n => !have.has(n))
   if (missing.length) {
     findings.error('', 'missingParts', { missing: missing.join(', '), total })
     return { findings: findings.list, truncated: false }
   }
+  parsed.splice(0, parsed.length, ...inside)
   const { part: _part, parts: _parts, ...first } = parsed[0]!
   const merged: Record<string, unknown> = { ...first }
   for (const list of LISTS) {
@@ -184,17 +204,37 @@ function mergeParts(text: string, findings: Findings): ReadResult | undefined {
   return { data: merged, findings: findings.list, truncated: false }
 }
 
+/** Reads a draft out of an AI answer (a `null` object value counts as a missing key): finds the JSON among prose and code fences, repairs comments, trailing commas and cut-off text, and merges split parts. Never throws. */
 export function readDraft(answer: string): ReadResult {
+  const result = readText(answer)
+  // A key with `null` (the strict structured-output form of an unused optional key) is a missing key
+  return result.data ? { ...result, data: stripNulls(result.data) } : result
+}
+
+// Which JSON object is the wanted one (a draft, a patch): by default one that has a draft key
+type Wanted = (value: Record<string, unknown>) => boolean
+const looksLikeDraft: Wanted = value => DRAFT_KEYS.some(key => key in value)
+
+/**
+ * The reading of `readDraft` for another kind of object: finds the first JSON object for which `wanted` is true among
+ * prose and code fences, repairs comments and trailing commas, recognises a cut-off answer and joins a cut-off piece with
+ * its continuation. No `part` merging, no `null` stripping. Never throws.
+ */
+export function readJsonObject(answer: string, wanted: (value: Record<string, unknown>) => boolean, prefer?: (value: Record<string, unknown>) => boolean): ReadResult {
+  return readText(answer, wanted, false, prefer)
+}
+
+function readText(answer: string, wanted: Wanted = looksLikeDraft, parts = true, prefer?: Wanted): ReadResult {
   const text = answer.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
-  const merged = mergeParts(text, new Findings())
+  const merged = parts ? mergeParts(text, new Findings()) : undefined
   if (merged) return merged
-  const first = readOne(text)
+  const first = readOne(text, wanted, prefer)
   if (first.data) return first
   // A cut-off answer with its continuation below it, each in a code fence: join the pieces and read again
   const blocks = fencedBlocks(text).filter(b => b.trim())
   if (blocks.length >= 2 && blocks[0]!.includes('{')) {
     const joined = blocks.reduce(joinContinuation)
-    const again = readOne(joined)
+    const again = readOne(joined, wanted, prefer)
     if (again.data) {
       return { ...again, findings: [...again.findings, { level: 'hint', path: '', code: 'partsJoined', params: { count: blocks.length } }] }
     }
@@ -205,25 +245,54 @@ export function readDraft(answer: string): ReadResult {
 // The keys that make a JSON object look like a story draft
 const DRAFT_KEYS = ['campaign', 'entries', 'encounters', 'sessions', 'format', 'part'] as const
 
+// Without a complete draft object: a cut-off answer may follow prose with braces (`Here is {your} story: {"campaign":…`).
+// Prefer the first `{` that never closes and opens a JSON key; then any `{` that never closes; else the first `{`.
+function cutOffStart(text: string): number {
+  let unclosed = -1
+  for (let i = text.indexOf('{'); i !== -1; i = text.indexOf('{', i + 1)) {
+    if (scan(text, i).end !== -1) continue
+    if (/^\{\s*"/.test(text.slice(i, i + 200))) return i
+    if (unclosed === -1) unclosed = i
+  }
+  return unclosed === -1 ? text.indexOf('{') : unclosed
+}
+
 // Where the draft starts: the first complete object that reads as JSON and has a draft key, so braces in a sentence
 // before it (`Here is {your} story: {...}`) don't count. Without such an object: the first `{`, as ever. `others` is
 // the number of further objects that look like a draft: the AI may have answered twice, and only the first is read.
-function draftStart(text: string): { start: number, others: number } {
+// With `prefer`, the last object that is preferred (else the last one) wins instead of the first, unless a cut-off object
+// (an unclosed `{"`) starts after it: then the answer is cut off (`cutOff`).
+function draftStart(text: string, wanted: Wanted, prefer?: Wanted): { start: number, others: number, cutOff?: boolean } {
   const starts: number[] = []
+  let preferred = -1
   for (const { start } of objects(text)) {
     try {
       const value = JSON.parse(scan(text, start).cleaned) as unknown
-      if (isRecord(value) && DRAFT_KEYS.some(key => key in value)) starts.push(start)
+      if (isRecord(value) && wanted(value)) {
+        starts.push(start)
+        if (prefer?.(value)) preferred = start
+      }
     } catch {
       // Not JSON: a brace in the prose
     }
   }
-  return starts.length ? { start: starts[0]!, others: starts.length - 1 } : { start: text.indexOf('{'), others: 0 }
+  if (starts.length) {
+    const start = prefer ? (preferred !== -1 ? preferred : starts[starts.length - 1]!) : starts[0]!
+    // With `prefer` the last answer wins, so a cut-off object after the chosen one is the real answer: not the one chosen
+    const end = scan(text, start).end
+    const cutOff = !!prefer && end !== -1 && [...text.matchAll(/\{\s*"/g)].some(m => m.index > end && scan(text, m.index).end === -1)
+    return { start, others: starts.length - 1, ...(cutOff ? { cutOff } : {}) }
+  }
+  return { start: cutOffStart(text), others: 0 }
 }
 
-function readOne(text: string): ReadResult {
+function readOne(text: string, wanted: Wanted, prefer?: Wanted): ReadResult {
   const findings = new Findings()
-  const { start, others } = draftStart(text)
+  const { start, others, cutOff } = draftStart(text, wanted, prefer)
+  if (cutOff) {
+    findings.error('', 'truncated')
+    return { findings: findings.list, truncated: true }
+  }
   if (start === -1) {
     findings.error('', 'noJsonObject')
     return { findings: findings.list, truncated: false }

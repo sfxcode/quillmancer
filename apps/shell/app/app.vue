@@ -1,12 +1,17 @@
 <script setup lang="ts">
+import { de } from './locales/de'
+import { en } from './locales/en'
+
 const locale = useAppLocale()
 const { shell } = useAppConfig()
 const view = useWorkshopView()
-const items = [
+const strings = computed(() => locale.value === 'de' ? de : en)
+const items = computed(() => [
   // The Workshop link always shows the list: it closes the open idea, also when the page is already the workshop
   { label: 'Workshop', to: '/', icon: 'i-lucide-notebook-pen', onSelect: () => view.close() },
+  { label: strings.value.nav, to: '/ai', icon: 'i-lucide-sparkles' },
   ...shell.navigation
-]
+])
 </script>
 
 <template>

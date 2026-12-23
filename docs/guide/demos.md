@@ -49,7 +49,8 @@ The workshop page is the same in every demo. It turns a loose idea into a checke
    may be marked *GM only*. The ruleset picker above the list chooses which systems add their own blocks (the SRD adds
    wanted creatures, key encounters and rewards; the oracles add questions for the oracles).
 2. **Build the prompt.** The **Prompt** tab turns the idea and the chosen rulesets into one prompt for a chat AI, with
-   its size, *copy* and *download*.
+   its size, *copy* and *download*. With an AI server configured, *Ask the AI* runs it directly; *New conversation*
+   (disabled without history, confirmed with "Conversation cleared.") starts the dialogue over.
 3. **Check the answer.** The user pastes the AI's answer into the same tab. The workshop reads and checks it against the
    story format and the rulesets. Errors become a correction request to paste back to the AI; findings and hints are
    listed. A valid story is taken on automatically and the workshop jumps to the **Draft** tab.
@@ -61,6 +62,9 @@ The workshop page is the same in every demo. It turns a loose idea into a checke
 5. **Export and keep versions.** The **Export** tab gives the idea as story idea JSON and as the prompt text, with copy and
    download. **Snapshots** (only for a saved idea) lists earlier versions and restores one.
 
+The Draft tab has the same *New conversation* button next to *Revise*. Unsaved edits in the idea editor survive a tab
+switch; only *Save* stores them.
+
 A story saved with an idea is shown on the list; opening it from there lands on the **Story** tab.
 
 The language switch in the header changes the workshop and the reference browsers; the page texts are English.
@@ -69,6 +73,13 @@ The language switch in the header changes the workshop and the reference browser
 
 Ideas, snapshots and saved stories are kept in the browser (IndexedDB through the workshop's cache persister).
 Nothing is stored on a server and a cleared browser is a lost workshop. Export what you want to keep.
+
+### AI (optional, server only)
+
+The demos run without an AI. With `nuxt dev` or a Node server build, the app's routes `GET /api/ai/status` and
+`POST /api/ai/chat` can call OpenRouter, Anthropic or Ollama. The keys come from `NUXT_AI_*` environment variables
+(see `apps/shell/.env.example`) and are never entered in the browser; provider and model are chosen on the `/ai` page
+and only that choice is kept in local storage. A static build (`nuxt generate`) shows "No AI server is available".
 
 ### Demo ideas
 

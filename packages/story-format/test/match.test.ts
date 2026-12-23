@@ -77,3 +77,10 @@ describe('createMatcher', () => {
     expect(names('Bar')).toEqual(expect.arrayContaining(['Incubar', 'Sandbar', 'Ice b\u00E4r']))
   })
 })
+
+describe('createMatcher ties', () => {
+  it('orders equal scores by code point, independent of the runtime locale', () => {
+    const { candidates } = createMatcher([{ name: 'Rat a' }, { name: 'Rat B' }, { name: 'Rat C' }]).match('Rat')
+    expect(candidates.map(c => c.name)).toEqual(['Rat B', 'Rat C', 'Rat a'])
+  })
+})
