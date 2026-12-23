@@ -12,6 +12,41 @@ describe('cleanAnswer', () => {
   })
 })
 
+describe('custom markdown renderer', () => {
+  it('replaces the built-in html and text handling on the cleaned answer', () => {
+    const seen: string[] = []
+    const render = (markdown: string) => {
+      seen.push(markdown)
+      return `[${markdown}]`
+    }
+    expect(markdownToHtml('\n```md\n**a**\n```\n', { render })).toBe('[**a**]')
+    expect(markdownToText('  **b**  ', { renderText: render })).toBe('[**b**]')
+    expect(seen).toEqual(['**a**', '**b**'])
+  })
+
+  it('keeps the html and the text renderer apart', () => {
+    expect(markdownToText('**a**', { render: () => '<p>x</p>' } as never)).toBe('a')
+    expect(markdownToHtml('**a**', { renderText: () => 'x' } as never)).toBe('<p><strong>a</strong></p>')
+  })
+
+  it('works with a parse result that was resolved beforehand', () => {
+    const answer = cleanAnswer('```\n**a**\n```')
+    const parsed = { source: answer, html: '<p><b>a</b></p>' } // stands for `await parseMarkdown(answer)` and its rendering
+    const render = (markdown: string) => {
+      if (markdown !== parsed.source) throw new Error('rendered text differs from the parsed text')
+      return parsed.html
+    }
+    expect(markdownToHtml('```\n**a**\n```', { render })).toBe('<p><b>a</b></p>')
+  })
+
+  it('skips the renderer for an empty answer and keeps the default without options', () => {
+    const render = () => 'x'
+    expect(markdownToHtml('  ', { render })).toBe('')
+    expect(markdownToText('', { renderText: render })).toBe('')
+    expect(markdownToHtml('**a**', {})).toBe('<p><strong>a</strong></p>')
+  })
+})
+
 describe('markdownToHtml', () => {
   it('builds paragraphs with line breaks and escapes HTML', () => {
     expect(markdownToHtml('You stand before <the> gate.\nIt is cold.\n\nSecond paragraph.'))

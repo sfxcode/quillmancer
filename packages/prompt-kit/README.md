@@ -43,6 +43,29 @@ const html = markdownToHtml(cleanAnswer(pasted))   // "**Mara** keeps the mill."
 field.value = htmlWithAnswer(field.value, html, 'append')
 ```
 
+The built-in Markdown handling is deliberately light (no dependencies). For full Markdown, pass your own renderer:
+`{ render }` to `markdownToHtml` (type `HtmlRenderer`, returns HTML) or `{ renderText }` to `markdownToText` (type
+`TextRenderer`, returns plain text). Both are synchronous and get the cleaned answer (`cleanAnswer`); they are not called
+for an empty answer. The HTML of a custom renderer is used as is, so it must sanitise.
+
+Parsers such as [Comark](https://comark.dev) (`parseMarkdown`) are async. Clean the pasted answer first, parse it, then
+pass a synchronous renderer that closes over the result and checks that it was handed the text it parsed:
+
+```ts
+import { cleanAnswer, markdownToHtml } from '@sfxcode/quillmancer-prompt-kit'
+import type { HtmlRenderer } from '@sfxcode/quillmancer-prompt-kit'
+
+const cleaned = cleanAnswer(pasted)
+const { nodes } = await parseMarkdown(cleaned)      // async, outside of the renderer
+const html = sanitize(renderNodesToHtml(nodes))     // your renderer and sanitiser
+
+const render: HtmlRenderer = (markdown) => {
+  if (markdown !== cleaned) throw new Error('the renderer got a different text than the one that was parsed')
+  return html
+}
+field.value = htmlWithAnswer(field.value, markdownToHtml(cleaned, { render }), 'append')
+```
+
 When a JSON answer has errors (found by your checker, e.g. `@sfxcode/quillmancer-story-format`):
 
 ```ts

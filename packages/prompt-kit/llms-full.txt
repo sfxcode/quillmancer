@@ -49,6 +49,29 @@ const html = markdownToHtml(cleanAnswer(pasted))   // "**Mara** keeps the mill."
 field.value = htmlWithAnswer(field.value, html, 'append')
 ```
 
+The built-in Markdown handling is deliberately light (no dependencies). For full Markdown, pass your own renderer:
+`{ render }` to `markdownToHtml` (type `HtmlRenderer`, returns HTML) or `{ renderText }` to `markdownToText` (type
+`TextRenderer`, returns plain text). Both are synchronous and get the cleaned answer (`cleanAnswer`); they are not called
+for an empty answer. The HTML of a custom renderer is used as is, so it must sanitise.
+
+Parsers such as [Comark](https://comark.dev) (`parseMarkdown`) are async. Clean the pasted answer first, parse it, then
+pass a synchronous renderer that closes over the result and checks that it was handed the text it parsed:
+
+```ts
+import { cleanAnswer, markdownToHtml } from '@sfxcode/quillmancer-prompt-kit'
+import type { HtmlRenderer } from '@sfxcode/quillmancer-prompt-kit'
+
+const cleaned = cleanAnswer(pasted)
+const { nodes } = await parseMarkdown(cleaned)      // async, outside of the renderer
+const html = sanitize(renderNodesToHtml(nodes))     // your renderer and sanitiser
+
+const render: HtmlRenderer = (markdown) => {
+  if (markdown !== cleaned) throw new Error('the renderer got a different text than the one that was parsed')
+  return html
+}
+field.value = htmlWithAnswer(field.value, markdownToHtml(cleaned, { render }), 'append')
+```
+
 When a JSON answer has errors (found by your checker, e.g. `@sfxcode/quillmancer-story-format`):
 
 ```ts
@@ -173,12 +196,14 @@ spelled out) applied after lower-casing and before accents are dropped.
 Chat AIs answer in light Markdown; editor fields take HTML, plain-text fields take text.
 
 1. `cleanAnswer(answer)` – normalises line endings, removes a surrounding code fence, turns an HTML answer into
-   plain text (with entities decoded) and trims outer blank lines. AI-written HTML never reaches the editor.
+   plain text (with entities decoded) and trims outer blank lines. AI-written HTML never reaches the editor, with one exception: the HTML that a custom
+   `render` returns is used as is, so such a renderer must sanitise.
 2. `markdownToHtml(markdown)` – paragraphs, single line breaks as `<br>`, headings as `<h3>`, bullet and numbered
    lists, quotes, bold and italics. Inline code becomes plain text, links become their text (no links from an AI
-   into the application). Everything else is escaped.
+   into the application). Everything else is escaped. `markdownToHtml(markdown, { render })` uses your own
+   `HtmlRenderer` (`(markdown) => string`, synchronous) instead; the package never imports a Markdown parser.
 3. `markdownToText(markdown)` – the same answer for a plain-text field: marks and heading signs removed, list
-   markers kept as `- `, paragraphs kept.
+   markers kept as `- `, paragraphs kept. Takes `{ renderText }` (a `TextRenderer`) as its own option, so an HTML and a text renderer cannot be mixed up.
 4. `htmlWithAnswer(existing, html, mode)` / `textWithAnswer(existing, text, mode)` – `replace` the field or
    `append` the answer (after a blank line for text).
 

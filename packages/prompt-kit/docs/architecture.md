@@ -25,12 +25,14 @@ spelled out) applied after lower-casing and before accents are dropped.
 Chat AIs answer in light Markdown; editor fields take HTML, plain-text fields take text.
 
 1. `cleanAnswer(answer)` – normalises line endings, removes a surrounding code fence, turns an HTML answer into
-   plain text (with entities decoded) and trims outer blank lines. AI-written HTML never reaches the editor.
+   plain text (with entities decoded) and trims outer blank lines. AI-written HTML never reaches the editor, with one exception: the HTML that a custom
+   `render` returns is used as is, so such a renderer must sanitise.
 2. `markdownToHtml(markdown)` – paragraphs, single line breaks as `<br>`, headings as `<h3>`, bullet and numbered
    lists, quotes, bold and italics. Inline code becomes plain text, links become their text (no links from an AI
-   into the application). Everything else is escaped.
+   into the application). Everything else is escaped. `markdownToHtml(markdown, { render })` uses your own
+   `HtmlRenderer` (`(markdown) => string`, synchronous) instead; the package never imports a Markdown parser.
 3. `markdownToText(markdown)` – the same answer for a plain-text field: marks and heading signs removed, list
-   markers kept as `- `, paragraphs kept.
+   markers kept as `- `, paragraphs kept. Takes `{ renderText }` (a `TextRenderer`) as its own option, so an HTML and a text renderer cannot be mixed up.
 4. `htmlWithAnswer(existing, html, mode)` / `textWithAnswer(existing, text, mode)` – `replace` the field or
    `append` the answer (after a blank line for text).
 

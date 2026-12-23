@@ -3,6 +3,28 @@
 
 export type AnswerMode = 'replace' | 'append'
 
+/**
+ * A replacement for the built-in light Markdown handling of `markdownToHtml`: gets the cleaned answer (see `cleanAnswer`)
+ * and returns HTML. Must be synchronous and must sanitise: its HTML is used as is. Lets a consumer plug in a full
+ * Markdown parser while this package stays dependency free.
+ */
+export type HtmlRenderer = (markdown: string) => string
+
+/** The same for `markdownToText`: gets the cleaned answer and returns plain text (no HTML). */
+export type TextRenderer = (markdown: string) => string
+
+/** Options of `markdownToHtml`. */
+export interface MarkdownHtmlOptions {
+  /** Used instead of the built-in light implementation. It is not called for an empty answer. */
+  render?: HtmlRenderer
+}
+
+/** Options of `markdownToText`. */
+export interface MarkdownTextOptions {
+  /** Used instead of the built-in light implementation. It is not called for an empty answer. */
+  renderText?: TextRenderer
+}
+
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
@@ -44,10 +66,12 @@ const HEADING = /^\s*#{1,6}\s+/
 const QUOTE = /^\s*>\s?/
 
 // Light Markdown to editor HTML: paragraphs (blank lines), single line breaks as <br>, headings as <h3>, bullet and
-// numbered lists, quotes, inline marks. Everything else is escaped text.
-export function markdownToHtml(markdown: string): string {
+// numbered lists, quotes, inline marks. Everything else is escaped text. `options.render` replaces this implementation;
+// a renderer's HTML is taken as is, so it must produce safe HTML.
+export function markdownToHtml(markdown: string, options: MarkdownHtmlOptions = {}): string {
   const text = cleanAnswer(markdown)
   if (!text) return ''
+  if (options.render) return options.render(text)
   return text.split(/\n[ \t]*\n\s*/).map((block) => {
     const lines = block.split('\n').filter(l => l.trim())
     if (lines.length === 1 && HEADING.test(lines[0]!)) return `<h3>${inlineToHtml(lines[0]!.replace(HEADING, '').replace(/\s*#+\s*$/, ''))}</h3>`
@@ -61,9 +85,12 @@ export function markdownToHtml(markdown: string): string {
 }
 
 // Light Markdown to plain text for text fields: marks and heading signs removed, list markers kept as "- ",
-// paragraphs kept.
-export function markdownToText(markdown: string): string {
-  return cleanAnswer(markdown).split('\n').map(line => line
+// paragraphs kept. `options.renderText` replaces this implementation.
+export function markdownToText(markdown: string, options: MarkdownTextOptions = {}): string {
+  const cleaned = cleanAnswer(markdown)
+  if (!cleaned) return ''
+  if (options.renderText) return options.renderText(cleaned)
+  return cleaned.split('\n').map(line => line
     .replace(HEADING, '')
     .replace(QUOTE, '')
     .replace(/^\s*[*+•]\s+/, '- ')
