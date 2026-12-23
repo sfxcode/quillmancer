@@ -83,6 +83,7 @@
   },
   "dependencies": {
     "@nuxt/kit": "^4.7.1",
+    "comark": "0.10.1",
     "idb": "^8.0.4"
   },
   "peerDependencies": {

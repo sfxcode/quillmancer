@@ -2,6 +2,7 @@
 import type { Locale, Loose, StoryDraft } from '@sfxcode/quillmancer-story-format'
 import { useWorkshopDraft } from '#imports'
 import { computed, ref } from 'vue'
+import WorkshopMarkdown from './WorkshopMarkdown.vue'
 import { workshopText } from '../../locales'
 import type { WorkshopTextKey } from '../../locales'
 // Every item of a story at a glance: entries by type, encounters and sessions in a list with search, and for the chosen
@@ -46,14 +47,6 @@ const name = (ref: string) => byRef.value.get(ref)?.name ?? ref.replace(/^creatu
 const known = (ref: string) => byRef.value.has(ref)
 // Text with `@[type:key]` mentions replaced by the item's name
 const plain = (text: unknown) => String(text ?? '').replace(/@\[([^\]]+)\]/g, (_, ref) => name(ref))
-
-// Light Markdown of the story texts (**bold**, *italic*). The text is HTML-escaped first, so only these two tags can appear.
-const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-function md(text: unknown) {
-  return escapeHtml(plain(text))
-    .replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g, '<strong>$1</strong>')
-    .replace(/(?<![*\w])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![*\w])/g, '<em>$1</em>')
-}
 
 const query = ref('')
 const kind = ref<string>()
@@ -100,7 +93,6 @@ function pick(ref: string) {
 </script>
 
 <template>
-  <!-- eslint-disable vue/no-v-html -- md() escapes the text first; only <strong> and <em> are added -->
   <section v-if="story" class="space-y-6">
     <div class="space-y-2">
       <h2 class="text-2xl font-semibold">
@@ -216,14 +208,14 @@ function pick(ref: string) {
           <template #header>
             <span class="text-sm font-semibold">{{ t('viewer.playerInfo') }}</span>
           </template>
-          <p class="whitespace-pre-line text-sm" v-html="md(current.raw.playerInfo)" />
+          <WorkshopMarkdown class="whitespace-pre-line text-sm" :text="plain(current.raw.playerInfo)" />
         </UCard>
         <div v-for="key in ['description', 'notes']" :key="key">
           <template v-if="current.raw[key]">
             <h4 class="mb-1 text-sm font-semibold">
               {{ t(key === 'notes' ? 'viewer.notes' : 'viewer.description') }}
             </h4>
-            <p class="whitespace-pre-line text-sm text-muted" v-html="md(current.raw[key])" />
+            <WorkshopMarkdown class="whitespace-pre-line text-sm text-muted" :text="plain(current.raw[key])" />
           </template>
         </div>
 
@@ -249,7 +241,7 @@ function pick(ref: string) {
             <p v-if="room.readAloud" class="mt-1 whitespace-pre-line border-l-2 border-primary pl-3 text-sm italic">
               {{ room.readAloud }}
             </p>
-            <p v-if="room.notes" class="mt-2 whitespace-pre-line text-sm text-muted" v-html="md(room.notes)" />
+            <WorkshopMarkdown v-if="room.notes" class="mt-2 whitespace-pre-line text-sm text-muted" :text="plain(room.notes)" />
           </UCard>
         </div>
 
@@ -322,7 +314,7 @@ function pick(ref: string) {
             <template #header>
               <span class="text-sm font-semibold capitalize">{{ key }}</span>
             </template>
-            <p class="whitespace-pre-line text-sm" v-html="md(section.text)" />
+            <WorkshopMarkdown class="whitespace-pre-line text-sm" :text="plain(section.text)" />
           </UCard>
         </div>
 

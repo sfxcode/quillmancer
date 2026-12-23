@@ -11,6 +11,12 @@ const editing = ref<{ id?: string, idea: StoryIdea, record?: IdeaRecord }>()
 const tab = ref<'idea' | 'prompt' | 'snapshots'>('idea')
 // What the editor reports through `dirty`; shown so the browser test can read it
 const dirty = ref(false)
+// A small story for the story viewer, so the browser test can check that Markdown texts render
+const sample = {
+  entries: [{ ref: 'place:kestrel', type: 'place', name: 'Kestrel Waystation', description: 'A **windy** waystation.\n\n- one lantern\n- one door' }],
+  encounters: [],
+  sessions: []
+} as never
 
 function create() {
   dirty.value = false
@@ -78,6 +84,7 @@ function close() {
         @create="create"
         @open="open"
       />
+      <WorkshopStoryViewer v-if="!editing" :draft="sample" />
     </UContainer>
   </UApp>
 </template>

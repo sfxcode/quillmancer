@@ -10,8 +10,9 @@ import type { Kind } from './lib'
 const CORE = ['@sfxcode/quillmancer-story-format', '@sfxcode/quillmancer-prompt-kit', '@sfxcode/quillmancer-generators']
 const RULESET_PEERS = ['@sfxcode/quillmancer-generators', '@sfxcode/quillmancer-story-format']
 const POC_PEERS = ['@sfxcode/quillmancer-story-format', '@sfxcode/quillmancer-prompt-kit']
-const UI_IMPORTS = ['@nuxt/kit', '@nuxt/schema', 'vue', '@pinia/colada', '@pinia/colada-plugin-cache-persister', 'idb', '#app', '#imports']
-const UI_DEPENDENCIES = ['@nuxt/kit', 'idb']
+const UI_IMPORTS = ['@nuxt/kit', '@nuxt/schema', 'vue', '@pinia/colada', '@pinia/colada-plugin-cache-persister', 'idb', '#app', '#imports', 'comark', 'comark/core', 'comark/auto-close']
+// comark parses the Markdown of the story viewer (no HTML, no components; see WorkshopMarkdown.vue)
+const UI_DEPENDENCIES = ['@nuxt/kit', 'idb', 'comark']
 const APP_IMPORTS = ['nuxt', '@nuxt/ui', 'pinia', '@pinia/nuxt', '@pinia/colada', '@pinia/colada-nuxt', '@pinia/colada-plugin-cache-persister', 'vue', '#app', '#imports', '#components']
 const WORKSPACE_SCOPE = '@sfxcode/quillmancer-'
 const UI_PEERS = ['@nuxt/ui', '@pinia/colada', '@pinia/colada-nuxt', '@pinia/colada-plugin-cache-persister', '@sfxcode/quillmancer-prompt-kit', '@sfxcode/quillmancer-story-format', 'nuxt', 'pinia', 'vue']
