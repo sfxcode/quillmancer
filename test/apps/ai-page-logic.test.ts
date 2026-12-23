@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { de } from '../../apps/shell/app/locales/de'
 import { en } from '../../apps/shell/app/locales/en'
-import { AI_ENV_NAMES, chipText, errorText, modelChoices, providerChoices } from '../../apps/shell/app/utils/aiPage'
+import { AI_ENV_NAMES, chipText, errorText, hasHistory, modelChoices, providerChoices } from '../../apps/shell/app/utils/aiPage'
 import { AI_ERROR_KINDS, AiError } from '../../apps/shell/app/utils/aiProvider'
 import type { AiStatus } from '../../apps/shell/app/utils/aiProvider'
 
@@ -38,5 +38,11 @@ describe('ai page logic', () => {
     expect(Object.keys(de).sort()).toEqual(Object.keys(en).sort())
     expect(Object.keys(de.error).sort()).toEqual(Object.keys(en.error).sort())
     expect(AI_ENV_NAMES.every(n => /^NUXT_AI_[A-Z_]+$/.test(n))).toBe(true)
+  })
+
+  it('knows whether any conversation holds history', () => {
+    expect(hasHistory([], [])).toBe(false)
+    expect(hasHistory()).toBe(false)
+    expect(hasHistory([], [{ role: 'user' }])).toBe(true)
   })
 })

@@ -18,7 +18,7 @@ export default defineNuxtPlugin(() => { useWorkshop().register(myRuleset) })
 
 `WorkshopRulesetPicker`, `WorkshopIdeaList` (with examples and a `row-meta` slot), `WorkshopIdeaEditor` (settings, blocks
 in groups, a `block-editor` slot for the host's own text editor, `current()` and `replace()` for the host to change the
-draft), `WorkshopPromptPanel` (the prompt, an optional `runner`, a checked `draft` event, keeps a valid story for the draft panel), `WorkshopStoryViewer` (every item of the checked story: list with search, detail with texts, rooms, rumours, conversations and clickable links; the texts render as safe Markdown through Comark, raw HTML and components stay text), `WorkshopDraftPanel` (the checked story: save it with its idea, copy, download; slots `actions` and `empty`, any page of the application) and `WorkshopSnapshotPanel`
+draft), `WorkshopPromptPanel` (the prompt, an optional `runner`, a checked `draft` event, keeps a valid story for the draft panel, an `actions` slot beside the buttons), `WorkshopStoryViewer` (every item of the checked story: list with search, detail with texts, rooms, rumours, conversations and clickable links; the texts render as safe Markdown through Comark, raw HTML and components stay text), `WorkshopDraftPanel` (the checked story: save it with its idea, copy, download; slots `actions` and `empty`, any page of the application) and `WorkshopSnapshotPanel`
 (versions). The pure helpers are in `@sfxcode/quillmancer-workshop-ui/editor` (`blankIdea`, `buildPrompt`, …).
 
 ### Running the prompt

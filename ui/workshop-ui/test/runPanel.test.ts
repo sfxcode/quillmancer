@@ -23,12 +23,12 @@ const good = JSON.stringify({
   entries: [{ ref: 'adventure:main', type: 'adventure', name: 'Reeds', fields: {}, description: 'A marsh.' }]
 })
 
-async function mountPanel(props: Record<string, unknown>) {
+async function mountPanel(props: Record<string, unknown>, slots: Record<string, () => unknown> = {}) {
   const pinia = createPinia()
   const host = createApp({ render: () => h('div') }).use(pinia).use(PiniaColada)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the plugin object of `defineNuxtPlugin` as the shim returns it
   nuxtApp.$workshop = (await host.runWithContext(() => (workshopPlugin as any).setup())).provide.workshop
-  const wrapper = mount(WorkshopPromptPanel, { props: { idea, ...props }, global: { plugins: [pinia, PiniaColada], components: stubs } })
+  const wrapper = mount(WorkshopPromptPanel, { props: { idea, ...props }, slots: slots as never, global: { plugins: [pinia, PiniaColada], components: stubs } })
   await nextTick()
   return wrapper
 }
@@ -44,6 +44,11 @@ describe('WorkshopPromptPanel with a runner', () => {
     const wrapper = await mountPanel({})
     expect(labels(wrapper)).not.toContain('Ask the AI')
     expect(labels(wrapper)).not.toContain('Cancel')
+  })
+
+  it('renders the actions slot beside the buttons', async () => {
+    const wrapper = await mountPanel({}, { actions: () => h('button', { type: 'button' }, 'Extra') })
+    expect(labels(wrapper)).toContain('Extra')
   })
 
   it('shows the run button with a runner and hands a valid story on', async () => {

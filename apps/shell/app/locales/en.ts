@@ -14,6 +14,7 @@ export const en = {
   notConfigured: 'not configured on the server',
   model: 'Model',
   newConversation: 'New conversation',
+  conversationCleared: 'Conversation cleared.',
   testConnection: 'Test connection',
   testing: 'Testing ...',
   testOk: 'The connection works.',

@@ -219,6 +219,7 @@ function cancel() {
           :label="t('panel.cancel')"
           @click="cancel"
         />
+        <slot name="actions" />
       </div>
       <div aria-live="polite" class="space-y-1 text-sm">
         <ol v-if="rounds.length" :aria-label="t('panel.rounds')" class="list-inside list-decimal space-y-0.5 text-muted">

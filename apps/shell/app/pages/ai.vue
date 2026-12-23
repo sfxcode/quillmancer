@@ -100,13 +100,6 @@ async function testConnection() {
       </UFormField>
       <div v-if="selection" class="flex flex-wrap items-center gap-3">
         <UButton
-          icon="i-lucide-message-square-plus"
-          color="neutral"
-          variant="outline"
-          :label="t.newConversation"
-          @click="reset"
-        />
-        <UButton
           icon="i-lucide-plug-zap"
           variant="soft"
           :label="test.state === 'running' ? t.testing : t.testConnection"

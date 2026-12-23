@@ -118,7 +118,11 @@ function openStory(record: IdeaRecord) {
         :runner="storyRunner"
         @checked="(answer: { draft?: StoryDraft }) => answer.draft && (tab = 'draft')"
         @draft="tab = 'draft'"
-      />
+      >
+        <template v-if="storyRunner" #actions>
+          <ConversationReset />
+        </template>
+      </WorkshopPromptPanel>
       <WorkshopDraftPanel
         v-else-if="tab === 'draft' && ideaDraft"
         :checked="ideaDraft"
@@ -131,6 +135,7 @@ function openStory(record: IdeaRecord) {
             label="View story"
             @click="tab = 'story'"
           />
+          <ConversationReset v-if="reviseRunner" />
           <WorkshopReviseDialog
             v-if="reviseRunner"
             :runner="reviseRunner"

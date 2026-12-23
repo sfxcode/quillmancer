@@ -28,3 +28,9 @@ export function errorText(error: unknown, t: Pick<AiStrings, 'error'>): string {
 export function chipText(selection: AiSelection | null, t: Pick<AiStrings, 'chipOn' | 'chipOff'>): string {
   return selection ? t.chipOn.replace('{provider}', PROVIDER_LABELS[selection.provider]).replace('{model}', selection.model) : t.chipOff
 }
+
+/** True when at least one of the conversations holds a message, so "New conversation" has something to clear. */
+export const hasHistory = (...histories: ReadonlyArray<ReadonlyArray<unknown>>): boolean => histories.some(h => h.length > 0)
+
+/** How long the "conversation cleared" confirmation stays visible */
+export const CLEARED_NOTICE_MS = 3000

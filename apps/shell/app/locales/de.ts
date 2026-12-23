@@ -17,6 +17,7 @@ export const de: AiStrings = {
   newConversation: 'Neues Gespräch',
   testConnection: 'Verbindung testen',
   testing: 'Teste ...',
+  conversationCleared: 'Gespräch zurückgesetzt.',
   testOk: 'Die Verbindung funktioniert.',
   keysNote: 'Die API-Schlüssel liegen nur auf dem Server. Diese Seite und der Browser sehen oder speichern nie einen Schlüssel; nur deine Wahl von Anbieter und Modell bleibt in diesem Browser.',
   envNames: 'Umgebungsvariablen',
