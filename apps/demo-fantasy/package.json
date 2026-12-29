@@ -15,7 +15,7 @@
     "node": ">=22.22.0"
   },
   "dependencies": {
-    "@pinia/colada": "^2.0.3",
+    "@pinia/colada": "^2.0.4",
     "@sfxcode/quillmancer-shell": "workspace:*",
     "@sfxcode/quillmancer-story-format": "workspace:*",
     "@sfxcode/quillmancer-workshop-ui": "workspace:*",
